@@ -43,9 +43,10 @@ defmodule PhoenixMultivitaminWeb.BukharaFogFlagLive do
       <%!-- region: data-fog --%>
       <%!-- focus: data-fog="clear" --%>
       <p id="fog-flag" class="group" data-fog="clear" role="status">
+        Kalyan <span class="group-data-[fog=thick]:hidden">clear</span>
         <%!-- endregion: data-fog --%>
         <%!-- region: class --%>
-        <%!-- focus: group-data- --%> Kalyan <span class="group-data-[fog=thick]:hidden">clear</span>
+        <%!-- focus: group-data-[fog=thick]:inline --%>
         <span class="hidden group-data-[fog=thick]:inline">thick fog</span>
       </p>
       <%!-- endregion: class --%>

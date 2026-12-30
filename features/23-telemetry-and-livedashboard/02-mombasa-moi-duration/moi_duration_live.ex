@@ -64,7 +64,7 @@ defmodule PhoenixMultivitaminWeb.MombasaMoiDurationLive do
   @impl true
   def handle_info({:moi_span, kind, measurements, metadata}, socket) do
     # region: access-get-2
-    # focus: turnaround_minutes
+    # focus: measurements[:turnaround_minutes]
     entry = %{
       kind: kind,
       stand: metadata[:stand],

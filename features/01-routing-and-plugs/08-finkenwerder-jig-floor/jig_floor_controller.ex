@@ -41,10 +41,13 @@ defmodule PhoenixMultivitaminWeb.FinkenwerderJigFloorController do
     # region: pick-format
     # focus: get_format(conn)
     case get_format(conn) do
+      # endregion: pick-format
       "json" ->
+        # region: send-json
+        # focus: json(conn, json_payload(template, assigns))
         json(conn, json_payload(template, assigns))
 
-      # endregion: pick-format
+      # endregion: send-json
 
       # region: render-html
       # focus: render(template)
@@ -63,6 +66,7 @@ defmodule PhoenixMultivitaminWeb.FinkenwerderJigFloorController do
   end
 
   # region: json-payload
+  # focus: Enum.map(jigs, &jig_payload/1)
   defp json_payload(:index, %{jigs: jigs}) do
     %{
       plant: "Airbus Finkenwerder",

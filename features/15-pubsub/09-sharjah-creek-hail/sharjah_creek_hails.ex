@@ -7,7 +7,7 @@ defmodule PhoenixMultivitamin.SharjahCreekHails do
   @topic "sharjah:creek-hails"
 
   # region: pubsub-subscribe-2
-  # focus: subscribe
+  # focus: Phoenix.PubSub.subscribe
   def subscribe, do: Phoenix.PubSub.subscribe(PhoenixMultivitamin.PubSub, @topic)
   # endregion: pubsub-subscribe-2
 

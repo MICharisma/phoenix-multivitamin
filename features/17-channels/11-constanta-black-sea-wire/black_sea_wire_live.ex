@@ -55,7 +55,7 @@ defmodule PhoenixMultivitaminWeb.ConstantaBlackSeaWireLive do
       </form>
 
       <%!-- region: dataview --%>
-      <%!-- focus: packFrame --%>
+      <%!-- focus: new DataView(new ArrayBuffer(9)) --%>
       <script :type={Phoenix.LiveView.ColocatedHook} name=".BlackSeaWire">
         import {Socket} from "phoenix"
 

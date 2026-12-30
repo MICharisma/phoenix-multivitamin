@@ -23,7 +23,7 @@ defmodule PhoenixMultivitaminWeb.KhartoumConfluenceMailer do
   # endregion: url-1
 
   # region: render-notice-1
-  # focus: board_url
+  # focus: KhartoumConfluenceHTML.render_notice
   def deliver_leg_notice(controller, craft, leg_id) do
     board_url = board_url()
 

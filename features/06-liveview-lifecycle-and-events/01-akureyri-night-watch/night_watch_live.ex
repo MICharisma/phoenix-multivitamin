@@ -58,7 +58,7 @@ defmodule PhoenixMultivitaminWeb.AkureyriNightWatchLive do
 
   @impl true
   # region: handle-params-3
-  # focus: watch_key
+  # focus: Map.get(params, "watch", "evening")
   def handle_params(params, _uri, socket) do
     watch_key = Map.get(params, "watch", "evening")
     watch = Map.get(@watches, watch_key, @watches["evening"])

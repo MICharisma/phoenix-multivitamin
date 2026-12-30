@@ -16,6 +16,7 @@ defmodule PhoenixMultivitaminWeb.LuklaShearPlug do
   end
 
   # region: stamp-trace
+  # focus: ++ [step]
   def stamp_trace(conn, step) do
     assign(conn, :pipeline_trace, (conn.assigns[:pipeline_trace] || []) ++ [step])
   end

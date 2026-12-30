@@ -56,6 +56,7 @@ defmodule PhoenixMultivitaminWeb.IncheonDeclarationsController do
   end
 
   # region: pick-lane
+  # focus: declarations_for(:departures)
   defp declarations_for(:arrivals), do: @arrivals
   defp declarations_for(:departures), do: @departures
   # endregion: pick-lane

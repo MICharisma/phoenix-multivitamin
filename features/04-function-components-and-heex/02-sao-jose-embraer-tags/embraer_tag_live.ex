@@ -107,10 +107,11 @@ defmodule PhoenixMultivitaminWeb.SaoJoseEmbraerTagsLive do
       </div>
 
       <.embraer_tag id="e175-wing" variant="E175 wing" jig="SJC-W-441">
-        <%!-- region: if --%>
-        <%!-- focus: @extra_ply? --%> Walk the wing at first light, south jig.
+        Walk the wing at first light, south jig.
         <:ply size="6 mm" week={4}>First layup.</:ply>
         <:ply size="4 mm" week={7}>Second layup.</:ply>
+        <%!-- region: if --%>
+        <%!-- focus: :if={@extra_ply?} --%>
         <:ply :if={@extra_ply?} size="3 mm" week={9}>Close-out ply.</:ply>
         <:grade :if={@show_grading?} count_per_frame={18}>
           Cull the proud rivets.

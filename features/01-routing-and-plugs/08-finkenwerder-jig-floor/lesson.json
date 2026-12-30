@@ -21,12 +21,16 @@
       "api": "Phoenix.Controller.json/2",
       "regions": [
         {
-          "name": "json-payload",
+          "name": "send-json",
           "role": "primary"
         },
         {
           "name": "pick-format",
           "role": "setup"
+        },
+        {
+          "name": "json-payload",
+          "role": "result"
         }
       ]
     },

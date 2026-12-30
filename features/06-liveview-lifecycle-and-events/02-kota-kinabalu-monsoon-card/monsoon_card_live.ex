@@ -54,7 +54,7 @@ defmodule PhoenixMultivitaminWeb.KotaKinabaluMonsoonCardLive do
     {:noreply,
      socket
      # region: is-binary
-     # focus: is_binary
+     # focus: is_binary(period)
      |> assign(:posted_mode, mode)
      |> assign(:posted_values, %{
        mode: mode,

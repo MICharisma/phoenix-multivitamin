@@ -52,7 +52,7 @@ defmodule PhoenixMultivitaminWeb.TbilisiMtatsmindaReliefLiveTest do
   end
 
   # region: pubsub
-  # focus: subscribers
+  # focus: Registry.lookup(PhoenixMultivitamin.PubSub, @tower_topic)
   test "the publishing desk is not subscribed to its own topic", %{conn: conn} do
     {:ok, rota_desk, _html} = live(conn, @path)
 

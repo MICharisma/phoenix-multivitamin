@@ -10,7 +10,7 @@ defmodule PhoenixMultivitaminWeb.CapeTownDutyEnumLiveTest do
     assert has_element?(view, "#clerk-name", "Thandi")
 
     # region: render-change-3
-    # focus: "diverted"
+    # focus: "status" => "diverted"
     # LiveViewTest's form helper refuses select values outside options; push the
     # change event directly so Ecto.Enum can reject "diverted".
     render_change(view, "validate_duty", %{

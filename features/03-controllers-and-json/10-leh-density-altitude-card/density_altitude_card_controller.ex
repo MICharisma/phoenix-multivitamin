@@ -27,7 +27,7 @@ defmodule PhoenixMultivitaminWeb.LehDensityAltitudeCardController do
          {elevation_ft, ""} <- parse_reading(elevation) do
       # endregion: with
       # region: put-status-2
-      # focus: density_altitude_ft
+      # focus: put_status(:created)
       card = %{
         engineer: "Tenzin",
         craft: "Antonov An-32",

@@ -50,7 +50,7 @@ defmodule PhoenixMultivitaminWeb.AltiplanoRequireAuth do
   # endregion: with
 
   # region: halt-1
-  # focus: halt(conn)
+  # focus: do: halt(conn)
   defp maybe_halt(%{assigns: %{current_scope: %AltiplanoScope{}}} = conn), do: conn
   defp maybe_halt(conn), do: halt(conn)
   # endregion: halt-1
