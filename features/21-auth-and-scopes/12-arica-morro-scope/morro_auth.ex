@@ -10,19 +10,22 @@ defmodule PhoenixMultivitaminWeb.MorroAuth do
 
   alias PhoenixMultivitaminWeb.MorroScope
 
+  # region: defguard
+  # focus: defguard
   defguard is_marshaller(scope)
            when is_struct(scope, MorroScope) and scope.role == :marshaller
 
   defguard is_arica(scope)
            when is_struct(scope, MorroScope) and scope.station == "ARI"
 
-  def can?(%MorroScope{station: "ARI", role: :marshaller}, :clear_runway), do: true
-  def can?(%MorroScope{station: "ARI"}, :clear_runway), do: false
-  def can?(%MorroScope{}, :clear_runway), do: false
+  # endregion: defguard
 
-  def can?(%MorroScope{station: "ARI"}, :open_arica_board), do: true
-  def can?(%MorroScope{}, :open_arica_board), do: false
-  def can?(nil, _), do: false
+  # region: can-2
+  # focus: is_marshaller
+  def can?(scope, :clear_runway) when is_arica(scope) and is_marshaller(scope), do: true
+  def can?(scope, :open_arica_board) when is_arica(scope), do: true
+  def can?(_scope, _action), do: false
+  # endregion: can-2
 
   def open_arica_board(%MorroScope{} = scope) do
     if can?(scope, :open_arica_board) do

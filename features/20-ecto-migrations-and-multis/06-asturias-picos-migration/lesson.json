@@ -1,0 +1,86 @@
+{
+  "title": "Asturias Picos migration",
+  "source": "picos_migration.ex",
+  "steps": [
+    {
+      "label": "Keep the old flight phase and add its replacement",
+      "api": "add/3",
+      "regions": [
+        {
+          "name": "add-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Pair the backfill with its reverse",
+      "api": "execute/2",
+      "regions": [
+        {
+          "name": "execute-2",
+          "role": "primary"
+        },
+        {
+          "name": "add-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Recreate the three legacy entries",
+      "api": "Repo.insert!/1",
+      "regions": [
+        {
+          "name": "picos_desk.ex#repo-insert-1",
+          "role": "primary"
+        },
+        {
+          "name": "execute-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Replay the forward statement",
+      "api": "SQL.query/2",
+      "regions": [
+        {
+          "name": "picos_desk.ex#sql-query-2",
+          "role": "primary"
+        },
+        {
+          "name": "picos_desk.ex#repo-insert-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Count cards in each phase",
+      "api": "Enum.frequencies_by/2",
+      "regions": [
+        {
+          "name": "picos_desk.ex#enum-frequencies-by-2",
+          "role": "primary"
+        },
+        {
+          "name": "picos_desk.ex#sql-query-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Watch three unknowns split into climb and cruise",
+      "api": "render_click/2",
+      "regions": [
+        {
+          "name": "picos_migration_live_test.exs#render-click-2",
+          "role": "primary"
+        },
+        {
+          "name": "picos_desk.ex#enum-frequencies-by-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -10,11 +10,14 @@ defmodule PhoenixMultivitaminWeb.SamosStatelessPlate do
   @impl true
   def render(assigns) do
     ~H"""
+    <%!-- region: render-1 --%>
+    <%!-- focus: id={@id} --%>
     <div id={@id}>
       <p id="plate-clerk">{@clerk}</p>
       <p id="plate-craft">{@craft}</p>
       <p id="plate-qnh">{@qnh}</p>
     </div>
+    <%!-- endregion: render-1 --%>
     """
   end
 end

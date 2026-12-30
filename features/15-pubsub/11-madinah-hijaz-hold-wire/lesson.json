@@ -1,0 +1,86 @@
+{
+  "title": "Madinah Hijaz hold wire",
+  "source": "hijaz_hold_wire_live.ex",
+  "steps": [
+    {
+      "label": "Require positive whole minutes",
+      "api": "Integer.parse/1",
+      "regions": [
+        {
+          "name": "integer-parse-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Choose between the cluster, this node and a named node",
+      "api": "PubSub.direct_broadcast/4",
+      "regions": [
+        {
+          "name": "pubsub-direct-broadcast-4",
+          "role": "primary"
+        },
+        {
+          "name": "integer-parse-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Deliver the hold through the selected function",
+      "api": "with",
+      "regions": [
+        {
+          "name": "with",
+          "role": "primary"
+        },
+        {
+          "name": "pubsub-direct-broadcast-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Distinguish bad minutes from an unknown reach",
+      "api": "put_flash/3",
+      "regions": [
+        {
+          "name": "put-flash-3",
+          "role": "primary"
+        },
+        {
+          "name": "with",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Observe which delivery waits for the adapter",
+      "api": "PubSub.local_broadcast/3",
+      "regions": [
+        {
+          "name": "hijaz_hold_wire_live_test.exs#pubsub-local-broadcast-3",
+          "role": "primary"
+        },
+        {
+          "name": "pubsub-direct-broadcast-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Try empty minutes and then a valid hold",
+      "api": "render_submit/3",
+      "regions": [
+        {
+          "name": "hijaz_hold_wire_live_test.exs#render-submit-3",
+          "role": "primary"
+        },
+        {
+          "name": "integer-parse-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

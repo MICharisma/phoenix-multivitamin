@@ -1,0 +1,72 @@
+{
+  "title": "Gelephu QNH query",
+  "source": "qnh_query_live.ex",
+  "steps": [
+    {
+      "label": "Post Pema’s morning pressure",
+      "api": "link/1",
+      "regions": [
+        {
+          "name": "link-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Read both fields with defaults",
+      "api": "Map.get",
+      "regions": [
+        {
+          "name": "map-get",
+          "role": "primary"
+        },
+        {
+          "name": "link-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Forward the current pressure when the watch changes",
+      "api": "push_patch/2",
+      "regions": [
+        {
+          "name": "push-patch-2",
+          "role": "primary"
+        },
+        {
+          "name": "map-get",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Encode the complete query in one place",
+      "api": "board_path/1",
+      "regions": [
+        {
+          "name": "board-path-1",
+          "role": "primary"
+        },
+        {
+          "name": "push-patch-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Display the pressure beside the evening watch",
+      "api": "assign/3",
+      "regions": [
+        {
+          "name": "assign-3",
+          "role": "primary"
+        },
+        {
+          "name": "map-get",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

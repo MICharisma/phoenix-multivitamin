@@ -39,17 +39,23 @@ defmodule PhoenixMultivitaminWeb.SantiagoCompostelaVaultLive do
           |> assign(:block_reason, nil)
           |> assign(:form, blank_form())
 
+        # region: access-get-2
+        # focus: opts[:constraint]
         {:error, changeset} ->
           reason =
-            cond do
-              Keyword.has_key?(changeset.errors, :vault_code) -> "duplicate_vault"
-              Keyword.has_key?(changeset.errors, :litres) -> "litres_not_positive"
-              true -> "other"
+            case changeset.errors[:vault_code] do
+              {_message, opts} ->
+                if opts[:constraint] == :unique, do: "duplicate_vault", else: "missing_vault_code"
+
+              nil ->
+                "litres_not_positive"
             end
 
           socket
           |> assign(:block_reason, reason)
           |> assign(:form, to_form(changeset, as: :vault_ticket))
+
+          # endregion: access-get-2
       end
 
     {:noreply, socket}

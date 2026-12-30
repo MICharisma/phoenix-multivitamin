@@ -10,28 +10,41 @@ defmodule PhoenixMultivitaminWeb.TimbuktuDustParamsLive do
 
   @impl true
   def mount(_params, _session, socket) do
-    {:ok,
-     socket
-     |> assign(:page_title, "Timbuktu dust params")
-     |> assign(:clerk, "Aissata")
-     |> assign(:craft, "CASA C-212")
-     |> assign(:params_runs, 0)
-     |> assign(:params_via, :mount)}
+    {
+      :ok,
+      # region: assign-3
+      # focus: :params_runs
+      socket
+      |> assign_scenario("Timbuktu dust params", "Aissata", "CASA C-212")
+      |> assign(:params_runs, 0)
+      |> assign(:params_via, :mount)
+    }
+
+    # endregion: assign-3
   end
 
   @impl true
+  # region: handle-params-3
+  # focus: :mount
   def handle_params(params, _uri, socket) do
     via = if socket.assigns.params_runs == 0, do: :mount, else: :patch
     lane = Map.get(params, "lane", "harmattan")
+    # endregion: handle-params-3
 
+    # region: update-3
+    # focus: update(:params_runs
     {:noreply,
      socket
      |> assign(:params_via, via)
-     |> assign(:params_runs, socket.assigns.params_runs + 1)
+     |> update(:params_runs, &(&1 + 1))
      |> assign(:lane, lane)}
   end
 
+  # endregion: update-3
+
   @impl true
+  # region: push-patch-2
+  # focus: push_patch
   def handle_event("patch_sahel", _params, socket) do
     {:noreply,
      push_patch(socket,
@@ -39,10 +52,12 @@ defmodule PhoenixMultivitaminWeb.TimbuktuDustParamsLive do
      )}
   end
 
+  # endregion: push-patch-2
+
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · LiveView navigation · 06 · Timbuktu dust params
       </p>
@@ -53,14 +68,13 @@ defmodule PhoenixMultivitaminWeb.TimbuktuDustParamsLive do
         after mount. A later patch is a second run.
       </p>
 
-      <p id="clerk-name">{@clerk}</p>
-      <p id="craft-name">{@craft}</p>
+      <.scenario_identity clerk={@clerk} craft={@craft} />
       <p id="lane-name">{@lane}</p>
       <p id="params-via">{@params_via}</p>
       <p id="params-runs">{@params_runs}</p>
 
       <button id="patch-sahel" type="button" phx-click="patch_sahel">Patch sahel</button>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 end

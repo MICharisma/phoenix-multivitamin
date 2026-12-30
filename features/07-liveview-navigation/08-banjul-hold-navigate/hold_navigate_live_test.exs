@@ -12,6 +12,8 @@ defmodule PhoenixMultivitaminWeb.BanjulHoldNavigateLiveTest do
     view |> element("#tick-desk") |> render_click()
     assert has_element?(view, "#desk-ticks", "1")
 
+    # region: follow-redirect-3
+    # focus: #stack-ticks
     {:ok, stack, _html} =
       view
       |> element("#open-stack")
@@ -21,5 +23,6 @@ defmodule PhoenixMultivitaminWeb.BanjulHoldNavigateLiveTest do
     assert has_element?(stack, "#surface-name", "stack")
     assert has_element?(stack, "#stack-ticks", "0")
     assert has_element?(stack, "#craft-name", "CRJ200")
+    # endregion: follow-redirect-3
   end
 end

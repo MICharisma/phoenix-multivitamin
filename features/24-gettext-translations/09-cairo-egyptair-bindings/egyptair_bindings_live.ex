@@ -10,18 +10,26 @@ defmodule PhoenixMultivitaminWeb.CairoEgyptairBindingsLive do
   use PhoenixMultivitaminWeb, :live_view
   use Gettext, backend: PhoenixMultivitaminWeb.CairoGettext
 
+  # region: calls
+  # focus: @calls
   @calls [
     %{flight: "MS780", stand: "C4"},
     %{flight: "MS802", stand: "B9"}
   ]
 
+  # endregion: calls
+
   @impl true
   def mount(_params, _session, socket) do
+    # region: enum-map-2
+    # focus: Enum.map
     Gettext.put_locale(PhoenixMultivitaminWeb.CairoGettext, "ar")
 
     lines =
       @calls
       |> Enum.map(&paint_call/1)
+
+    # endregion: enum-map-2
 
     {:ok,
      socket
@@ -36,25 +44,35 @@ defmodule PhoenixMultivitaminWeb.CairoEgyptairBindingsLive do
   end
 
   @impl true
+  # region: enum-find-2
+  # focus: Enum.find
   def handle_event("activate", %{"flight" => flight}, socket) do
-    call = Enum.find(@calls, &(&1.flight == flight))
-
-    {:noreply,
-     socket
-     |> assign(:active_line, paint_call(call))
-     |> assign(:binding_error, nil)}
+    case Enum.find(@calls, &(&1.flight == flight)) do
+      nil -> {:noreply, put_flash(socket, :error, "Choose a flight on the call sheet.")}
+      call -> {:noreply, assign(socket, active_line: paint_call(call), binding_error: nil)}
+    end
   end
 
+  # endregion: enum-find-2
+
+  # region: gettext-2
+  # focus: %{}
   def handle_event("broken_bindings", _params, socket) do
     # Gettext logs missing bindings and returns the msgstr with %{flight}
     # still in place. It does not raise KeyError.
     {:noreply, assign(socket, :binding_error, gettext("Flight %{flight} to stand %{stand}", %{}))}
   end
 
+  # endregion: gettext-2
+
+  # region: map-new-2
+  # focus: Map.new
   defp paint_call(call) do
     bindings = Map.new([:flight, :stand], &{&1, Map.fetch!(call, &1)})
     gettext("Flight %{flight} to stand %{stand}", bindings)
   end
+
+  # endregion: map-new-2
 
   @impl true
   def render(assigns) do
@@ -73,8 +91,8 @@ defmodule PhoenixMultivitaminWeb.CairoEgyptairBindingsLive do
 
       <.scenario_identity clerk={@clerk} craft={@craft} />
 
-      <ul id="call-board">
-        <li :for={line <- @call_lines} id={"call-#{line}"}>
+      <ul id="call-board" lang="ar" dir="rtl">
+        <li :for={line <- @call_lines}>
           {line}
         </li>
       </ul>
@@ -93,8 +111,8 @@ defmodule PhoenixMultivitaminWeb.CairoEgyptairBindingsLive do
         Omit bindings
       </button>
 
-      <p :if={@active_line} id="active-line">{@active_line}</p>
-      <p :if={@binding_error} id="binding-error">{@binding_error}</p>
+      <p :if={@active_line} id="active-line" lang="ar" dir="rtl">{@active_line}</p>
+      <p :if={@binding_error} id="binding-error" lang="ar" dir="rtl">{@binding_error}</p>
     </Layouts.app>
     """
   end

@@ -8,6 +8,8 @@ defmodule PhoenixMultivitamin.SantiagoCompostelaVaultMigration do
   @moduledoc false
   use Ecto.Migration
 
+  # region: unique-index-2
+  # focus: unique_index
   def change do
     create table(:santiago_vault_tickets) do
       add :clerk, :string, null: false
@@ -19,10 +21,15 @@ defmodule PhoenixMultivitamin.SantiagoCompostelaVaultMigration do
     end
 
     create unique_index(:santiago_vault_tickets, [:vault_code])
+    # endregion: unique-index-2
 
+    # region: constraint-3
+    # focus: create constraint
     # SQLite cannot ALTER TABLE ADD CONSTRAINT. This call is the lesson:
     # ecto_sqlite3 raises ArgumentError. Put CHECK inside CREATE TABLE instead,
     # or enforce litres in the changeset with validate_number/3.
     create constraint(:santiago_vault_tickets, :litres_positive, check: "litres > 0")
   end
+
+  # endregion: constraint-3
 end

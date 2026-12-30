@@ -31,6 +31,12 @@ defmodule PhoenixMultivitaminWeb.ConnCase do
     end
   end
 
+  @doc "Load the same local schedule as mix setup into this test's sandbox."
+  def insert_schedule!(folder) do
+    {rows, _} = Code.eval_file("schedule.exs", folder)
+    Enum.each(rows, &PhoenixMultivitamin.Repo.insert!/1)
+  end
+
   setup tags do
     PhoenixMultivitamin.DataCase.setup_sandbox(tags)
     {:ok, conn: Phoenix.ConnTest.build_conn()}

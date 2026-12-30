@@ -1,0 +1,54 @@
+{
+  "title": "Mataveri METAR drum",
+  "source": "metar_drum_live.ex",
+  "steps": [
+    {
+      "label": "Compare a path with the endpoint URL",
+      "api": "url/1",
+      "regions": [
+        {
+          "name": "url-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Define Hina’s island host",
+      "api": "URI",
+      "regions": [
+        {
+          "name": "uri",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Build the same report URL with that host",
+      "api": "url/2",
+      "regions": [
+        {
+          "name": "url-2",
+          "role": "primary"
+        },
+        {
+          "name": "uri",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Override the host on one controller request",
+      "api": "put_router_url/2",
+      "regions": [
+        {
+          "name": "metar_drum_controller.ex#put-router-url-2",
+          "role": "primary"
+        },
+        {
+          "name": "url-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

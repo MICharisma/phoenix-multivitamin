@@ -1,0 +1,68 @@
+{
+  "title": "Courchevel altimeter desk",
+  "source": "altimeter_desk_live.ex",
+  "steps": [
+    {
+      "label": "Give the watch a query and the cabinet its own route",
+      "api": "sigil_p/2",
+      "regions": [
+        {
+          "name": "sigil-p-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Count the clerk’s clicks on this mount",
+      "api": "update/3",
+      "regions": [
+        {
+          "name": "update-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep the count when Odile takes over",
+      "api": "push_patch/2",
+      "regions": [
+        {
+          "name": "push-patch-2",
+          "role": "primary"
+        },
+        {
+          "name": "update-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pick a clerk and surface from the new parameters",
+      "api": "handle_params/3",
+      "regions": [
+        {
+          "name": "handle-params-3",
+          "role": "primary"
+        },
+        {
+          "name": "push-patch-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Open the cabinet with a fresh count",
+      "api": "push_navigate/2",
+      "regions": [
+        {
+          "name": "push-navigate-2",
+          "role": "primary"
+        },
+        {
+          "name": "sigil-p-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

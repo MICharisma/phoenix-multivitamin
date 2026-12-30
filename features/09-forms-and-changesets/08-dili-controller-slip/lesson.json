@@ -1,0 +1,72 @@
+{
+  "title": "Dili controller slip",
+  "source": "controller_slip_controller.ex",
+  "steps": [
+    {
+      "label": "Open Rosa’s slip from a controller",
+      "api": "new/2",
+      "regions": [
+        {
+          "name": "new-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Point the form at a regular POST",
+      "api": "form/1",
+      "regions": [
+        {
+          "name": "controller_slip_html.ex#form-1",
+          "role": "primary"
+        },
+        {
+          "name": "new-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send a valid destination to its own address",
+      "api": "apply_action/2",
+      "regions": [
+        {
+          "name": "apply-action-2",
+          "role": "primary"
+        },
+        {
+          "name": "controller_slip_html.ex#form-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Return the invalid slip for correction",
+      "api": "render/3",
+      "regions": [
+        {
+          "name": "render-3",
+          "role": "primary"
+        },
+        {
+          "name": "apply-action-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Share form construction with the first visit",
+      "api": "to_form/2",
+      "regions": [
+        {
+          "name": "to-form-2",
+          "role": "primary"
+        },
+        {
+          "name": "render-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

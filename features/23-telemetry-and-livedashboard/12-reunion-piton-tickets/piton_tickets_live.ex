@@ -37,6 +37,8 @@ defmodule PhoenixMultivitaminWeb.ReunionPitonTicketsLive do
   end
 
   @impl true
+  # region: enum-map-2
+  # focus: Enum.map
   def handle_event("release_ticket", %{"flight" => flight}, socket) do
     tickets =
       Enum.map(socket.assigns.tickets, fn
@@ -47,10 +49,12 @@ defmodule PhoenixMultivitaminWeb.ReunionPitonTicketsLive do
     {:noreply, assign(socket, :tickets, tickets)}
   end
 
+  # endregion: enum-map-2
+
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link>
         · Telemetry and LiveDashboard · 12 · Réunion Piton tickets
@@ -90,7 +94,7 @@ defmodule PhoenixMultivitaminWeb.ReunionPitonTicketsLive do
           </button>
         </article>
       </div>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 end

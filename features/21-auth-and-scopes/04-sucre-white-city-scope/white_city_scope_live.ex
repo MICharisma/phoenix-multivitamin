@@ -26,7 +26,7 @@ defmodule PhoenixMultivitaminWeb.SucreWhiteCityScopeLive do
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · Auth and scopes · 04 · Sucre white-city scope
       </p>
@@ -55,7 +55,7 @@ defmodule PhoenixMultivitaminWeb.SucreWhiteCityScopeLive do
       <p :if={@slips == []} id="empty-slips" class="muted">
         No slips for station {@current_scope.station}.
       </p>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 

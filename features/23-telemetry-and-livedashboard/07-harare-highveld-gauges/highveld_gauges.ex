@@ -12,6 +12,8 @@ defmodule PhoenixMultivitaminWeb.HarareHighveldGauges do
 
   def event_name, do: @event
 
+  # region: distribution-2
+  # focus: distribution(
   def metrics do
     [
       summary("harare.highveld.departure.roll_ms",
@@ -30,8 +32,12 @@ defmodule PhoenixMultivitaminWeb.HarareHighveldGauges do
         description: "Highveld takeoff roll distribution by runway"
       )
     ]
+
+    # endregion: distribution-2
   end
 
+  # region: telemetry-execute-3
+  # focus: :telemetry.execute
   def depart(%{flight: flight, runway: runway, roll_ms: roll_ms})
       when is_binary(flight) and is_binary(runway) and is_integer(roll_ms) and roll_ms > 0 do
     :telemetry.execute(
@@ -42,6 +48,8 @@ defmodule PhoenixMultivitaminWeb.HarareHighveldGauges do
 
     {:ok, %{flight: flight, runway: runway, roll_ms: roll_ms}}
   end
+
+  # endregion: telemetry-execute-3
 
   def depart(%{roll_ms: roll_ms}) when roll_ms <= 0 do
     {:error, :no_roll}
@@ -59,14 +67,21 @@ defmodule PhoenixMultivitaminWeb.HarareHighveldGauges do
     end
   end
 
+  # region: enum-group-by-2
+  # focus: Enum.group_by
   def group_by_runway(departures) do
     Enum.group_by(departures, fn
       %{runway: runway} -> runway
     end)
   end
 
+  # endregion: enum-group-by-2
+
+  # region: defp
+  # focus: runway_tags
   defp runway_tags(%{runway: runway}), do: %{runway: runway}
   defp runway_tags(_metadata), do: %{runway: "unknown"}
+  # endregion: defp
 
   defp metric_kind(Telemetry.Metrics.Summary), do: :summary
   defp metric_kind(Telemetry.Metrics.Distribution), do: :distribution

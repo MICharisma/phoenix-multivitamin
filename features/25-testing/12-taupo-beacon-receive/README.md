@@ -8,7 +8,7 @@ beacon pings subscribers. The suite uses `assert_receive` and
 
 - `start_supervised!/1` starts the beacon and guarantees cleanup.
 - `assert_receive message, timeout` waits for the mailbox, not a sleep.
-- A second linked process can `assert_receive` the same broadcast shape.
+- A second subscriber forwards the same message to the test. The beacon monitors both subscribers and stops when the last one leaves.
 - The LiveView `handle_info/2` paints the same tuple the unit test locks.
 
 **Files**

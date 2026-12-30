@@ -4,7 +4,7 @@ Clerk Maral paints and clears a heat class on a Boeing 757-200 vane.
 
 **What it teaches**
 
-- `JS.add_class/1` and `JS.remove_class/1` share the vane selector.
+- `JS.add_class/2` and `JS.remove_class/2` share the vane selector.
 
 **Files**
 

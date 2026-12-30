@@ -8,10 +8,15 @@
 defmodule PhoenixMultivitaminWeb.TunisOnMountLocaleLive do
   @moduledoc false
   use PhoenixMultivitaminWeb, :live_view
+  # region: on-mount
+  # focus: on_mount
   use Gettext, backend: PhoenixMultivitaminWeb.TunisGettext
 
   on_mount {PhoenixMultivitaminWeb.TunisOnMountLocale, :set_locale}
+  # endregion: on-mount
 
+  # region: gettext-1
+  # focus: gettext(
   @impl true
   def mount(_params, _session, socket) do
     {:ok,
@@ -23,6 +28,8 @@ defmodule PhoenixMultivitaminWeb.TunisOnMountLocaleLive do
      |> assign(:brief_line, gettext("Pushback approved from stand 14"))
      |> assign(:mount_saw_locale?, Map.has_key?(socket.assigns, :locale))}
   end
+
+  # endregion: gettext-1
 
   @impl true
   def render(assigns) do
@@ -45,7 +52,9 @@ defmodule PhoenixMultivitaminWeb.TunisOnMountLocaleLive do
       <p id="locale">{@locale}</p>
       <p id="mount-saw-locale">{to_string(@mount_saw_locale?)}</p>
       <p id="on-mount-connected">{to_string(@on_mount_connected?)}</p>
-      <p id="brief-line">{@brief_line}</p>
+      <p id="brief-line" lang={@locale} dir={if @locale == "ar", do: "rtl", else: "ltr"}>
+        {@brief_line}
+      </p>
     </Layouts.app>
     """
   end

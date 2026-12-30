@@ -1,0 +1,86 @@
+{
+  "title": "Port Moresby ATIS desk",
+  "source": "atis_desk_controller.ex",
+  "steps": [
+    {
+      "label": "Set out Kila’s Charlie bulletin once",
+      "api": "@atis",
+      "regions": [
+        {
+          "name": "atis",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Send that bulletin to the HTML template",
+      "api": "render/2",
+      "regions": [
+        {
+          "name": "render-2",
+          "role": "primary"
+        },
+        {
+          "name": "atis",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Request the board and read its wind and observer",
+      "api": "html_response/2",
+      "regions": [
+        {
+          "name": "atis_desk_test.exs#html-response-2",
+          "role": "primary"
+        },
+        {
+          "name": "render-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Give the same briefing a JSON endpoint",
+      "api": "json/2",
+      "regions": [
+        {
+          "name": "json-2",
+          "role": "primary"
+        },
+        {
+          "name": "atis",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Decode the export and trace Charlie back to its station",
+      "api": "json_response/2",
+      "regions": [
+        {
+          "name": "atis_desk_test.exs#json-response-2",
+          "role": "primary"
+        },
+        {
+          "name": "json-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the media type the client received",
+      "api": "get_resp_header/2",
+      "regions": [
+        {
+          "name": "atis_desk_test.exs#get-resp-header-2",
+          "role": "primary"
+        },
+        {
+          "name": "atis_desk_test.exs#json-response-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

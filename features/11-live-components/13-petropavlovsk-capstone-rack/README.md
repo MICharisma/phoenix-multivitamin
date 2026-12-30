@@ -4,7 +4,7 @@ Clerk Yegor coordinates two Kamov Ka-27 hoist cells. One batch fills the sites. 
 
 **What it teaches**
 
-- Capstone: several components, `update_many/1`, and a parent that coordinates.
+- `update_many/1` sets each site on its own socket. The clicked cell uses that site when it sends the parent a hail.
 
 **Files**
 

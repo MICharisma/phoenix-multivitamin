@@ -10,8 +10,11 @@ defmodule PhoenixMultivitaminWeb.BerberaEventCellLiveTest do
     assert has_element?(view, "#cell-stand", "none")
     assert has_element?(view, "#parent-stand", "quiet")
 
+    # region: has-element-3
+    # focus: #parent-stand
     view |> element("#park-south") |> render_click()
     assert has_element?(view, "#cell-stand", "south")
     assert has_element?(view, "#parent-stand", "quiet")
+    # endregion: has-element-3
   end
 end

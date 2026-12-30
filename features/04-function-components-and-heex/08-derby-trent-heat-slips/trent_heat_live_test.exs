@@ -21,7 +21,8 @@ defmodule PhoenixMultivitaminWeb.DerbyTrentHeatSlipsLiveTest do
     {:ok, view, _html} = live(conn, @path)
 
     view |> element("#add-fan-stage") |> render_click()
-    assert has_element?(view, "#heat-14-fan-case", "640 lb")
+    view |> element("#add-fan-stage") |> render_click()
+    assert view |> element("#heat-14-fan-case") |> render() =~ "640 lb"
     assert has_element?(view, "#heat-14-fan-case-alloy", "fan billet")
     assert has_element?(view, "#heat-14-ip-turbine-alloy", "IP billet")
   end

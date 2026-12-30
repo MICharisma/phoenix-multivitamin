@@ -23,12 +23,17 @@ defmodule PhoenixMultivitaminWeb.KotaKinabaluMonsoonCardLive do
   end
 
   @impl true
+  # region: map-get
+  # focus: Map.get
   def handle_event("post_mode", params, socket) do
     mode = Map.get(params, "mode", "clear")
     period = Map.get(params, "period")
     cells = Map.get(params, "cells")
     apparatus = Map.get(params, "apparatus", "weather radar")
+    # endregion: map-get
 
+    # region: case
+    # focus: case mode
     line =
       case mode do
         "two-cells" ->
@@ -44,8 +49,12 @@ defmodule PhoenixMultivitaminWeb.KotaKinabaluMonsoonCardLive do
           "Unlisted mode, card left as posted"
       end
 
+    # endregion: case
+
     {:noreply,
      socket
+     # region: is-binary
+     # focus: is_binary
      |> assign(:posted_mode, mode)
      |> assign(:posted_values, %{
        mode: mode,
@@ -55,6 +64,7 @@ defmodule PhoenixMultivitaminWeb.KotaKinabaluMonsoonCardLive do
        period_is_binary: is_binary(period),
        cells_is_binary: is_binary(cells)
      })
+     # endregion: is-binary
      |> prepend_line(line)}
   end
 
@@ -93,6 +103,8 @@ defmodule PhoenixMultivitaminWeb.KotaKinabaluMonsoonCardLive do
       </dl>
 
       <div class="watch-actions">
+        <%!-- region: phx-value --%>
+        <%!-- focus: phx-value-cells --%>
         <button
           id="two-cells"
           type="button"
@@ -104,6 +116,7 @@ defmodule PhoenixMultivitaminWeb.KotaKinabaluMonsoonCardLive do
         >
           Two cells / 15s
         </button>
+        <%!-- endregion: phx-value --%>
         <button
           id="one-cell"
           type="button"

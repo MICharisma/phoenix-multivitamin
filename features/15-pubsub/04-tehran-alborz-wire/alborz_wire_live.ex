@@ -14,11 +14,15 @@ defmodule PhoenixMultivitaminWeb.TehranAlborzWireLive do
 
   @impl true
   def mount(_params, _session, socket) do
+    # region: pubsub-subscribe-2
+    # focus: for station
     if connected?(socket) do
       for station <- @watched_stations do
         :ok = Phoenix.PubSub.subscribe(PhoenixMultivitamin.PubSub, wire_topic(station))
       end
     end
+
+    # endregion: pubsub-subscribe-2
 
     {:ok,
      socket
@@ -31,6 +35,8 @@ defmodule PhoenixMultivitaminWeb.TehranAlborzWireLive do
   end
 
   @impl true
+  # region: pubsub-broadcast-3
+  # focus: broadcast
   def handle_event("send_wire", %{"station" => station, "notice" => notice}, socket)
       when station in @wire_stations and byte_size(notice) > 0 do
     topic = wire_topic(station)
@@ -38,11 +44,15 @@ defmodule PhoenixMultivitaminWeb.TehranAlborzWireLive do
     {:noreply, assign(socket, :last_topic, topic)}
   end
 
+  # endregion: pubsub-broadcast-3
+
   def handle_event("send_wire", _params, socket) do
     {:noreply, put_flash(socket, :error, "A wire needs a known station and a notice")}
   end
 
   @impl true
+  # region: map-update-3
+  # focus: is_map_key
   def handle_info(
         {:alborz_wire, "alborz:" <> station, notice},
         %{assigns: %{board: board}} = socket
@@ -51,7 +61,12 @@ defmodule PhoenixMultivitaminWeb.TehranAlborzWireLive do
     {:noreply, assign(socket, :board, Map.update!(board, station, &[notice | &1]))}
   end
 
+  # endregion: map-update-3
+
+  # region: wire-topic-1
+  # focus: "alborz:"
   defp wire_topic(station), do: "alborz:" <> station
+  # endregion: wire-topic-1
 
   @impl true
   def render(assigns) do

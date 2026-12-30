@@ -12,8 +12,8 @@ strikes use `Process.send_after/3` at one minute.
   `render_click/1` does not yet include the strike. `:sys.get_state/1`
   waits until the LiveView is idle, then the tally is 1.
 - `Process.send_after/3` schedules the next strike only while the sock is
-  running. Stopping the sock leaves a late message harmless because the
-  flag is false.
+  running. Starting twice keeps a single timer. Stopping cancels it, and a
+  reference on each queued strike keeps an old watch from ticking a new one.
 
 **Files**
 

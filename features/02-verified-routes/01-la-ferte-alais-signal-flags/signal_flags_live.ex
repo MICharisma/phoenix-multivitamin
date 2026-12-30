@@ -21,6 +21,8 @@ defmodule PhoenixMultivitaminWeb.LaFerteAlaisSignalFlagsLive do
   end
 
   @impl true
+  # region: live-action
+  # focus: live_action
   def handle_params(_params, _uri, socket) do
     board = if socket.assigns.live_action == :night, do: :night, else: :day
 
@@ -29,6 +31,8 @@ defmodule PhoenixMultivitaminWeb.LaFerteAlaisSignalFlagsLive do
      |> assign(:board, board)
      |> assign(:day_path, day_board_path())
      |> assign(:night_path, night_board_path())}
+
+    # endregion: live-action
   end
 
   @impl true
@@ -44,9 +48,12 @@ defmodule PhoenixMultivitaminWeb.LaFerteAlaisSignalFlagsLive do
     {:noreply, assign(socket, :flying, "storm")}
   end
 
+  # region: sigil-p-2
+  # focus: ~p
   def day_board_path, do: ~p"/features/02-verified-routes/01-la-ferte-alais-signal-flags"
 
   def night_board_path, do: ~p"/features/02-verified-routes/01-la-ferte-alais-signal-flags/night"
+  # endregion: sigil-p-2
 
   @impl true
   def render(assigns) do
@@ -71,8 +78,11 @@ defmodule PhoenixMultivitaminWeb.LaFerteAlaisSignalFlagsLive do
       </p>
 
       <div class="watch-switcher">
+        <%!-- region: link-1 --%>
+        <%!-- focus: navigate= --%>
         <.link id="day-board-link" navigate={@day_path}>Day board</.link>
         <.link id="night-board-link" navigate={@night_path}>Night board</.link>
+        <%!-- endregion: link-1 --%>
       </div>
 
       <dl class="station-meta">

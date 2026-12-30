@@ -14,10 +14,14 @@ defmodule PhoenixMultivitamin.OymyakonFrostSlot do
     field :delay_min, :integer
   end
 
+  # region: cast-3
+  # focus: :delay_min
   def changeset(slot, attrs) do
     slot
     |> cast(attrs, [:clerk, :craft, :delay_min])
     |> validate_required([:clerk, :craft, :delay_min])
     |> validate_number(:delay_min, greater_than: 0)
   end
+
+  # endregion: cast-3
 end

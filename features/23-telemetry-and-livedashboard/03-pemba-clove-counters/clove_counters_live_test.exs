@@ -13,6 +13,8 @@ defmodule PhoenixMultivitaminWeb.PembaCloveCountersLiveTest do
     :ok
   end
 
+  # region: assert
+  # focus: sum.measurement
   test "counter and sum metrics share one event name with different measurement strategies" do
     [counter, sum] = PembaCloveCounters.metrics()
 
@@ -24,6 +26,8 @@ defmodule PhoenixMultivitaminWeb.PembaCloveCountersLiveTest do
     assert sum.measurement == :kilograms
     assert sum.event_name == counter.event_name
   end
+
+  # endregion: assert
 
   test "weighing sacks accumulates board totals and fires the clove event", %{conn: conn} do
     :ok =
@@ -39,6 +43,8 @@ defmodule PhoenixMultivitaminWeb.PembaCloveCountersLiveTest do
     assert has_element?(view, "#metric-counter", "pemba.clove.sack_weighed.count")
     assert has_element?(view, "#metric-sum", "pemba.clove.sack_weighed.kilograms")
 
+    # region: assert-receive
+    # focus: assert_receive
     view
     |> form("#weigh-form", %{lot: "Kitogani A", kilograms: "18.5"})
     |> render_submit()
@@ -46,6 +52,7 @@ defmodule PhoenixMultivitaminWeb.PembaCloveCountersLiveTest do
     assert_receive {:clove, %{kilograms: 18.5}, %{lot: "Kitogani A", island: "Pemba"}}
     assert has_element?(view, "#sack-count", "1")
     assert has_element?(view, "#kilogram-total", "18.5")
+    # endregion: assert-receive
 
     view
     |> form("#weigh-form", %{lot: "Wete B", kilograms: "0"})

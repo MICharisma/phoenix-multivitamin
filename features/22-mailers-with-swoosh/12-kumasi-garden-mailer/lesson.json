@@ -1,0 +1,72 @@
+{
+  "title": "Kumasi garden mailer",
+  "source": "garden_mailer.ex",
+  "steps": [
+    {
+      "label": "Give each crew member an individual notice",
+      "api": "Enum.map/2",
+      "regions": [
+        {
+          "name": "enum-map-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep replies at the garden desk and label each role",
+      "api": "reply_to/2",
+      "regions": [
+        {
+          "name": "reply-to-2",
+          "role": "primary"
+        },
+        {
+          "name": "enum-map-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Deliver the roster as one batch",
+      "api": "Mailer.deliver_many/1",
+      "regions": [
+        {
+          "name": "mailer-deliver-many-1",
+          "role": "primary"
+        },
+        {
+          "name": "reply-to-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Look for three distinct crew roles",
+      "api": "assert_emails_sent/1",
+      "regions": [
+        {
+          "name": "garden_mailer_live_test.exs#assert-emails-sent-1",
+          "role": "primary"
+        },
+        {
+          "name": "mailer-deliver-many-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "See why a single-message assertion misses the batch",
+      "api": "assert_raise/2",
+      "regions": [
+        {
+          "name": "garden_mailer_live_test.exs#assert-raise-2",
+          "role": "primary"
+        },
+        {
+          "name": "garden_mailer_live_test.exs#assert-emails-sent-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

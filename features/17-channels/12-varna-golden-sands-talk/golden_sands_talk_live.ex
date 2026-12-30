@@ -4,7 +4,7 @@
 # - handle_in/3 returns :noreply while a Task.async/3 works; socket_ref/1 keeps the reply path.
 # - handle_info/2 matches the task result and calls reply/2 with {:ok, map} or {:error, map}.
 # - ChannelCase imports Phoenix.ChannelTest and sets @endpoint for connect/join/assert_reply.
-# - The JS client sets a push timeout shorter than the desk latency so a slow CFMU answer times out.
+# - Change the push timeout to see the same channel return a slot or time out.
 
 defmodule PhoenixMultivitaminWeb.VarnaGoldenSandsTalkLive do
   @moduledoc false
@@ -58,6 +58,16 @@ defmodule PhoenixMultivitaminWeb.VarnaGoldenSandsTalkLive do
         data-network-latency-ms={@network_latency_ms}
         data-push-timeout-ms="500"
       >
+        <%!-- region: select --%>
+        <%!-- focus: data-timeout --%>
+        <label>
+          Wait for a reply
+          <select data-timeout>
+            <option value="500">0.5 seconds</option>
+            <option value="3000">3 seconds</option>
+          </select>
+        </label>
+        <%!-- endregion: select --%>
         <ul class="watch-log">
           <li :for={departure <- @departures}>
             <button
@@ -69,12 +79,14 @@ defmodule PhoenixMultivitaminWeb.VarnaGoldenSandsTalkLive do
             >
               Request CTOT for {departure.label}
             </button>
-            <span data-slot-state={departure.flight}>waiting</span>
+            <span data-slot-state={departure.flight} role="status">waiting</span>
           </li>
         </ul>
         <p data-slot-lamp role="status">Opening the slot desk.</p>
       </section>
 
+      <%!-- region: channel-push --%>
+      <%!-- focus: Number(timeout.value) --%>
       <script :type={Phoenix.LiveView.ColocatedHook} name=".GoldenSandsTalk">
         import {Socket} from "phoenix"
 
@@ -82,14 +94,15 @@ defmodule PhoenixMultivitaminWeb.VarnaGoldenSandsTalkLive do
           mounted() {
             const {socketPath, handler, networkLatencyMs, pushTimeoutMs} = this.el.dataset
             this.lamp = this.el.querySelector("[data-slot-lamp]")
-            this.socket = new Socket(socketPath, {params: {handler}, timeout: Number(pushTimeoutMs)})
+            const timeout = this.el.querySelector("[data-timeout]")
+            timeout.value = pushTimeoutMs
+            this.socket = new Socket(socketPath, {params: {handler}})
             this.socket.connect()
             this.slots = this.socket.channel("golden_sands:slots", {
               network_latency_ms: Number(networkLatencyMs)
             })
             this.slots.join().receive("ok", ({handler, network_latency_ms}) => {
-              this.lamp.textContent =
-                `${handler}: CFMU latency ${network_latency_ms} ms, push timeout ${pushTimeoutMs} ms.`
+              this.lamp.textContent = `${handler} · CFMU latency ${network_latency_ms} ms.`
             })
 
             this.el.addEventListener("click", ({target}) => {
@@ -98,7 +111,7 @@ defmodule PhoenixMultivitaminWeb.VarnaGoldenSandsTalkLive do
               const {flight, eobt, destination} = button.dataset
               const state = this.el.querySelector(`[data-slot-state="${CSS.escape(flight)}"]`)
               state.textContent = "requesting…"
-              this.slots.push("request_ctot", {flight, eobt, destination}, Number(pushTimeoutMs))
+              this.slots.push("request_ctot", {flight, eobt, destination}, Number(timeout.value))
                 .receive("ok", ({ctot, regulation, delay_min}) => {
                   state.textContent = regulation
                     ? `CTOT ${ctot} (${regulation}, +${delay_min} min)`
@@ -106,7 +119,7 @@ defmodule PhoenixMultivitaminWeb.VarnaGoldenSandsTalkLive do
                 })
                 .receive("error", ({reason}) => { state.textContent = reason })
                 .receive("timeout", () => {
-                  state.textContent = "CFMU timed out on the client; the desk may still answer."
+                  state.textContent = "Timed out. Try another flight with the longer wait."
                 })
             })
           },
@@ -115,6 +128,7 @@ defmodule PhoenixMultivitaminWeb.VarnaGoldenSandsTalkLive do
           }
         }
       </script>
+      <%!-- endregion: channel-push --%>
     </Layouts.app>
     """
   end

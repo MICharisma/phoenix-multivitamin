@@ -19,6 +19,8 @@ defmodule PhoenixMultivitaminWeb.SplitDiocletianWatchLive do
   def mount(params, _session, socket) do
     controller = params["controller"] || "Ante"
 
+    # region: presence-list-1
+    # focus: Map.new
     roster =
       if connected?(socket) do
         Phoenix.PubSub.subscribe(PhoenixMultivitamin.PubSub, @topic)
@@ -28,6 +30,8 @@ defmodule PhoenixMultivitaminWeb.SplitDiocletianWatchLive do
         %{}
       end
 
+    # endregion: presence-list-1
+
     {:ok,
      socket
      |> assign_scenario("Split Diocletian watch", controller, "Croatia Airlines Dash 8-Q400")
@@ -35,6 +39,8 @@ defmodule PhoenixMultivitaminWeb.SplitDiocletianWatchLive do
   end
 
   @impl true
+  # region: handle-info-2
+  # focus: merge_diff
   def handle_info(%Broadcast{event: "presence_diff", payload: diff}, socket) do
     {:noreply,
      socket
@@ -42,11 +48,19 @@ defmodule PhoenixMultivitaminWeb.SplitDiocletianWatchLive do
      |> update(:diffs_applied, &(&1 + 1))}
   end
 
+  # endregion: handle-info-2
+
+  # region: enum-reduce-3
+  # focus: &drop_leave
   defp merge_diff(roster, %{joins: joins, leaves: leaves}) do
     roster = Enum.reduce(leaves, roster, &drop_leave/2)
     Enum.reduce(joins, roster, &add_join/2)
   end
 
+  # endregion: enum-reduce-3
+
+  # region: mapset-new-2
+  # focus: phx_ref
   defp drop_leave({controller, %{metas: left}}, roster) do
     gone = MapSet.new(left, & &1.phx_ref)
 
@@ -56,6 +70,10 @@ defmodule PhoenixMultivitaminWeb.SplitDiocletianWatchLive do
     end
   end
 
+  # endregion: mapset-new-2
+
+  # region: enum-uniq-by-2
+  # focus: Enum.uniq_by
   defp add_join({controller, %{metas: joined}}, roster) do
     Map.update(
       roster,
@@ -64,6 +82,8 @@ defmodule PhoenixMultivitaminWeb.SplitDiocletianWatchLive do
       &Enum.uniq_by(&1 ++ joined, fn meta -> meta.phx_ref end)
     )
   end
+
+  # endregion: enum-uniq-by-2
 
   defp frequencies(metas),
     do: metas |> Enum.map(& &1.frequency) |> Enum.uniq() |> Enum.join(" / ")

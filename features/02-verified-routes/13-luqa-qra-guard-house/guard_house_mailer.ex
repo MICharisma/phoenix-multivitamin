@@ -12,11 +12,15 @@ defmodule PhoenixMultivitaminWeb.LuqaQraGuardHouseMailer do
 
   use PhoenixMultivitaminWeb, :verified_routes
 
+  # region: url-1
+  # focus: url(
   def board_url, do: url(~p"/features/02-verified-routes/13-luqa-qra-guard-house")
 
   def pass_url(pass) do
     url(~p"/features/02-verified-routes/13-luqa-qra-guard-house/passes/#{pass}")
   end
+
+  # endregion: url-1
 
   def deliver_pass(guard_name, guard_email, pass) do
     board_url = board_url()

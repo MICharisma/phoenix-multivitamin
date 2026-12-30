@@ -8,17 +8,25 @@ defmodule PhoenixMultivitaminWeb.TobrukUpdateCell do
   use PhoenixMultivitaminWeb, :live_component
 
   @impl true
+  # region: mount-1
+  # focus: :update_count
   def mount(socket) do
     {:ok, assign(socket, :update_count, 0)}
   end
 
+  # endregion: mount-1
+
   @impl true
+  # region: update-2
+  # focus: assign(assigns)
   def update(assigns, socket) do
     {:ok,
      socket
      |> assign(assigns)
-     |> assign(:update_count, socket.assigns.update_count + 1)}
+     |> update(:update_count, &(&1 + 1))}
   end
+
+  # endregion: update-2
 
   @impl true
   def render(assigns) do

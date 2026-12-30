@@ -52,4 +52,11 @@ defmodule PhoenixMultivitaminWeb.TivatStandSlateLiveTest do
     assert has_element?(view, "#stand-error", "B-3 already holds 9H-TIV")
     refute has_element?(view, "#posted-stands", "OE-IVN")
   end
+
+  test "the server also checks whether a stand is on the slate", %{conn: conn} do
+    {:ok, view, _} = live(conn, @path)
+    render_submit(view, "assign_stand", %{"slate" => %{"tail" => "9H-TIV", "stand" => "F-11"}})
+    assert has_element?(view, "#stand-error", "Choose a stand on the slate")
+    refute has_element?(view, "#posted-stands", "9H-TIV")
+  end
 end

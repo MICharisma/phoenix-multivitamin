@@ -12,13 +12,21 @@ defmodule PhoenixMultivitaminWeb.LuderitzStandStreamLive do
     {:ok,
      socket
      |> assign_scenario("Lüderitz stand stream", "Immanuel", "Swearingen Metro III")
+     # region: stream-3
+     # focus: "diamond"
      |> stream(:stands, [%{id: "diamond", name: "Diamond"}])}
+
+    # endregion: stream-3
   end
 
   @impl true
+  # region: stream-insert-3
+  # focus: stream_insert
   def handle_event("append_kolmanskop", _params, socket) do
     {:noreply, stream_insert(socket, :stands, %{id: "kolmanskop", name: "Kolmanskop"})}
   end
+
+  # endregion: stream-insert-3
 
   @impl true
   def render(assigns) do
@@ -35,15 +43,21 @@ defmodule PhoenixMultivitaminWeb.LuderitzStandStreamLive do
 
       <.scenario_identity clerk={@clerk} craft={@craft} />
 
+      <%!-- region: phx-click --%>
+      <%!-- focus: phx-click --%>
       <button id="append-kolmanskop" type="button" phx-click="append_kolmanskop">
         Append Kolmanskop
       </button>
+      <%!-- endregion: phx-click --%>
 
+      <%!-- region: for --%>
+      <%!-- focus: @streams.stands --%>
       <div id="stands" phx-update="stream">
         <div :for={{id, stand} <- @streams.stands} id={id}>
           <span id={"stand-" <> stand.id}>{stand.name}</span>
         </div>
       </div>
+      <%!-- endregion: for --%>
     </Layouts.app>
     """
   end

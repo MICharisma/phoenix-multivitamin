@@ -1,0 +1,58 @@
+{
+  "title": "Reykjavik crew board",
+  "source": "crew_board.ex",
+  "steps": [
+    {
+      "label": "Ask for posted crew in role order",
+      "api": "from/2",
+      "regions": [
+        {
+          "name": "from-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Fetch assignments through the crew board",
+      "api": "list_posted_assignments/0",
+      "regions": [
+        {
+          "name": "crew_board_live.ex#list-posted-assignments-0",
+          "role": "primary"
+        },
+        {
+          "name": "from-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pair each role with its crew member",
+      "api": ":for",
+      "regions": [
+        {
+          "name": "crew_board_live.ex#for",
+          "role": "primary"
+        },
+        {
+          "name": "crew_board_live.ex#list-posted-assignments-0",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the captain comes first and Katrín stays off the board",
+      "api": "has_element?/3",
+      "regions": [
+        {
+          "name": "crew_board_live_test.exs#has-element-3",
+          "role": "primary"
+        },
+        {
+          "name": "crew_board_live.ex#for",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

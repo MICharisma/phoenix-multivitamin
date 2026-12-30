@@ -31,6 +31,8 @@ defmodule PhoenixMultivitaminWeb.AmmanNabateanHailLiveTest do
     assert [{_pid, [NabateanWatchSender | "petra"]}] =
              Registry.lookup(PhoenixMultivitamin.PubSub, @topic)
 
+    # region: render-click-1
+    # focus: #switch-dead-sea
     desk |> element("#switch-dead-sea") |> render_click()
     assert has_element?(desk, "#current-watch", "Dead Sea watch")
 
@@ -41,6 +43,7 @@ defmodule PhoenixMultivitaminWeb.AmmanNabateanHailLiveTest do
     hail(desk, "dead-sea", "Low-level haze below sea level")
     refute has_element?(desk, "#hail-log li", "Siq")
     assert has_element?(desk, ".hail-watch", "Low-level haze")
+    # endregion: render-click-1
   end
 
   test "a plain subscriber on the same topic sees every hail untouched", %{conn: conn} do

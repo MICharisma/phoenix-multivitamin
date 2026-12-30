@@ -8,19 +8,21 @@ defmodule PhoenixMultivitaminWeb.BanjulHoldStackLive do
   use PhoenixMultivitaminWeb, :live_view
 
   @impl true
+  # region: mount-3
+  # focus: :ticks
   def mount(_params, _session, socket) do
     {:ok,
      socket
-     |> assign(:page_title, "Banjul hold navigate")
-     |> assign(:clerk, "Fatou")
-     |> assign(:craft, "CRJ200")
+     |> assign_scenario("Banjul hold navigate", "Fatou", "CRJ200")
      |> assign(:ticks, 0)}
   end
+
+  # endregion: mount-3
 
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · LiveView navigation · 08 · Banjul hold navigate
       </p>
@@ -30,11 +32,10 @@ defmodule PhoenixMultivitaminWeb.BanjulHoldStackLive do
         Clerk {@clerk} holds the {@craft} in the Banjul stack. Fresh process.
       </p>
 
-      <p id="clerk-name">{@clerk}</p>
-      <p id="craft-name">{@craft}</p>
+      <.scenario_identity clerk={@clerk} craft={@craft} />
       <p id="stack-ticks">{@ticks}</p>
       <p id="surface-name">stack</p>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 end

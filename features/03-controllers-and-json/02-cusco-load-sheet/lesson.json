@@ -1,0 +1,44 @@
+{
+  "title": "Cusco load sheet",
+  "source": "load_sheet_live.ex",
+  "steps": [
+    {
+      "label": "Follow the link to Inti’s load sheet",
+      "api": "link/1",
+      "regions": [
+        {
+          "name": "link-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Collect the aircraft’s load figures with their units",
+      "api": "Map",
+      "regions": [
+        {
+          "name": "load_sheet_controller.ex#map",
+          "role": "primary"
+        },
+        {
+          "name": "link-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Accept the sheet with a 201 and a JSON body",
+      "api": "put_status/2",
+      "regions": [
+        {
+          "name": "load_sheet_controller.ex#put-status-2",
+          "role": "primary"
+        },
+        {
+          "name": "load_sheet_controller.ex#map",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

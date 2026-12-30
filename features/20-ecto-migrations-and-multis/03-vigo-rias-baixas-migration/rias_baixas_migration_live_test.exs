@@ -40,4 +40,20 @@ defmodule PhoenixMultivitaminWeb.VigoRiasBaixasMigrationLiveTest do
       Repo.insert(changeset)
     end
   end
+
+  # region: repo-exists-1
+  # focus: refute
+  test "a rejected cargo card leaves no orphan stand and keeps both inputs", %{conn: conn} do
+    {:ok, view, _} = live(conn, @path)
+
+    for weight <- ["0", "52.5"] do
+      view |> form("#bay-form", bay: %{label: "B-9", cargo_kg: weight}) |> render_submit()
+      refute Repo.exists?(VigoStand)
+      refute Repo.exists?(VigoBayCard)
+      assert has_element?(view, "#bay-form input[name='bay[label]'][value='B-9']")
+      assert has_element?(view, "#bay-form input[name='bay[cargo_kg]'][value='#{weight}']")
+    end
+
+    # endregion: repo-exists-1
+  end
 end

@@ -27,6 +27,8 @@ defmodule PhoenixMultivitaminWeb.AddisGatePlateLive do
   end
 
   @impl true
+  # region: map-put-3
+  # focus: :validate
   def handle_event("validate_plate", %{"gate_plate" => params}, socket) do
     changeset =
       %AddisGatePlate{}
@@ -36,6 +38,10 @@ defmodule PhoenixMultivitaminWeb.AddisGatePlateLive do
     {:noreply, assign(socket, :form, to_form(changeset, as: :gate_plate))}
   end
 
+  # endregion: map-put-3
+
+  # region: ecto-changeset-apply-action-2
+  # focus: apply_action
   def handle_event("post_plate", %{"gate_plate" => params}, socket) do
     changeset =
       %AddisGatePlate{}
@@ -43,7 +49,7 @@ defmodule PhoenixMultivitaminWeb.AddisGatePlateLive do
       |> Map.put(:action, :insert)
 
     socket =
-      case apply_action(changeset, :insert) do
+      case Ecto.Changeset.apply_action(changeset, :insert) do
         {:ok, plate} ->
           socket
           |> assign(:posted_gate, plate.gate)
@@ -56,9 +62,7 @@ defmodule PhoenixMultivitaminWeb.AddisGatePlateLive do
     {:noreply, socket}
   end
 
-  defp apply_action(changeset, action) do
-    Ecto.Changeset.apply_action(changeset, action)
-  end
+  # endregion: ecto-changeset-apply-action-2
 
   @impl true
   def render(assigns) do

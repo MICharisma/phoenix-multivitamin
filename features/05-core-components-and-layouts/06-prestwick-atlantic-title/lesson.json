@@ -1,0 +1,58 @@
+{
+  "title": "Prestwick Atlantic title",
+  "source": "atlantic_title_live.ex",
+  "steps": [
+    {
+      "label": "Give Mhairi’s desk its initial title",
+      "api": "assign/3",
+      "regions": [
+        {
+          "name": "assign-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Locate the suffix supplied by the root layout",
+      "api": "page_title/1",
+      "regions": [
+        {
+          "name": "atlantic_title_live_test.exs#page-title-1",
+          "role": "primary"
+        },
+        {
+          "name": "assign-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Retitle the crossing when the aircraft is known",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "assign-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the changed title returned by LiveView",
+      "api": "page_title/1",
+      "regions": [
+        {
+          "name": "atlantic_title_live_test.exs#page-title-1-4",
+          "role": "primary"
+        },
+        {
+          "name": "handle-event-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

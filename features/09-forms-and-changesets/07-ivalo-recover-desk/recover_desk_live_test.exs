@@ -19,9 +19,12 @@ defmodule PhoenixMultivitaminWeb.IvaloRecoverDeskLiveTest do
       }
     })
 
+    # region: has-element-3
+    # focus: Type IV
     assert has_element?(view, "#recover-state", "recovered")
     assert has_element?(view, "#deice_card_fluid")
     html = render(view)
     assert html =~ "Type IV"
+    # endregion: has-element-3
   end
 end

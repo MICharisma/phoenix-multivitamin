@@ -8,7 +8,10 @@ defmodule PhoenixMultivitaminWeb.KuchingHornbillRulerLive do
   @moduledoc false
   use PhoenixMultivitaminWeb, :live_view
 
+  # region: map
+  # focus: @fleet_spans
   @fleet_spans %{"dornier" => 17, "twin_otter" => 20}
+  # endregion: map
 
   @impl true
   def mount(_params, _session, socket) do
@@ -19,11 +22,16 @@ defmodule PhoenixMultivitaminWeb.KuchingHornbillRulerLive do
   end
 
   @impl true
+  # region: for
+  # focus: rem(metre
   def handle_event("calibrate_span", %{"fleet" => fleet}, socket) do
     case Map.fetch(@fleet_spans, fleet) do
       {:ok, span} ->
         ticks = for metre <- 0..span, rem(metre, 2) == 0, do: metre
+        # endregion: for
 
+        # region: push-event-3
+        # focus: push_event
         {:noreply,
          socket
          |> assign(:ruler_status, "Clearance ruler calibrated to #{span} m")
@@ -33,6 +41,8 @@ defmodule PhoenixMultivitaminWeb.KuchingHornbillRulerLive do
         {:noreply, assign(socket, :ruler_status, "No wing span recorded for that fleet")}
     end
   end
+
+  # endregion: push-event-3
 
   def handle_event("calibrate_span", _params, socket) do
     {:noreply, assign(socket, :ruler_status, "Choose a recorded fleet")}
@@ -54,21 +64,42 @@ defmodule PhoenixMultivitaminWeb.KuchingHornbillRulerLive do
       <.scenario_identity clerk={@clerk} craft={@craft} />
 
       <div class="watch-actions">
-        <button id="measure-dornier" type="button" phx-click="calibrate_span" phx-value-fleet="dornier">
+        <button
+          id="measure-dornier"
+          type="button"
+          phx-click="calibrate_span"
+          phx-value-fleet="dornier"
+        >
           Dornier span
         </button>
-        <button id="measure-otter" type="button" phx-click="calibrate_span" phx-value-fleet="twin_otter">
+        <button
+          id="measure-otter"
+          type="button"
+          phx-click="calibrate_span"
+          phx-value-fleet="twin_otter"
+        >
           Twin Otter span
         </button>
       </div>
+      <%!-- region: phx-hook --%>
+      <%!-- focus: .WingRuler --%>
       <div id="hornbill-ruler" phx-hook=".WingRuler" phx-update="ignore" class="scenario">
-        <canvas width="600" height="100" class="max-w-full" role="img" aria-label="Wing clearance metre scale">
+        <canvas
+          width="600"
+          height="100"
+          class="max-w-full"
+          role="img"
+          aria-label="Wing clearance metre scale"
+        >
           Wing clearance ruler.
         </canvas>
         <p data-ruler-caption>Awaiting a fleet calibration.</p>
       </div>
+      <%!-- endregion: phx-hook --%>
       <p id="ruler-status" role="status">{@ruler_status}</p>
 
+      <%!-- region: handleevent --%>
+      <%!-- focus: this.handleEvent --%>
       <script :type={Phoenix.LiveView.ColocatedHook} name=".WingRuler">
         export default {
           mounted() {
@@ -88,6 +119,7 @@ defmodule PhoenixMultivitaminWeb.KuchingHornbillRulerLive do
           destroyed() { this.removeHandleEvent(this.rulerSubscription) }
         }
       </script>
+      <%!-- endregion: handleevent --%>
     </Layouts.app>
     """
   end

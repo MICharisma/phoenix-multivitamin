@@ -7,6 +7,8 @@ defmodule PhoenixMultivitaminWeb.LaeAssignSplitLiveTest do
 
   test "a pad swing does not reset the cell taps", %{conn: conn} do
     {:ok, view, _html} = live(conn, @path)
+    # region: render-click-1
+    # focus: #cell-taps
     view |> element("#tap-cell") |> render_click()
     assert has_element?(view, "#cell-taps", "1")
     assert has_element?(view, "#cell-pad", "north")
@@ -14,5 +16,6 @@ defmodule PhoenixMultivitaminWeb.LaeAssignSplitLiveTest do
     view |> element("#swing-south") |> render_click()
     assert has_element?(view, "#cell-pad", "south")
     assert has_element?(view, "#cell-taps", "1")
+    # endregion: render-click-1
   end
 end

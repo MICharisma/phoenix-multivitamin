@@ -31,6 +31,8 @@ defmodule PhoenixMultivitaminWeb.CordobaSierrasScopeLive do
   end
 
   @impl true
+  # region: handle-event-3
+  # focus: %SierrasScope{}
   def handle_event(
         "open_charter_desk",
         _params,
@@ -42,6 +44,10 @@ defmodule PhoenixMultivitaminWeb.CordobaSierrasScopeLive do
      |> assign(:desk_message, "Charter desk open for Emilia at COR")}
   end
 
+  # endregion: handle-event-3
+
+  # region: put-flash-3
+  # focus: put_flash
   def handle_event("open_charter_desk", _params, socket) do
     {:noreply,
      socket
@@ -49,6 +55,8 @@ defmodule PhoenixMultivitaminWeb.CordobaSierrasScopeLive do
      |> assign(:desk_message, "Sign in before the charter desk unlocks")
      |> put_flash(:error, "Authenticated scope required for the charter desk")}
   end
+
+  # endregion: put-flash-3
 
   @impl true
   def render(assigns) do

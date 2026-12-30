@@ -10,11 +10,17 @@ defmodule PhoenixMultivitaminWeb.BillundApronCardLive do
 
   @impl true
   def mount(_params, _session, socket) do
-    {:ok,
-     socket
-     |> assign(:page_title, "Billund apron card")
-     |> assign(:marshal, "Mads")
-     |> assign(:craft, "CRJ900")}
+    {
+      :ok,
+      # region: assign-3
+      # focus: :marshal
+      socket
+      |> assign(:page_title, "Billund apron card")
+      |> assign(:marshal, "Mads")
+      |> assign(:craft, "CRJ900")
+    }
+
+    # endregion: assign-3
   end
 
   @impl true
@@ -32,8 +38,11 @@ defmodule PhoenixMultivitaminWeb.BillundApronCardLive do
         still says only Phoenix Multivitamin. Billund lives on this card.
       </p>
 
+      <%!-- region: render-1 --%>
+      <%!-- focus: @marshal --%>
       <p id="marshal-name">{@marshal}</p>
       <p id="craft-name">{@craft}</p>
+      <%!-- endregion: render-1 --%>
     </Layouts.catalog>
     """
   end

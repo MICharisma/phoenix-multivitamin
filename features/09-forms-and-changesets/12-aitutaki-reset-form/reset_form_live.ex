@@ -13,14 +13,14 @@ defmodule PhoenixMultivitaminWeb.AitutakiResetFormLive do
   def mount(_params, _session, socket) do
     {:ok,
      socket
-     |> assign(:page_title, "Aitutaki reset form")
-     |> assign(:clerk, "Moana")
-     |> assign(:craft, "Embraer EMB-110 Bandeirante")
+     |> assign_scenario("Aitutaki reset form", "Moana", "Embraer EMB-110 Bandeirante")
      |> assign(:last_passengers, nil)
      |> assign(:form, blank_form())}
   end
 
   @impl true
+  # region: apply-changes-1
+  # focus: apply_changes
   def handle_event("save_lagoon", %{"lagoon_card" => params}, socket) do
     changeset =
       %AitutakiLagoonCard{}
@@ -30,7 +30,10 @@ defmodule PhoenixMultivitaminWeb.AitutakiResetFormLive do
     socket =
       if changeset.valid? do
         card = Ecto.Changeset.apply_changes(changeset)
+        # endregion: apply-changes-1
 
+        # region: assign-3
+        # focus: blank_form
         socket
         |> assign(:last_passengers, card.passengers)
         |> assign(:form, blank_form())
@@ -38,13 +41,15 @@ defmodule PhoenixMultivitaminWeb.AitutakiResetFormLive do
         assign(socket, :form, to_form(changeset, as: :lagoon_card))
       end
 
+    # endregion: assign-3
+
     {:noreply, socket}
   end
 
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · Forms and changesets · 12 · Aitutaki reset form
       </p>
@@ -55,8 +60,7 @@ defmodule PhoenixMultivitaminWeb.AitutakiResetFormLive do
         clears the form.
       </p>
 
-      <p id="clerk-name">{@clerk}</p>
-      <p id="craft-name">{@craft}</p>
+      <.scenario_identity clerk={@clerk} craft={@craft} />
       <p :if={@last_passengers} id="last-passengers">{@last_passengers}</p>
 
       <.form for={@form} id="lagoon-card-form" phx-submit="save_lagoon">
@@ -65,10 +69,12 @@ defmodule PhoenixMultivitaminWeb.AitutakiResetFormLive do
         <.input field={@form[:passengers]} type="number" label="Passengers" />
         <.button id="stamp-lagoon" type="submit">Stamp the hop</.button>
       </.form>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 
+  # region: to-form-2
+  # focus: to_form
   defp blank_form do
     %AitutakiLagoonCard{}
     |> AitutakiLagoonCard.changeset(%{
@@ -77,4 +83,6 @@ defmodule PhoenixMultivitaminWeb.AitutakiResetFormLive do
     })
     |> to_form(as: :lagoon_card)
   end
+
+  # endregion: to-form-2
 end

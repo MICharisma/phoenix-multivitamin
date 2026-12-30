@@ -7,7 +7,7 @@ the Local `/dev/mailbox`.
 **What it teaches**
 
 - Capstone composition: dual bodies, inline and regular attachments, headers.
-- Local mailbox preview beside the Test-env default adapter.
+- An explicit Test delivery and a separate Local preview, retrieved by Message-ID.
 - Reading the configured mailer adapter per environment.
 
 **Files**

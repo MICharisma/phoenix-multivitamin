@@ -9,6 +9,8 @@ defmodule PhoenixMultivitamin.ReunionCredentialCard do
   use Ecto.Schema
   import Ecto.Changeset
 
+  # region: field-3
+  # focus: redact: true
   schema "reunion_credential_cards" do
     field :clerk, :string
     field :craft, :string
@@ -18,6 +20,10 @@ defmodule PhoenixMultivitamin.ReunionCredentialCard do
     timestamps(type: :utc_datetime)
   end
 
+  # endregion: field-3
+
+  # region: cast-3
+  # focus: cast(
   def changeset(card, attrs) do
     card
     |> cast(attrs, [:clerk, :craft, :access_token])
@@ -26,10 +32,16 @@ defmodule PhoenixMultivitamin.ReunionCredentialCard do
     |> validate_format(:access_token, ~r/\A[A-Za-z0-9\-]+\z/)
   end
 
+  # endregion: cast-3
+
+  # region: change-2
+  # focus: change(
   def stamp_hangar(card_or_changeset, hangar_code) when is_binary(hangar_code) do
     card_or_changeset
     |> change(%{hangar_code: hangar_code})
     |> validate_required([:hangar_code])
     |> validate_length(:hangar_code, is: 4)
   end
+
+  # endregion: change-2
 end

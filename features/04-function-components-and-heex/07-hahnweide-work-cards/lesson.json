@@ -1,0 +1,72 @@
+{
+  "title": "Hahnweide work cards",
+  "source": "work_card_live.ex",
+  "steps": [
+    {
+      "label": "Declare the shop note as optional",
+      "api": "slot/3",
+      "regions": [
+        {
+          "name": "slot-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Yield a bay only when Jutta asks for it",
+      "api": "render_slot/2",
+      "regions": [
+        {
+          "name": "render-slot-2",
+          "role": "primary"
+        },
+        {
+          "name": "slot-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the timber and siding from the bay",
+      "api": ":let",
+      "regions": [
+        {
+          "name": "let",
+          "role": "primary"
+        },
+        {
+          "name": "render-slot-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Handle a card with no yielded station",
+      "api": "render_slot/1",
+      "regions": [
+        {
+          "name": "render-slot-1",
+          "role": "primary"
+        },
+        {
+          "name": "render-slot-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Supply a fallback for an omitted dope schedule",
+      "api": "render_slot/1",
+      "regions": [
+        {
+          "name": "render-slot-1-5",
+          "role": "primary"
+        },
+        {
+          "name": "slot-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

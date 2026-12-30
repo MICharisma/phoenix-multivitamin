@@ -13,15 +13,13 @@ defmodule PhoenixMultivitaminWeb.QaanaaqFrostCellLive do
   def mount(_params, _session, socket) do
     {:ok,
      socket
-     |> assign(:page_title, "Qaanaaq frost cell")
-     |> assign(:clerk, "Niviaq")
-     |> assign(:craft, "DHC-3 Otter")}
+     |> assign_scenario("Qaanaaq frost cell", "Niviaq", "DHC-3 Otter")}
   end
 
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · LiveComponents · 01 · Qaanaaq frost cell
       </p>
@@ -31,11 +29,13 @@ defmodule PhoenixMultivitaminWeb.QaanaaqFrostCellLive do
         Clerk {@clerk} keeps frost taps for the {@craft} in a cell with its own id.
       </p>
 
-      <p id="clerk-name">{@clerk}</p>
-      <p id="craft-name">{@craft}</p>
+      <.scenario_identity clerk={@clerk} craft={@craft} />
 
+      <%!-- region: live-component-1 --%>
+      <%!-- focus: id="frost-cell" --%>
       <.live_component module={QaanaaqFrostCell} id="frost-cell" clerk={@clerk} craft={@craft} />
-    </Layouts.catalog>
+      <%!-- endregion: live-component-1 --%>
+    </Layouts.app>
     """
   end
 end

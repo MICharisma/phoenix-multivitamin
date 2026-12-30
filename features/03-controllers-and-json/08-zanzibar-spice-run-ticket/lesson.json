@@ -1,0 +1,44 @@
+{
+  "title": "Zanzibar spice-run ticket",
+  "source": "spice_run_ticket_live.ex",
+  "steps": [
+    {
+      "label": "Open the ticket list from Asha’s desk",
+      "api": "link/1",
+      "regions": [
+        {
+          "name": "link-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep all three spice shipments in order",
+      "api": "@tickets",
+      "regions": [
+        {
+          "name": "spice_run_ticket_controller.ex#tickets",
+          "role": "primary"
+        },
+        {
+          "name": "link-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Return the array alongside the clerk and station",
+      "api": "json/2",
+      "regions": [
+        {
+          "name": "spice_run_ticket_controller.ex#json-2",
+          "role": "primary"
+        },
+        {
+          "name": "spice_run_ticket_controller.ex#tickets",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -35,6 +35,8 @@ defmodule PhoenixMultivitaminWeb.KisumuWinamMetricsLiveTest do
                self()
              )
 
+    # region: assert
+    # focus: already_exists
     assert {:error, :already_exists} =
              :telemetry.attach(
                @handler_id,
@@ -42,6 +44,8 @@ defmodule PhoenixMultivitaminWeb.KisumuWinamMetricsLiveTest do
                fn _, _, _, _ -> :ok end,
                %{}
              )
+
+    # endregion: assert
 
     assert {:ok, 42} =
              KisumuWinamEmitter.cross(%KisumuWinamEmitter{ferry: "MV Mbita", passengers: 42})
@@ -77,4 +81,20 @@ defmodule PhoenixMultivitaminWeb.KisumuWinamMetricsLiveTest do
 
     refute_receive {:heard, _}, 50
   end
+
+  # region: telemetry-list-handlers-1
+  # focus: :telemetry.list_handlers
+  test "two boards watch the same crossing and detach independently", %{conn: conn} do
+    {:ok, first, _} = live(conn, @path)
+    {:ok, second, _} = live(conn, @path)
+    assert has_element?(second, "#handler-status[data-status=attached]")
+    first |> element("#cross-rusinga") |> render_click()
+    assert has_element?(second, "#crossing-log", "MV Rusinga")
+    GenServer.stop(first.pid, :normal)
+    ids = Enum.map(:telemetry.list_handlers(KisumuWinamEmitter.event_name()), & &1.id)
+    refute {PhoenixMultivitaminWeb.KisumuWinamMetricsLive, first.pid} in ids
+    assert {PhoenixMultivitaminWeb.KisumuWinamMetricsLive, second.pid} in ids
+  end
+
+  # endregion: telemetry-list-handlers-1
 end

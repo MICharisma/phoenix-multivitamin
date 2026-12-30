@@ -1,0 +1,72 @@
+{
+  "title": "Baku Caspian handover",
+  "source": "caspian_handover_live.ex",
+  "steps": [
+    {
+      "label": "Name the Caspian handover wire",
+      "api": "Module attribute",
+      "regions": [
+        {
+          "name": "module-attribute",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Subscribe once the desk connects",
+      "api": "PubSub.subscribe/2",
+      "regions": [
+        {
+          "name": "pubsub-subscribe-2",
+          "role": "primary"
+        },
+        {
+          "name": "module-attribute",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Publish the controller and sector",
+      "api": "PubSub.broadcast/3",
+      "regions": [
+        {
+          "name": "pubsub-broadcast-3",
+          "role": "primary"
+        },
+        {
+          "name": "pubsub-subscribe-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Retain the latest handovers",
+      "api": "handle_info/2",
+      "regions": [
+        {
+          "name": "handle-info-2",
+          "role": "primary"
+        },
+        {
+          "name": "pubsub-broadcast-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Observe one post at both desks",
+      "api": "live/2",
+      "regions": [
+        {
+          "name": "caspian_handover_live_test.exs#live-2",
+          "role": "primary"
+        },
+        {
+          "name": "handle-info-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

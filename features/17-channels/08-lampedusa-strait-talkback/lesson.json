@@ -1,0 +1,72 @@
+{
+  "title": "Lampedusa strait talkback",
+  "source": "strait_channel.ex",
+  "steps": [
+    {
+      "label": "Start a new console at the beginning of the log",
+      "api": "Map.put/3",
+      "regions": [
+        {
+          "name": "map-put-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Replay calls after the last receipt",
+      "api": "Log.since/1",
+      "regions": [
+        {
+          "name": "log-since-1",
+          "role": "primary"
+        },
+        {
+          "name": "map-put-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Accept only the next call in sequence",
+      "api": "handle_in/3",
+      "regions": [
+        {
+          "name": "handle-in-3",
+          "role": "primary"
+        },
+        {
+          "name": "log-since-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Tell the operator which call was skipped",
+      "api": ":reply",
+      "regions": [
+        {
+          "name": "reply",
+          "role": "primary"
+        },
+        {
+          "name": "handle-in-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the last confirmed call across reloads",
+      "api": "sessionStorage.setItem",
+      "regions": [
+        {
+          "name": "strait_talkback_live.ex#sessionstorage-setitem",
+          "role": "primary"
+        },
+        {
+          "name": "handle-in-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

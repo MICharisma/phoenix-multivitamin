@@ -4,7 +4,7 @@ Clerk Nodira sets a fog attribute on an Antonov An-140 flag.
 
 **What it teaches**
 
-- `JS.set_attribute/1` writes `data-fog` on the flag.
+- `JS.set_attribute/2` writes `data-fog` on the flag.
 
 **Files**
 

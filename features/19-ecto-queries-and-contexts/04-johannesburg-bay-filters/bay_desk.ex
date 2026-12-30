@@ -11,6 +11,8 @@ defmodule PhoenixMultivitamin.JohannesburgBayDesk do
   alias PhoenixMultivitamin.JohannesburgBayCard
   alias PhoenixMultivitamin.Repo
 
+  # region: where-3
+  # focus: ^filter_dynamic
   def list_bay_cards(filters) when is_map(filters) do
     JohannesburgBayCard
     |> where(^filter_dynamic(filters))
@@ -18,6 +20,10 @@ defmodule PhoenixMultivitamin.JohannesburgBayDesk do
     |> Repo.all()
   end
 
+  # endregion: where-3
+
+  # region: dynamic-2
+  # focus: dynamic(true)
   defp filter_dynamic(filters) do
     Enum.reduce(filters, dynamic(true), fn
       {:bay, bay}, dynamic when is_binary(bay) and bay != "" ->
@@ -26,6 +32,10 @@ defmodule PhoenixMultivitamin.JohannesburgBayDesk do
       {:status, status}, dynamic when is_binary(status) and status != "" ->
         dynamic([card], ^dynamic and card.status == ^status)
 
+      # endregion: dynamic-2
+
+      # region: enum-reduce-3
+      # focus: card.open_defects
       {:min_defects, min}, dynamic when is_integer(min) ->
         dynamic([card], ^dynamic and card.open_defects >= ^min)
 
@@ -33,4 +43,6 @@ defmodule PhoenixMultivitamin.JohannesburgBayDesk do
         dynamic
     end)
   end
+
+  # endregion: enum-reduce-3
 end

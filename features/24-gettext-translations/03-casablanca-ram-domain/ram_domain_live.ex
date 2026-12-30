@@ -17,8 +17,11 @@ defmodule PhoenixMultivitaminWeb.CasablancaRamDomainLive do
   }
 
   @impl true
+  # region: gettext-put-locale-2
+  # focus: Gettext.put_locale
   def mount(_params, _session, socket) do
     Gettext.put_locale(PhoenixMultivitaminWeb.CasablancaGettext, "fr")
+    # endregion: gettext-put-locale-2
 
     {:ok,
      socket
@@ -27,14 +30,22 @@ defmodule PhoenixMultivitaminWeb.CasablancaRamDomainLive do
      |> assign(:station, "Mohammed V")
      |> assign(:airline, "Royal Air Maroc")
      |> assign(:gate_line, nil)
+     # region: gettext-1
+     # focus: gettext(
      |> assign(:ramp_line, gettext("Ramp clear for pushback"))
+     # endregion: gettext-1
      |> assign(:error, nil)}
   end
 
   @impl true
+  # region: map-fetch-2
+  # focus: Map.fetch
   def handle_event("announce_gate", %{"gate" => gate}, socket) do
     socket =
-      with {:ok, state} <- fetch_gate(gate) do
+      with {:ok, state} <- Map.fetch(@gates, gate) do
+        # endregion: map-fetch-2
+        # region: dgettext-2
+        # focus: dgettext(
         line =
           case state do
             :open -> dgettext("gates", "Gate open for boarding")
@@ -42,6 +53,10 @@ defmodule PhoenixMultivitaminWeb.CasablancaRamDomainLive do
             :hold -> dgettext("gates", "Gate on hold")
           end
 
+        # endregion: dgettext-2
+
+        # region: with
+        # focus: Unknown gate
         socket
         |> assign(:gate_line, line)
         |> assign(:error, nil)
@@ -50,14 +65,9 @@ defmodule PhoenixMultivitaminWeb.CasablancaRamDomainLive do
           assign(socket, :error, dgettext("gates", "Unknown gate"))
       end
 
-    {:noreply, socket}
-  end
+    # endregion: with
 
-  defp fetch_gate(gate) do
-    case Map.fetch(@gates, gate) do
-      {:ok, state} -> {:ok, state}
-      :error -> :error
-    end
+    {:noreply, socket}
   end
 
   @impl true
@@ -76,7 +86,7 @@ defmodule PhoenixMultivitaminWeb.CasablancaRamDomainLive do
       </p>
 
       <.scenario_identity clerk={@clerk} craft={@craft} />
-      <p id="ramp-line">{@ramp_line}</p>
+      <p id="ramp-line" lang="fr">{@ramp_line}</p>
 
       <div id="gate-buttons">
         <button
@@ -90,8 +100,8 @@ defmodule PhoenixMultivitaminWeb.CasablancaRamDomainLive do
         </button>
       </div>
 
-      <p :if={@gate_line} id="gate-line">{@gate_line}</p>
-      <p :if={@error} id="gate-error">{@error}</p>
+      <p :if={@gate_line} id="gate-line" lang="fr">{@gate_line}</p>
+      <p :if={@error} id="gate-error" lang="fr">{@error}</p>
     </Layouts.app>
     """
   end

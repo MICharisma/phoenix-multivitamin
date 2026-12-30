@@ -1,0 +1,58 @@
+{
+  "title": "Qaarsut frost toggle",
+  "source": "frost_toggle_live.ex",
+  "steps": [
+    {
+      "label": "Link the switch to the frost drawer",
+      "api": "phx-click",
+      "regions": [
+        {
+          "name": "phx-click",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Locate the blade report",
+      "api": "id",
+      "regions": [
+        {
+          "name": "id",
+          "role": "primary"
+        },
+        {
+          "name": "phx-click",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Give opening and closing their own timing",
+      "api": "JS.toggle/1",
+      "regions": [
+        {
+          "name": "js-toggle-1",
+          "role": "primary"
+        },
+        {
+          "name": "id",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the expanded state in sync",
+      "api": "JS.toggle_attribute/3",
+      "regions": [
+        {
+          "name": "js-toggle-attribute-3",
+          "role": "primary"
+        },
+        {
+          "name": "js-toggle-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -11,11 +11,16 @@ defmodule PhoenixMultivitaminWeb.MoscowSheremetyevoPluralsLive do
   use Gettext, backend: PhoenixMultivitaminWeb.MoscowGettext
 
   @impl true
+  # region: gettext-put-locale-2
+  # focus: Gettext.put_locale
   def mount(_params, _session, socket) do
     Gettext.put_locale(PhoenixMultivitaminWeb.MoscowGettext, "ru")
+    # endregion: gettext-put-locale-2
 
+    # region: enum-reduce-3
+    # focus: Enum.reduce
     ledger =
-      [1, 2, 5, 21, 22]
+      [1, 2, 5, 11, 21, 22]
       |> Enum.reduce([], fn count, acc ->
         line =
           ngettext("1 free stand", "%{count} free stands", count)
@@ -23,6 +28,8 @@ defmodule PhoenixMultivitaminWeb.MoscowSheremetyevoPluralsLive do
         [{count, line} | acc]
       end)
       |> Enum.reverse()
+
+    # endregion: enum-reduce-3
 
     {:ok,
      socket
@@ -35,11 +42,16 @@ defmodule PhoenixMultivitaminWeb.MoscowSheremetyevoPluralsLive do
   end
 
   @impl true
+  # region: enum-find-2
+  # focus: Enum.find
   def handle_event("spotlight", %{"count" => count_str}, socket) do
-    count = String.to_integer(count_str)
-    {^count, line} = Enum.find(socket.assigns.ledger, fn {c, _} -> c == count end)
-    {:noreply, assign(socket, :spotlight, {count, line})}
+    case Enum.find(socket.assigns.ledger, fn {count, _} -> to_string(count) == count_str end) do
+      {_, line} -> {:noreply, assign(socket, :spotlight, line)}
+      nil -> {:noreply, put_flash(socket, :error, "Choose a count from the stand ledger.")}
+    end
   end
+
+  # endregion: enum-find-2
 
   @impl true
   def render(assigns) do
@@ -53,13 +65,12 @@ defmodule PhoenixMultivitaminWeb.MoscowSheremetyevoPluralsLive do
       <h1>Moscow Sheremetyevo plurals</h1>
       <p class="lede">
         Clerk {@clerk} counts Aeroflot free stands at {@station}. Russian <code>ngettext/3</code>
-        needs three forms, including the teen rule
-        that sends 21 back to the singular.
+        needs three forms. Compare 11 with 21 to see why the final digit alone is not enough.
       </p>
 
       <.scenario_identity clerk={@clerk} craft={@craft} />
 
-      <ul id="stand-ledger">
+      <ul id="stand-ledger" lang="ru">
         <li :for={{count, line} <- @ledger} id={"stand-#{count}"}>
           <button
             id={"spotlight-#{count}"}
@@ -72,7 +83,7 @@ defmodule PhoenixMultivitaminWeb.MoscowSheremetyevoPluralsLive do
         </li>
       </ul>
 
-      <p :if={@spotlight} id="spotlight-line">{elem(@spotlight, 1)}</p>
+      <p :if={@spotlight} id="spotlight-line" lang="ru">{@spotlight}</p>
     </Layouts.app>
     """
   end

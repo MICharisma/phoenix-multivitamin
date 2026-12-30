@@ -11,12 +11,18 @@ defmodule PhoenixMultivitamin.DunedinFuelLedger do
   alias PhoenixMultivitamin.DunedinFuelEntry
   alias PhoenixMultivitamin.Repo
 
+  # region: repo-insert-1
+  # focus: Repo.insert
   def post_entry(attrs) when is_map(attrs) do
     %DunedinFuelEntry{}
     |> DunedinFuelEntry.changeset(attrs)
     |> Repo.insert()
   end
 
+  # endregion: repo-insert-1
+
+  # region: group-by-3
+  # focus: group_by
   def litres_by_bay do
     DunedinFuelEntry
     |> group_by([entry], entry.bay)
@@ -24,6 +30,8 @@ defmodule PhoenixMultivitamin.DunedinFuelLedger do
     |> Repo.all()
     |> Map.new()
   end
+
+  # endregion: group-by-3
 
   def total_litres(entries) when is_list(entries) do
     Enum.reduce(entries, 0, fn %DunedinFuelEntry{litres: litres}, acc -> acc + litres end)

@@ -17,9 +17,13 @@ defmodule PhoenixMultivitaminWeb.PragueGettextFlashLive do
   end
 
   @impl true
+  # region: gettext-1
+  # focus: gettext(
   def handle_event("hold_short", _params, socket) do
     {:noreply, put_flash(socket, :info, gettext("Hold short of the threshold"))}
   end
+
+  # endregion: gettext-1
 
   @impl true
   def render(assigns) do
@@ -36,7 +40,10 @@ defmodule PhoenixMultivitaminWeb.PragueGettextFlashLive do
         reconnect copy.
       </p>
 
+      <%!-- region: phx-click --%>
+      <%!-- focus: phx-click --%>
       <button id="hold-short" type="button" phx-click="hold_short">Hold short</button>
+      <%!-- endregion: phx-click --%>
     </Layouts.catalog>
     """
   end

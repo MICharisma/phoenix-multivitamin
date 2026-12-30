@@ -1,0 +1,58 @@
+{
+  "title": "Jakarta Halim needle hook",
+  "source": "needle_hook_live.ex",
+  "steps": [
+    {
+      "label": "Turn Ratih’s needle toward the apron",
+      "api": "phx-value-bearing",
+      "regions": [
+        {
+          "name": "phx-value-bearing",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Accept a whole heading in range",
+      "api": "Integer.parse/1",
+      "regions": [
+        {
+          "name": "integer-parse-1",
+          "role": "primary"
+        },
+        {
+          "name": "phx-value-bearing",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pass the angle through an ignored canvas wrapper",
+      "api": "phx-update",
+      "regions": [
+        {
+          "name": "phx-update",
+          "role": "primary"
+        },
+        {
+          "name": "integer-parse-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Save the old heading and draw the new one",
+      "api": "beforeUpdate",
+      "regions": [
+        {
+          "name": "beforeupdate",
+          "role": "primary"
+        },
+        {
+          "name": "phx-update",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -68,10 +68,13 @@ defmodule PhoenixMultivitaminWeb.DarCargoBayLive do
       >
         <.input field={@form[:clerk]} label="Clerk" />
         <.input field={@form[:craft]} label="Craft" />
+        <%!-- region: inputs-for-1 --%>
+        <%!-- focus: :bay --%>
         <.inputs_for :let={bay} field={@form[:bay]}>
           <.input field={bay[:forward_kg]} type="number" label="Forward kilograms" />
           <.input field={bay[:aft_kg]} type="number" label="Aft kilograms" />
         </.inputs_for>
+        <%!-- endregion: inputs-for-1 --%>
         <.button id="balance-cargo" type="submit">Balance the bay</.button>
       </.form>
     </Layouts.app>

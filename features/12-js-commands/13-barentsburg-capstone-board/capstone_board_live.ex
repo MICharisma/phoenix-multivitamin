@@ -12,13 +12,17 @@ defmodule PhoenixMultivitaminWeb.BarentsburgCapstoneBoardLive do
     {:ok,
      socket
      |> assign_scenario("Barentsburg capstone board", "Lars", "Eurocopter AS332 Super Puma")
-     |> assign(:logged, "quiet")}
+     |> assign(:open?, false)}
   end
 
   @impl true
+  # region: update-3
+  # focus: :open?
   def handle_event("log_grumant", _params, socket) do
-    {:noreply, assign(socket, :logged, "Grumant open")}
+    {:noreply, update(socket, :open?, &(!&1))}
   end
+
+  # endregion: update-3
 
   @impl true
   def render(assigns) do
@@ -35,23 +39,44 @@ defmodule PhoenixMultivitaminWeb.BarentsburgCapstoneBoardLive do
       </p>
 
       <.scenario_identity clerk={@clerk} craft={@craft} />
-      <p id="logged-grumant">{@logged}</p>
+      <p id="logged-grumant" role="status">{if @open?, do: "Grumant open", else: "Grumant closed"}</p>
 
+      <%!-- region: phx-click --%>
+      <%!-- focus: aria-expanded --%>
       <button
         id="open-grumant"
         type="button"
-        phx-click={
-          JS.toggle(to: "#grumant-drawer")
-          |> JS.transition("fade-lamp", to: "#coal-lamp")
-          |> JS.push("log_grumant")
-        }
+        aria-controls="grumant-drawer"
+        aria-expanded={to_string(@open?)}
+        phx-click={toggle_grumant()}
       >
-        Open Grumant
+        {if @open?, do: "Close Grumant", else: "Open Grumant"}
       </button>
+      <%!-- endregion: phx-click --%>
 
-      <div id="grumant-drawer">Grumant drawer.</div>
+      <div id="grumant-drawer" class="hidden">Grumant drawer.</div>
       <p id="coal-lamp">Coal lamp.</p>
     </Layouts.app>
     """
   end
+
+  # region: js-toggle-1
+  # focus: JS.toggle
+  defp toggle_grumant do
+    JS.toggle(to: "#grumant-drawer")
+    # endregion: js-toggle-1
+    # region: js-transition-3
+    # focus: JS.transition
+    |> JS.transition({"transition-opacity duration-500", "opacity-100", "opacity-30"},
+      to: "#coal-lamp",
+      time: 500,
+      blocking: false
+    )
+    # endregion: js-transition-3
+    # region: js-push-2
+    # focus: JS.push
+    |> JS.push("log_grumant")
+  end
+
+  # endregion: js-push-2
 end

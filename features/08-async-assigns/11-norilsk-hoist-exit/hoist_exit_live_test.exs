@@ -11,7 +11,26 @@ defmodule PhoenixMultivitaminWeb.NorilskHoistExitLiveTest do
     assert html =~ "Gavril"
     assert html =~ "Mil Mi-26"
 
-    assert {:hoist_cable_snap, {Phoenix.LiveViewTest, :live, [@path]}} =
-             catch_exit(live(conn, @path))
+    # region: process-monitor-1
+    # focus: :DOWN
+    Process.flag(:trap_exit, true)
+    {:ok, view, _} = live(conn, @path)
+    ref = Process.monitor(view.pid)
+    # The linked task can take down the channel before it replies to the click.
+    try do
+      view |> element("#start-hoist") |> render_click()
+    catch
+      :exit, {:hoist_cable_snap, _call} -> :ok
+    end
+
+    assert_receive {:DOWN, ^ref, :process, _, :hoist_cable_snap}, 1_000
+    # endregion: process-monitor-1
+
+    # region: live-2
+    # focus: relief
+    {:ok, relief, _} = live(conn, @path)
+    assert has_element?(relief, "#start-hoist")
+    refute has_element?(relief, "#hoist-loading")
+    # endregion: live-2
   end
 end

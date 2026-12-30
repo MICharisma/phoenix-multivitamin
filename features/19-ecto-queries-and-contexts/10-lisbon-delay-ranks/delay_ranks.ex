@@ -11,6 +11,8 @@ defmodule PhoenixMultivitamin.LisbonDelayRanks do
   alias PhoenixMultivitamin.LisbonDelay
   alias PhoenixMultivitamin.Repo
 
+  # region: windows-3
+  # focus: partition_by
   def ranked_delays do
     ranked =
       from delay in LisbonDelay,
@@ -20,6 +22,9 @@ defmodule PhoenixMultivitamin.LisbonDelayRanks do
             order_by: [desc: delay.minutes, asc: delay.id]
           ]
         ],
+        # endregion: windows-3
+        # region: over-2
+        # focus: row_number
         select: %{
           id: delay.id,
           airline: delay.airline,
@@ -28,6 +33,12 @@ defmodule PhoenixMultivitamin.LisbonDelayRanks do
           rank: over(row_number(), :airline_rank)
         }
 
+    # endregion: over-2
+
+    # region: subquery-1
+    # focus: subquery
     Repo.all(from row in subquery(ranked), order_by: [asc: row.airline, asc: row.rank])
   end
+
+  # endregion: subquery-1
 end

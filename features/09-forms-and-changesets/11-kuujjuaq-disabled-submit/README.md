@@ -4,7 +4,7 @@ Clerk Elisapie cannot stamp a Hawker Siddeley HS 748 ice card at Kuujjuaq until 
 
 **What it teaches**
 
-- The submit button stays `disabled` until the changeset is valid.
+- The submit button stays `disabled` until the changeset is valid. The server checks the submitted card again before stamping it.
 
 **Files**
 

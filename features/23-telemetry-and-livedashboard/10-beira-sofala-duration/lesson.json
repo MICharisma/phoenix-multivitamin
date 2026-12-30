@@ -1,0 +1,72 @@
+{
+  "title": "Beira Sofala duration",
+  "source": "sofala_duration.ex",
+  "steps": [
+    {
+      "label": "Find the event that carries repository timings",
+      "api": "@event",
+      "regions": [
+        {
+          "name": "event",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Ask the Beira depot for a single named value",
+      "api": "Repo.query/1",
+      "regions": [
+        {
+          "name": "repo-query-1",
+          "role": "primary"
+        },
+        {
+          "name": "event",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Distinguish the expected row from a changed response",
+      "api": "case",
+      "regions": [
+        {
+          "name": "case",
+          "role": "primary"
+        },
+        {
+          "name": "repo-query-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Tally successful checks on the harbour board",
+      "api": "update/3",
+      "regions": [
+        {
+          "name": "sofala_duration_live.ex#update-3",
+          "role": "primary"
+        },
+        {
+          "name": "repo-query-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the query timing with the total",
+      "api": "assert",
+      "regions": [
+        {
+          "name": "sofala_duration_live_test.exs#assert",
+          "role": "primary"
+        },
+        {
+          "name": "event",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

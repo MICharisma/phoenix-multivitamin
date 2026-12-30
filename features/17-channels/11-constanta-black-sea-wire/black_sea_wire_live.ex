@@ -54,6 +54,8 @@ defmodule PhoenixMultivitaminWeb.ConstantaBlackSeaWireLive do
         <ol class="watch-log" data-tracks></ol>
       </form>
 
+      <%!-- region: dataview --%>
+      <%!-- focus: packFrame --%>
       <script :type={Phoenix.LiveView.ColocatedHook} name=".BlackSeaWire">
         import {Socket} from "phoenix"
 
@@ -105,6 +107,7 @@ defmodule PhoenixMultivitaminWeb.ConstantaBlackSeaWireLive do
           }
         }
       </script>
+      <%!-- endregion: dataview --%>
     </Layouts.app>
     """
   end

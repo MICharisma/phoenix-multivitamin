@@ -1,0 +1,72 @@
+{
+  "title": "León Camino multi",
+  "source": "camino_leg.ex",
+  "steps": [
+    {
+      "label": "Require four-letter airport codes",
+      "api": "validate_format/3",
+      "regions": [
+        {
+          "name": "validate-format-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Assemble the outbound leg",
+      "api": "Multi.insert/3",
+      "regions": [
+        {
+          "name": "camino_desk.ex#multi-insert-3",
+          "role": "primary"
+        },
+        {
+          "name": "validate-format-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pass the inserted leg to the second Multi",
+      "api": "Multi.merge/2",
+      "regions": [
+        {
+          "name": "camino_desk.ex#multi-merge-2",
+          "role": "primary"
+        },
+        {
+          "name": "camino_desk.ex#multi-insert-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Attach a Camino stamp to that leg",
+      "api": "Multi.insert/3",
+      "regions": [
+        {
+          "name": "camino_desk.ex#multi-insert-3-4",
+          "role": "primary"
+        },
+        {
+          "name": "camino_desk.ex#multi-merge-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Trace the stamp back to the saved flight",
+      "api": "Repo.get_by!/2",
+      "regions": [
+        {
+          "name": "camino_multi_live_test.exs#repo-get-by-2",
+          "role": "primary"
+        },
+        {
+          "name": "camino_desk.ex#multi-insert-3-4",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -25,28 +25,29 @@ defmodule PhoenixMultivitaminWeb.BelemVerOPesoMailerLive do
   def handle_event("dispatch_slot", %{"craft" => craft}, socket) do
     result = BelemVerOPesoMailer.deliver_market_slot(socket.assigns.clerk, craft)
 
+    # region: case
+    # focus: case result
     socket =
-      cond do
-        match?({:ok, _email, _meta}, result) ->
-          {:ok, email, meta} = result
-
+      case result do
+        {:ok, email, meta} ->
           socket
+          |> clear_flash(:error)
           |> assign(:delivery, :sent)
           |> assign(:last_subject, email.subject)
           |> assign(:adapter_meta, inspect(meta))
 
-        match?({:error, :craft_not_market_ready}, result) ->
+        {:error, :craft_not_market_ready} ->
           socket
-          |> assign(:delivery, :held)
+          |> assign(delivery: :held, last_subject: nil, adapter_meta: nil)
           |> put_flash(:error, "#{craft} stays off the Ver-o-Peso lane")
 
-        true ->
-          {:error, reason, _email} = result
-
+        {:error, reason, _email} ->
           socket
-          |> assign(:delivery, :failed)
+          |> assign(delivery: :failed, last_subject: nil, adapter_meta: nil)
           |> put_flash(:error, "Delivery failed: #{inspect(reason)}")
       end
+
+    # endregion: case
 
     {:noreply, socket}
   end

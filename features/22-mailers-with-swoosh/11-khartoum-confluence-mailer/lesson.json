@@ -1,0 +1,72 @@
+{
+  "title": "Khartoum confluence mailer",
+  "source": "confluence_mailer.ex",
+  "steps": [
+    {
+      "label": "Generate an absolute link to the confluence board",
+      "api": "url/1",
+      "regions": [
+        {
+          "name": "url-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Pass the link and flight leg to the HTML template",
+      "api": "render_notice/1",
+      "regions": [
+        {
+          "name": "render-notice-1",
+          "role": "primary"
+        },
+        {
+          "name": "url-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Show exactly where the link leads",
+      "api": "sigil_H/2",
+      "regions": [
+        {
+          "name": "confluence_html.ex#sigil-h-2",
+          "role": "primary"
+        },
+        {
+          "name": "render-notice-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Put identifiers in headers and the URL in the text",
+      "api": "header/3",
+      "regions": [
+        {
+          "name": "header-3",
+          "role": "primary"
+        },
+        {
+          "name": "render-notice-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check both bodies reach the verified route",
+      "api": "assert",
+      "regions": [
+        {
+          "name": "confluence_mailer_live_test.exs#assert",
+          "role": "primary"
+        },
+        {
+          "name": "header-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

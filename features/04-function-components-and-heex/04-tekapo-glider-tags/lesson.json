@@ -1,0 +1,58 @@
+{
+  "title": "Tekapo glider tags",
+  "source": "glider_tag_live.ex",
+  "steps": [
+    {
+      "label": "Hand each glider back to the tag’s caller",
+      "api": "render_slot/2",
+      "regions": [
+        {
+          "name": "render-slot-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep the glider’s identity through filtering",
+      "api": ":key",
+      "regions": [
+        {
+          "name": "key",
+          "role": "primary"
+        },
+        {
+          "name": "render-slot-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Distinguish released gliders from the holding line",
+      "api": ":if",
+      "regions": [
+        {
+          "name": "if",
+          "role": "primary"
+        },
+        {
+          "name": "key",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Remove glider 19 from the live roster",
+      "api": "update/3",
+      "regions": [
+        {
+          "name": "update-3",
+          "role": "primary"
+        },
+        {
+          "name": "key",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -11,13 +11,18 @@ defmodule PhoenixMultivitaminWeb.RioGrandeFuegianWatchLiveTest do
     assert has_element?(view, "#clerk-name", "Belén")
     assert has_element?(view, "#watch-name", "evening")
 
+    # region: assert-patch-2
+    # focus: #watch-clicks
     view |> element("#log-click") |> render_click()
     view |> element("#patch-midwatch") |> render_click()
     assert_patch(view, @watch <> "?watch=midwatch")
     assert has_element?(view, "#watch-name", "midwatch")
     assert has_element?(view, "#watch-clicks", "1")
     assert has_element?(view, "#mount-count", "1")
+    # endregion: assert-patch-2
 
+    # region: follow-redirect-3
+    # focus: #relief-clicks
     {:ok, relief, _html} =
       view
       |> element("#open-relief")
@@ -27,5 +32,6 @@ defmodule PhoenixMultivitaminWeb.RioGrandeFuegianWatchLiveTest do
     assert has_element?(relief, "#surface-name", "relief")
     assert has_element?(relief, "#relief-clicks", "0")
     assert has_element?(relief, "#craft-name", "Beech 1900")
+    # endregion: follow-redirect-3
   end
 end

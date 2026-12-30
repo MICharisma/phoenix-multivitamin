@@ -30,6 +30,8 @@ defmodule PhoenixMultivitaminWeb.QaarsutFrostToggleLive do
 
       <.scenario_identity clerk={@clerk} craft={@craft} />
 
+      <%!-- region: phx-click --%>
+      <%!-- focus: aria-controls --%>
       <button
         id="toggle-frost"
         type="button"
@@ -39,19 +41,34 @@ defmodule PhoenixMultivitaminWeb.QaarsutFrostToggleLive do
       >
         Toggle frost
       </button>
+      <%!-- endregion: phx-click --%>
 
+      <%!-- region: id --%>
+      <%!-- focus: frost-drawer --%>
       <div id="frost-drawer">Rime on the S-76 blades.</div>
+      <%!-- endregion: id --%>
     </Layouts.app>
     """
   end
 
+  # region: js-toggle-1
+  # focus: JS.toggle
   defp toggle_frost do
     JS.toggle(
       to: "#frost-drawer",
-      in: {"transition ease-out duration-200", "opacity-0 -translate-y-1", "opacity-100 translate-y-0"},
-      out: {"transition ease-in duration-200", "opacity-100 translate-y-0", "opacity-0 -translate-y-1"},
+      in:
+        {"transition ease-out duration-200", "opacity-0 -translate-y-1",
+         "opacity-100 translate-y-0"},
+      out:
+        {"transition ease-in duration-200", "opacity-100 translate-y-0",
+         "opacity-0 -translate-y-1"},
       time: 200
     )
+    # endregion: js-toggle-1
+    # region: js-toggle-attribute-3
+    # focus: JS.toggle_attribute
     |> JS.toggle_attribute({"aria-expanded", "true", "false"}, to: "#toggle-frost")
   end
+
+  # endregion: js-toggle-attribute-3
 end

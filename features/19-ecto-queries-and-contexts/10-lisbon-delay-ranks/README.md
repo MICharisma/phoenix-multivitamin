@@ -11,6 +11,7 @@ Clerk Inês ranks Embraer E190 delays at Lisbon per airline with a window `row_n
 
 | File | Role |
 | --- | --- |
+| [`schedule.exs`](schedule.exs) | Records shared by `mix setup` and the test |
 | [`delay.ex`](delay.ex) | Delay schema |
 | [`delay_ranks.ex`](delay_ranks.ex) | Window query context |
 | [`delay_ranks_live.ex`](delay_ranks_live.ex) | Ranked board |

@@ -23,6 +23,8 @@ defmodule PhoenixMultivitaminWeb.VagarWeatherRoundLiveTest do
   test "LiveViewTest sends a mismatched key that phx-key would have dropped", %{conn: conn} do
     {:ok, view, _html} = live(conn, @path)
 
+    # region: render-keydown-2
+    # focus: render_keydown
     view
     |> element("#fog-pad")
     |> render_keydown(%{"key" => "x"})
@@ -30,6 +32,7 @@ defmodule PhoenixMultivitaminWeb.VagarWeatherRoundLiveTest do
     assert has_element?(view, "#last-key", "x")
     assert has_element?(view, "#last-binding", "note_fog")
     assert has_element?(view, "#observations", "Stray key \"x\" reached note_fog")
+    # endregion: render-keydown-2
   end
 
   test "Enter posts the round from the enter pad", %{conn: conn} do

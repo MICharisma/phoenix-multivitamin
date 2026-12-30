@@ -1,8 +1,7 @@
 # Mailers with Swoosh · 09 · Campo Grande Pantanal mailer
 #
 # Teaches:
-# - Synchronous Mailer.deliver/1 versus Task.async delivery (Oban-free)
-# - Awaiting the task and returning the same email shape either way
+# - A single delivery function for both the caller and a background task
 
 defmodule PhoenixMultivitaminWeb.CampoGrandePantanalMailer do
   @moduledoc false
@@ -18,31 +17,18 @@ defmodule PhoenixMultivitaminWeb.CampoGrandePantanalMailer do
     |> text_body("#{ranger} lifts the #{craft} over #{lagoon} at first light.")
   end
 
+  # region: mailer-deliver-1
+  # focus: Mailer.deliver
   def deliver_now(ranger, craft, lagoon) do
     email = build_wetland_brief(ranger, craft, lagoon)
 
     case Mailer.deliver(email) do
-      {:ok, meta} -> {:ok, :sync, email, meta}
+      {:ok, meta} -> {:ok, email, meta}
       {:error, reason} -> {:error, reason}
     end
   end
 
-  def deliver_async(ranger, craft, lagoon) do
-    email = build_wetland_brief(ranger, craft, lagoon)
-
-    task =
-      Task.async(fn ->
-        case Mailer.deliver(email) do
-          {:ok, meta} -> {:ok, email, meta}
-          {:error, reason} -> {:error, reason}
-        end
-      end)
-
-    case Task.await(task, 5_000) do
-      {:ok, emailed, meta} -> {:ok, :async, emailed, meta}
-      {:error, reason} -> {:error, reason}
-    end
-  end
+  # endregion: mailer-deliver-1
 
   defp slug(name), do: name |> String.downcase() |> String.replace(" ", "-")
 end

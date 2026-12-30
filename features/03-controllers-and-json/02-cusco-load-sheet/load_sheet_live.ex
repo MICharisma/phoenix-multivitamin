@@ -31,9 +31,12 @@ defmodule PhoenixMultivitaminWeb.CuscoLoadSheetLive do
       </p>
 
       <div class="watch-switcher">
+        <%!-- region: link-1 --%>
+        <%!-- focus: href= --%>
         <.link id="open-sheet" href={~p"/features/03-controllers-and-json/02-cusco-load-sheet/sheet"}>
           Accept the load sheet
         </.link>
+        <%!-- endregion: link-1 --%>
       </div>
     </Layouts.catalog>
     """

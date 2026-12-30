@@ -10,15 +10,15 @@ export const FlightArchive = (entries, onViewError) => {
       entry.error()
     }
 
-    onViewError(() => {
-      if (!finished) request.abort()
-    })
-    entry.onDone(() => {
-      if (!finished) {
-        finished = true
-        request.abort()
-      }
-    })
+    // LiveView owns onDone and uses it to resume the pending form submission.
+    const cancel = () => {
+      if (finished) return
+      finished = true
+      if (request.readyState) request.abort()
+    }
+    entry.onCancel(cancel)
+    if (finished) return
+    onViewError(cancel)
     request.open("PUT", entry.meta.url, true)
     request.setRequestHeader("Content-Type", "application/octet-stream")
     request.upload.addEventListener("progress", event => {

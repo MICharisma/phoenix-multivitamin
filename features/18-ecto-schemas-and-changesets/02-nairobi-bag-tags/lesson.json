@@ -1,0 +1,86 @@
+{
+  "title": "Nairobi bag tags",
+  "source": "load_card.ex",
+  "steps": [
+    {
+      "label": "Keep several bag tags on one load card",
+      "api": "embeds_many/3",
+      "regions": [
+        {
+          "name": "embeds-many-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Limit each bag to 32 kg",
+      "api": "validate_number/3",
+      "regions": [
+        {
+          "name": "bag_tag.ex#validate-number-3",
+          "role": "primary"
+        },
+        {
+          "name": "embeds-many-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Cast the ordered tags and drop removed bags",
+      "api": "cast_embed/3",
+      "regions": [
+        {
+          "name": "cast-embed-3",
+          "role": "primary"
+        },
+        {
+          "name": "bag_tag.ex#validate-number-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Tie each remove button to its own row",
+      "api": "inputs_for/1",
+      "regions": [
+        {
+          "name": "bag_tags_live.ex#inputs-for-1",
+          "role": "primary"
+        },
+        {
+          "name": "cast-embed-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Request a new tag and show an empty load error",
+      "api": "JS.dispatch/1",
+      "regions": [
+        {
+          "name": "bag_tags_live.ex#js-dispatch-1",
+          "role": "primary"
+        },
+        {
+          "name": "bag_tags_live.ex#inputs-for-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Stamp a pair and try removing the last bag",
+      "api": "render_change/3",
+      "regions": [
+        {
+          "name": "bag_tags_live_test.exs#render-change-3",
+          "role": "primary"
+        },
+        {
+          "name": "bag_tags_live.ex#js-dispatch-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

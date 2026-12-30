@@ -1,0 +1,110 @@
+{
+  "title": "Doha Hamad capstone",
+  "source": "locale_plug.ex",
+  "steps": [
+    {
+      "label": "Rank the query, saved locale and language header",
+      "api": "cond",
+      "regions": [
+        {
+          "name": "cond",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Apply the chosen language now and save it for later",
+      "api": "put_session/3",
+      "regions": [
+        {
+          "name": "put-session-3",
+          "role": "primary"
+        },
+        {
+          "name": "cond",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Translate the belt count on Noor’s load sheet",
+      "api": "ngettext/3",
+      "regions": [
+        {
+          "name": "hamad_capstone_controller.ex#ngettext-3",
+          "role": "primary"
+        },
+        {
+          "name": "put-session-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check all six Arabic plural forms",
+      "api": "Gettext.ngettext/4",
+      "regions": [
+        {
+          "name": "hamad_capstone_test.exs#gettext-ngettext-4",
+          "role": "primary"
+        },
+        {
+          "name": "hamad_capstone_controller.ex#ngettext-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Route the boarding message through the gates domain",
+      "api": "dgettext/2",
+      "regions": [
+        {
+          "name": "hamad_capstone_controller.ex#dgettext-2",
+          "role": "primary"
+        },
+        {
+          "name": "hamad_capstone_controller.ex#ngettext-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Require the flight and a positive number of bags",
+      "api": "validate_number/3",
+      "regions": [
+        {
+          "name": "load_sheet.ex#validate-number-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Translate counted and ordinary errors through the errors domain",
+      "api": "Gettext.dngettext/6",
+      "regions": [
+        {
+          "name": "load_sheet.ex#gettext-dngettext-6",
+          "role": "primary"
+        },
+        {
+          "name": "load_sheet.ex#validate-number-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check both fields on a blank Arabic sheet",
+      "api": "assert",
+      "regions": [
+        {
+          "name": "hamad_capstone_test.exs#assert",
+          "role": "primary"
+        },
+        {
+          "name": "load_sheet.ex#gettext-dngettext-6",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

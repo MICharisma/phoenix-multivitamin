@@ -10,16 +10,24 @@ defmodule PhoenixMultivitaminWeb.OaxacaBarePlateLive do
 
   @impl true
   def mount(_params, _session, socket) do
-    {:ok,
-     socket
-     |> assign(:page_title, "Oaxaca bare plate")
-     |> assign(:printer, "Itzel")
-     |> assign(:craft, "Cessna 182")}
+    {
+      :ok,
+      # region: assign-3
+      # focus: :printer
+      socket
+      |> assign(:page_title, "Oaxaca bare plate")
+      |> assign(:printer, "Itzel")
+      |> assign(:craft, "Cessna 182")
+    }
+
+    # endregion: assign-3
   end
 
   @impl true
   def render(assigns) do
     ~H"""
+    <%!-- region: render-1 --%>
+    <%!-- focus: <main --%>
     <main id="bare-plate">
       <h1>Oaxaca bare plate</h1>
       <p class="lede">
@@ -28,6 +36,7 @@ defmodule PhoenixMultivitaminWeb.OaxacaBarePlateLive do
       </p>
       <p id="printer-name">{@printer}</p>
     </main>
+    <%!-- endregion: render-1 --%>
     """
   end
 end

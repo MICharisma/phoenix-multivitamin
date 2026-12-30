@@ -1,0 +1,72 @@
+{
+  "title": "Entebbe station watches",
+  "source": "station.ex",
+  "steps": [
+    {
+      "label": "Give a station a roster of watches",
+      "api": "has_many/3",
+      "regions": [
+        {
+          "name": "has-many-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Point each watch back to its station",
+      "api": "belongs_to/3",
+      "regions": [
+        {
+          "name": "watch.ex#belongs-to-3",
+          "role": "primary"
+        },
+        {
+          "name": "has-many-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Translate a missing station into a field error",
+      "api": "foreign_key_constraint/3",
+      "regions": [
+        {
+          "name": "watch.ex#foreign-key-constraint-3",
+          "role": "primary"
+        },
+        {
+          "name": "watch.ex#belongs-to-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Attach the current station before inserting",
+      "api": "Map.put/3",
+      "regions": [
+        {
+          "name": "station_watches_live.ex#map-put-3",
+          "role": "primary"
+        },
+        {
+          "name": "watch.ex#foreign-key-constraint-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Find Kato on the station roster",
+      "api": "Repo.preload/2",
+      "regions": [
+        {
+          "name": "station_watches_live_test.exs#repo-preload-2",
+          "role": "primary"
+        },
+        {
+          "name": "station_watches_live.ex#map-put-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

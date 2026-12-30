@@ -44,11 +44,14 @@ defmodule PhoenixMultivitaminWeb.CranfieldSafSachetsLive do
 
   def sachet(assigns) do
     ~H"""
+    <%!-- region: heex --%>
+    <%!-- focus: {@dynamic} --%>
     <article
       id={@id}
       class={class_for(@class_override, @certified?, @grade)}
       {@dynamic}
     >
+      <%!-- endregion: heex --%>
       <h2>{@pathway}</h2>
       <p>Lot {@lot}</p>
       <p data-field="status">{if @certified?, do: "certified drop-in", else: "still in the flask"}</p>
@@ -78,6 +81,8 @@ defmodule PhoenixMultivitaminWeb.CranfieldSafSachetsLive do
         <button id="hide-aria" type="button" phx-click="hide_aria">Drop HEFA aria</button>
       </div>
 
+      <%!-- region: map --%>
+      <%!-- focus: aria-label --%>
       <.sachet
         id="hefa-sachet"
         pathway="HEFA"
@@ -90,6 +95,7 @@ defmodule PhoenixMultivitaminWeb.CranfieldSafSachetsLive do
           }
         }
       />
+      <%!-- endregion: map --%>
 
       <.sachet
         id="ft-sachet"
@@ -110,6 +116,8 @@ defmodule PhoenixMultivitaminWeb.CranfieldSafSachetsLive do
     """
   end
 
+  # region: class-for-3
+  # focus: certified? &&
   defp class_for(:unset, certified?, grade) do
     [
       "sachet",
@@ -120,5 +128,10 @@ defmodule PhoenixMultivitaminWeb.CranfieldSafSachetsLive do
     ]
   end
 
+  # endregion: class-for-3
+
+  # region: class-for-3-4
+  # focus: override
   defp class_for(override, _certified?, _grade), do: override
+  # endregion: class-for-3-4
 end

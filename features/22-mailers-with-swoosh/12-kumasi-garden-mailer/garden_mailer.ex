@@ -19,6 +19,8 @@ defmodule PhoenixMultivitaminWeb.KumasiGardenMailer do
     {"Efua", "efua@dgsi.gov.gh", "cabin"}
   ]
 
+  # region: enum-map-2
+  # focus: Enum.map
   def station_from, do: @station_from
 
   def build_crew_notices(craft, gate) do
@@ -26,6 +28,9 @@ defmodule PhoenixMultivitaminWeb.KumasiGardenMailer do
       new()
       |> to({name, address})
       |> cc({"Garden ops", "ops@dgsi.gov.gh"})
+      # endregion: enum-map-2
+      # region: reply-to-2
+      # focus: reply_to
       |> from(@station_from)
       |> reply_to(@station_from)
       |> subject("Garden push for #{name} · #{role}")
@@ -34,6 +39,10 @@ defmodule PhoenixMultivitaminWeb.KumasiGardenMailer do
     end)
   end
 
+  # endregion: reply-to-2
+
+  # region: mailer-deliver-many-1
+  # focus: deliver_many
   def deliver_crew_roster(craft, gate) do
     emails = build_crew_notices(craft, gate)
 
@@ -42,4 +51,6 @@ defmodule PhoenixMultivitaminWeb.KumasiGardenMailer do
       {:error, reason} -> {:error, reason, emails}
     end
   end
+
+  # endregion: mailer-deliver-many-1
 end

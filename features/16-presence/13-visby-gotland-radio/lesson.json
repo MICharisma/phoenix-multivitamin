@@ -1,0 +1,114 @@
+{
+  "title": "Visby Gotland radio",
+  "source": "visby_gotland_presence.ex",
+  "steps": [
+    {
+      "label": "Attach the site and operator to each call sign",
+      "api": "fetch/2",
+      "regions": [
+        {
+          "name": "fetch-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Group consoles and distinct frequencies by station",
+      "api": "Map.new/2",
+      "regions": [
+        {
+          "name": "gotland_radio_net.ex#map-new-2",
+          "role": "primary"
+        },
+        {
+          "name": "fetch-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Retune the active console within the airband",
+      "api": "NetPresence.update/4",
+      "regions": [
+        {
+          "name": "gotland_radio_live.ex#netpresence-update-4",
+          "role": "primary"
+        },
+        {
+          "name": "gotland_radio_net.ex#map-new-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Leave the net and handle a repeated sign-on",
+      "api": "NetPresence.untrack/3",
+      "regions": [
+        {
+          "name": "gotland_radio_live.ex#netpresence-untrack-3",
+          "role": "primary"
+        },
+        {
+          "name": "gotland_radio_live.ex#netpresence-update-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare old and new stations by call sign",
+      "api": "Enum.flat_map/2",
+      "regions": [
+        {
+          "name": "gotland_radio_net.ex#enum-flat-map-2",
+          "role": "primary"
+        },
+        {
+          "name": "gotland_radio_live.ex#netpresence-untrack-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Log console changes and retunes independently",
+      "api": "Enum.filter/2",
+      "regions": [
+        {
+          "name": "gotland_radio_net.ex#enum-filter-2",
+          "role": "primary"
+        },
+        {
+          "name": "gotland_radio_net.ex#enum-flat-map-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep ten recent lines on the radio log",
+      "api": "stream/4",
+      "regions": [
+        {
+          "name": "gotland_radio_live.ex#stream-4",
+          "role": "primary"
+        },
+        {
+          "name": "gotland_radio_net.ex#enum-filter-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Close one console and listen on the other",
+      "api": "PresenceSync.drop/3",
+      "regions": [
+        {
+          "name": "gotland_radio_live_test.exs#presencesync-drop-3",
+          "role": "primary"
+        },
+        {
+          "name": "gotland_radio_live.ex#stream-4",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

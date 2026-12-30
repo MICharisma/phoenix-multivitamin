@@ -1,0 +1,72 @@
+{
+  "title": "Kraków fallback msgid",
+  "source": "fallback_msgid_live.ex",
+  "steps": [
+    {
+      "label": "Set aside the two English messages for comparison",
+      "api": "@notam_msgid",
+      "regions": [
+        {
+          "name": "notam-msgid",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Request Polish for both the de-icing pad and the notice",
+      "api": "gettext/1",
+      "regions": [
+        {
+          "name": "gettext-1",
+          "role": "primary"
+        },
+        {
+          "name": "notam-msgid",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare these known translations with the originals",
+      "api": "assign/3",
+      "regions": [
+        {
+          "name": "assign-3",
+          "role": "primary"
+        },
+        {
+          "name": "gettext-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Classify all four pairs of outcomes",
+      "api": "case",
+      "regions": [
+        {
+          "name": "case",
+          "role": "primary"
+        },
+        {
+          "name": "assign-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check which notice still reads in English",
+      "api": "assert",
+      "regions": [
+        {
+          "name": "fallback_msgid_live_test.exs#assert",
+          "role": "primary"
+        },
+        {
+          "name": "case",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

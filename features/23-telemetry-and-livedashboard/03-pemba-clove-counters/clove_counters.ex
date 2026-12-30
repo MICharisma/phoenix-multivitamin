@@ -12,6 +12,8 @@ defmodule PhoenixMultivitaminWeb.PembaCloveCounters do
 
   def event_name, do: @event
 
+  # region: counter-2
+  # focus: counter(
   def metrics do
     [
       counter("pemba.clove.sack_weighed.count",
@@ -26,12 +28,17 @@ defmodule PhoenixMultivitaminWeb.PembaCloveCounters do
     ]
   end
 
+  # endregion: counter-2
+
+  # region: telemetry-execute-3
+  # focus: :telemetry.execute
   def weigh(lot, kilograms) when is_binary(lot) and is_number(kilograms) and kilograms > 0 do
     :telemetry.execute(@event, %{kilograms: kilograms}, %{lot: lot, island: "Pemba"})
     {:ok, %{lot: lot, kilograms: kilograms}}
   end
 
   def weigh(_lot, kilograms) when kilograms <= 0, do: {:error, :empty_sack}
+  # endregion: telemetry-execute-3
 
   def describe_metrics do
     for %mod{} = metric <- metrics() do

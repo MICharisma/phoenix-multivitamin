@@ -1,0 +1,44 @@
+{
+  "title": "Saint-Pierre ticket hide",
+  "source": "ticket_hide_live.ex",
+  "steps": [
+    {
+      "label": "Post Léonie’s crosswind ticket",
+      "api": "id",
+      "regions": [
+        {
+          "name": "id",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Hide it at the desk",
+      "api": "JS.hide/1",
+      "regions": [
+        {
+          "name": "js-hide-1",
+          "role": "primary"
+        },
+        {
+          "name": "id",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Restore the same ticket without a server event",
+      "api": "JS.show/1",
+      "regions": [
+        {
+          "name": "js-show-1",
+          "role": "primary"
+        },
+        {
+          "name": "js-hide-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

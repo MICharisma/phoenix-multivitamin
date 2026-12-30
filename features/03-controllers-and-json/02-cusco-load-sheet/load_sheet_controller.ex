@@ -9,6 +9,8 @@ defmodule PhoenixMultivitaminWeb.CuscoLoadSheetController do
   use PhoenixMultivitaminWeb, :controller
 
   def show(conn, _params) do
+    # region: map
+    # focus: takeoff_weight_kg
     sheet = %{
       station: "SPZO",
       loader: "Inti",
@@ -19,8 +21,14 @@ defmodule PhoenixMultivitaminWeb.CuscoLoadSheetController do
       density_altitude_ft: 11_150
     }
 
+    # endregion: map
+
+    # region: put-status-2
+    # focus: :created
     conn
     |> put_status(:created)
     |> json(%{load_sheet: sheet, status: "accepted"})
   end
+
+  # endregion: put-status-2
 end

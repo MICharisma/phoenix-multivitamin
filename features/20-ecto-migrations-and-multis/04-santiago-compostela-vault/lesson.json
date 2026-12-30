@@ -1,0 +1,86 @@
+{
+  "title": "Santiago Compostela vault",
+  "source": "compostela_vault_migration.ex",
+  "steps": [
+    {
+      "label": "Protect the vault code at the database",
+      "api": "unique_index/2",
+      "regions": [
+        {
+          "name": "unique-index-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Translate a collision and check the fuel quantity",
+      "api": "unique_constraint/3",
+      "regions": [
+        {
+          "name": "vault_ticket.ex#unique-constraint-3",
+          "role": "primary"
+        },
+        {
+          "name": "unique-index-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Distinguish a missing code from a duplicate",
+      "api": "Access.get/2",
+      "regions": [
+        {
+          "name": "compostela_vault_live.ex#access-get-2",
+          "role": "primary"
+        },
+        {
+          "name": "vault_ticket.ex#unique-constraint-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Submit a blank code to exercise the distinction",
+      "api": "refute",
+      "regions": [
+        {
+          "name": "compostela_vault_live_test.exs#refute",
+          "role": "primary"
+        },
+        {
+          "name": "compostela_vault_live.ex#access-get-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Try adding a check after table creation",
+      "api": "constraint/3",
+      "regions": [
+        {
+          "name": "constraint-3",
+          "role": "primary"
+        },
+        {
+          "name": "unique-index-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Show where the SQLite adapter refuses it",
+      "api": "execute_ddl/1",
+      "regions": [
+        {
+          "name": "sqlite_constraint_probe.ex#execute-ddl-1",
+          "role": "primary"
+        },
+        {
+          "name": "constraint-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

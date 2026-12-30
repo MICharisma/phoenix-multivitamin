@@ -12,9 +12,12 @@ defmodule PhoenixMultivitaminWeb.LeBourgetLightBookLive do
 
   @impl true
   def mount(_params, _session, socket) do
+    # region: sigil-p-2
+    # focus: ~p
     plate = ~p"/images/logo.svg"
     favicon = ~p"/favicon.ico"
     robots = ~p"/robots.txt"
+    # endregion: sigil-p-2
 
     {:ok,
      socket
@@ -24,11 +27,15 @@ defmodule PhoenixMultivitaminWeb.LeBourgetLightBookLive do
      |> assign(:plate_path, plate)
      |> assign(:favicon_path, favicon)
      |> assign(:robots_path, robots)
+     # region: static-path-2
+     # focus: static_path(
      |> assign(:static_path, static_path(PhoenixMultivitaminWeb.Endpoint, "/images/logo.svg"))
      |> assign(
        :plate_integrity,
        static_integrity(PhoenixMultivitaminWeb.Endpoint, "/images/logo.svg")
      )}
+
+    # endregion: static-path-2
   end
 
   def book_path, do: ~p"/features/02-verified-routes/04-le-bourget-light-book"
@@ -55,12 +62,15 @@ defmodule PhoenixMultivitaminWeb.LeBourgetLightBookLive do
         <dd id="station-name">{@station}</dd>
         <dt>Archivist</dt>
         <dd id="archivist-name">{@archivist}</dd>
+        <%!-- region: inspect-1 --%>
+        <%!-- focus: @plate_integrity --%>
         <dt>Plate ~p</dt>
         <dd id="plate-path">{@plate_path}</dd>
         <dt>Plate static_path</dt>
         <dd id="plate-static-path">{@static_path}</dd>
         <dt>Plate integrity</dt>
         <dd id="plate-integrity">{inspect(@plate_integrity)}</dd>
+        <%!-- endregion: inspect-1 --%>
         <dt>Favicon</dt>
         <dd id="favicon-path">{@favicon_path}</dd>
         <dt>Robots</dt>

@@ -16,6 +16,8 @@ defmodule PhoenixMultivitaminWeb.MedellinGuatapeMailerLiveTest do
       qnh: 1022
     }
 
+    # region: assert
+    # focus: html_body
     email = MedellinGuatapeMailer.build_brief_email(brief, {"Valentina", "valentina@skrg.gov.co"})
 
     assert email.from == {"José María Córdova watch", "watch@skrg.gov.co"}
@@ -24,6 +26,8 @@ defmodule PhoenixMultivitaminWeb.MedellinGuatapeMailerLiveTest do
     assert email.text_body =~ "Valentina holds ATR 72-600 on 01 at QNH 1022"
     assert email.html_body == nil
   end
+
+  # endregion: assert
 
   test "composing on the board fills the draft fields", %{conn: conn} do
     {:ok, view, _html} = live(conn, @path)

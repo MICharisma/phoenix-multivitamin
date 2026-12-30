@@ -1,0 +1,72 @@
+{
+  "title": "Salvador Pelourinho mailer",
+  "source": "pelourinho_mailer.ex",
+  "steps": [
+    {
+      "label": "Identify the adapter selected by the environment",
+      "api": "Application.fetch_env!/2",
+      "regions": [
+        {
+          "name": "application-fetch-env-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Add a plaza header to the brief",
+      "api": "header/3",
+      "regions": [
+        {
+          "name": "header-3",
+          "role": "primary"
+        },
+        {
+          "name": "application-fetch-env-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Override delivery locally and fetch by Message-ID",
+      "api": "Memory.get/1",
+      "regions": [
+        {
+          "name": "memory-get-1",
+          "role": "primary"
+        },
+        {
+          "name": "header-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify the Test adapter stayed quiet",
+      "api": "refute_email_sent/0",
+      "regions": [
+        {
+          "name": "pelourinho_mailer_live_test.exs#refute-email-sent-0",
+          "role": "primary"
+        },
+        {
+          "name": "memory-get-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep an older brief with the same subject",
+      "api": "assert",
+      "regions": [
+        {
+          "name": "pelourinho_mailer_live_test.exs#assert",
+          "role": "primary"
+        },
+        {
+          "name": "memory-get-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

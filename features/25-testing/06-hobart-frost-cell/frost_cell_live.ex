@@ -18,11 +18,17 @@ defmodule PhoenixMultivitaminWeb.HobartFrostCellLive do
      |> assign(:parent_taps, 0)}
   end
 
+  # region: handle-info-2
+  # focus: handle_info
   @impl true
   def handle_info({:frost_tapped, taps}, socket) do
     {:noreply, assign(socket, :parent_taps, taps)}
   end
 
+  # endregion: handle-info-2
+
+  # region: send-update-2
+  # focus: send_update
   @impl true
   def handle_event("post_note", _params, socket) do
     send_update(HobartFrostCell,
@@ -32,6 +38,8 @@ defmodule PhoenixMultivitaminWeb.HobartFrostCellLive do
 
     {:noreply, socket}
   end
+
+  # endregion: send-update-2
 
   @impl true
   def render(assigns) do

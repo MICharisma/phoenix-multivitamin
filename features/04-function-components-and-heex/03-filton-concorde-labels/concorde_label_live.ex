@@ -9,13 +9,19 @@ defmodule PhoenixMultivitaminWeb.FiltonConcordeLabelsLive do
   @moduledoc false
   use PhoenixMultivitaminWeb, :live_view
 
+  # region: embed-templates-1
+  # focus: embed_templates
   embed_templates "*.html"
+  # endregion: embed-templates-1
 
+  # region: attr-3
+  # focus: :stance
   attr :plate_run, :string, required: true
   attr :hours, :integer, default: 12
   attr :stance, :atom, values: [:grounded, :taxi, :display], default: :grounded
 
   def g_boac(assigns)
+  # endregion: attr-3
 
   attr :plate_run, :string, required: true
   attr :hours, :integer, default: 8
@@ -69,8 +75,11 @@ defmodule PhoenixMultivitaminWeb.FiltonConcordeLabelsLive do
         </button>
       </div>
 
+      <%!-- region: if --%>
+      <%!-- focus: @sheet --%>
       <.g_boac :if={@sheet == "g_boac"} plate_run="CV-24-19" />
       <.f_btsd :if={@sheet == "f_btsd"} plate_run="CV-24-22" caption="with British markings" />
+      <%!-- endregion: if --%>
     </Layouts.catalog>
     """
   end

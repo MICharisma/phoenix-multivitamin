@@ -18,17 +18,29 @@ defmodule PhoenixMultivitaminWeb.OrienteLedger do
     %{id: "timber-vvi", station_id: "VVI", label: "Hardwood timber", kg: 7_750}
   ]
 
+  # region: for
+  # focus: shipment.station_id
   def list_shipments(%OrienteScope{station_id: station_id}) do
     for shipment <- @shipments, shipment.station_id == station_id, do: shipment
   end
 
+  # endregion: for
+
+  # region: enum-reduce-3
+  # focus: Enum.reduce
   def total_kg(%OrienteScope{} = scope) do
     scope
     |> list_shipments()
     |> Enum.reduce(0, fn shipment, acc -> acc + shipment.kg end)
   end
 
+  # endregion: enum-reduce-3
+
+  # region: for-4
+  # focus: uniq: true
   def stations_present(%OrienteScope{} = scope) do
     for %{station_id: id} <- list_shipments(scope), uniq: true, do: id
   end
+
+  # endregion: for-4
 end

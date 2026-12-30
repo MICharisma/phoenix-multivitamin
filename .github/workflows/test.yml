@@ -42,3 +42,6 @@ jobs:
       # The `test` alias in mix.exs creates and migrates the SQLite test DB first.
       - name: Run tests
         run: mix test
+
+      - name: Check the browser upload transport
+        run: node --test test/js/flight_archive_test.mjs

@@ -35,6 +35,8 @@ defmodule PhoenixMultivitaminWeb.SucreWhiteCityScopeLiveTest do
     refute has_element?(view, "#slip-jet-a1")
   end
 
+  # region: assert-raise-3
+  # focus: assert_raise
   test "context heads filter and raise by station" do
     sre = WhiteCityScope.for_mateo()
     vvi = WhiteCityScope.for_station("VVI")
@@ -48,4 +50,6 @@ defmodule PhoenixMultivitaminWeb.SucreWhiteCityScopeLiveTest do
       WhiteCityBoards.get_slip!(vvi, "jet-a1")
     end
   end
+
+  # endregion: assert-raise-3
 end

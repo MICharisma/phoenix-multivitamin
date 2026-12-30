@@ -1,0 +1,114 @@
+{
+  "title": "Taupō beacon receive",
+  "source": "beacon_test.exs",
+  "steps": [
+    {
+      "label": "Start the beacon under the test supervisor",
+      "api": "start_supervised!/1",
+      "regions": [
+        {
+          "name": "start-supervised-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Watch each subscriber only once",
+      "api": "Process.monitor/1",
+      "regions": [
+        {
+          "name": "beacon.ex#process-monitor-1",
+          "role": "primary"
+        },
+        {
+          "name": "start-supervised-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Deliver the tick before acknowledging a ping",
+      "api": "send/2",
+      "regions": [
+        {
+          "name": "beacon.ex#send-2",
+          "role": "primary"
+        },
+        {
+          "name": "beacon.ex#process-monitor-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Match the callsign and plume report in the mailbox",
+      "api": "assert_receive",
+      "regions": [
+        {
+          "name": "assert-receive",
+          "role": "primary"
+        },
+        {
+          "name": "beacon.ex#send-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Confirm a second subscriber received the same quiet report",
+      "api": "assert_receive",
+      "regions": [
+        {
+          "name": "assert-receive-5",
+          "role": "primary"
+        },
+        {
+          "name": "assert-receive",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Paint the incoming tick on Hine’s board",
+      "api": "handle_info/2",
+      "regions": [
+        {
+          "name": "beacon_receive_live.ex#handle-info-2",
+          "role": "primary"
+        },
+        {
+          "name": "beacon.ex#send-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Drop a departing watcher and stop after the final shift",
+      "api": "MapSet.delete/2",
+      "regions": [
+        {
+          "name": "beacon.ex#mapset-delete-2",
+          "role": "primary"
+        },
+        {
+          "name": "beacon.ex#process-monitor-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Observe a normal shutdown without sleeping",
+      "api": "Process.monitor/1",
+      "regions": [
+        {
+          "name": "process-monitor-1-8",
+          "role": "primary"
+        },
+        {
+          "name": "beacon.ex#mapset-delete-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

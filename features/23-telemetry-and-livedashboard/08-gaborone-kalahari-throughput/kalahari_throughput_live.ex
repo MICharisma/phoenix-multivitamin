@@ -1,8 +1,8 @@
 # Telemetry and LiveDashboard · 08 · Gaborone Kalahari throughput
 #
 # Teaches:
-# - Connected mount can start a short-period telemetry_poller via with/else
-# - A board button bumps the Agent and calls measure_apron/0 once for an immediate sample
+# - Both the Agent and the station poller outlive any one board
+# - A button shows the manual count immediately and the poller samples it next
 # - last_value metrics are defined beside the measurement MFA
 
 defmodule PhoenixMultivitaminWeb.GaboroneKalahariThroughputLive do
@@ -40,23 +40,17 @@ defmodule PhoenixMultivitaminWeb.GaboroneKalahariThroughputLive do
 
   @impl true
   def terminate(_reason, socket) do
-    _ = :telemetry.detach(socket.assigns.probe_id)
-
-    case Process.whereis(@poller_name) do
-      nil -> :ok
-      pid -> GenServer.stop(pid, :normal)
-    end
+    :telemetry.detach(socket.assigns.probe_id)
   end
 
   @impl true
   def handle_event("park_crj", _params, socket) do
     count = GaboroneKalahariThroughput.park_aircraft()
-    sample = GaboroneKalahariThroughput.measure_apron()
 
     {:noreply,
      socket
      |> assign(:aircraft_on_apron, count)
-     |> prepend_sample(sample, :manual)}
+     |> prepend_sample(count, :manual)}
   end
 
   def handle_event("refuse_ghost_park", _params, socket) do
@@ -71,37 +65,41 @@ defmodule PhoenixMultivitaminWeb.GaboroneKalahariThroughputLive do
      |> prepend_sample(aircraft, :poller)}
   end
 
+  # region: telemetry-poller
+  # focus: period
   defp start_kalahari_poller(socket) do
-    with {:ok, _pid} <-
-           :telemetry_poller.start_link(
-             measurements: [{GaboroneKalahariThroughput, :measure_apron, []}],
-             period: 100,
-             name: @poller_name
-           ),
-         :ok <- attach_board_probe(socket.assigns.probe_id) do
-      assign(socket, :poller_status, :running)
-    else
-      {:error, {:already_started, _pid}} ->
-        _ = attach_board_probe(socket.assigns.probe_id)
-        assign(socket, :poller_status, :already_running)
+    poller =
+      {:telemetry_poller,
+       measurements: [{GaboroneKalahariThroughput, :measure_apron, []}],
+       period: 100,
+       name: @poller_name}
 
-      {:error, reason} ->
-        assign(socket, :poller_status, {:failed, inspect(reason)})
-    end
+    # endregion: telemetry-poller
+
+    # region: supervisor-start-child-2-5
+    # focus: Supervisor.start_child
+    :ok =
+      :telemetry.attach(
+        socket.assigns.probe_id,
+        GaboroneKalahariThroughput.event_name(),
+        &__MODULE__.forward_sample/4,
+        self()
+      )
+
+    status =
+      case Supervisor.start_child(PhoenixMultivitaminWeb.Telemetry, poller) do
+        {:ok, _pid} -> :running
+        {:error, {:already_started, _pid}} -> :already_running
+        {:error, reason} -> {:failed, inspect(reason)}
+      end
+
+    assign(socket, :poller_status, status)
   end
 
-  defp attach_board_probe(probe_id) do
-    case :telemetry.attach(
-           probe_id,
-           GaboroneKalahariThroughput.event_name(),
-           fn _event, %{aircraft: aircraft}, _meta, board ->
-             send(board, {:apron_sample, aircraft})
-           end,
-           self()
-         ) do
-      :ok -> :ok
-      {:error, :already_exists} -> :ok
-    end
+  # endregion: supervisor-start-child-2-5
+
+  def forward_sample(_event, %{aircraft: aircraft}, _metadata, board) do
+    send(board, {:apron_sample, aircraft})
   end
 
   defp prepend_sample(socket, aircraft, source) do
@@ -117,7 +115,7 @@ defmodule PhoenixMultivitaminWeb.GaboroneKalahariThroughputLive do
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link>
         · Telemetry and LiveDashboard · 08 · Gaborone Kalahari throughput
@@ -163,7 +161,7 @@ defmodule PhoenixMultivitaminWeb.GaboroneKalahariThroughputLive do
           </li>
         </ul>
       </div>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 

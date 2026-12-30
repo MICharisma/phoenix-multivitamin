@@ -7,7 +7,7 @@ Slot coordinator Desislava Petrova at Varna asks CFMU for CTOTs while Wizz Air A
 - `handle_in/3` returns `:noreply` while a `Task.async/3` works; `socket_ref/1` keeps the reply path.
 - `handle_info/2` matches the task result and calls `reply/2` with `{:ok, map}` or `{:error, map}`.
 - `ChannelCase` imports `Phoenix.ChannelTest` and sets `@endpoint` for connect/join/assert_reply.
-- The JS client sets a push timeout shorter than the desk latency so a slow CFMU answer times out.
+- Set the wait to 0.5 seconds to see a timeout against a 1.2-second desk. Then choose 3 seconds and request a different flight to read the answer. The client timeout leaves the desk task running.
 
 **Files**
 

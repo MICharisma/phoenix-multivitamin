@@ -11,10 +11,13 @@ defmodule PhoenixMultivitaminWeb.BillundApronCardLiveTest do
     assert has_element?(view, "#craft-name", "CRJ900")
     assert html =~ "Billund apron card"
 
+    # region: has-element-3
+    # focus: .catalog-brand
     assert has_element?(view, ".catalog-brand", "Phoenix Multivitamin")
     refute has_element?(view, ".catalog-brand", "Billund")
     refute has_element?(view, ".catalog-brand", "Mads")
     refute has_element?(view, ".catalog-brand", "CRJ900")
     refute has_element?(view, ".catalog-nav", "Billund")
+    # endregion: has-element-3
   end
 end

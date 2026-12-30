@@ -11,15 +11,23 @@ defmodule PhoenixMultivitamin.AucklandApronDesk do
   alias PhoenixMultivitamin.AucklandApronStand
   alias PhoenixMultivitamin.Repo
 
+  # region: repo-aggregate-2
+  # focus: Repo.aggregate
   def occupied_stand_count do
     AucklandApronStand
     |> where([stand], stand.occupied == true)
     |> Repo.aggregate(:count)
   end
 
+  # endregion: repo-aggregate-2
+
+  # region: repo-aggregate-3
+  # focus: :count, :id
   def free_stand_count do
     AucklandApronStand
     |> where([stand], stand.occupied == false)
     |> Repo.aggregate(:count, :id)
   end
+
+  # endregion: repo-aggregate-3
 end

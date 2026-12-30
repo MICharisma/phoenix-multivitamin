@@ -1,0 +1,58 @@
+{
+  "title": "Chengdu panda chart upload",
+  "source": "chart_upload_live.ex",
+  "steps": [
+    {
+      "label": "Offer withdrawal beside each chart",
+      "api": "upload_queue/1",
+      "regions": [
+        {
+          "name": "upload-queue-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Match the exact queued reference before cancellation",
+      "api": "cancel_upload/3",
+      "regions": [
+        {
+          "name": "cancel-upload-3",
+          "role": "primary"
+        },
+        {
+          "name": "upload-queue-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Count only the finished charts",
+      "api": "consume_uploaded_entries/3",
+      "regions": [
+        {
+          "name": "consume-uploaded-entries-3",
+          "role": "primary"
+        },
+        {
+          "name": "cancel-upload-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Cancel one file midway and finish its sibling",
+      "api": "render_upload/3",
+      "regions": [
+        {
+          "name": "chart_upload_live_test.exs#render-upload-3",
+          "role": "primary"
+        },
+        {
+          "name": "consume-uploaded-entries-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

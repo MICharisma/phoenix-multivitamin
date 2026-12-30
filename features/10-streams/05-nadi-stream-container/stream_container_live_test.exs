@@ -11,8 +11,11 @@ defmodule PhoenixMultivitaminWeb.NadiStreamContainerLiveTest do
     assert html =~ ~s(phx-update="stream")
     assert has_element?(view, "#clerk-name", "Litia")
 
+    # region: has-element-3
+    # focus: Nadi west
     view |> element("#add-momi") |> render_click()
     assert has_element?(view, "#slots", "Momi")
     assert has_element?(view, "#slots", "Nadi west")
+    # endregion: has-element-3
   end
 end

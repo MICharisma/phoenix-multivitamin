@@ -21,6 +21,8 @@ defmodule PhoenixMultivitaminWeb.UlaanbaatarWinterNotamController do
     }
   }
 
+  # region: map-fetch
+  # focus: Map.fetch
   def show(conn, %{"notam" => notam}) do
     case Map.fetch(@notams, notam) do
       {:ok, entry} -> json(conn, %{notam: entry, via: "action"})
@@ -28,13 +30,22 @@ defmodule PhoenixMultivitaminWeb.UlaanbaatarWinterNotamController do
     end
   end
 
+  # endregion: map-fetch
+
+  # region: string-to-integer
+  # focus: String.to_integer
   def explode(conn, _params) do
     _ = String.to_integer("runway-Q")
     json(conn, %{ok: true})
+    # endregion: string-to-integer
+    # region: rescue
+    # focus: ArgumentError
   rescue
     error in ArgumentError ->
       conn
       |> put_status(:unprocessable_entity)
       |> json(%{error: Exception.message(error), via: "rescue"})
   end
+
+  # endregion: rescue
 end

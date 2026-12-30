@@ -12,9 +12,13 @@ defmodule PhoenixMultivitaminWeb.OrienteScope do
 
   @type t :: %__MODULE__{clerk: String.t(), station_id: String.t()}
 
+  # region: for-renata-0
+  # focus: for_renata
   def for_renata, do: %__MODULE__{clerk: "Renata", station_id: "VVI"}
 
   def for_station(station_id) when is_binary(station_id) do
     %__MODULE__{clerk: "relief", station_id: station_id}
   end
+
+  # endregion: for-renata-0
 end

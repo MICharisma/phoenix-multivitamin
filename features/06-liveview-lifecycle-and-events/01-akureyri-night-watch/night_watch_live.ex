@@ -27,8 +27,11 @@ defmodule PhoenixMultivitaminWeb.AkureyriNightWatchLive do
   }
 
   @impl true
+  # region: connected-1
+  # focus: connected?(socket)
   def mount(_params, _session, socket) do
     connected_mount? = connected?(socket)
+    # endregion: connected-1
 
     socket =
       socket
@@ -38,6 +41,8 @@ defmodule PhoenixMultivitaminWeb.AkureyriNightWatchLive do
       |> assign(:log_lines, [])
       |> assign(:tick_count, 0)
 
+    # region: process-send-after
+    # focus: Process.send_after
     socket =
       if connected_mount? do
         Process.send_after(self(), :station_tick, 60_000)
@@ -46,10 +51,14 @@ defmodule PhoenixMultivitaminWeb.AkureyriNightWatchLive do
         assign(socket, :clock_armed?, false)
       end
 
+    # endregion: process-send-after
+
     {:ok, socket}
   end
 
   @impl true
+  # region: handle-params-3
+  # focus: watch_key
   def handle_params(params, _uri, socket) do
     watch_key = Map.get(params, "watch", "evening")
     watch = Map.get(@watches, watch_key, @watches["evening"])
@@ -58,11 +67,14 @@ defmodule PhoenixMultivitaminWeb.AkureyriNightWatchLive do
      socket
      |> assign(:watch_key, watch_key)
      |> assign(:watch, watch)
-     |> assign_new(:station_clock, fn -> watch.clock end)
-     |> maybe_reset_clock(watch)}
+     |> assign(:station_clock, watch.clock)}
   end
 
+  # endregion: handle-params-3
+
   @impl true
+  # region: handle-event-3
+  # focus: log_ice_pellets
   def handle_event("log_ice_pellets", _params, socket) do
     {:noreply,
      prepend_line(
@@ -70,6 +82,8 @@ defmodule PhoenixMultivitaminWeb.AkureyriNightWatchLive do
        "Ice pellets on the apron, visibility two hundred metres"
      )}
   end
+
+  # endregion: handle-event-3
 
   def handle_event("log_fokker_inbound", _params, socket) do
     {:noreply,
@@ -88,6 +102,8 @@ defmodule PhoenixMultivitaminWeb.AkureyriNightWatchLive do
   end
 
   @impl true
+  # region: handle-info-2
+  # focus: Time.add
   def handle_info(:station_tick, socket) do
     if socket.assigns.clock_armed? do
       Process.send_after(self(), :station_tick, 60_000)
@@ -98,6 +114,8 @@ defmodule PhoenixMultivitaminWeb.AkureyriNightWatchLive do
      |> assign(:station_clock, Time.add(socket.assigns.station_clock, 60, :second))
      |> assign(:tick_count, socket.assigns.tick_count + 1)}
   end
+
+  # endregion: handle-info-2
 
   @impl true
   def render(assigns) do
@@ -179,10 +197,6 @@ defmodule PhoenixMultivitaminWeb.AkureyriNightWatchLive do
       </div>
     </Layouts.catalog>
     """
-  end
-
-  defp maybe_reset_clock(socket, watch) do
-    assign(socket, :station_clock, watch.clock)
   end
 
   defp prepend_line(socket, body) do

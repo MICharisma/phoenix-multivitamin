@@ -11,11 +11,16 @@ defmodule PhoenixMultivitamin.NairobiCargoTotals do
   alias PhoenixMultivitamin.NairobiShipment
   alias PhoenixMultivitamin.Repo
 
+  # region: having-3
+  # focus: having:
   def airline_totals_above(min_kg) when is_integer(min_kg) do
     Repo.all(
       from shipment in NairobiShipment,
         group_by: shipment.airline,
         having: sum(shipment.kilograms) >= ^min_kg,
+        # endregion: having-3
+        # region: count-1
+        # focus: count(shipment.id)
         order_by: [desc: sum(shipment.kilograms)],
         select: %{
           airline: shipment.airline,
@@ -24,4 +29,6 @@ defmodule PhoenixMultivitamin.NairobiCargoTotals do
         }
     )
   end
+
+  # endregion: count-1
 end

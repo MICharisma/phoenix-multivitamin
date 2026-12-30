@@ -10,10 +10,14 @@ defmodule PhoenixMultivitaminWeb.BatumiFrontStreamLive do
 
   alias PhoenixMultivitamin.BatumiNotam
 
+  # region: struct
+  # focus: @notams
   @notams %{
     "sea" => %BatumiNotam{id: "sea", body: "Black Sea swell"},
     "caucasus" => %BatumiNotam{id: "caucasus", body: "Caucasus wave"}
   }
+
+  # endregion: struct
 
   @impl true
   def mount(_params, _session, socket) do
@@ -24,6 +28,8 @@ defmodule PhoenixMultivitaminWeb.BatumiFrontStreamLive do
   end
 
   @impl true
+  # region: stream-insert-4
+  # focus: at: 0
   def handle_event("prepend_caucasus", %{"id" => id}, socket) do
     with {:ok, %BatumiNotam{} = notam} <- Map.fetch(@notams, id) do
       {:noreply, stream_insert(socket, :notams, notam, at: 0)}
@@ -31,6 +37,8 @@ defmodule PhoenixMultivitaminWeb.BatumiFrontStreamLive do
       :error -> {:noreply, put_flash(socket, :error, "No Batumi NOTAM for that identifier.")}
     end
   end
+
+  # endregion: stream-insert-4
 
   @impl true
   def render(assigns) do
@@ -51,9 +59,12 @@ defmodule PhoenixMultivitaminWeb.BatumiFrontStreamLive do
         Prepend Caucasus
       </button>
 
+      <%!-- region: to-string-1 --%>
+      <%!-- focus: to_string --%>
       <div id="notams" phx-update="stream">
         <p :for={{id, notam} <- @streams.notams} id={id}>{to_string(notam)}</p>
       </div>
+      <%!-- endregion: to-string-1 --%>
     </Layouts.app>
     """
   end

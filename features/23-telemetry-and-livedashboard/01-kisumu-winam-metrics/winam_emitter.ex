@@ -13,6 +13,8 @@ defmodule PhoenixMultivitaminWeb.KisumuWinamEmitter do
 
   defstruct [:ferry, :passengers]
 
+  # region: telemetry-execute-3
+  # focus: :telemetry.execute
   def cross(%__MODULE__{ferry: ferry, passengers: passengers})
       when is_binary(ferry) and is_integer(passengers) and passengers > 0 do
     :telemetry.execute(
@@ -23,6 +25,8 @@ defmodule PhoenixMultivitaminWeb.KisumuWinamEmitter do
 
     {:ok, passengers}
   end
+
+  # endregion: telemetry-execute-3
 
   def cross(%__MODULE__{passengers: passengers}) when passengers <= 0 do
     {:error, :empty_crossing}

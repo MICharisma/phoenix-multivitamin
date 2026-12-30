@@ -27,6 +27,8 @@ defmodule PhoenixMultivitaminWeb.MontevideoRamblaScopeLiveTest do
     assert has_element?(view, "#metar-line", "MVD 261800Z")
   end
 
+  # region: assert
+  # focus: guest.assigns
   test "mount_current_scope always assigns current_scope" do
     socket = %Phoenix.LiveView.Socket{}
 
@@ -43,4 +45,6 @@ defmodule PhoenixMultivitaminWeb.MontevideoRamblaScopeLiveTest do
     assert {:cont, guest} = RamblaAuth.on_mount(:mount_current_scope, %{}, %{}, socket)
     assert guest.assigns.current_scope == nil
   end
+
+  # endregion: assert
 end

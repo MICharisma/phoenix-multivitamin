@@ -1,0 +1,86 @@
+{
+  "title": "Kashgar empty nil",
+  "source": "endurance_card.ex",
+  "steps": [
+    {
+      "label": "Keep endurance optional",
+      "api": "cast/3",
+      "regions": [
+        {
+          "name": "cast-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "File the submitted fields",
+      "api": "to_form/2",
+      "regions": [
+        {
+          "name": "empty_nil_live.ex#to-form-2",
+          "role": "primary"
+        },
+        {
+          "name": "cast-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Replace the last reading only after a valid cast",
+      "api": "get_field/2",
+      "regions": [
+        {
+          "name": "empty_nil_live.ex#get-field-2",
+          "role": "primary"
+        },
+        {
+          "name": "empty_nil_live.ex#to-form-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Distinguish an empty filing from a new desk",
+      "api": "display_minutes/1",
+      "regions": [
+        {
+          "name": "empty_nil_live.ex#display-minutes-1",
+          "role": "primary"
+        },
+        {
+          "name": "empty_nil_live.ex#get-field-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "File a blank box",
+      "api": "render_submit/1",
+      "regions": [
+        {
+          "name": "empty_nil_live_test.exs#render-submit-1",
+          "role": "primary"
+        },
+        {
+          "name": "empty_nil_live.ex#display-minutes-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Try a malformed number after a good one",
+      "api": "render_submit/1",
+      "regions": [
+        {
+          "name": "empty_nil_live_test.exs#render-submit-1-6",
+          "role": "primary"
+        },
+        {
+          "name": "empty_nil_live.ex#get-field-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

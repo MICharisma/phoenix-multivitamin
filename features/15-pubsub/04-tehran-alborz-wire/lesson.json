@@ -1,0 +1,58 @@
+{
+  "title": "Tehran Alborz wire",
+  "source": "alborz_wire_live.ex",
+  "steps": [
+    {
+      "label": "Build a topic from the station",
+      "api": "wire_topic/1",
+      "regions": [
+        {
+          "name": "wire-topic-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Follow each station on the board",
+      "api": "PubSub.subscribe/2",
+      "regions": [
+        {
+          "name": "pubsub-subscribe-2",
+          "role": "primary"
+        },
+        {
+          "name": "wire-topic-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send a notice down a single wire",
+      "api": "PubSub.broadcast/3",
+      "regions": [
+        {
+          "name": "pubsub-broadcast-3",
+          "role": "primary"
+        },
+        {
+          "name": "pubsub-subscribe-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Match the prefix and update the corresponding row",
+      "api": "Map.update!/3",
+      "regions": [
+        {
+          "name": "map-update-3",
+          "role": "primary"
+        },
+        {
+          "name": "pubsub-broadcast-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

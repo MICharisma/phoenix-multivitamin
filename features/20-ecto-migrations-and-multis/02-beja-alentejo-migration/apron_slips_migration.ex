@@ -8,6 +8,8 @@ defmodule PhoenixMultivitamin.BejaApronSlipsMigration do
   @moduledoc false
   use Ecto.Migration
 
+  # region: up-0
+  # focus: create index
   def up do
     create table(:beja_apron_slips) do
       add :clerk, :string, null: false
@@ -21,8 +23,14 @@ defmodule PhoenixMultivitamin.BejaApronSlipsMigration do
     create index(:beja_apron_slips, [:stand])
   end
 
+  # endregion: up-0
+
+  # region: down-0
+  # focus: drop_if_exists
   def down do
     drop_if_exists index(:beja_apron_slips, [:stand])
     drop table(:beja_apron_slips)
   end
+
+  # endregion: down-0
 end

@@ -7,11 +7,16 @@
 defmodule PhoenixMultivitaminWeb.LosRiosScope do
   @moduledoc false
 
-  defstruct [:clerk, :station, :token]
+  # region: for-clerk-1
+  # focus: %__MODULE__
+  @enforce_keys [:clerk, :station]
+  defstruct [:clerk, :station]
 
-  @type t :: %__MODULE__{clerk: String.t(), station: String.t(), token: String.t()}
+  @type t :: %__MODULE__{clerk: String.t(), station: String.t()}
 
-  def for_clerk(clerk, token) when is_binary(clerk) and is_binary(token) do
-    %__MODULE__{clerk: clerk, station: "ZAL", token: token}
+  def for_clerk(clerk) when is_binary(clerk) do
+    %__MODULE__{clerk: clerk, station: "ZAL"}
   end
+
+  # endregion: for-clerk-1
 end

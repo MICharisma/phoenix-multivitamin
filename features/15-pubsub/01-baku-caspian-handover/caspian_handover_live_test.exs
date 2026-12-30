@@ -19,6 +19,8 @@ defmodule PhoenixMultivitaminWeb.BakuCaspianHandoverLiveTest do
     refute_received {:handover_posted, _sector, _controller}
   end
 
+  # region: live-2
+  # focus: second_desk
   test "a posted handover reaches the posting desk and a second desk", %{conn: conn} do
     {:ok, posting_desk, _html} = live(conn, @path)
     {:ok, second_desk, _html} = live(build_conn(), @path)
@@ -30,6 +32,7 @@ defmodule PhoenixMultivitaminWeb.BakuCaspianHandoverLiveTest do
 
     assert has_element?(posting_desk, "#handover-0", "Caspian-South handed to Elnur")
     assert has_element?(second_desk, "#handover-0", "Caspian-South handed to Elnur")
+    # endregion: live-2
   end
 
   test "an outside broadcast lands, and an unknown sector is never broadcast", %{conn: conn} do

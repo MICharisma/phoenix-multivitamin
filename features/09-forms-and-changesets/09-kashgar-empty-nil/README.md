@@ -4,7 +4,7 @@ Clerk Dilbar files endurance minutes for a Harbin Y-12 at Kashgar. An empty box 
 
 **What it teaches**
 
-- Empty strings on an integer field cast to `nil`.
+- Empty strings on an integer field cast to `nil`. An invalid number leaves the last filing in place.
 
 **Files**
 

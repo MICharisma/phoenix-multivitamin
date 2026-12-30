@@ -1,0 +1,72 @@
+{
+  "title": "Karaganda send update",
+  "source": "send_update_live.ex",
+  "steps": [
+    {
+      "label": "Mount the cell with Ayan’s initial pressure",
+      "api": "live_component/1",
+      "regions": [
+        {
+          "name": "live-component-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Accept the first set of assigns",
+      "api": "update/2",
+      "regions": [
+        {
+          "name": "qnh_cell.ex#update-2",
+          "role": "primary"
+        },
+        {
+          "name": "live-component-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Address a correction by module and id",
+      "api": "send_update/3",
+      "regions": [
+        {
+          "name": "send-update-3",
+          "role": "primary"
+        },
+        {
+          "name": "qnh_cell.ex#update-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Handle just the correction",
+      "api": "update/2",
+      "regions": [
+        {
+          "name": "qnh_cell.ex#update-2-4",
+          "role": "primary"
+        },
+        {
+          "name": "send-update-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the cell’s new pressure with the parent’s",
+      "api": "has_element?/3",
+      "regions": [
+        {
+          "name": "send_update_live_test.exs#has-element-3",
+          "role": "primary"
+        },
+        {
+          "name": "qnh_cell.ex#update-2-4",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

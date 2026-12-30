@@ -6,7 +6,8 @@ template. The test follows `redirected_to/1`.
 
 **What it teaches**
 
-- A successful write redirects rather than rendering create.
+- A guard checks the submitted ID against the filed pallets before redirecting.
+- An unknown pallet gives the sender a 422 and a reader a 404.
 - `redirect/2` is the response; the show action paints the pallet later.
 - `redirected_to/1` is the verified show path.
 

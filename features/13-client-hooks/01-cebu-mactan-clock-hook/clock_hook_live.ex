@@ -13,7 +13,11 @@ defmodule PhoenixMultivitaminWeb.CebuMactanClockHookLive do
     {:ok,
      socket
      |> assign_scenario("Cebu Mactan clock hook", "Luningning", "ATR 72-600")
+     # region: assign-3
+     # focus: :dispatch_zone
      |> assign(:dispatch_zone, "Asia/Manila")}
+
+    # endregion: assign-3
   end
 
   @impl true
@@ -26,22 +30,34 @@ defmodule PhoenixMultivitaminWeb.CebuMactanClockHookLive do
 
       <h1>Cebu Mactan clock hook</h1>
       <p class="lede">
-        Dispatcher {@clerk} compares the Mactan departure clock with UTC before releasing the
-        {@craft}.
+        Dispatcher {@clerk} compares the Mactan departure clock with UTC before releasing the {@craft}.
       </p>
       <.scenario_identity clerk={@clerk} craft={@craft} />
 
       <div class="scenario mt-6 grid gap-4 sm:grid-cols-2">
-        <div id="mactan-clock" phx-hook=".DispatchClock" phx-update="ignore" data-zone={@dispatch_zone}>
+        <%!-- region: phx-hook --%>
+        <%!-- focus: .DispatchClock --%>
+        <div
+          id="mactan-clock"
+          phx-hook=".DispatchClock"
+          phx-update="ignore"
+          data-zone={@dispatch_zone}
+        >
           <h2>Mactan departure desk</h2>
           <time>Clock starts when the departure desk connects.</time>
         </div>
+        <%!-- endregion: phx-hook --%>
+        <%!-- region: data-zone --%>
+        <%!-- focus: UTC --%>
         <div id="utc-clock" phx-hook=".DispatchClock" phx-update="ignore" data-zone="UTC">
           <h2>Flight-plan reference</h2>
           <time>UTC clock starts on connection.</time>
         </div>
+        <%!-- endregion: data-zone --%>
       </div>
 
+      <%!-- region: intl-datetimeformat --%>
+      <%!-- focus: Intl.DateTimeFormat --%>
       <script :type={Phoenix.LiveView.ColocatedHook} name=".DispatchClock">
         export default {
           mounted() {
@@ -62,6 +78,7 @@ defmodule PhoenixMultivitaminWeb.CebuMactanClockHookLive do
           }
         }
       </script>
+      <%!-- endregion: intl-datetimeformat --%>
     </Layouts.app>
     """
   end

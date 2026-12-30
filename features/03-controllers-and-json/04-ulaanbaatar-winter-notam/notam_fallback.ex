@@ -7,9 +7,13 @@ defmodule PhoenixMultivitaminWeb.UlaanbaatarNotamFallback do
   @moduledoc false
   use PhoenixMultivitaminWeb, :controller
 
+  # region: action-fallback
+  # focus: :not_found
   def call(conn, {:error, :not_found}) do
     conn
     |> put_status(:not_found)
     |> json(%{error: "notam_missing", via: "fallback"})
   end
+
+  # endregion: action-fallback
 end

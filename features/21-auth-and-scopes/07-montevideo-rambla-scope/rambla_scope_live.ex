@@ -8,7 +8,10 @@ defmodule PhoenixMultivitaminWeb.MontevideoRamblaScopeLive do
   @moduledoc false
   use PhoenixMultivitaminWeb, :live_view
 
+  # region: on-mount-1
+  # focus: :require_authenticated
   on_mount {PhoenixMultivitaminWeb.RamblaAuth, :require_authenticated}
+  # endregion: on-mount-1
 
   @impl true
   def mount(_params, _session, socket) do

@@ -19,13 +19,13 @@ defmodule PhoenixMultivitaminWeb.SkarduFuelSlipLive do
 
     {:ok,
      socket
-     |> assign(:page_title, "Skardu fuel slip")
-     |> assign(:clerk, "Nazeer")
-     |> assign(:craft, "Pilatus PC-24")
+     |> assign_scenario("Skardu fuel slip", "Nazeer", "Pilatus PC-24")
      |> assign(:form, to_form(changeset, as: :fuel_slip))}
   end
 
   @impl true
+  # region: map-put-3
+  # focus: :validate
   def handle_event("validate_slip", %{"fuel_slip" => params}, socket) do
     changeset =
       %SkarduFuelSlip{}
@@ -35,10 +35,12 @@ defmodule PhoenixMultivitaminWeb.SkarduFuelSlipLive do
     {:noreply, assign(socket, :form, to_form(changeset, as: :fuel_slip))}
   end
 
+  # endregion: map-put-3
+
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · Forms and changesets · 04 · Skardu fuel slip
       </p>
@@ -49,15 +51,17 @@ defmodule PhoenixMultivitaminWeb.SkarduFuelSlipLive do
         paints the error beside the litres box.
       </p>
 
-      <p id="clerk-name">{@clerk}</p>
-      <p id="craft-name">{@craft}</p>
+      <.scenario_identity clerk={@clerk} craft={@craft} />
 
+      <%!-- region: input-1 --%>
+      <%!-- focus: @form[:litres] --%>
       <.form for={@form} id="fuel-slip-form" phx-change="validate_slip">
         <.input field={@form[:clerk]} label="Clerk" />
         <.input field={@form[:craft]} label="Craft" />
         <.input field={@form[:litres]} type="number" label="Litres" />
       </.form>
-    </Layouts.catalog>
+      <%!-- endregion: input-1 --%>
+    </Layouts.app>
     """
   end
 end

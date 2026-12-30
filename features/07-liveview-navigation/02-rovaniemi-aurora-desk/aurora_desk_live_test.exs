@@ -14,6 +14,8 @@ defmodule PhoenixMultivitaminWeb.RovaniemiAuroraDeskLiveTest do
     view |> element("#tick-desk") |> render_click()
     assert has_element?(view, "#desk-clicks", "1")
 
+    # region: follow-redirect-3
+    # focus: follow_redirect
     {:ok, cabin, _html} =
       view
       |> element("#open-cabin")
@@ -23,5 +25,6 @@ defmodule PhoenixMultivitaminWeb.RovaniemiAuroraDeskLiveTest do
     assert has_element?(cabin, "#surface-name", "cabin")
     assert has_element?(cabin, "#cabin-clicks", "0")
     assert has_element?(cabin, "#craft-name", "ATR 72")
+    # endregion: follow-redirect-3
   end
 end

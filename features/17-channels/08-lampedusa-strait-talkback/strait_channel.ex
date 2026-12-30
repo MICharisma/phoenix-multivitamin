@@ -4,10 +4,16 @@ defmodule PhoenixMultivitaminWeb.LampedusaStraitChannel do
   alias PhoenixMultivitaminWeb.LampedusaTalkbackLog, as: Log
 
   @impl true
+  # region: map-put-3
+  # focus: Map.put
   def join("strait:talkback" = topic, payload, socket) when not is_map_key(payload, "last_seq") do
     join(topic, Map.put(payload, "last_seq", 0), socket)
   end
 
+  # endregion: map-put-3
+
+  # region: log-since-1
+  # focus: Log.since
   def join("strait:talkback", %{"last_seq" => last_seq}, socket)
       when is_integer(last_seq) and last_seq >= 0 do
     head_seq = Log.head_seq()
@@ -27,11 +33,15 @@ defmodule PhoenixMultivitaminWeb.LampedusaStraitChannel do
     end
   end
 
+  # endregion: log-since-1
+
   def join("strait:talkback", _payload, _socket) do
     {:error, %{reason: "last_seq must be a whole sequence number"}}
   end
 
   @impl true
+  # region: handle-in-3
+  # focus: acknowledged + 1
   def handle_in(
         "acknowledge",
         %{"seq" => seq},
@@ -42,7 +52,13 @@ defmodule PhoenixMultivitaminWeb.LampedusaStraitChannel do
      assign(socket, :acknowledged_seq, seq)}
   end
 
+  # endregion: handle-in-3
+
+  # region: reply
+  # focus: expected_seq
   def handle_in("acknowledge", %{"seq" => _out_of_order}, socket) do
     {:reply, {:error, %{expected_seq: socket.assigns.acknowledged_seq + 1}}, socket}
   end
+
+  # endregion: reply
 end

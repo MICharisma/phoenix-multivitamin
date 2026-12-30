@@ -31,6 +31,8 @@ defmodule PhoenixMultivitaminWeb.ReunionPitonTicketsLiveTest do
     assert has_element?(view, "#status-UU974", "cleared")
   end
 
+  # region: live-2
+  # focus: live(
   test "LiveDashboard serves the Piton page when dev routes are on", %{conn: conn} do
     {:ok, view, _html} = live(conn, @dashboard)
     html = render(view)
@@ -39,4 +41,6 @@ defmodule PhoenixMultivitaminWeb.ReunionPitonTicketsLiveTest do
     assert html =~ "UU974"
     assert html =~ "Ash drift over Roland Garros"
   end
+
+  # endregion: live-2
 end

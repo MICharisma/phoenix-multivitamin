@@ -11,10 +11,13 @@ defmodule PhoenixMultivitaminWeb.OaxacaBarePlateLiveTest do
     assert has_element?(view, "#printer-name", "Itzel")
     assert html =~ "Oaxaca bare plate"
     assert html =~ "Cessna 182"
+    # region: refute-1
+    # focus: catalog-shell
     refute html =~ "catalog-shell"
     refute html =~ "Get Started"
     refute html =~ "catalog-brand"
     assert html =~ "<html"
     assert html =~ "Phoenix Multivitamin"
+    # endregion: refute-1
   end
 end

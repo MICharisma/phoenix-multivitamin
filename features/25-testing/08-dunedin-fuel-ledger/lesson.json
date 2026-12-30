@@ -1,0 +1,96 @@
+{
+  "title": "Dunedin fuel ledger",
+  "source": "fuel_ledger_test.exs",
+  "steps": [
+    {
+      "label": "Put the Dunedin ledger tests in the database sandbox",
+      "api": "DataCase",
+      "regions": [
+        {
+          "name": "datacase",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Post a fuel entry through its changeset",
+      "api": "Repo.insert/1",
+      "regions": [
+        {
+          "name": "fuel_ledger.ex#repo-insert-1",
+          "role": "primary"
+        },
+        {
+          "name": "datacase",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Total litres inside each bay’s query",
+      "api": "group_by/3",
+      "regions": [
+        {
+          "name": "fuel_ledger.ex#group-by-3",
+          "role": "primary"
+        },
+        {
+          "name": "fuel_ledger.ex#repo-insert-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the written row with the Otago total",
+      "api": "Repo.get!/2",
+      "regions": [
+        {
+          "name": "repo-get-2",
+          "role": "primary"
+        },
+        {
+          "name": "fuel_ledger.ex#group-by-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the independent test starts with no entries",
+      "api": "Repo.aggregate/2",
+      "regions": [
+        {
+          "name": "repo-aggregate-2",
+          "role": "primary"
+        },
+        {
+          "name": "repo-get-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify the board sees the same posting",
+      "api": "render_click/1",
+      "regions": [
+        {
+          "name": "fuel_ledger_live_test.exs#render-click-1",
+          "role": "primary"
+        },
+        {
+          "name": "fuel_ledger.ex#group-by-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Total in-memory entries safely in parallel",
+      "api": "ExUnit.Case",
+      "regions": [
+        {
+          "name": "exunit-case",
+          "role": "primary"
+        }
+      ]
+    }
+  ]
+}

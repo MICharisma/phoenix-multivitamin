@@ -25,6 +25,8 @@ defmodule PhoenixMultivitaminWeb.AbuDhabiYasStandCallLive do
   end
 
   @impl true
+  # region: pubsub-broadcast-3
+  # focus: broadcast!
   def handle_event("call_stand", %{"stand" => stand, "flight" => flight}, socket)
       when stand in @stands and flight != "" do
     Phoenix.PubSub.broadcast!(
@@ -35,6 +37,8 @@ defmodule PhoenixMultivitaminWeb.AbuDhabiYasStandCallLive do
 
     {:noreply, update(socket, :ready, &Map.delete(&1, stand))}
   end
+
+  # endregion: pubsub-broadcast-3
 
   def handle_event("call_stand", _params, socket) do
     {:noreply, put_flash(socket, :error, "Call a Yas stand with a flight number")}
@@ -89,6 +93,8 @@ defmodule PhoenixMultivitaminWeb.AbuDhabiYasStandCallLive do
         </li>
       </ul>
 
+      <%!-- region: live-render-3 --%>
+      <%!-- focus: live_render --%>
       <div class="grid gap-4 sm:grid-cols-2">
         {for stand <- @stands do
           live_render(@socket, YasStandMarshalLive,
@@ -97,6 +103,7 @@ defmodule PhoenixMultivitaminWeb.AbuDhabiYasStandCallLive do
           )
         end}
       </div>
+      <%!-- endregion: live-render-3 --%>
     </Layouts.app>
     """
   end

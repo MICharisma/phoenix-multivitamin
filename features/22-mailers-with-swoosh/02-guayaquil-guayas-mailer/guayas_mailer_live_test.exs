@@ -18,6 +18,18 @@ defmodule PhoenixMultivitaminWeb.GuayaquilGuayasMailerLiveTest do
     assert email.html_body =~ "<strong>flood</strong>"
   end
 
+  # region: assert
+  # focus: &amp
+  test "the craft name stays literal in text and is escaped in HTML" do
+    assert {:ok, email} =
+             GuayaquilGuayasMailer.compose_tide_notice("Marisol", craft: "Twin & Float")
+
+    assert email.text_body =~ "Twin & Float"
+    assert email.html_body =~ "Twin &amp; Float"
+  end
+
+  # endregion: assert
+
   test "unknown officers are rejected before an email is built" do
     assert {:error, :unknown_officer} = GuayaquilGuayasMailer.compose_tide_notice("Nerea")
   end

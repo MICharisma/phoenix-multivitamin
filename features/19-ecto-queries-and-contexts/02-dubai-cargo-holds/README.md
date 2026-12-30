@@ -11,6 +11,7 @@ Clerk Amira pipes sealed Boeing 777F holds at Dubai through `where` and `order_b
 
 | File | Role |
 | --- | --- |
+| [`schedule.exs`](schedule.exs) | Records shared by `mix setup` and the test |
 | [`cargo_hold.ex`](cargo_hold.ex) | Hold schema |
 | [`cargo_holds.ex`](cargo_holds.ex) | Pipe query context |
 | [`cargo_holds_live.ex`](cargo_holds_live.ex) | Sealed hold board |

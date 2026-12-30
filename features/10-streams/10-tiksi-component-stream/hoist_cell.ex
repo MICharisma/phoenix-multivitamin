@@ -10,9 +10,12 @@ defmodule PhoenixMultivitaminWeb.TiksiHoistCell do
   @impl true
   def render(assigns) do
     ~H"""
+    <%!-- region: livecomponent --%>
+    <%!-- focus: id={@id} --%>
     <div id={@id}>
       <span id={"hoist-" <> @hoist.id}>{@hoist.site}</span>
     </div>
+    <%!-- endregion: livecomponent --%>
     """
   end
 end

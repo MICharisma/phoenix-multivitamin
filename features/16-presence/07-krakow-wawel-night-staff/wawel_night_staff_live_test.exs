@@ -29,11 +29,14 @@ defmodule PhoenixMultivitaminWeb.KrakowWawelNightStaffLiveTest do
     view |> element("#sign-on-baggage") |> render_click()
     PresenceSync.settle(Presence, view)
     view |> element("#sign-off") |> render_click()
+    # region: render-click-1
+    # focus: #duty
     PresenceSync.settle(Presence, view)
 
     assert has_element?(view, "#duty-state", "Off duty")
     assert has_element?(view, "#sign-on-deice")
     refute has_element?(view, "#night-wojciech")
+    # endregion: render-click-1
     assert Presence.get_by_key(@topic, "Wojciech") == []
   end
 

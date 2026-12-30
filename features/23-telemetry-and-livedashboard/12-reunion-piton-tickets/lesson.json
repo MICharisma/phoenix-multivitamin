@@ -1,0 +1,82 @@
+{
+  "title": "Réunion Piton tickets",
+  "source": "piton_tickets_page.ex",
+  "steps": [
+    {
+      "label": "Supply a volcano name to the dashboard page",
+      "api": "init/1",
+      "regions": [
+        {
+          "name": "init-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Decide when to show the Piton menu entry",
+      "api": "menu_link/2",
+      "regions": [
+        {
+          "name": "menu-link-2",
+          "role": "primary"
+        },
+        {
+          "name": "init-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Count the flights still waiting for release",
+      "api": "Enum.count/2",
+      "regions": [
+        {
+          "name": "enum-count-2",
+          "role": "primary"
+        },
+        {
+          "name": "menu-link-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Give one open ticket the singular form",
+      "api": "ngettext/3",
+      "regions": [
+        {
+          "name": "ngettext-3",
+          "role": "primary"
+        },
+        {
+          "name": "enum-count-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Clear a single ash hold on the dispatch board",
+      "api": "Enum.map/2",
+      "regions": [
+        {
+          "name": "piton_tickets_live.ex#enum-map-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Open the dashboard route and read the flight and reason",
+      "api": "live/2",
+      "regions": [
+        {
+          "name": "piton_tickets_live_test.exs#live-2",
+          "role": "primary"
+        },
+        {
+          "name": "ngettext-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

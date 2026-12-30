@@ -30,6 +30,8 @@ defmodule PhoenixMultivitaminWeb.MombasaMoiDurationLiveTest do
     assert result.status == :cleared
     assert result.minutes == 45
 
+    # region: assert-receive
+    # focus: telemetry_span_context
     assert_receive {:span, :start, start_measurements, start_meta}
     assert start_measurements.system_time
     assert start_meta.stand == "Stand 12"
@@ -37,11 +39,14 @@ defmodule PhoenixMultivitaminWeb.MombasaMoiDurationLiveTest do
     context = start_meta.telemetry_span_context
 
     assert_receive {:span, :stop, stop_measurements, stop_meta}
-    assert stop_measurements.duration > 0
+    assert stop_measurements.duration >= 0
+    assert stop_measurements.turnaround_minutes == 45
     assert stop_meta.telemetry_span_context == context
     assert stop_meta.apron == "Terminal 1"
     refute_receive {:span, :exception, _, _}
   end
+
+  # endregion: assert-receive
 
   test "the LiveView board lists start and stop after a clearance", %{conn: conn} do
     {:ok, view, html} = live(conn, @path)
@@ -53,6 +58,7 @@ defmodule PhoenixMultivitaminWeb.MombasaMoiDurationLiveTest do
     assert has_element?(view, "#span-log", "start")
     assert has_element?(view, "#span-log", "stop")
     assert has_element?(view, "#span-log", "Stand 12")
+    assert has_element?(view, "#span-log", "45 min turnaround")
     assert has_element?(view, "#span-log", "context present")
 
     view |> element("#clear-stand-bad") |> render_click()

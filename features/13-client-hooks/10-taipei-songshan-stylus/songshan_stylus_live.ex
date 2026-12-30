@@ -18,8 +18,13 @@ defmodule PhoenixMultivitaminWeb.TaipeiSongshanStylusLive do
   end
 
   @impl true
+  # region: when
+  # focus: 1..64
   def handle_event("record_stylus", %{"pressures" => pressures}, socket)
       when is_list(pressures) and length(pressures) in 1..64 do
+    # endregion: when
+    # region: enum-reduce-while-3
+    # focus: :halt
     pressure_summary =
       Enum.reduce_while(pressures, {:ok, 0, 0}, fn
         pressure, {:ok, total, peak} when is_integer(pressure) and pressure in 0..100 ->
@@ -29,6 +34,10 @@ defmodule PhoenixMultivitaminWeb.TaipeiSongshanStylusLive do
           {:halt, {:error, :invalid_pressure}}
       end)
 
+    # endregion: enum-reduce-while-3
+
+    # region: reply
+    # focus: Float.round
     case pressure_summary do
       {:ok, total, peak} ->
         average = Float.round(total / length(pressures), 1)
@@ -42,6 +51,8 @@ defmodule PhoenixMultivitaminWeb.TaipeiSongshanStylusLive do
         {:reply, %{accepted: false, reason: "invalid_pressure"}, socket}
     end
   end
+
+  # endregion: reply
 
   def handle_event("record_stylus", _params, socket) do
     {:reply, %{accepted: false, reason: "stroke_size"}, socket}
@@ -57,20 +68,29 @@ defmodule PhoenixMultivitaminWeb.TaipeiSongshanStylusLive do
 
       <h1>Taipei Songshan stylus</h1>
       <p class="lede">
-        Maintenance recorder {@clerk} checks a pressure-sensitive stylus before signing the
-        {@craft} trim card at Songshan.
+        Maintenance recorder {@clerk} checks a pressure-sensitive stylus before signing the {@craft} trim card at Songshan.
       </p>
       <.scenario_identity clerk={@clerk} craft={@craft} />
 
+      <%!-- region: phx-hook --%>
+      <%!-- focus: data-calibrate-stylus --%>
       <div id="songshan-stylus" phx-hook=".PressureStylus" phx-update="ignore" class="scenario mt-6">
-        <canvas width="600" height="180" class="w-full touch-none" role="img"
-          aria-label="Stylus pressure calibration pad">Stylus calibration pad.</canvas>
+        <canvas
+          width="600"
+          height="180"
+          class="w-full touch-none"
+          role="img"
+          aria-label="Stylus pressure calibration pad"
+        >Stylus calibration pad.</canvas>
         <button id="calibrate-stylus" type="button" data-calibrate-stylus>Send a three-pressure calibration</button>
         <p data-stylus-reply aria-live="polite">Stylus ready.</p>
       </div>
+      <%!-- endregion: phx-hook --%>
       <p id="stroke-count">{@stroke_count} strokes accepted</p>
       <p id="pressure-status" role="status">{@pressure_status}</p>
 
+      <%!-- region: abortcontroller --%>
+      <%!-- focus: new AbortController --%>
       <script :type={Phoenix.LiveView.ColocatedHook} name=".PressureStylus">
         export default {
           mounted() {
@@ -128,6 +148,7 @@ defmodule PhoenixMultivitaminWeb.TaipeiSongshanStylusLive do
           }
         }
       </script>
+      <%!-- endregion: abortcontroller --%>
     </Layouts.app>
     """
   end

@@ -12,12 +12,18 @@ defmodule PhoenixMultivitaminWeb.UrumqiSilkRoadScanLive do
 
   @impl true
   def mount(_params, _session, socket) do
+    # region: keyword-merge-2
+    # focus: Keyword.merge
     limits = Keyword.merge([accept: [".txt"], max_file_size: 10_000], max_entries: 2)
+    # endregion: keyword-merge-2
 
     socket = assign_scenario(socket, "Ürümqi silk-road scan", "Dilnur", "Boeing 737-800")
     socket = assign(socket, form: upload_form(), dispatch_receipt: "No releases filed")
 
+    # region: allow-upload-3
+    # focus: limits
     {:ok, allow_upload(socket, :releases, limits)}
+    # endregion: allow-upload-3
   end
 
   @impl true
@@ -27,16 +33,25 @@ defmodule PhoenixMultivitaminWeb.UrumqiSilkRoadScanLive do
     {:noreply, cancel_upload(socket, :releases, ref)}
   end
 
+  # region: enum-sort-1
+  # focus: Enum.sort
   def handle_event("file_releases", _params, socket) do
     case readiness(socket, :releases) do
       :ready ->
-        names = consume_uploaded_entries(socket, :releases, fn _metadata, entry -> {:ok, entry.client_name} end)
+        names =
+          consume_uploaded_entries(socket, :releases, fn _metadata, entry ->
+            {:ok, entry.client_name}
+          end)
+
         receipt = names |> Enum.sort() |> Enum.join(" + ")
         {:noreply, assign(socket, :dispatch_receipt, receipt)}
 
-      status -> {:noreply, put_flash(socket, :error, readiness_message(status))}
+      status ->
+        {:noreply, put_flash(socket, :error, readiness_message(status))}
     end
   end
+
+  # endregion: enum-sort-1
 
   @impl true
   def render(assigns) do
@@ -53,13 +68,25 @@ defmodule PhoenixMultivitaminWeb.UrumqiSilkRoadScanLive do
         </p>
       </header>
       <.scenario_identity clerk={@clerk} craft={@craft} />
-      <.form for={@form} id="releases-form" phx-change="check_releases" phx-submit="file_releases"
-        class="scenario my-6 space-y-4">
+      <.form
+        for={@form}
+        id="releases-form"
+        phx-change="check_releases"
+        phx-submit="file_releases"
+        class="scenario my-6 space-y-4"
+      >
         <label for={@uploads.releases.ref} class="block font-semibold">Dispatch releases</label>
-        <.live_file_input upload={@uploads.releases} class="block w-full rounded-lg border border-stone-300 p-3" />
+        <.live_file_input
+          upload={@uploads.releases}
+          class="block w-full rounded-lg border border-stone-300 p-3"
+        />
         <.upload_queue id="releases-queue" upload={@uploads.releases} cancel_event="withdraw_release" />
-        <button id="file-releases" type="submit" phx-disable-with="Filing…"
-          class="rounded-lg bg-green-900 px-5 py-2 text-white transition hover:bg-green-800 disabled:opacity-50">
+        <button
+          id="file-releases"
+          type="submit"
+          phx-disable-with="Filing…"
+          class="rounded-lg bg-green-900 px-5 py-2 text-white transition hover:bg-green-800 disabled:opacity-50"
+        >
           File dispatch releases
         </button>
       </.form>

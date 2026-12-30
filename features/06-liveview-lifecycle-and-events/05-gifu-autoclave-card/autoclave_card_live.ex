@@ -27,49 +27,44 @@ defmodule PhoenixMultivitaminWeb.GifuAutoclaveCardLive do
   end
 
   @impl true
+  # region: handle-event-3
+  # focus: record_temperature
   def handle_event("record_temperature", params, socket) do
-    raw = Map.get(params, "value") || Map.get(params, "temperature")
+    case reading(params["value"] || params["temperature"]) do
+      {:ok, temperature} ->
+        condition =
+          if temperature >= 242,
+            do: "at process for #{socket.assigns.layup}",
+            else: "still coming up"
 
-    temperature =
-      case Integer.parse(to_string(raw || "")) do
-        {n, _} -> n
-        :error -> 0
-      end
+        {:noreply,
+         socket
+         |> assign(temperature_f: temperature, last_blur: "temperature")
+         |> prepend_line("#{temperature}°F in #{socket.assigns.autoclave}, #{condition}")}
 
-    line =
-      cond do
-        temperature >= 242 ->
-          "#{temperature}°F in #{socket.assigns.autoclave}, at process for #{socket.assigns.layup}"
-
-        temperature > 0 ->
-          "#{temperature}°F in #{socket.assigns.autoclave}, still coming up"
-
-        true ->
-          "Temperature left blank on the cure card"
-      end
-
-    {:noreply,
-     socket
-     |> assign(:temperature_f, temperature)
-     |> assign(:last_blur, "temperature")
-     |> prepend_line(line)}
+      :error ->
+        {:noreply, prepend_line(socket, "Enter a whole temperature above zero")}
+    end
   end
 
+  # endregion: handle-event-3
+
+  # region: assign-2
+  # focus: cure_minutes:
   def handle_event("record_cure_minutes", params, socket) do
-    raw = Map.get(params, "value") || Map.get(params, "minutes")
+    case reading(params["value"] || params["minutes"]) do
+      {:ok, minutes} ->
+        {:noreply,
+         socket
+         |> assign(cure_minutes: minutes, last_blur: "cure_minutes")
+         |> prepend_line("#{minutes} minute cure marked for #{socket.assigns.layup}")}
 
-    minutes =
-      case Integer.parse(to_string(raw || "")) do
-        {n, _} -> n
-        :error -> 0
-      end
-
-    {:noreply,
-     socket
-     |> assign(:cure_minutes, minutes)
-     |> assign(:last_blur, "cure_minutes")
-     |> prepend_line("#{minutes} minute cure marked for #{socket.assigns.layup}")}
+      :error ->
+        {:noreply, prepend_line(socket, "Enter whole minutes above zero")}
+    end
   end
+
+  # endregion: assign-2
 
   def handle_event("close_vent", _params, socket) do
     {:noreply,
@@ -115,6 +110,8 @@ defmodule PhoenixMultivitaminWeb.GifuAutoclaveCardLive do
 
       <div class="scenario">
         <h2>Cure card</h2>
+        <%!-- region: phx-blur --%>
+        <%!-- focus: phx-blur --%>
         <label>
           Temperature °F
           <input
@@ -125,6 +122,7 @@ defmodule PhoenixMultivitaminWeb.GifuAutoclaveCardLive do
             phx-value-autoclave="3"
           />
         </label>
+        <%!-- endregion: phx-blur --%>
         <label>
           Cure minutes
           <input
@@ -151,6 +149,18 @@ defmodule PhoenixMultivitaminWeb.GifuAutoclaveCardLive do
     </Layouts.catalog>
     """
   end
+
+  # region: integer-parse
+  # focus: Integer.parse
+  defp reading(raw) when is_binary(raw) do
+    case Integer.parse(String.trim(raw)) do
+      {value, ""} when value > 0 -> {:ok, value}
+      _ -> :error
+    end
+  end
+
+  defp reading(_raw), do: :error
+  # endregion: integer-parse
 
   defp prepend_line(socket, body) do
     line = %{id: "line-#{System.unique_integer([:positive])}", body: body}

@@ -4,7 +4,7 @@ defmodule PhoenixMultivitaminWeb.LyonAcceptLanguageHTML do
 
   def show(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/features/24-gettext-translations/05-lyon-accept-language"}>
           Catalog map
@@ -22,8 +22,8 @@ defmodule PhoenixMultivitaminWeb.LyonAcceptLanguageHTML do
       <p id="craft-name">{@craft}</p>
       <p id="locale">{@locale}</p>
       <p id="locale-source">{@locale_source}</p>
-      <p id="atis-line">{@atis_line}</p>
-    </Layouts.catalog>
+      <p id="atis-line" lang={@locale}>{@atis_line}</p>
+    </Layouts.app>
     """
   end
 end

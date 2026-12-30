@@ -9,9 +9,14 @@ defmodule PhoenixMultivitaminWeb.BarilocheChinookBriefController do
   @moduledoc false
   use PhoenixMultivitaminWeb, :controller
 
+  # region: put-status-2
+  # focus: :accepted
   def show(conn, _params) do
     conn
     |> put_status(:accepted)
+    # endregion: put-status-2
+    # region: render-3
+    # focus: render(:show
     |> render(:show,
       page_title: "Bariloche Chinook brief",
       flash: conn.assigns[:flash] || %{},
@@ -20,5 +25,7 @@ defmodule PhoenixMultivitaminWeb.BarilocheChinookBriefController do
       valley: "Catedral saddle",
       status_name: "accepted"
     )
+
+    # endregion: render-3
   end
 end

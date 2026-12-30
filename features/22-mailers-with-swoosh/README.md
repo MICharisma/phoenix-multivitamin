@@ -34,7 +34,7 @@ Official reference: [Mailers with Swoosh](https://hexdocs.pm/swoosh/Swoosh.html)
 | 06 | Regular `Swoosh.Attachment` via `Enum.reduce/3` |
 | 07 | HEEx mail layout with a named slot wrapping the HTML body |
 | 08 | `Email.assign/3` driving a HEEx mail template |
-| 09 | Sync `deliver/1` versus Oban-free `Task.async` delivery |
+| 09 | Sync `deliver/1`, `Task.async/1` and LiveView `start_async/3` |
 | 10 | `{:error, :from_not_set}` and custom-adapter error tuples |
 | 11 | `header/3` plus verified `url(~p)` inside HTML and text |
 | 12 | Station `from` identity; `deliver_many/1`; `assert_emails_sent` |

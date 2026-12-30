@@ -19,6 +19,8 @@ defmodule PhoenixMultivitaminWeb.KumasiGardenMailerLiveTest do
     assert Enum.all?(emails, &(&1.from == {"Kumasi garden tower", "tower@dgsi.gov.gh"}))
     assert Enum.all?(emails, &(&1.reply_to == {"Kumasi garden tower", "tower@dgsi.gov.gh"}))
 
+    # region: assert-emails-sent-1
+    # focus: assert_emails_sent
     assert_emails_sent([
       %{subject: "Garden push for Ama · captain"},
       %{subject: "Garden push for Kojo · first_officer"},
@@ -26,6 +28,10 @@ defmodule PhoenixMultivitaminWeb.KumasiGardenMailerLiveTest do
     ])
   end
 
+  # endregion: assert-emails-sent-1
+
+  # region: assert-raise-2
+  # focus: assert_email_sent
   test "deliver_many does not satisfy assert_email_sent for a single {:email, _}" do
     assert {:ok, _emails, _meta} =
              KumasiGardenMailer.deliver_crew_roster("Dash 8-400", "Garden Stand 3")
@@ -35,6 +41,8 @@ defmodule PhoenixMultivitaminWeb.KumasiGardenMailerLiveTest do
       assert_email_sent(subject: "Garden push for Ama · captain")
     end
   end
+
+  # endregion: assert-raise-2
 
   test "pushing the roster from the board lists crew roles", %{conn: conn} do
     {:ok, view, _html} = live(conn, @path)

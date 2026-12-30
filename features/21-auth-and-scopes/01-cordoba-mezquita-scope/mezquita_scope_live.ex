@@ -12,6 +12,8 @@ defmodule PhoenixMultivitaminWeb.CordobaMezquitaScopeLive do
   alias PhoenixMultivitaminWeb.MezquitaScope
 
   @impl true
+  # region: assign-3
+  # focus: :current_scope
   def mount(_params, session, socket) do
     scope = MezquitaScope.for_controller(session["mezquita_badge"], "COR")
 
@@ -23,6 +25,8 @@ defmodule PhoenixMultivitaminWeb.CordobaMezquitaScopeLive do
 
     {:ok, socket}
   end
+
+  # endregion: assign-3
 
   @impl true
   def render(assigns) do
@@ -59,6 +63,9 @@ defmodule PhoenixMultivitaminWeb.CordobaMezquitaScopeLive do
     """
   end
 
+  # region: assign-board-2
+  # focus: :guest
   defp assign_board(socket, %MezquitaScope{}), do: assign(socket, :board, :open)
   defp assign_board(socket, nil), do: assign(socket, :board, :guest)
+  # endregion: assign-board-2
 end

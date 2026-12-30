@@ -33,6 +33,8 @@ defmodule PhoenixMultivitaminWeb.RigaDaugavaOperatorsLive do
   end
 
   @impl true
+  # region: handle-info-2
+  # focus: Map.has_key?
   def handle_info(
         %Broadcast{event: "presence_diff", payload: %{joins: joins, leaves: leaves}},
         socket
@@ -43,18 +45,27 @@ defmodule PhoenixMultivitaminWeb.RigaDaugavaOperatorsLive do
     departures =
       for {licence, presence} <- leaves, not Map.has_key?(joins, licence), do: {:left, presence}
 
+    # endregion: handle-info-2
+    # region: enum-take-2
+    # focus: Enum.take
     {:noreply,
      socket
      |> update(:ticker, &Enum.take(arrivals ++ departures ++ &1, 6))
      |> assign_operators()}
   end
 
+  # endregion: enum-take-2
+
+  # region: opspresence-list-1
+  # focus: OpsPresence.list
   defp assign_operators(socket) do
     operators =
       @topic |> OpsPresence.list() |> Enum.sort_by(fn {licence, _presence} -> licence end)
 
     assign(socket, :operators, operators)
   end
+
+  # endregion: opspresence-list-1
 
   defp operator_name(%{profile: %{name: name}}), do: name
   defp operator_name(%{profile: nil}), do: "Unrostered licence"

@@ -5,10 +5,12 @@ defmodule PhoenixMultivitaminWeb.MaunDeltaWeightLiveTest do
 
   @path "/features/09-forms-and-changesets/03-maun-delta-weight"
 
-  test "submit persists only a valid safari weight", %{conn: conn} do
+  test "submit posts only a valid safari weight", %{conn: conn} do
     {:ok, view, _html} = live(conn, @path)
     assert has_element?(view, "#clerk-name", "Kagiso")
 
+    # region: render-submit-1
+    # focus: #posted-souls
     view
     |> form("#weight-card-form", weight_card: %{souls: "12"})
     |> render_submit()
@@ -21,5 +23,6 @@ defmodule PhoenixMultivitaminWeb.MaunDeltaWeightLiveTest do
     |> render_submit()
 
     assert has_element?(view, "#posted-souls", "5")
+    # endregion: render-submit-1
   end
 end

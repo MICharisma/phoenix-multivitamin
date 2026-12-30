@@ -10,22 +10,28 @@ defmodule PhoenixMultivitaminWeb.PetropavlovskRackCell do
   @sites %{"avacha" => "Avacha", "bezymianny" => "Bezymianny"}
 
   @impl true
+  # region: update-many-1
+  # focus: Map.fetch!
   def update_many(assigns_sockets) do
     batch_size = length(assigns_sockets)
 
-    Enum.map(assigns_sockets, fn {assigns, socket} ->
+    Enum.map(assigns_sockets, fn {%{id: id}, socket} ->
       socket
-      |> assign(assigns)
-      |> assign(:site, Map.fetch!(@sites, assigns.id))
-      |> assign(:batch_size, batch_size)
+      |> assign(id: id, site: Map.fetch!(@sites, id), batch_size: batch_size)
     end)
   end
 
+  # endregion: update-many-1
+
   @impl true
-  def handle_event("hail_parent", %{"site" => site}, socket) do
+  # region: send-2
+  # focus: site: site
+  def handle_event("hail_parent", _params, %{assigns: %{site: site}} = socket) do
     send(self(), {:hail, site})
     {:noreply, socket}
   end
+
+  # endregion: send-2
 
   @impl true
   def render(assigns) do
@@ -33,15 +39,17 @@ defmodule PhoenixMultivitaminWeb.PetropavlovskRackCell do
     <div id={@id}>
       <p id={"site-" <> @id}>{@site}</p>
       <p id={"batch-" <> @id}>{@batch_size}</p>
+      <%!-- region: phx-target --%>
+      <%!-- focus: @myself --%>
       <button
         id={"hail-" <> @id}
         type="button"
         phx-click="hail_parent"
-        phx-value-site={@site}
         phx-target={@myself}
       >
         Hail {@site}
       </button>
+      <%!-- endregion: phx-target --%>
     </div>
     """
   end

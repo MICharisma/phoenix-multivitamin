@@ -1,0 +1,58 @@
+{
+  "title": "Innsbruck approach board",
+  "source": "approach_board_live.ex",
+  "steps": [
+    {
+      "label": "Accept a keyword list or a map for the approach",
+      "api": "sigil_p/2",
+      "regions": [
+        {
+          "name": "sigil-p-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Compare the two inputs and a note with a space",
+      "api": "approach_query_path",
+      "regions": [
+        {
+          "name": "approach-query-path",
+          "role": "primary"
+        },
+        {
+          "name": "sigil-p-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Put the outer marker in the address bar",
+      "api": "push_patch/2",
+      "regions": [
+        {
+          "name": "push-patch-2",
+          "role": "primary"
+        },
+        {
+          "name": "approach-query-path",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read back the marker and radial with inner defaults",
+      "api": "Map.get",
+      "regions": [
+        {
+          "name": "map-get",
+          "role": "primary"
+        },
+        {
+          "name": "push-patch-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

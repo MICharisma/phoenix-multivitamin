@@ -9,6 +9,8 @@ defmodule PhoenixMultivitaminWeb.VarnaSlotDesk do
     "EPWA" => {nil, 0}
   }
 
+  # region: time-add-3
+  # focus: Time.add
   def calculate(flight, %Time{} = eobt, destination, latency_ms) do
     Process.sleep(latency_ms)
 
@@ -23,6 +25,8 @@ defmodule PhoenixMultivitaminWeb.VarnaSlotDesk do
            regulation: regulation,
            delay_min: delay_minutes
          }}
+
+      # endregion: time-add-3
 
       :error ->
         {:error, %{flight: flight, reason: "no flight plan filed to #{destination}"}}

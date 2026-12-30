@@ -40,9 +40,13 @@ defmodule PhoenixMultivitaminWeb.SharjahCreekHailLive do
   end
 
   @impl true
+  # region: stream-insert-4
+  # focus: limit: 10
   def handle_info({SharjahCreekHails, :hail_logged, %SharjahCreekHail{} = hail}, socket) do
     {:noreply, stream_insert(socket, :hails, hail, at: 0, limit: 10)}
   end
+
+  # endregion: stream-insert-4
 
   @impl true
   def render(assigns) do

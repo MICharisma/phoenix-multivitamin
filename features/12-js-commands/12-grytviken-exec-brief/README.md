@@ -4,7 +4,7 @@ Clerk Kirsten execs a server-rendered show command on an Aerospatiale Alouette I
 
 **What it teaches**
 
-- `JS.exec/1` runs the command the server put in `data-open-brief`.
+- `JS.exec/2` runs the command the server put in `data-open-brief`.
 
 **Files**
 

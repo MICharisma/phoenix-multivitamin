@@ -32,6 +32,8 @@ defmodule PhoenixMultivitaminWeb.RigaDaugavaOperatorsLiveTest do
 
     assert has_element?(view, "#ops-ticker li", "Ilze Kalniņa joined the ops room")
 
+    # region: assert-received-1
+    # focus: profile:
     PresenceSync.drop(OpsPresence, maintenance, view)
 
     assert_received %Phoenix.Socket.Broadcast{
@@ -41,6 +43,7 @@ defmodule PhoenixMultivitaminWeb.RigaDaugavaOperatorsLiveTest do
 
     assert has_element?(view, "#ops-ticker li:first-child", "Ilze Kalniņa left the ops room")
     refute has_element?(view, "#operator-LV-OCC-2207")
+    # endregion: assert-received-1
   end
 
   test "an unrostered licence is shown with a warning", %{conn: conn} do

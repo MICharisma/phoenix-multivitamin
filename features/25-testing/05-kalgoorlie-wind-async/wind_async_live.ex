@@ -15,6 +15,8 @@ defmodule PhoenixMultivitaminWeb.KalgoorlieWindAsyncLive do
       |> assign_scenario("Kalgoorlie wind async", "Tarni", "King Air 350")
       |> assign(:pad, "Goldfields")
 
+    # region: assign-async-3
+    # focus: assign_async
     socket =
       if connected?(socket) do
         assign_async(socket, :wind, fn ->
@@ -23,6 +25,8 @@ defmodule PhoenixMultivitaminWeb.KalgoorlieWindAsyncLive do
       else
         assign(socket, :wind, nil)
       end
+
+    # endregion: assign-async-3
 
     {:ok, socket}
   end
@@ -47,6 +51,8 @@ defmodule PhoenixMultivitaminWeb.KalgoorlieWindAsyncLive do
       <.scenario_identity clerk={@clerk} craft={@craft} />
       <p id="pad-name">{@pad}</p>
 
+      <%!-- region: async-result-1 --%>
+      <%!-- focus: .async_result --%>
       <%= if @wind do %>
         <.async_result :let={wind} assign={@wind}>
           <:loading>
@@ -60,6 +66,7 @@ defmodule PhoenixMultivitaminWeb.KalgoorlieWindAsyncLive do
       <% else %>
         <p id="wind-static">Static mount. Goldfields wind waits for the socket.</p>
       <% end %>
+      <%!-- endregion: async-result-1 --%>
     </Layouts.app>
     """
   end

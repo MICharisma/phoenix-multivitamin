@@ -9,14 +9,22 @@ defmodule PhoenixMultivitaminWeb.ResoluteDepartureStreamLive do
 
   @impl true
   def mount(_params, _session, socket) do
+    # region: map
+    # focus: "polaris"
     departures = [
       %{id: "polaris", stand: "Polaris", wind: "34028KT"}
     ]
 
+    # endregion: map
+
+    # region: stream-3
+    # focus: stream(
     {:ok,
      socket
      |> assign_scenario("Resolute departure stream", "Aaluk", "DHC-5 Buffalo")
      |> stream(:departures, departures)}
+
+    # endregion: stream-3
   end
 
   @impl true
@@ -35,12 +43,15 @@ defmodule PhoenixMultivitaminWeb.ResoluteDepartureStreamLive do
 
       <.scenario_identity clerk={@clerk} craft={@craft} />
 
+      <%!-- region: phx-update --%>
+      <%!-- focus: @streams.departures --%>
       <div id="departures" phx-update="stream">
         <div :for={{id, row} <- @streams.departures} id={id}>
           <span id={"stand-" <> row.id}>{row.stand}</span>
           <span id={"wind-" <> row.id}>{row.wind}</span>
         </div>
       </div>
+      <%!-- endregion: phx-update --%>
     </Layouts.app>
     """
   end

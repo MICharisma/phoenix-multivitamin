@@ -1,0 +1,100 @@
+{
+  "title": "Logroño Rioja handover",
+  "source": "rioja_migration.ex",
+  "steps": [
+    {
+      "label": "Protect each batch code and link the notes",
+      "api": "unique_index/2",
+      "regions": [
+        {
+          "name": "unique-index-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Begin with an open batch",
+      "api": "Multi.insert/3",
+      "regions": [
+        {
+          "name": "rioja_desk.ex#multi-insert-3",
+          "role": "primary"
+        },
+        {
+          "name": "unique-index-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the clock after the first insert",
+      "api": "Multi.run/3",
+      "regions": [
+        {
+          "name": "rioja_desk.ex#multi-run-3",
+          "role": "primary"
+        },
+        {
+          "name": "rioja_desk.ex#multi-insert-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Seal the batch at that instant",
+      "api": "Multi.update/3",
+      "regions": [
+        {
+          "name": "rioja_desk.ex#multi-update-3",
+          "role": "primary"
+        },
+        {
+          "name": "rioja_desk.ex#multi-run-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Attach the closing note to the sealed record",
+      "api": "Multi.insert/3",
+      "regions": [
+        {
+          "name": "rioja_desk.ex#multi-insert-3-5",
+          "role": "primary"
+        },
+        {
+          "name": "rioja_desk.ex#multi-update-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Identify a duplicate at the first step",
+      "api": "Repo.aggregate/2",
+      "regions": [
+        {
+          "name": "rioja_handover_live_test.exs#repo-aggregate-2",
+          "role": "primary"
+        },
+        {
+          "name": "rioja_desk.ex#multi-insert-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Lose the whole seal if the final note is blank",
+      "api": "refute",
+      "regions": [
+        {
+          "name": "rioja_handover_live_test.exs#refute",
+          "role": "primary"
+        },
+        {
+          "name": "rioja_desk.ex#multi-insert-3-5",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

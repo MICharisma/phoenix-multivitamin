@@ -1,0 +1,58 @@
+{
+  "title": "Vágar weather round",
+  "source": "weather_round_live.ex",
+  "steps": [
+    {
+      "label": "Give each weather pad one key",
+      "api": "phx-key",
+      "regions": [
+        {
+          "name": "phx-key",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Pair wind, fog and posting with guarded function heads",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "phx-key",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Record a mismatched key if it reaches the server",
+      "api": "stray/3",
+      "regions": [
+        {
+          "name": "stray-3",
+          "role": "primary"
+        },
+        {
+          "name": "handle-event-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send X to the fog pad without the browser filter",
+      "api": "render_keydown/2",
+      "regions": [
+        {
+          "name": "weather_round_live_test.exs#render-keydown-2",
+          "role": "primary"
+        },
+        {
+          "name": "stray-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

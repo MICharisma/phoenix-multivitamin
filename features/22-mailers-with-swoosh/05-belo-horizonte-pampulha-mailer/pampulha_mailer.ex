@@ -11,12 +11,17 @@ defmodule PhoenixMultivitaminWeb.BeloHorizontePampulhaMailer do
 
   alias PhoenixMultivitamin.Mailer
 
+  # region: legs
+  # focus: @legs
   @legs [
     %{lane: "north", craft: "Embraer Phenom 300", clerk: "Helena"},
     %{lane: "lagoon", craft: "Cessna Citation", clerk: "Igor"},
     %{lane: "south", craft: "Embraer Legacy 450", clerk: "Teresa"}
   ]
+  # endregion: legs
 
+  # region: for
+  # focus: "lagoon"
   def release_lagoon_legs do
     for %{lane: "lagoon"} = leg <- @legs do
       email =
@@ -26,10 +31,16 @@ defmodule PhoenixMultivitaminWeb.BeloHorizontePampulhaMailer do
         |> subject("Pampulha #{leg.lane} release · #{leg.craft}")
         |> text_body("#{leg.clerk} releases the #{leg.craft} over the lagoon.")
 
-      {:ok, _} = Mailer.deliver(email)
+      # endregion: for
+
+      # region: mailer-deliver-2
+      # focus: Swoosh.Adapters.Test
+      {:ok, _} = Mailer.deliver(email, adapter: Swoosh.Adapters.Test)
       email
     end
   end
+
+  # endregion: mailer-deliver-2
 
   def hold_all_legs, do: :held
 end

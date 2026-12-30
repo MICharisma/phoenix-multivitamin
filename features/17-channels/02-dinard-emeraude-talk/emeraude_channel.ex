@@ -5,6 +5,8 @@ defmodule PhoenixMultivitaminWeb.DinardEmeraudeChannel do
   @turnaround ~r/\AFR\d{3,4}\z/
 
   @impl true
+  # region: join-3
+  # focus: crew.stands
   def join(
         "emeraude:stand:" <> stand,
         %{"turnaround" => flight},
@@ -24,6 +26,8 @@ defmodule PhoenixMultivitaminWeb.DinardEmeraudeChannel do
     end
   end
 
+  # endregion: join-3
+
   def join("emeraude:stand:" <> stand, %{"turnaround" => _flight}, _socket) do
     {:error, %{reason: "Dinard has no stand #{stand}"}}
   end
@@ -33,6 +37,8 @@ defmodule PhoenixMultivitaminWeb.DinardEmeraudeChannel do
   end
 
   @impl true
+  # region: broadcast-3
+  # focus: broadcast!
   def handle_in("chocks_on", _payload, %{assigns: %{crew: %{role: role}}} = socket)
       when role in [:ramp_lead, :marshaller] do
     broadcast!(socket, "chocks_on", %{
@@ -44,7 +50,13 @@ defmodule PhoenixMultivitaminWeb.DinardEmeraudeChannel do
     {:reply, :ok, socket}
   end
 
+  # endregion: broadcast-3
+
+  # region: reply
+  # focus: :error
   def handle_in("chocks_on", _payload, socket) do
     {:reply, {:error, %{reason: "only the ramp lead or marshaller calls chocks"}}, socket}
   end
+
+  # endregion: reply
 end

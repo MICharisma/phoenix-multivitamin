@@ -24,4 +24,17 @@ defmodule PhoenixMultivitaminWeb.MoheLimitTapeLiveTest do
     assert has_element?(view, "#tapes-three", "QNH 1011")
     refute has_element?(view, "#tapes-one")
   end
+
+  test "the same aurora row can move between ends", %{conn: conn} do
+    # region: has-element-2
+    # focus: :last-child
+    {:ok, view, _} = live(conn, @path)
+    view |> element("#prepend-aurora") |> render_click()
+    assert has_element?(view, "#tapes-aurora:first-child")
+
+    view |> element("#append-aurora") |> render_click()
+    assert has_element?(view, "#tapes-aurora:last-child")
+    assert has_element?(view, "#tapes-two:nth-child(2)")
+    # endregion: has-element-2
+  end
 end

@@ -20,6 +20,8 @@ defmodule PhoenixMultivitaminWeb.NicosiaGreenLineFloorLive do
     controller = Map.get(params, "controller", "Andreas")
     sector = sector_from(params)
 
+    # region: presence-track-4
+    # focus: Presence.track
     if connected?(socket) do
       Phoenix.PubSub.subscribe(PhoenixMultivitamin.PubSub, @topic)
 
@@ -30,6 +32,8 @@ defmodule PhoenixMultivitaminWeb.NicosiaGreenLineFloorLive do
         })
     end
 
+    # endregion: presence-track-4
+
     {:ok,
      socket
      |> assign_scenario("Nicosia Green Line floor", controller, "Cyprus Airways A220-300")
@@ -38,13 +42,19 @@ defmodule PhoenixMultivitaminWeb.NicosiaGreenLineFloorLive do
   end
 
   @impl true
+  # region: handle-info-2
+  # focus: presence_diff
   def handle_info(%Broadcast{event: "presence_diff"}, socket) do
     {:noreply, assign_floor(socket)}
   end
 
+  # endregion: handle-info-2
+
   defp sector_from(%{"sector" => sector}) when sector in @sectors, do: sector
   defp sector_from(_params), do: "Nicosia East"
 
+  # region: for
+  # focus: first_console
   defp assign_floor(socket) do
     on_floor =
       for {controller, %{metas: [first_console | _]}} <- Presence.list(@topic) do
@@ -53,6 +63,8 @@ defmodule PhoenixMultivitaminWeb.NicosiaGreenLineFloorLive do
 
     assign(socket, :on_floor, Enum.sort(on_floor))
   end
+
+  # endregion: for
 
   defp dom_id(controller), do: "floor-" <> String.downcase(controller)
 

@@ -10,21 +10,26 @@ defmodule PhoenixMultivitaminWeb.OymyakonFrostFormLive do
   alias PhoenixMultivitamin.OymyakonFrostSlot
 
   @impl true
+  # region: changeset-2
+  # focus: .changeset
   def mount(_params, _session, socket) do
     changeset = OymyakonFrostSlot.changeset(%OymyakonFrostSlot{}, %{})
+    # endregion: changeset-2
 
+    # region: to-form-2
+    # focus: to_form
     {:ok,
      socket
-     |> assign(:page_title, "Oymyakon frost form")
-     |> assign(:clerk, "Tuyara")
-     |> assign(:craft, "Antonov An-2")
+     |> assign_scenario("Oymyakon frost form", "Tuyara", "Antonov An-2")
      |> assign(:form, to_form(changeset, as: :frost_slot))}
+
+    # endregion: to-form-2
   end
 
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · Forms and changesets · 01 · Oymyakon frost form
       </p>
@@ -35,15 +40,17 @@ defmodule PhoenixMultivitaminWeb.OymyakonFrostFormLive do
         The form is a changeset wrapped by to_form.
       </p>
 
-      <p id="clerk-name">{@clerk}</p>
-      <p id="craft-name">{@craft}</p>
+      <.scenario_identity clerk={@clerk} craft={@craft} />
 
+      <%!-- region: form-1 --%>
+      <%!-- focus: @form[:delay_min] --%>
       <.form for={@form} id="frost-slot-form">
         <.input field={@form[:clerk]} label="Clerk" />
         <.input field={@form[:craft]} label="Craft" />
         <.input field={@form[:delay_min]} type="number" label="Delay minutes" />
       </.form>
-    </Layouts.catalog>
+      <%!-- endregion: form-1 --%>
+    </Layouts.app>
     """
   end
 end

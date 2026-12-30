@@ -23,29 +23,29 @@ defmodule PhoenixMultivitaminWeb.VagarWeatherRoundLive do
   end
 
   @impl true
-  def handle_event("note_wind", %{"key" => key}, socket) do
-    if String.downcase(to_string(key)) == "w" do
-      {:noreply, note(socket, key, "wind", "West-northwest 28 knots off Sørvágsvatn")}
-    else
-      {:noreply, stray(socket, key, "note_wind")}
-    end
+  # region: handle-event-3
+  # focus: when key
+  def handle_event("note_wind", %{"key" => key}, socket) when key in ["w", "W"] do
+    {:noreply, note(socket, key, "wind", "West-northwest 28 knots off Sørvágsvatn")}
   end
 
-  def handle_event("note_fog", %{"key" => key}, socket) do
-    if String.downcase(to_string(key)) == "f" do
-      {:noreply, note(socket, key, "fog", "Low cloud stacking over the ridge, visibility 400 m")}
-    else
-      {:noreply, stray(socket, key, "note_fog")}
-    end
+  def handle_event("note_fog", %{"key" => key}, socket) when key in ["f", "F"] do
+    {:noreply, note(socket, key, "fog", "Low cloud stacking over the ridge, visibility 400 m")}
   end
 
-  def handle_event("post_round", %{"key" => key}, socket) do
-    if to_string(key) in ["Enter", "enter"] do
-      {:noreply, note(socket, key, "enter", "Weather round posted to the Vágar sheet")}
-    else
-      {:noreply, stray(socket, key, "post_round")}
-    end
+  def handle_event("post_round", %{"key" => key}, socket) when key in ["Enter", "enter"] do
+    {:noreply, note(socket, key, "enter", "Weather round posted to the Vágar sheet")}
   end
+
+  # endregion: handle-event-3
+
+  # region: stray-3
+  # focus: stray(
+  def handle_event(event, %{"key" => key}, socket) do
+    {:noreply, stray(socket, key, event)}
+  end
+
+  # endregion: stray-3
 
   @impl true
   def render(assigns) do
@@ -81,6 +81,8 @@ defmodule PhoenixMultivitaminWeb.VagarWeatherRoundLive do
           key. Tests can send any key they like.
         </p>
         <div class="watch-actions">
+          <%!-- region: phx-key --%>
+          <%!-- focus: phx-key= --%>
           <div id="wind-pad" tabindex="0" phx-keydown="note_wind" phx-key="w">
             W · wind
           </div>
@@ -90,6 +92,7 @@ defmodule PhoenixMultivitaminWeb.VagarWeatherRoundLive do
           <div id="enter-pad" tabindex="0" phx-keydown="post_round" phx-key="Enter">
             Enter · post the round
           </div>
+          <%!-- endregion: phx-key --%>
         </div>
       </div>
 

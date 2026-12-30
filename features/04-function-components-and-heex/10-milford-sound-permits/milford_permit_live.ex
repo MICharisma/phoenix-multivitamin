@@ -32,28 +32,43 @@ defmodule PhoenixMultivitaminWeb.MilfordSoundPermitsLive do
     {:noreply, assign(socket, :permit_class, "scenic")}
   end
 
+  # region: update-3
+  # focus: update(
   def handle_event("add_hemi", _params, socket) do
-    {:noreply, update(socket, :party, &(&1 ++ ["Hemi"]))}
+    {:noreply, update(socket, :party, fn party -> Enum.uniq(party ++ ["Hemi"]) end)}
   end
 
+  # endregion: update-3
+
+  # region: to-form-2
+  # focus: to_form
   def handle_event("validate_dispatcher", %{"permit" => permit_params}, socket) do
     {:noreply, assign(socket, :form, to_form(permit_params, as: :permit))}
   end
+
+  # endregion: to-form-2
 
   attr :permit_class, :string, required: true
   attr :id, :string, required: true
   slot :inner_block, required: true
 
   def permit_heading(assigns) do
+    # region: assign-new-3
+    # focus: assign_new
     assigns =
       assign_new(assigns, :tag, fn %{permit_class: class} ->
         if class == "overnight", do: "h2", else: "h3"
       end)
 
+    # endregion: assign-new-3
+
     ~H"""
+    <%!-- region: dynamic-tag-1 --%>
+    <%!-- focus: tag_name= --%>
     <.dynamic_tag id={@id} tag_name={@tag} class="permit-heading">
       {render_slot(@inner_block)}
     </.dynamic_tag>
+    <%!-- endregion: dynamic-tag-1 --%>
     """
   end
 
@@ -63,10 +78,13 @@ defmodule PhoenixMultivitaminWeb.MilfordSoundPermitsLive do
   def party_line(assigns) do
     ~H"""
     <p id={@id}>
+      <%!-- region: intersperse-1 --%>
+      <%!-- focus: :separator --%>
       <.intersperse :let={flyer} enum={@party}>
         <:separator><span class="muted"> · </span></:separator>
         {flyer}
       </.intersperse>
+      <%!-- endregion: intersperse-1 --%>
     </p>
     """
   end
@@ -113,11 +131,14 @@ defmodule PhoenixMultivitaminWeb.MilfordSoundPermitsLive do
         </label>
       </.form>
 
+      <%!-- region: used-input-1 --%>
+      <%!-- focus: used_input? --%>
       <p id="dispatcher-used">
         {if used_input?(@form[:dispatcher]),
           do: "dispatcher field used",
           else: "dispatcher field untouched"}
       </p>
+      <%!-- endregion: used-input-1 --%>
       <p id="party-count">{length(@party)} in the party</p>
     </Layouts.catalog>
     """

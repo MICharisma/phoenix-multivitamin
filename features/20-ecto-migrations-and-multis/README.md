@@ -26,11 +26,11 @@ Official reference: [Ecto migrations and multis](https://hexdocs.pm/ecto_sql/Ect
 | --- | --- |
 | 01 | Reversible `change/0` create table; `with/else` on insert |
 | 02 | Explicit `up/0` and `down/0`; `cond` on exported arities |
-| 03 | `references/2` and FK index; nested `then/2` and filtered `for` |
+| 03 | `references/2` and FK index; atomic `with` inserts and filtered `for` |
 | 04 | `unique_index`; SQLite refuses `ALTER TABLE ADD CONSTRAINT` |
 | 05 | `alter table` with default; SQLite refuses NOT NULL without DEFAULT |
 | 06 | `execute/2` data backfill; `Enum.frequencies_by/2` tallies |
-| 07 | `Multi.insert` then `insert`; `Repo.transaction/1` |
+| 07 | `Multi.insert` then `insert`; `Repo.transact/1` |
 | 08 | `Multi.run/3` for a non-schema fee; guarded desk heads |
 | 09 | Named steps via `Enum.reduce/3`; `Multi.update/3` |
 | 10 | Error short-circuit; inspect failed step and `changes_so_far` |

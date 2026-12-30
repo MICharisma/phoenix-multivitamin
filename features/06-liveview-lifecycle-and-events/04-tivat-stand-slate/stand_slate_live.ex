@@ -29,6 +29,8 @@ defmodule PhoenixMultivitaminWeb.TivatStandSlateLive do
   end
 
   @impl true
+  # region: map-has-key
+  # focus: Map.has_key?
   def handle_event("preview_stand", params, socket) do
     %{"slate" => %{"tail" => tail, "stand" => stand}} = params
     error = stand_error(tail, stand, socket.assigns.posted_stands)
@@ -41,8 +43,12 @@ defmodule PhoenixMultivitaminWeb.TivatStandSlateLive do
      |> assign(:preview, preview_line(tail, stand, error))
      |> assign(:last_event, "preview_stand")
      |> assign(:had_target?, Map.has_key?(params, "_target"))}
+
+    # endregion: map-has-key
   end
 
+  # region: handle-event-3
+  # focus: assign_stand
   def handle_event("assign_stand", params, socket) do
     %{"slate" => %{"tail" => tail, "stand" => stand}} = params
     error = stand_error(tail, stand, socket.assigns.posted_stands)
@@ -54,10 +60,14 @@ defmodule PhoenixMultivitaminWeb.TivatStandSlateLive do
       |> assign(:last_event, "assign_stand")
       |> assign(:had_target?, Map.has_key?(params, "_target"))
 
+    # endregion: handle-event-3
+
     if error do
       {:noreply,
        assign(socket, :error, error) |> assign(:preview, preview_line(tail, stand, error))}
     else
+      # region: assign-3
+      # focus: :posted_stands
       posted = %{
         id: "stand-#{System.unique_integer([:positive])}",
         tail: tail,
@@ -70,6 +80,8 @@ defmodule PhoenixMultivitaminWeb.TivatStandSlateLive do
        |> assign(:preview, nil)
        |> assign(:tail, "")
        |> assign(:posted_stands, [posted | socket.assigns.posted_stands])}
+
+      # endregion: assign-3
     end
   end
 
@@ -102,7 +114,10 @@ defmodule PhoenixMultivitaminWeb.TivatStandSlateLive do
         <dd id="stand-preview">{@preview || "none"}</dd>
       </dl>
 
+      <%!-- region: phx-submit --%>
+      <%!-- focus: phx-submit --%>
       <form id="stand-slate-form" phx-change="preview_stand" phx-submit="assign_stand">
+        <%!-- endregion: phx-submit --%>
         <label>
           Tail
           <input
@@ -142,16 +157,25 @@ defmodule PhoenixMultivitaminWeb.TivatStandSlateLive do
 
   defp stands, do: @stands
 
+  # region: enum-find
+  # focus: Enum.find
   defp stand_error(tail, stand, posted) do
+    tail = String.trim(tail)
+
     cond do
-      String.trim(tail) == "" ->
+      stand not in @stands ->
+        "Choose a stand on the slate"
+
+      tail == "" ->
         "Name the tail before posting"
 
-      String.length(String.trim(tail)) < 3 ->
+      String.length(tail) < 3 ->
         "Tail name is too short for the slate"
 
-      Enum.any?(posted, &(&1.stand == stand)) ->
-        "#{stand} already holds #{Enum.find(posted, &(&1.stand == stand)).tail}"
+      booked = Enum.find(posted, &(&1.stand == stand)) ->
+        "#{stand} already holds #{booked.tail}"
+
+      # endregion: enum-find
 
       true ->
         nil

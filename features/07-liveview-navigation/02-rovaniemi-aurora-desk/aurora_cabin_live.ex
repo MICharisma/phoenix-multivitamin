@@ -9,19 +9,21 @@ defmodule PhoenixMultivitaminWeb.RovaniemiAuroraCabinLive do
   use PhoenixMultivitaminWeb, :live_view
 
   @impl true
+  # region: mount-3
+  # focus: :clicks
   def mount(_params, _session, socket) do
     {:ok,
      socket
-     |> assign(:page_title, "Rovaniemi aurora desk")
-     |> assign(:clerk, "Aino")
-     |> assign(:craft, "ATR 72")
+     |> assign_scenario("Rovaniemi aurora desk", "Aino", "ATR 72")
      |> assign(:clicks, 0)}
   end
+
+  # endregion: mount-3
 
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · LiveView navigation · 02 · Rovaniemi aurora desk
       </p>
@@ -31,11 +33,10 @@ defmodule PhoenixMultivitaminWeb.RovaniemiAuroraCabinLive do
         Clerk {@clerk} is in the {@craft} cabin. This is a new LiveView process.
       </p>
 
-      <p id="clerk-name">{@clerk}</p>
-      <p id="craft-name">{@craft}</p>
+      <.scenario_identity clerk={@clerk} craft={@craft} />
       <p id="cabin-clicks">{@clicks}</p>
       <p id="surface-name">cabin</p>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 end

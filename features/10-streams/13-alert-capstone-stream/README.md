@@ -4,7 +4,7 @@ Clerk Neevee inserts, deletes, and resets Airbus A400M aprons at Alert.
 
 **What it teaches**
 
-- Capstone: insert, delete, reset, and an empty apron.
+- Insert, delete, and reset stream rows. A `MapSet` of open IDs keeps the count accurate on repeated clicks.
 
 **Files**
 

@@ -1,0 +1,72 @@
+{
+  "title": "Florianópolis ilha mailer",
+  "source": "ilha_mailer.ex",
+  "steps": [
+    {
+      "label": "Put the gate, island and ferry legs on the message",
+      "api": "assign/3",
+      "regions": [
+        {
+          "name": "assign-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Pass those values to the roster template",
+      "api": "render_roster/1",
+      "regions": [
+        {
+          "name": "render-roster-1",
+          "role": "primary"
+        },
+        {
+          "name": "assign-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Give each channel a route in the HTML list",
+      "api": ":for",
+      "regions": [
+        {
+          "name": "ilha_html.ex#for",
+          "role": "primary"
+        },
+        {
+          "name": "render-roster-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Build the text itinerary from the same legs",
+      "api": "Enum.map_join/3",
+      "regions": [
+        {
+          "name": "enum-map-join-3",
+          "role": "primary"
+        },
+        {
+          "name": "assign-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check both channels and the first text departure",
+      "api": "assert",
+      "regions": [
+        {
+          "name": "ilha_mailer_live_test.exs#assert",
+          "role": "primary"
+        },
+        {
+          "name": "enum-map-join-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

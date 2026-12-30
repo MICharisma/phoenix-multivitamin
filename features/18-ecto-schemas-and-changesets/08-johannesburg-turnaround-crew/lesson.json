@@ -1,0 +1,86 @@
+{
+  "title": "Johannesburg turnaround crew",
+  "source": "turnaround.ex",
+  "steps": [
+    {
+      "label": "Plan several crew legs for one turnaround",
+      "api": "has_many/3",
+      "regions": [
+        {
+          "name": "has-many-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Point each leg at its parent",
+      "api": "belongs_to/3",
+      "regions": [
+        {
+          "name": "crew_leg.ex#belongs-to-3",
+          "role": "primary"
+        },
+        {
+          "name": "has-many-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Limit the roles on the manifest",
+      "api": "validate_inclusion/3",
+      "regions": [
+        {
+          "name": "crew_leg.ex#validate-inclusion-3",
+          "role": "primary"
+        },
+        {
+          "name": "crew_leg.ex#belongs-to-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Validate the crew with the parent",
+      "api": "cast_assoc/3",
+      "regions": [
+        {
+          "name": "cast-assoc-3",
+          "role": "primary"
+        },
+        {
+          "name": "crew_leg.ex#validate-inclusion-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the new crew back after insertion",
+      "api": "Repo.preload/2",
+      "regions": [
+        {
+          "name": "turnaround_crew_live.ex#repo-preload-2",
+          "role": "primary"
+        },
+        {
+          "name": "cast-assoc-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Find Lindiwe on stand B4",
+      "api": "assert",
+      "regions": [
+        {
+          "name": "turnaround_crew_live_test.exs#assert",
+          "role": "primary"
+        },
+        {
+          "name": "turnaround_crew_live.ex#repo-preload-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

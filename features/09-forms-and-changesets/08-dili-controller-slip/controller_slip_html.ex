@@ -4,7 +4,7 @@ defmodule PhoenixMultivitaminWeb.DiliControllerSlipHTML do
 
   def new(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · Forms and changesets · 08 · Dili controller slip
       </p>
@@ -14,25 +14,27 @@ defmodule PhoenixMultivitaminWeb.DiliControllerSlipHTML do
         Clerk {@clerk} posts the {@craft} slip through the controller.
       </p>
 
+      <%!-- region: form-1 --%>
+      <%!-- focus: method="post" --%>
       <.form
         for={@form}
         id="cn-slip-form"
         method="post"
         action={~p"/features/09-forms-and-changesets/08-dili-controller-slip/slips"}
       >
-        <input type="hidden" name="_csrf_token" value={get_csrf_token()} />
+        <%!-- endregion: form-1 --%>
         <.input field={@form[:clerk]} label="Clerk" />
         <.input field={@form[:craft]} label="Craft" />
         <.input field={@form[:destination]} label="Destination" />
         <.button id="file-slip" type="submit">File the slip</.button>
       </.form>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 
   def show(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · Forms and changesets · 08 · Dili controller slip
       </p>
@@ -45,7 +47,7 @@ defmodule PhoenixMultivitaminWeb.DiliControllerSlipHTML do
       <p id="clerk-name">{@clerk}</p>
       <p id="craft-name">{@craft}</p>
       <p id="slip-destination">{@destination}</p>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 end

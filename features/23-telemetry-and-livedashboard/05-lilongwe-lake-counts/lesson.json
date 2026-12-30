@@ -1,0 +1,82 @@
+{
+  "title": "Lilongwe lake counts",
+  "source": "lake_reading.ex",
+  "steps": [
+    {
+      "label": "Reject a negative lake reading at construction",
+      "api": "def",
+      "regions": [
+        {
+          "name": "def",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Classify metres of visibility into four bands",
+      "api": "case",
+      "regions": [
+        {
+          "name": "case",
+          "role": "primary"
+        },
+        {
+          "name": "def",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Give the reading a printable station report",
+      "api": "String.Chars",
+      "regions": [
+        {
+          "name": "lake_reading_chars.ex#string-chars",
+          "role": "primary"
+        },
+        {
+          "name": "def",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the most recent visibility in metres",
+      "api": "last_value/2",
+      "regions": [
+        {
+          "name": "lake_counts.ex#last-value-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Send the distance with its band and waterbody",
+      "api": ":telemetry.execute/3",
+      "regions": [
+        {
+          "name": "lake_counts.ex#telemetry-execute-3",
+          "role": "primary"
+        },
+        {
+          "name": "lake_counts.ex#last-value-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the reading that reached the listener",
+      "api": "assert_receive",
+      "regions": [
+        {
+          "name": "lake_counts_live_test.exs#assert-receive",
+          "role": "primary"
+        },
+        {
+          "name": "lake_counts.ex#telemetry-execute-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

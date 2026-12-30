@@ -21,14 +21,18 @@ defmodule PhoenixMultivitaminWeb.ToamasinaVanillaGaugeLive do
   end
 
   @impl true
+  # region: handle-event-3
+  # focus: log_vanilla_crate
   def handle_event("log_vanilla_crate", %{"lot" => lot}, socket) when byte_size(lot) > 0 do
-    crate = build_crate(lot)
+    crate = build_crate(lot, socket.assigns.crate_count + 1)
 
     {:noreply,
      socket
-     |> update(:crates, &[crate | &1])
+     |> update(:crates, &Enum.take([crate | &1], 12))
      |> update(:crate_count, &(&1 + 1))}
   end
+
+  # endregion: handle-event-3
 
   def handle_event("log_vanilla_crate", _params, socket) do
     {:noreply, put_flash(socket, :error, "Fara needs a vanilla lot before logging a crate.")}
@@ -51,10 +55,10 @@ defmodule PhoenixMultivitaminWeb.ToamasinaVanillaGaugeLive do
     {:noreply, socket}
   end
 
-  defp build_crate(lot) do
+  defp build_crate(lot, sequence) do
     %{
       lot: lot,
-      dom_id: "crate-" <> String.replace(lot, ~r/[^A-Za-z0-9]+/, "-"),
+      dom_id: "crate-#{sequence}",
       beans_kg: crate_weight(lot),
       logged_at: Time.utc_now() |> Time.truncate(:second)
     }
@@ -67,7 +71,7 @@ defmodule PhoenixMultivitaminWeb.ToamasinaVanillaGaugeLive do
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link>
         · Telemetry and LiveDashboard · 11 · Toamasina vanilla gauge
@@ -118,7 +122,7 @@ defmodule PhoenixMultivitaminWeb.ToamasinaVanillaGaugeLive do
           </li>
         </ul>
       </div>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 end

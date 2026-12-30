@@ -1,7 +1,7 @@
 # JS commands · 05 · Mary class desk
 #
 # Teaches:
-# - JS.add_class/1 and JS.remove_class/1
+# - JS.add_class/2 and JS.remove_class/2
 
 defmodule PhoenixMultivitaminWeb.MaryClassDeskLive do
   @moduledoc false
@@ -29,6 +29,8 @@ defmodule PhoenixMultivitaminWeb.MaryClassDeskLive do
 
       <.scenario_identity clerk={@clerk} craft={@craft} />
 
+      <%!-- region: js-add-class-2 --%>
+      <%!-- focus: JS.add_class --%>
       <button
         id="add-heat"
         type="button"
@@ -36,6 +38,9 @@ defmodule PhoenixMultivitaminWeb.MaryClassDeskLive do
       >
         Add heat
       </button>
+      <%!-- endregion: js-add-class-2 --%>
+      <%!-- region: js-remove-class-2 --%>
+      <%!-- focus: JS.remove_class --%>
       <button
         id="clear-heat"
         type="button"
@@ -43,8 +48,15 @@ defmodule PhoenixMultivitaminWeb.MaryClassDeskLive do
       >
         Clear heat
       </button>
+      <%!-- endregion: js-remove-class-2 --%>
 
-      <p id="merv-vane">Merv vane.</p>
+      <%!-- region: class --%>
+      <%!-- focus: hot-vane --%>
+      <p id="merv-vane" class="group [&.hot-vane]:font-bold [&.hot-vane]:text-red-700" role="status">
+        Merv vane <span class="group-[.hot-vane]:hidden">cool</span>
+        <span class="hidden group-[.hot-vane]:inline">heated</span>
+      </p>
+      <%!-- endregion: class --%>
     </Layouts.app>
     """
   end

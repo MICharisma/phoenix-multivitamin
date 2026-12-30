@@ -10,6 +10,8 @@ defmodule PhoenixMultivitaminWeb.BurgasStrandzhaChannel do
   }
 
   @impl true
+  # region: join-3
+  # focus: :after_join
   def join("strandzha:drops", %{"shift" => shift}, socket)
       when shift in ["morning", "afternoon", "night"] do
     %{role: role, callsign: callsign, user_agent: user_agent} = socket.assigns
@@ -25,6 +27,8 @@ defmodule PhoenixMultivitaminWeb.BurgasStrandzhaChannel do
        landing_zones: Map.keys(@lz_grid)
      }, assign(socket, shift: shift, orders: 0)}
   end
+
+  # endregion: join-3
 
   def join("strandzha:drops", _payload, _socket) do
     {:error, %{reason: "name the Strandzha shift before joining the drop net"}}
@@ -42,6 +46,8 @@ defmodule PhoenixMultivitaminWeb.BurgasStrandzhaChannel do
   end
 
   @impl true
+  # region: broadcast-3
+  # focus: broadcast!
   def handle_in("order_drop", payload, %{assigns: %{role: "tower"}} = socket) do
     case Map.fetch(@lz_grid, payload["landing_zone"]) do
       {:ok, lz} ->
@@ -65,10 +71,14 @@ defmodule PhoenixMultivitaminWeb.BurgasStrandzhaChannel do
     end
   end
 
+  # endregion: broadcast-3
+
   def handle_in("order_drop", _payload, socket) do
     {:reply, {:error, %{reason: "only Burgas Tower orders Strandzha drops"}}, socket}
   end
 
+  # region: handle-in-3
+  # focus: "drop_accepted"
   def handle_in(
         "accept_drop",
         %{"order_no" => order_no},
@@ -82,11 +92,15 @@ defmodule PhoenixMultivitaminWeb.BurgasStrandzhaChannel do
     {:noreply, socket}
   end
 
+  # endregion: handle-in-3
+
   def handle_in("accept_drop", _payload, socket) do
     {:reply, {:error, %{reason: "only the helicopter accepts a drop"}}, socket}
   end
 
   @impl true
+  # region: handle-out-3
+  # focus: Map.take
   def handle_out("drop_order", order, %{assigns: %{role: role}} = socket) do
     push(socket, "drop_order", redact(order, role))
     {:noreply, socket}
@@ -96,4 +110,5 @@ defmodule PhoenixMultivitaminWeb.BurgasStrandzhaChannel do
     do: Map.take(order, [:order_no, :landing_zone, :grid, :loads, :water_source])
 
   defp redact(order, _tower_or_helicopter), do: order
+  # endregion: handle-out-3
 end

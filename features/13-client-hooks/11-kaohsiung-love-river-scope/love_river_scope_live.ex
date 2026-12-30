@@ -14,10 +14,16 @@ defmodule PhoenixMultivitaminWeb.KaohsiungLoveRiverScopeLive do
     {:ok,
      socket
      |> assign_scenario("Kaohsiung Love River scope", "Chia-chen", "Bell 429")
+     # region: connected-1
+     # focus: connected?(socket)
      |> assign(connected_mount?: connected?(socket), scope_status: "Scope awaiting handshake")}
+
+    # endregion: connected-1
   end
 
   @impl true
+  # region: push-event-3
+  # focus: push_event
   def handle_event(
         "arm_river_scope",
         %{"channel" => "river"},
@@ -28,6 +34,8 @@ defmodule PhoenixMultivitaminWeb.KaohsiungLoveRiverScopeLive do
      |> assign(:scope_status, "Love River training sweep armed")
      |> push_event("kaohsiung:sweep", %{bearings: [15, 45, 80], range_km: 6})}
   end
+
+  # endregion: push-event-3
 
   def handle_event("arm_river_scope", _params, socket) do
     {:reply, %{armed: false, reason: "unknown_scope"}, socket}
@@ -48,6 +56,8 @@ defmodule PhoenixMultivitaminWeb.KaohsiungLoveRiverScopeLive do
       </p>
       <.scenario_identity clerk={@clerk} craft={@craft} />
 
+      <%!-- region: phx-hook --%>
+      <%!-- focus: .RiverScope --%>
       <div
         :if={@connected_mount?}
         id="love-river-scope"
@@ -55,16 +65,28 @@ defmodule PhoenixMultivitaminWeb.KaohsiungLoveRiverScopeLive do
         phx-update="ignore"
         class="scenario mt-6"
       >
-        <canvas width="360" height="180" class="max-w-full" role="img" aria-label="Love River training scope">
+        <canvas
+          width="360"
+          height="180"
+          class="max-w-full"
+          role="img"
+          aria-label="Love River training scope"
+        >
           River rescue training scope.
         </canvas>
         <p data-scope-reply aria-live="polite">Waiting for the scope handshake.</p>
       </div>
+      <%!-- endregion: phx-hook --%>
+      <%!-- region: if --%>
+      <%!-- focus: !@connected_mount? --%>
       <p :if={!@connected_mount?} id="scope-static" class="mount-banner static-mount">
         Connect to arm the Love River scope.
       </p>
+      <%!-- endregion: if --%>
       <p id="river-scope-status" role="status">{@scope_status}</p>
 
+      <%!-- region: handleevent --%>
+      <%!-- focus: this.handleEvent --%>
       <script :type={Phoenix.LiveView.ColocatedHook} name=".RiverScope">
         export default {
           mounted() {
@@ -85,6 +107,7 @@ defmodule PhoenixMultivitaminWeb.KaohsiungLoveRiverScopeLive do
           destroyed() { this.removeHandleEvent(this.sweepSubscription) }
         }
       </script>
+      <%!-- endregion: handleevent --%>
     </Layouts.app>
     """
   end

@@ -1,0 +1,86 @@
+{
+  "title": "Aktau cancel watch",
+  "source": "cancel_watch_live.ex",
+  "steps": [
+    {
+      "label": "Change watches on the existing socket",
+      "api": "handle_params/3",
+      "regions": [
+        {
+          "name": "handle-params-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Pass the previous AsyncResult to cancel its task",
+      "api": "cancel_async/2",
+      "regions": [
+        {
+          "name": "cancel-async-2",
+          "role": "primary"
+        },
+        {
+          "name": "handle-params-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare a slow evening report with a prompt replacement",
+      "api": "assign_async/3",
+      "regions": [
+        {
+          "name": "assign-async-3",
+          "role": "primary"
+        },
+        {
+          "name": "cancel-async-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Request midwatch in the address",
+      "api": "push_patch/2",
+      "regions": [
+        {
+          "name": "push-patch-2",
+          "role": "primary"
+        },
+        {
+          "name": "assign-async-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Prove the evening process actually stopped",
+      "api": "Process.monitor/1",
+      "regions": [
+        {
+          "name": "cancel_watch_live_test.exs#process-monitor-1",
+          "role": "primary"
+        },
+        {
+          "name": "push-patch-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the midwatch report alone",
+      "api": "render_async/1",
+      "regions": [
+        {
+          "name": "cancel_watch_live_test.exs#render-async-1",
+          "role": "primary"
+        },
+        {
+          "name": "cancel_watch_live_test.exs#process-monitor-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -7,6 +7,8 @@ defmodule PhoenixMultivitaminWeb.KhartoumConfluenceHTML do
   @moduledoc false
   use PhoenixMultivitaminWeb, :html
 
+  # region: sigil-h-2
+  # focus: href={@board_url}
   def leg_notice(assigns) do
     ~H"""
     <p id="confluence-mail">
@@ -16,6 +18,8 @@ defmodule PhoenixMultivitaminWeb.KhartoumConfluenceHTML do
     </p>
     """
   end
+
+  # endregion: sigil-h-2
 
   def render_notice(assigns) do
     leg_notice(assigns)

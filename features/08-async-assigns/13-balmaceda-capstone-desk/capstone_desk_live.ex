@@ -13,18 +13,22 @@ defmodule PhoenixMultivitaminWeb.BalmacedaCapstoneDeskLive do
     {:ok,
      socket
      |> assign_scenario("Balmaceda capstone desk", "Pascual", "BAe 146")
-     |> assign(:probe_dark?, true)
+     # region: assign-async-3
+     # focus: :wind
      |> assign_async(:wind, fn -> {:ok, %{wind: "27028G40KT"}} end)
-     |> fetch_icing()}
+     |> fetch_icing(:dark)}
+
+    # endregion: assign-async-3
   end
 
   @impl true
+  # region: handle-event-3
+  # focus: :ready
   def handle_event("retry_icing", _params, socket) do
-    {:noreply,
-     socket
-     |> assign(:probe_dark?, false)
-     |> fetch_icing()}
+    {:noreply, fetch_icing(socket, :ready)}
   end
+
+  # endregion: handle-event-3
 
   @impl true
   def render(assigns) do
@@ -50,15 +54,13 @@ defmodule PhoenixMultivitaminWeb.BalmacedaCapstoneDeskLive do
     """
   end
 
-  defp fetch_icing(socket) do
-    dark? = socket.assigns.probe_dark?
-
-    assign_async(socket, :icing, fn ->
-      if dark? do
-        {:error, :icing_probe_dark}
-      else
-        {:ok, %{icing: "moderate rime"}}
-      end
-    end)
+  # region: read-probe-1
+  # focus: read_probe(:dark)
+  defp fetch_icing(socket, state) do
+    assign_async(socket, :icing, fn -> read_probe(state) end)
   end
+
+  defp read_probe(:dark), do: {:error, :icing_probe_dark}
+  defp read_probe(:ready), do: {:ok, %{icing: "moderate rime"}}
+  # endregion: read-probe-1
 end

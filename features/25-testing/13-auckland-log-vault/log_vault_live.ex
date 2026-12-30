@@ -20,7 +20,9 @@ defmodule PhoenixMultivitaminWeb.AucklandLogVaultLive do
 
   @impl true
   def handle_event("archive_nzaa", _params, socket) do
-    directory = Path.join(System.tmp_dir!(), "auckland-waitemata-vault")
+    directory =
+      Application.get_env(:phoenix_multivitamin, :auckland_vault_dir) ||
+        Path.join(System.tmp_dir!(), "auckland-waitemata-vault")
 
     socket =
       case AucklandLogVault.archive("NZAA", directory) do

@@ -9,16 +9,25 @@ defmodule PhoenixMultivitaminWeb.BeiraSofalaDuration do
 
   alias PhoenixMultivitamin.Repo
 
+  # region: event
+  # focus: @event
   @event [:phoenix_multivitamin, :repo, :query]
 
   def event_name, do: @event
+  # endregion: event
 
+  # region: repo-query-1
+  # focus: Repo.query
   def run_ping do
     with {:ok, result} <- Repo.query("SELECT 1 AS sofala_ping") do
       decode_ping(result)
     end
   end
 
+  # endregion: repo-query-1
+
+  # region: case
+  # focus: unexpected_shape
   defp decode_ping(%{columns: columns, rows: rows}) do
     case {columns, rows} do
       {["sofala_ping"], [[value]]} ->
@@ -28,4 +37,6 @@ defmodule PhoenixMultivitaminWeb.BeiraSofalaDuration do
         {:error, {:unexpected_shape, other_columns, other_rows}}
     end
   end
+
+  # endregion: case
 end

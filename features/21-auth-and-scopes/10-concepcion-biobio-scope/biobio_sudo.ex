@@ -14,6 +14,8 @@ defmodule PhoenixMultivitaminWeb.BiobioSudo do
 
   def sudo_window_seconds, do: @sudo_window_seconds
 
+  # region: datetime-diff-3
+  # focus: DateTime.diff
   def sudo_valid?(%BiobioScope{authenticated_at: %DateTime{} = at}) do
     age = DateTime.diff(DateTime.utc_now(), at, :second)
 
@@ -25,6 +27,7 @@ defmodule PhoenixMultivitaminWeb.BiobioSudo do
   end
 
   def sudo_valid?(_), do: false
+  # endregion: datetime-diff-3
 
   def parse_authenticated_at(iso) when is_binary(iso) do
     case DateTime.from_iso8601(iso) do

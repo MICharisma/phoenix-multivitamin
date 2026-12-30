@@ -11,6 +11,7 @@ Clerk Camila fetches Airbus A330-200F manifests at Santiago first, then preloads
 
 | File | Role |
 | --- | --- |
+| [`schedule.exs`](schedule.exs) | Records shared by `mix setup` and the test |
 | [`airline.ex`](airline.ex) | Carrier schema |
 | [`manifest.ex`](manifest.ex) | AWB schema |
 | [`manifest_desk.ex`](manifest_desk.ex) | Late preload context |

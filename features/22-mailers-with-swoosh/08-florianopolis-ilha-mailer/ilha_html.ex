@@ -8,6 +8,8 @@ defmodule PhoenixMultivitaminWeb.FlorianopolisIlhaHTML do
   @moduledoc false
   use PhoenixMultivitaminWeb, :html
 
+  # region: for
+  # focus: :for=
   def ferry_roster(assigns) do
     ~H"""
     <section id="ilha-roster">
@@ -21,6 +23,8 @@ defmodule PhoenixMultivitaminWeb.FlorianopolisIlhaHTML do
     </section>
     """
   end
+
+  # endregion: for
 
   def render_roster(assigns) do
     ferry_roster(assigns)

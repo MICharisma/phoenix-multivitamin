@@ -1,0 +1,72 @@
+{
+  "title": "Heraklion Knossos presence",
+  "source": "knossos_presence_live.ex",
+  "steps": [
+    {
+      "label": "Associate a controller with a position",
+      "api": "Presence.track/4",
+      "regions": [
+        {
+          "name": "presence-track-4",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Group every console by position",
+      "api": "Enum.flat_map/2",
+      "regions": [
+        {
+          "name": "enum-flat-map-2",
+          "role": "primary"
+        },
+        {
+          "name": "presence-track-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Look up the duty supervisor separately",
+      "api": "Presence.get_by_key/2",
+      "regions": [
+        {
+          "name": "presence-get-by-key-2",
+          "role": "primary"
+        },
+        {
+          "name": "enum-flat-map-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Distinguish an absent supervisor from an active watch",
+      "api": "supervisor_watch/1",
+      "regions": [
+        {
+          "name": "supervisor-watch-1",
+          "role": "primary"
+        },
+        {
+          "name": "presence-get-by-key-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "See what a departure means for the runway change",
+      "api": "PresenceSync.drop/3",
+      "regions": [
+        {
+          "name": "knossos_presence_live_test.exs#presencesync-drop-3",
+          "role": "primary"
+        },
+        {
+          "name": "supervisor-watch-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

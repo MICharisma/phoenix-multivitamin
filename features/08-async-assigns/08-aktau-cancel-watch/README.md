@@ -4,7 +4,10 @@ Clerk Aigerim cancels the evening METAR on an Antonov An-24 at Aktau when the wa
 
 **What it teaches**
 
-- `cancel_async/3` kills the in-flight METAR when the watch changes.
+- Pass the previous `AsyncResult` to `cancel_async/2`. Passing `:metar`
+  alone looks up a named `start_async` task and leaves this fetch running.
+- The test monitors the first task before patching. A midwatch report on
+  screen alone cannot prove that the older request stopped.
 - The cancelled result is `{:exit, {:shutdown, :cancel}}`.
 
 **Files**

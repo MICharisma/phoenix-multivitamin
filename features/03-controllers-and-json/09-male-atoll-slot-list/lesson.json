@@ -1,0 +1,44 @@
+{
+  "title": "Malé atoll slot list",
+  "source": "atoll_slot_list_controller.ex",
+  "steps": [
+    {
+      "label": "Identify Mariyam’s stand by slot ID",
+      "api": "Map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Look up the slot and return the matching card",
+      "api": "Map.fetch",
+      "regions": [
+        {
+          "name": "map-fetch",
+          "role": "primary"
+        },
+        {
+          "name": "map",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Echo the missing ID in a JSON 404",
+      "api": "put_status/2",
+      "regions": [
+        {
+          "name": "put-status-2",
+          "role": "primary"
+        },
+        {
+          "name": "map-fetch",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

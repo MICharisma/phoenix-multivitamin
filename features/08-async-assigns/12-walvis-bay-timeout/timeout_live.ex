@@ -13,13 +13,17 @@ defmodule PhoenixMultivitaminWeb.WalvisBayTimeoutLive do
     {:ok,
      socket
      |> assign_scenario("Walvis Bay timeout", "Ndapewa", "CRJ700")
+     # region: receive
+     # focus: after
      |> assign_async(:sounding, fn ->
        receive do
-         :never -> {:ok, %{sounding: "late fog"}}
+         {:fog_report, reading} -> {:ok, %{sounding: reading}}
        after
          20 -> {:error, :sounding_timeout}
        end
      end)}
+
+    # endregion: receive
   end
 
   @impl true
@@ -37,8 +41,12 @@ defmodule PhoenixMultivitaminWeb.WalvisBayTimeoutLive do
       </p>
 
       <.scenario_identity clerk={@clerk} craft={@craft} />
+      <%!-- region: if --%>
+      <%!-- focus: @sounding.failed --%>
       <p :if={@sounding.loading} id="sounding-loading">Sounding still over the desert fog.</p>
+      <p :if={@sounding.ok?} id="sounding-value">{@sounding.result}</p>
       <p :if={@sounding.failed} id="sounding-failed">{inspect(@sounding.failed)}</p>
+      <%!-- endregion: if --%>
     </Layouts.app>
     """
   end

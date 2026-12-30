@@ -12,6 +12,8 @@ defmodule PhoenixMultivitaminWeb.FlorianopolisIlhaMailerLiveTest do
     assert {:ok, email} =
              FlorianopolisIlhaMailer.deliver_ferry_roster("Bianca", "ATR 42-500", "Gate Sul")
 
+    # region: assert
+    # focus: leg-norte
     assert email.assigns.clerk == "Bianca"
     assert email.assigns.gate == "Gate Sul"
     assert length(email.assigns.legs) == 2
@@ -20,6 +22,8 @@ defmodule PhoenixMultivitaminWeb.FlorianopolisIlhaMailerLiveTest do
     assert email.html_body =~ ~s(id="leg-sul")
     assert email.text_body =~ "norte: Hercílio Luz"
   end
+
+  # endregion: assert
 
   test "the board lists assign keys and channels", %{conn: conn} do
     {:ok, view, _html} = live(conn, @path)

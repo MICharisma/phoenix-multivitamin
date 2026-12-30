@@ -1,0 +1,58 @@
+{
+  "title": "Marrakech ATIS feed",
+  "source": "atis_feed_controller.ex",
+  "steps": [
+    {
+      "label": "Delegate failed posts to the ATIS fallback",
+      "api": "action_fallback",
+      "regions": [
+        {
+          "name": "action-fallback",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Protect the station header and validate the new bulletin",
+      "api": "Ecto.Changeset.apply_action",
+      "regions": [
+        {
+          "name": "ecto-changeset-apply-action",
+          "role": "primary"
+        },
+        {
+          "name": "action-fallback",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Return 201 only when both fields pass",
+      "api": "with",
+      "regions": [
+        {
+          "name": "with",
+          "role": "primary"
+        },
+        {
+          "name": "ecto-changeset-apply-action",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send field errors with the actual length requirement",
+      "api": "Ecto.Changeset.traverse_errors",
+      "regions": [
+        {
+          "name": "atis_fallback.ex#ecto-changeset-traverse-errors",
+          "role": "primary"
+        },
+        {
+          "name": "action-fallback",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

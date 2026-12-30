@@ -1,0 +1,44 @@
+{
+  "title": "Bitola target lamp",
+  "source": "target_lamp_live.ex",
+  "steps": [
+    {
+      "label": "Give the distant lamp its own id",
+      "api": "id",
+      "regions": [
+        {
+          "name": "id",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Aim the switch at Pelister",
+      "api": "JS.add_class/2",
+      "regions": [
+        {
+          "name": "js-add-class-2",
+          "role": "primary"
+        },
+        {
+          "name": "id",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check which id the command actually names",
+      "api": "has_element?/2",
+      "regions": [
+        {
+          "name": "target_lamp_live_test.exs#has-element-2",
+          "role": "primary"
+        },
+        {
+          "name": "js-add-class-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

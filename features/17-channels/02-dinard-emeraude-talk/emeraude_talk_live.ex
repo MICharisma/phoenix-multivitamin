@@ -64,6 +64,8 @@ defmodule PhoenixMultivitaminWeb.DinardEmeraudeTalkLive do
         <p data-stand-lamp role="status">Not on a stand.</p>
       </form>
 
+      <%!-- region: channel-join --%>
+      <%!-- focus: .join( --%>
       <script :type={Phoenix.LiveView.ColocatedHook} name=".EmeraudeTalk">
         import {Socket} from "phoenix"
 
@@ -105,6 +107,7 @@ defmodule PhoenixMultivitaminWeb.DinardEmeraudeTalkLive do
           }
         }
       </script>
+      <%!-- endregion: channel-join --%>
     </Layouts.app>
     """
   end

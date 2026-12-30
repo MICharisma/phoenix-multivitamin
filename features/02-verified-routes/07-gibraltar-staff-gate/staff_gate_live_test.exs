@@ -41,14 +41,22 @@ defmodule PhoenixMultivitaminWeb.GibraltarStaffGateLiveTest do
     assert_patch(view, "#{@path}?crew=relief+van")
     assert has_element?(view, "#gate-crew", "relief van")
 
+    # region: assert-patch-2
+    # focus: ?qnh=1013
     view |> element("#log-qnh") |> render_click()
     assert_patch(view, "#{@path}?crew=&qnh=1013")
+    assert has_element?(view, "#gate-qnh", "1013")
+    assert has_element?(view, "#gate-crew", "none")
+
+    view |> element("#qnh-only") |> render_click()
+    assert_patch(view, "#{@path}?qnh=1013")
     assert has_element?(view, "#gate-qnh", "1013")
     assert has_element?(view, "#gate-crew", "none")
 
     view |> element("#mark-no-relief") |> render_click()
     assert_patch(view, "#{@path}?relief=false")
     assert has_element?(view, "#gate-relief", "false")
+    # endregion: assert-patch-2
 
     view |> element("#open-bare") |> render_click()
     assert_patch(view, @path)

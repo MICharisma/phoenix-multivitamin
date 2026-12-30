@@ -1,0 +1,100 @@
+{
+  "title": "Burgas Strandzha orders",
+  "source": "strandzha_socket.ex",
+  "steps": [
+    {
+      "label": "Read the watch token from connection info",
+      "api": "connect/3",
+      "regions": [
+        {
+          "name": "connect-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Sign a crew member onto a shift",
+      "api": "join/3",
+      "regions": [
+        {
+          "name": "strandzha_channel.ex#join-3",
+          "role": "primary"
+        },
+        {
+          "name": "connect-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send a numbered drop order from the tower",
+      "api": "broadcast!/3",
+      "regions": [
+        {
+          "name": "strandzha_channel.ex#broadcast-3",
+          "role": "primary"
+        },
+        {
+          "name": "strandzha_channel.ex#join-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Withhold the radio frequency from the lookout",
+      "api": "handle_out/3",
+      "regions": [
+        {
+          "name": "strandzha_channel.ex#handle-out-3",
+          "role": "primary"
+        },
+        {
+          "name": "strandzha_channel.ex#broadcast-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Let the helicopter confirm the order",
+      "api": "handle_in/3",
+      "regions": [
+        {
+          "name": "strandzha_channel.ex#handle-in-3",
+          "role": "primary"
+        },
+        {
+          "name": "strandzha_channel.ex#broadcast-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check three views of the same drop",
+      "api": "assert_push/2",
+      "regions": [
+        {
+          "name": "strandzha_orders_test.exs#assert-push-2",
+          "role": "primary"
+        },
+        {
+          "name": "strandzha_channel.ex#handle-in-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Switch transports and join a fresh watch",
+      "api": "Socket",
+      "regions": [
+        {
+          "name": "strandzha_orders_live.ex#socket",
+          "role": "primary"
+        },
+        {
+          "name": "strandzha_orders_test.exs#assert-push-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

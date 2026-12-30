@@ -16,6 +16,8 @@ defmodule PhoenixMultivitaminWeb.HelsinkiMalmiMendersLive do
   @trades ~w(airframe avionics powerplant)
 
   @impl true
+  # region: case
+  # focus: :shift_lead
   def mount(params, _session, socket) do
     viewer =
       case params do
@@ -24,6 +26,10 @@ defmodule PhoenixMultivitaminWeb.HelsinkiMalmiMendersLive do
         _observer -> {:shift_lead, "Tuula"}
       end
 
+    # endregion: case
+
+    # region: presence-track-4
+    # focus: :mender
     if connected?(socket) do
       Phoenix.PubSub.subscribe(PhoenixMultivitamin.PubSub, @topic)
 
@@ -31,6 +37,8 @@ defmodule PhoenixMultivitaminWeb.HelsinkiMalmiMendersLive do
         {:ok, _ref} = Presence.track(self(), @topic, mender, %{trade: trade})
       end
     end
+
+    # endregion: presence-track-4
 
     {:ok,
      socket
@@ -43,9 +51,14 @@ defmodule PhoenixMultivitaminWeb.HelsinkiMalmiMendersLive do
   def handle_info(%Broadcast{event: "presence_diff"}, socket),
     do: {:noreply, assign_tally(socket)}
 
+  # region: map-new-2
+  # focus: Map.new
   defp assign_tally(socket) do
     empty = %{menders: 0, screens: 0, trades: Map.new(@trades, &{&1, 0})}
+    # endregion: map-new-2
 
+    # region: enum-reduce-3
+    # focus: length(metas)
     tally =
       @topic
       |> Presence.list()
@@ -57,6 +70,8 @@ defmodule PhoenixMultivitaminWeb.HelsinkiMalmiMendersLive do
             trades: Map.update(acc.trades, first.trade, 1, &(&1 + 1))
         }
       end)
+
+    # endregion: enum-reduce-3
 
     assign(socket, tally: tally, hangar: grade(tally))
   end

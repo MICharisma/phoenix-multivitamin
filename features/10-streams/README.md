@@ -1,6 +1,6 @@
 # Streams
 
-stream/4, stream_insert, stream_delete, stream_reset, and rendering collections that grow without holding every row in assigns.
+stream/4, stream_insert, stream_delete, reset: true, and rendering collections that grow without holding every row in assigns.
 
 Official reference: [Streams](https://hexdocs.pm/phoenix_live_view/Phoenix.LiveView.html#stream/4)
 
@@ -27,13 +27,13 @@ Official reference: [Streams](https://hexdocs.pm/phoenix_live_view/Phoenix.LiveV
 | 01 | stream/4 replacing an assign list |
 | 02 | stream_insert/4 appending a row |
 | 03 | stream_insert/4 at the front of the board |
-| 04 | stream_delete/3 removing a finished row |
+| 04 | stream_delete_by_dom_id/3 removing a finished row |
 | 05 | phx-update="stream" on the container |
 | 06 | dom_id for a row that is not a schema |
 | 07 | stream/4 with reset: true after a filter changes |
 | 08 | Limit and the row that falls off the end |
 | 09 | Empty state when the stream has no rows |
 | 10 | A stream of nested LiveComponents |
-| 11 | Insert after a given id |
+| 11 | Insert after the first row by position |
 | 12 | Don't consume the stream twice in one render |
 | 13 | Capstone: insert, delete, reset, and an empty apron |

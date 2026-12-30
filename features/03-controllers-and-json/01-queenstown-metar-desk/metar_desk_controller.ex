@@ -8,6 +8,8 @@ defmodule PhoenixMultivitaminWeb.QueenstownMetarDeskController do
   @moduledoc false
   use PhoenixMultivitaminWeb, :controller
 
+  # region: metar
+  # focus: @metar
   @metar %{
     station: "NZQN",
     observer: "Kahu",
@@ -19,7 +21,10 @@ defmodule PhoenixMultivitaminWeb.QueenstownMetarDeskController do
     qnh: "1008",
     craft: "King Air 200"
   }
+  # endregion: metar
 
+  # region: render-2
+  # focus: render(:show)
   def show(conn, _params) do
     conn
     |> assign(:page_title, "Queenstown METAR desk")
@@ -28,7 +33,13 @@ defmodule PhoenixMultivitaminWeb.QueenstownMetarDeskController do
     |> render(:show)
   end
 
+  # endregion: render-2
+
+  # region: json-2
+  # focus: json(
   def export(conn, _params) do
     json(conn, %{metar: @metar, format: "json"})
   end
+
+  # endregion: json-2
 end

@@ -29,6 +29,8 @@ defmodule PhoenixMultivitaminWeb.BitolaTargetLampLive do
 
       <.scenario_identity clerk={@clerk} craft={@craft} />
 
+      <%!-- region: js-add-class-2 --%>
+      <%!-- focus: to: --%>
       <button
         id="light-other"
         type="button"
@@ -36,8 +38,14 @@ defmodule PhoenixMultivitaminWeb.BitolaTargetLampLive do
       >
         Light Pelister
       </button>
+      <%!-- endregion: js-add-class-2 --%>
 
-      <p id="pelister-lamp">Pelister lamp.</p>
+      <%!-- region: id --%>
+      <%!-- focus: pelister-lamp --%>
+      <p id="pelister-lamp" class="group [&.lit]:bg-amber-200 [&.lit]:text-amber-950">
+        Pelister lamp <span class="hidden group-[.lit]:inline">on</span>
+      </p>
+      <%!-- endregion: id --%>
     </Layouts.app>
     """
   end

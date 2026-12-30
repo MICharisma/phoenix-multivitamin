@@ -18,9 +18,19 @@ defmodule PhoenixMultivitamin.LeonCaminoLeg do
     timestamps(type: :utc_datetime)
   end
 
+  # region: validate-format-3
+  # focus: :from_icao
   def changeset(leg, attrs) do
     leg
     |> cast(attrs, [:clerk, :craft, :from_icao, :to_icao])
     |> validate_required([:clerk, :craft, :from_icao, :to_icao])
+    |> validate_format(:from_icao, ~r/\A[A-Z]{4}\z/,
+      message: "use four capital letters for an ICAO code"
+    )
+    |> validate_format(:to_icao, ~r/\A[A-Z]{4}\z/,
+      message: "use four capital letters for an ICAO code"
+    )
   end
+
+  # endregion: validate-format-3
 end

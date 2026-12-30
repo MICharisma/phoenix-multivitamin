@@ -33,8 +33,11 @@ defmodule PhoenixMultivitaminWeb.PenangGeorgeTownCrankLive do
       <.scenario_identity clerk={@clerk} craft={@craft} />
 
       <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        <%!-- region: live-component-1 --%>
+        <%!-- focus: "north-tug" --%>
         <.live_component module={PenangTowbarCell} id="north-tug" tug="North tug" />
         <.live_component module={PenangTowbarCell} id="south-tug" tug="South tug" />
+        <%!-- endregion: live-component-1 --%>
       </div>
     </Layouts.app>
     """

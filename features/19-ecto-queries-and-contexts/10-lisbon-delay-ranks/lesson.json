@@ -1,0 +1,72 @@
+{
+  "title": "Lisbon delay ranks",
+  "source": "delay_ranks.ex",
+  "steps": [
+    {
+      "label": "Start a new delay ranking per airline",
+      "api": "windows/3",
+      "regions": [
+        {
+          "name": "windows-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep each flight and add its position",
+      "api": "over/2",
+      "regions": [
+        {
+          "name": "over-2",
+          "role": "primary"
+        },
+        {
+          "name": "windows-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Order the ranked rows for display",
+      "api": "subquery/1",
+      "regions": [
+        {
+          "name": "subquery-1",
+          "role": "primary"
+        },
+        {
+          "name": "over-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Put the rank beside the minutes lost",
+      "api": ":for",
+      "regions": [
+        {
+          "name": "delay_ranks_live.ex#for",
+          "role": "primary"
+        },
+        {
+          "name": "subquery-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check that both lists have a number one",
+      "api": "assert",
+      "regions": [
+        {
+          "name": "delay_ranks_live_test.exs#assert",
+          "role": "primary"
+        },
+        {
+          "name": "delay_ranks_live.ex#for",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

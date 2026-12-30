@@ -106,6 +106,8 @@ defmodule PhoenixMultivitaminWeb.BurgasStrandzhaOrdersLive do
         Sign off every tower socket
       </button>
 
+      <%!-- region: socket --%>
+      <%!-- focus: LongPoll --%>
       <script :type={Phoenix.LiveView.ColocatedHook} name=".StrandzhaOrders">
         import {Socket, LongPoll} from "phoenix"
 
@@ -135,11 +137,15 @@ defmodule PhoenixMultivitaminWeb.BurgasStrandzhaOrdersLive do
             this.accept.addEventListener("click", () => {
               if (!this.lastOrder) return
               this.drops.push("accept_drop", {order_no: this.lastOrder})
+              this.lastOrder = null
+              this.accept.disabled = true
             })
           },
           tuneIn(role, transportName) {
             this.socket?.disconnect()
-            this.accept.disabled = role !== "helicopter"
+            this.lastOrder = null
+            this.accept.disabled = true
+            this.log.replaceChildren()
             const transport = transportName === "longpoll" ? LongPoll : null
             this.socket = new Socket(this.el.dataset.socketPath, {
               authToken: this.watches[role],
@@ -153,7 +159,10 @@ defmodule PhoenixMultivitaminWeb.BurgasStrandzhaOrdersLive do
             this.drops = this.socket.channel("strandzha:drops", {shift: this.el.dataset.shift})
             this.drops.on("net_join", ({role, callsign}) => this.note(`${callsign} (${role}) joined.`))
             this.drops.on("drop_order", order => {
-              this.lastOrder = order.order_no
+              if (role === "helicopter") {
+                this.lastOrder = order.order_no
+                this.accept.disabled = false
+              }
               const discrete = order.radio_discrete ? ` discrete ${order.radio_discrete}` : " (frequency redacted)"
               this.note(`Drop #${order.order_no} ${order.landing_zone} grid ${order.grid}: ${order.loads} loads${discrete}`)
             })
@@ -172,6 +181,7 @@ defmodule PhoenixMultivitaminWeb.BurgasStrandzhaOrdersLive do
           }
         }
       </script>
+      <%!-- endregion: socket --%>
     </Layouts.app>
     """
   end

@@ -1,0 +1,72 @@
+{
+  "title": "Taipei Songshan stylus",
+  "source": "songshan_stylus_live.ex",
+  "steps": [
+    {
+      "label": "Provide a keyboard calibration beside the pad",
+      "api": "phx-hook",
+      "regions": [
+        {
+          "name": "phx-hook",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Connect pointer listeners to one cleanup signal",
+      "api": "AbortController",
+      "regions": [
+        {
+          "name": "abortcontroller",
+          "role": "primary"
+        },
+        {
+          "name": "phx-hook",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Bound each stroke to 64 readings",
+      "api": "when",
+      "regions": [
+        {
+          "name": "when",
+          "role": "primary"
+        },
+        {
+          "name": "abortcontroller",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Collect total and peak until a sample fails",
+      "api": "Enum.reduce_while/3",
+      "regions": [
+        {
+          "name": "enum-reduce-while-3",
+          "role": "primary"
+        },
+        {
+          "name": "when",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Report the mean and peak for an accepted stroke",
+      "api": ":reply",
+      "regions": [
+        {
+          "name": "reply",
+          "role": "primary"
+        },
+        {
+          "name": "enum-reduce-while-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

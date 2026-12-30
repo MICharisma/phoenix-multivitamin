@@ -1,0 +1,44 @@
+{
+  "title": "Grytviken exec brief",
+  "source": "exec_brief_live.ex",
+  "steps": [
+    {
+      "label": "Start with the whale report out of view",
+      "api": "class",
+      "regions": [
+        {
+          "name": "class",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Store a show command on the card",
+      "api": "JS.show/1",
+      "regions": [
+        {
+          "name": "js-show-1",
+          "role": "primary"
+        },
+        {
+          "name": "class",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ask the button to run that attribute",
+      "api": "JS.exec/2",
+      "regions": [
+        {
+          "name": "js-exec-2",
+          "role": "primary"
+        },
+        {
+          "name": "js-show-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

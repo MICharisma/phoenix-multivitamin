@@ -1,0 +1,72 @@
+{
+  "title": "Macau Taipa logbook upload",
+  "source": "logbook_upload_live.ex",
+  "steps": [
+    {
+      "label": "Put the captain beside the logbook",
+      "api": "form/1",
+      "regions": [
+        {
+          "name": "form-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Preserve the name through file changes",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "form-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Require a name and a finished file",
+      "api": "with",
+      "regions": [
+        {
+          "name": "with",
+          "role": "primary"
+        },
+        {
+          "name": "handle-event-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Count nonblank sectors and print the receipt",
+      "api": "String.split/3",
+      "regions": [
+        {
+          "name": "string-split-3",
+          "role": "primary"
+        },
+        {
+          "name": "with",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Correct the name without transferring the log twice",
+      "api": "render_submit/1",
+      "regions": [
+        {
+          "name": "logbook_upload_live_test.exs#render-submit-1",
+          "role": "primary"
+        },
+        {
+          "name": "string-split-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

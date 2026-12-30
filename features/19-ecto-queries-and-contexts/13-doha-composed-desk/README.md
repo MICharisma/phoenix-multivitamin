@@ -11,6 +11,7 @@ Clerk Fatima composes Airbus A350-1000 leg filters at Doha through private conte
 
 | File | Role |
 | --- | --- |
+| [`schedule.exs`](schedule.exs) | Records shared by `mix setup` and the test |
 | [`leg.ex`](leg.ex) | Leg schema |
 | [`composed_desk.ex`](composed_desk.ex) | Composable query door |
 | [`composed_desk_live.ex`](composed_desk_live.ex) | Filter board |

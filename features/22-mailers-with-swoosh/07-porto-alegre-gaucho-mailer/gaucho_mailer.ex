@@ -23,6 +23,8 @@ defmodule PhoenixMultivitaminWeb.PortoAlegreGauchoMailer do
         threshold: threshold
       })
 
+    # region: html-body-2
+    # focus: html_body
     email =
       new()
       |> to({clerk, "#{String.downcase(clerk)}@sbpa.gov.br"})
@@ -35,5 +37,6 @@ defmodule PhoenixMultivitaminWeb.PortoAlegreGauchoMailer do
 
     {:ok, _} = Mailer.deliver(email)
     {:ok, email}
+    # endregion: html-body-2
   end
 end

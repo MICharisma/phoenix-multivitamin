@@ -1,0 +1,72 @@
+{
+  "title": "Medellín Guatapé mailer",
+  "source": "watch_brief.ex",
+  "steps": [
+    {
+      "label": "Require the watch, aircraft, runway and pressure",
+      "api": "@enforce_keys",
+      "regions": [
+        {
+          "name": "enforce-keys",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give a watch brief its own spoken line",
+      "api": "String.Chars",
+      "regions": [
+        {
+          "name": "watch_brief_chars.ex#string-chars",
+          "role": "primary"
+        },
+        {
+          "name": "enforce-keys",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Fit that line between the heading and instructions",
+      "api": "Enum.join/2",
+      "regions": [
+        {
+          "name": "guatape_mailer.ex#enum-join-2",
+          "role": "primary"
+        },
+        {
+          "name": "watch_brief_chars.ex#string-chars",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Address a plain-text draft from the station",
+      "api": "text_body/2",
+      "regions": [
+        {
+          "name": "guatape_mailer.ex#text-body-2",
+          "role": "primary"
+        },
+        {
+          "name": "guatape_mailer.ex#enum-join-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check Valentina’s draft has no HTML body",
+      "api": "assert",
+      "regions": [
+        {
+          "name": "guatape_mailer_live_test.exs#assert",
+          "role": "primary"
+        },
+        {
+          "name": "guatape_mailer.ex#text-body-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

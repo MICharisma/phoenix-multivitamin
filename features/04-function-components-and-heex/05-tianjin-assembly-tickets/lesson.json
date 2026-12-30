@@ -1,0 +1,72 @@
+{
+  "title": "Tianjin assembly tickets",
+  "source": "assembly_ticket_live.ex",
+  "steps": [
+    {
+      "label": "Accept extra ticket attributes with a default class",
+      "api": "attr/3",
+      "regions": [
+        {
+          "name": "attr-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Spread them onto the actual article",
+      "api": ":global",
+      "regions": [
+        {
+          "name": "global",
+          "role": "primary"
+        },
+        {
+          "name": "attr-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Mark the wing join as a rush load",
+      "api": "join_ticket/1",
+      "regions": [
+        {
+          "name": "join-ticket-1",
+          "role": "primary"
+        },
+        {
+          "name": "global",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Forward the fuselage hold to the ticket",
+      "api": ":global",
+      "regions": [
+        {
+          "name": "global-4",
+          "role": "primary"
+        },
+        {
+          "name": "attr-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare an explicit class with the forwarded one",
+      "api": ":global",
+      "regions": [
+        {
+          "name": "global-5",
+          "role": "primary"
+        },
+        {
+          "name": "global",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

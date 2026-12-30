@@ -12,6 +12,7 @@ defmodule PhoenixMultivitaminWeb.BeirutCedarsWarningLive do
   alias PhoenixMultivitaminWeb.CedarsWarning
 
   @topic "beirut:cedars-warnings"
+  @board_size 20
   @desks %{"tower" => "Beirut Tower", "apron" => "Apron Control", "approach" => "Beirut Approach"}
 
   @impl true
@@ -38,6 +39,8 @@ defmodule PhoenixMultivitaminWeb.BeirutCedarsWarningLive do
   def handle_params(_params, _uri, socket), do: {:noreply, assign(socket, :desk, @desks["tower"])}
 
   @impl true
+  # region: pubsub-broadcast-from-4
+  # focus: broadcast_from!
   def handle_event("issue_warning", warning_params, socket) do
     case CedarsWarning.issue(warning_params, socket.assigns.desk) do
       {:ok, warning} ->
@@ -50,8 +53,10 @@ defmodule PhoenixMultivitaminWeb.BeirutCedarsWarningLive do
 
         {:noreply,
          socket
-         |> update(:issued, &Map.put(&1, warning.id, warning))
-         |> stream_insert(:warnings, warning, at: 0, limit: 20)}
+         |> update(:issued, &remember_issue(&1, warning))
+         |> stream_insert(:warnings, warning, at: 0, limit: @board_size)}
+
+      # endregion: pubsub-broadcast-from-4
 
       {:error, :unknown_hazard_or_runway} ->
         {:noreply, put_flash(socket, :error, "Choose a listed hazard and a Beirut runway")}
@@ -59,11 +64,17 @@ defmodule PhoenixMultivitaminWeb.BeirutCedarsWarningLive do
   end
 
   @impl true
+  # region: send-2
+  # focus: send(origin
   def handle_info({:cedars_warning, %CedarsWarning{origin: origin} = warning}, socket) do
     send(origin, {:cedars_ack, warning.id, socket.assigns.desk})
-    {:noreply, stream_insert(socket, :warnings, warning, at: 0, limit: 20)}
+    {:noreply, stream_insert(socket, :warnings, warning, at: 0, limit: @board_size)}
   end
 
+  # endregion: send-2
+
+  # region: stream-insert-4
+  # focus: update_only:
   def handle_info({:cedars_ack, warning_id, desk}, socket) do
     case Map.fetch(socket.assigns.issued, warning_id) do
       {:ok, warning} ->
@@ -72,12 +83,28 @@ defmodule PhoenixMultivitaminWeb.BeirutCedarsWarningLive do
         {:noreply,
          socket
          |> update(:issued, &Map.put(&1, warning_id, acknowledged))
-         |> stream_insert(:warnings, acknowledged)}
+         |> stream_insert(:warnings, acknowledged, update_only: true)}
 
       :error ->
         {:noreply, socket}
     end
+
+    # endregion: stream-insert-4
   end
+
+  # region: map-delete-2
+  # focus: Enum.min
+  defp remember_issue(issued, warning) do
+    recent = Map.put(issued, warning.id, warning)
+
+    if map_size(recent) > @board_size do
+      Map.delete(recent, Enum.min(Map.keys(recent)))
+    else
+      recent
+    end
+  end
+
+  # endregion: map-delete-2
 
   @impl true
   def render(assigns) do

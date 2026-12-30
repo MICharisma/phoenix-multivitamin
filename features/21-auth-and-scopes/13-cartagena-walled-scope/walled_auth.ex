@@ -2,7 +2,7 @@
 #
 # Teaches:
 # - fetch_current_scope plug (tested via Plug.call)
-# - on_mount :require that redirects when the scope is missing or wrong station
+# - on_mount assigns the scope so the board can explain a missing or wrong station
 # - Session renewal helper and scoped logout broadcast
 
 defmodule PhoenixMultivitaminWeb.WalledAuth do
@@ -20,6 +20,8 @@ defmodule PhoenixMultivitaminWeb.WalledAuth do
   @session_at "walled_authenticated_at"
 
   @impl true
+  # region: call-2
+  # focus: scope_from_session
   def init(opts), do: Map.new(opts)
 
   @impl true
@@ -27,6 +29,10 @@ defmodule PhoenixMultivitaminWeb.WalledAuth do
     assign(conn, :current_scope, scope_from_session(conn))
   end
 
+  # endregion: call-2
+
+  # region: on-mount-4
+  # focus: :require
   def on_mount(:require, _params, session, socket) do
     case scope_from_map(session) do
       %WalledScope{station: "CTG"} = scope ->
@@ -45,6 +51,8 @@ defmodule PhoenixMultivitaminWeb.WalledAuth do
     end
   end
 
+  # endregion: on-mount-4
+
   def topic(%WalledScope{station: station}), do: "cartagena:#{station}:harbour"
 
   def broadcast_logout(%WalledScope{} = scope) do
@@ -57,6 +65,10 @@ defmodule PhoenixMultivitaminWeb.WalledAuth do
 
   def subscribe(%WalledScope{} = scope) do
     Phoenix.PubSub.subscribe(@pubsub, topic(scope))
+  end
+
+  def unsubscribe(%WalledScope{} = scope) do
+    Phoenix.PubSub.unsubscribe(@pubsub, topic(scope))
   end
 
   def renew_scope(%WalledScope{} = scope) do

@@ -10,17 +10,27 @@ defmodule PhoenixMultivitaminWeb.PrestwickAtlanticTitleLive do
 
   @impl true
   def mount(_params, _session, socket) do
-    {:ok,
-     socket
-     |> assign(:page_title, "Prestwick Atlantic title")
-     |> assign(:clerk, "Mhairi")
-     |> assign(:craft, "Airbus A380")}
+    {
+      :ok,
+      # region: assign-3
+      # focus: :page_title
+      socket
+      |> assign(:page_title, "Prestwick Atlantic title")
+      |> assign(:clerk, "Mhairi")
+      |> assign(:craft, "Airbus A380")
+    }
+
+    # endregion: assign-3
   end
 
   @impl true
+  # region: handle-event-3
+  # focus: :page_title
   def handle_event("retitle_crossing", _params, socket) do
     {:noreply, assign(socket, :page_title, "Prestwick A380 crossing")}
   end
+
+  # endregion: handle-event-3
 
   @impl true
   def render(assigns) do

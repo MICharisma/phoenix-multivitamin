@@ -10,6 +10,8 @@ defmodule PhoenixMultivitamin.WindhoekFrictionReading do
 
   alias PhoenixMultivitamin.WindhoekFrictionCode
 
+  # region: field-3
+  # focus: WindhoekFrictionCode
   schema "windhoek_friction_readings" do
     field :clerk, :string
     field :runway, :string
@@ -17,6 +19,8 @@ defmodule PhoenixMultivitamin.WindhoekFrictionReading do
 
     timestamps(type: :utc_datetime)
   end
+
+  # endregion: field-3
 
   def changeset(reading, attrs) do
     reading

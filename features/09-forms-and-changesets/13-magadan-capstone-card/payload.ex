@@ -13,6 +13,8 @@ defmodule PhoenixMultivitamin.MagadanPayload do
     field :souls, :integer
   end
 
+  # region: validate-number-3
+  # focus: :cargo_kg
   def changeset(payload, attrs) do
     payload
     |> cast(attrs, [:cargo_kg, :souls])
@@ -20,4 +22,6 @@ defmodule PhoenixMultivitamin.MagadanPayload do
     |> validate_number(:cargo_kg, greater_than: 0)
     |> validate_number(:souls, greater_than: 0)
   end
+
+  # endregion: validate-number-3
 end

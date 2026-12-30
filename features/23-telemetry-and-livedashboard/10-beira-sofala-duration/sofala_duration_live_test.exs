@@ -31,6 +31,8 @@ defmodule PhoenixMultivitaminWeb.BeiraSofalaDurationLiveTest do
     assert ping.harbour == "Beira"
     assert ping.province == "Sofala"
 
+    # region: assert
+    # focus: query_time
     assert_receive {:repo_query, measurements, _metadata}
     assert is_integer(measurements.total_time)
     assert measurements.total_time >= 0
@@ -38,6 +40,7 @@ defmodule PhoenixMultivitaminWeb.BeiraSofalaDurationLiveTest do
   end
 
   test "the LiveView board logs a Sofala ping", %{conn: conn} do
+    # endregion: assert
     {:ok, view, html} = live(conn, @path)
 
     assert html =~ "Beira"

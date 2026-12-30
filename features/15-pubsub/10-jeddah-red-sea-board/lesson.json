@@ -1,0 +1,58 @@
+{
+  "title": "Jeddah Red Sea board",
+  "source": "red_sea_board_live.ex",
+  "steps": [
+    {
+      "label": "Split the terminal letter from the gate number",
+      "api": "Integer.parse/1",
+      "regions": [
+        {
+          "name": "integer-parse-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Send only the flight number and new gate",
+      "api": "PubSub.broadcast/3",
+      "regions": [
+        {
+          "name": "pubsub-broadcast-3",
+          "role": "primary"
+        },
+        {
+          "name": "integer-parse-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare that message with a whole flight",
+      "api": ":erlang.external_size/1",
+      "regions": [
+        {
+          "name": "erlang-external-size-1",
+          "role": "primary"
+        },
+        {
+          "name": "pubsub-broadcast-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Change just the matching departure",
+      "api": "Enum.map/2",
+      "regions": [
+        {
+          "name": "enum-map-2",
+          "role": "primary"
+        },
+        {
+          "name": "erlang-external-size-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

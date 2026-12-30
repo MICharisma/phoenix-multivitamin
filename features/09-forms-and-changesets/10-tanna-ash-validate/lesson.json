@@ -1,0 +1,72 @@
+{
+  "title": "Tanna ash validate",
+  "source": "ash_validate_live.ex",
+  "steps": [
+    {
+      "label": "Route edits and submissions separately",
+      "api": "phx-change",
+      "regions": [
+        {
+          "name": "phx-change",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Check an ash report in progress",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "phx-change",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Post a valid altitude",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "handle-event-3-3",
+          "role": "primary"
+        },
+        {
+          "name": "handle-event-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Attach the requested action to the changeset",
+      "api": "Map.put/3",
+      "regions": [
+        {
+          "name": "map-put-3",
+          "role": "primary"
+        },
+        {
+          "name": "handle-event-3-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the action back from the form",
+      "api": "Form.action",
+      "regions": [
+        {
+          "name": "form-action",
+          "role": "primary"
+        },
+        {
+          "name": "map-put-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

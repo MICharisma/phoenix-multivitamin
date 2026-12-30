@@ -70,4 +70,21 @@ defmodule PhoenixMultivitaminWeb.BeirutCedarsWarningLiveTest do
     send(tower.pid, {:cedars_ack, 404, "Apron Control"})
     assert has_element?(tower, "#cedars-warnings-empty")
   end
+
+  # region: send-2-7
+  # focus: :cedars_ack
+  test "a late acknowledgement cannot bring back a warning that left the board", %{conn: conn} do
+    {:ok, tower, _} = live(conn, @path)
+    Phoenix.PubSub.subscribe(PhoenixMultivitamin.PubSub, @topic)
+    issue(tower, "wind_shear", "16")
+    assert_receive {:cedars_warning, %CedarsWarning{id: id}}
+    {:ok, approach, _} = live(build_conn(), @path <> "?desk=approach")
+    for _ <- 1..20, do: issue(approach, "fod", "03")
+    refute has_element?(tower, "#warnings-#{id}")
+
+    send(tower.pid, {:cedars_ack, id, "Apron Control"})
+    refute has_element?(tower, "#warnings-#{id}")
+    assert has_element?(tower, "#cedars-warnings", "Debris")
+    # endregion: send-2-7
+  end
 end

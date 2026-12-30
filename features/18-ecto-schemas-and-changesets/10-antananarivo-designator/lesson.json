@@ -1,0 +1,72 @@
+{
+  "title": "Antananarivo designator",
+  "source": "designator.ex",
+  "steps": [
+    {
+      "label": "Name the database check after the length rule",
+      "api": "unique_constraint/3",
+      "regions": [
+        {
+          "name": "unique-constraint-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Clear the last duplicate warning while editing",
+      "api": "Map.put/3",
+      "regions": [
+        {
+          "name": "designator_live.ex#map-put-3",
+          "role": "primary"
+        },
+        {
+          "name": "unique-constraint-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Reserve a designator at the index",
+      "api": "Repo.insert/1",
+      "regions": [
+        {
+          "name": "designator_live.ex#repo-insert-1",
+          "role": "primary"
+        },
+        {
+          "name": "designator_live.ex#map-put-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Distinguish a collision from a short callsign",
+      "api": "Keyword.get_values/2",
+      "regions": [
+        {
+          "name": "designator_live.ex#keyword-get-values-2",
+          "role": "primary"
+        },
+        {
+          "name": "designator_live.ex#repo-insert-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Submit MDG441 twice and then try MD",
+      "api": "refute",
+      "regions": [
+        {
+          "name": "designator_live_test.exs#refute",
+          "role": "primary"
+        },
+        {
+          "name": "designator_live.ex#keyword-get-values-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Bodø survive cell",
+  "source": "survive_cell.ex",
+  "steps": [
+    {
+      "label": "Mark this particular mount",
+      "api": "mount/1",
+      "regions": [
+        {
+          "name": "mount-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Advance Sigrid’s clock",
+      "api": "update/3",
+      "regions": [
+        {
+          "name": "survive_cell_live.ex#update-3",
+          "role": "primary"
+        },
+        {
+          "name": "mount-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pass the tick through the same component id",
+      "api": "live_component/1",
+      "regions": [
+        {
+          "name": "survive_cell_live.ex#live-component-1",
+          "role": "primary"
+        },
+        {
+          "name": "survive_cell_live.ex#update-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Display the mount number and the changing tick",
+      "api": "render/1",
+      "regions": [
+        {
+          "name": "render-1",
+          "role": "primary"
+        },
+        {
+          "name": "survive_cell_live.ex#live-component-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify the original number through two ticks",
+      "api": "Regex.run/2",
+      "regions": [
+        {
+          "name": "survive_cell_live_test.exs#regex-run-2",
+          "role": "primary"
+        },
+        {
+          "name": "render-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

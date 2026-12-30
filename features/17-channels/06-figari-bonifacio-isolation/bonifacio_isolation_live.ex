@@ -63,6 +63,8 @@ defmodule PhoenixMultivitaminWeb.FigariBonifacioIsolationLive do
         <p data-isolation-lamp role="status">Pick a unit.</p>
       </section>
 
+      <%!-- region: channel-off --%>
+      <%!-- focus: .off( --%>
       <script :type={Phoenix.LiveView.ColocatedHook} name=".BonifacioIsolation">
         import {Socket} from "phoenix"
 
@@ -116,6 +118,7 @@ defmodule PhoenixMultivitaminWeb.FigariBonifacioIsolationLive do
           }
         }
       </script>
+      <%!-- endregion: channel-off --%>
     </Layouts.app>
     """
   end

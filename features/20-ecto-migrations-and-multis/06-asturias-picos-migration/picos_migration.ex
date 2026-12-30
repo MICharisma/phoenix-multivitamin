@@ -8,6 +8,8 @@ defmodule PhoenixMultivitamin.AsturiasPicosMigration do
   @moduledoc false
   use Ecto.Migration
 
+  # region: add-3
+  # focus: legacy_phase
   def change do
     create table(:asturias_picos_cards) do
       add :clerk, :string, null: false
@@ -18,9 +20,15 @@ defmodule PhoenixMultivitamin.AsturiasPicosMigration do
       timestamps(type: :utc_datetime)
     end
 
+    # endregion: add-3
+
+    # region: execute-2
+    # focus: execute(
     execute(
       "UPDATE asturias_picos_cards SET phase = legacy_phase WHERE legacy_phase IS NOT NULL",
       "UPDATE asturias_picos_cards SET phase = 'unknown' WHERE legacy_phase IS NOT NULL"
     )
+
+    # endregion: execute-2
   end
 end

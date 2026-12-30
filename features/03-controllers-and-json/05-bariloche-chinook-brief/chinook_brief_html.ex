@@ -10,10 +10,13 @@ defmodule PhoenixMultivitaminWeb.BarilocheChinookBriefHTML do
       </p>
 
       <h1>Bariloche Chinook brief</h1>
+      <%!-- region: show-1 --%>
+      <%!-- focus: @status_name --%>
       <p class="lede">
         Officer {@officer} accepted the {@craft} brief through the {@valley}.
         The status is {@status_name}; the body is still this page.
       </p>
+      <%!-- endregion: show-1 --%>
 
       <dl class="station-meta">
         <dt>Officer</dt>

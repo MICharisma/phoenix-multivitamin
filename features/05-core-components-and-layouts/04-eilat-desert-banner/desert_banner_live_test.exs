@@ -15,9 +15,12 @@ defmodule PhoenixMultivitaminWeb.EilatDesertBannerLiveTest do
     refute html =~ "input-error"
   end
 
+  # region: render-change-2
+  # focus: render_change
   test "the field still posts QNH after the class override", %{conn: conn} do
     {:ok, view, _html} = live(conn, @path)
     render_change(element(view, "#qnh-form"), %{"qnh" => "1008"})
     assert has_element?(view, "#posted-qnh", "1008")
+    # endregion: render-change-2
   end
 end

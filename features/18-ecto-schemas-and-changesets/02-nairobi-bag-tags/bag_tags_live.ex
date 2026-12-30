@@ -7,7 +7,6 @@ defmodule PhoenixMultivitaminWeb.NairobiBagTagsLive do
   @moduledoc false
   use PhoenixMultivitaminWeb, :live_view
 
-  alias PhoenixMultivitamin.NairobiBagTag
   alias PhoenixMultivitamin.NairobiLoadCard
 
   @impl true
@@ -25,10 +24,8 @@ defmodule PhoenixMultivitaminWeb.NairobiBagTagsLive do
   end
 
   def handle_event("stamp_load", %{"load_card" => params}, socket) do
-    changeset = built(params) |> Map.put(:action, :insert)
-
     socket =
-      case Ecto.Changeset.apply_action(changeset, :insert) do
+      case Ecto.Changeset.apply_action(built(params), :insert) do
         {:ok, card} ->
           socket
           |> assign(:tag_count, length(card.bag_tags))
@@ -61,10 +58,35 @@ defmodule PhoenixMultivitaminWeb.NairobiBagTagsLive do
       <.form for={@form} id="load-card-form" phx-change="validate_load" phx-submit="stamp_load">
         <.input field={@form[:clerk]} label="Clerk" />
         <.input field={@form[:craft]} label="Craft" />
+        <%!-- region: inputs-for-1 --%>
+        <%!-- focus: tag.index --%>
         <.inputs_for :let={tag} field={@form[:bag_tags]}>
+          <input type="hidden" name="load_card[tags_sort][]" value={tag.index} />
           <.input field={tag[:tag_code]} label="Tag code" />
           <.input field={tag[:weight_kg]} type="number" label="Weight kilograms" />
+          <.button
+            type="button"
+            name="load_card[tags_drop][]"
+            value={tag.index}
+            phx-click={JS.dispatch("change")}
+          >
+            Remove tag {tag.index + 1}
+          </.button>
         </.inputs_for>
+        <%!-- endregion: inputs-for-1 --%>
+        <%!-- region: js-dispatch-1 --%>
+        <%!-- focus: JS.dispatch --%>
+        <input type="hidden" name="load_card[tags_drop][]" />
+        <p :for={error <- @form[:bag_tags].errors} role="alert">{translate_error(error)}</p>
+        <.button
+          type="button"
+          name="load_card[tags_sort][]"
+          value="new"
+          phx-click={JS.dispatch("change")}
+        >
+          Add tag
+        </.button>
+        <%!-- endregion: js-dispatch-1 --%>
         <.button id="stamp-load" type="submit">Stamp the load</.button>
       </.form>
     </Layouts.app>
@@ -72,7 +94,7 @@ defmodule PhoenixMultivitaminWeb.NairobiBagTagsLive do
   end
 
   defp blank_form do
-    %NairobiLoadCard{bag_tags: [%NairobiBagTag{}]}
+    %NairobiLoadCard{}
     |> NairobiLoadCard.changeset(%{
       "clerk" => "Wanjiku",
       "craft" => "Boeing 737-800",
@@ -86,7 +108,7 @@ defmodule PhoenixMultivitaminWeb.NairobiBagTagsLive do
   end
 
   defp built(params) do
-    %NairobiLoadCard{bag_tags: [%NairobiBagTag{}]}
+    %NairobiLoadCard{}
     |> NairobiLoadCard.changeset(params)
   end
 end

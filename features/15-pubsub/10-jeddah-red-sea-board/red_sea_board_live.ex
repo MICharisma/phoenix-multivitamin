@@ -35,18 +35,24 @@ defmodule PhoenixMultivitaminWeb.JeddahRedSeaBoardLive do
   end
 
   @impl true
+  # region: pubsub-broadcast-3
+  # focus: :gate_moved
   def handle_event("move_gate", %{"flight" => number, "gate" => gate}, socket) do
     with {:ok, gate} <- parse_gate(String.upcase(gate)),
          %{} = flight <- Enum.find(socket.assigns.board, &(&1.number == number)) do
       slim = {:gate_moved, number, gate}
       Phoenix.PubSub.broadcast(PhoenixMultivitamin.PubSub, @topic, slim)
+      # endregion: pubsub-broadcast-3
 
+      # region: erlang-external-size-1
+      # focus: :erlang.external_size
       sizes = %{
         slim: :erlang.external_size(slim),
         full: :erlang.external_size({:flight_changed, %{flight | gate: gate}})
       }
 
       {:noreply, assign(socket, :payload_sizes, sizes)}
+      # endregion: erlang-external-size-1
     else
       _rejected ->
         {:noreply, put_flash(socket, :error, "Use a Red Sea gate A1–D40 on a listed flight")}
@@ -54,6 +60,8 @@ defmodule PhoenixMultivitaminWeb.JeddahRedSeaBoardLive do
   end
 
   @impl true
+  # region: enum-map-2
+  # focus: ^number
   def handle_info({:gate_moved, number, gate}, socket) do
     board =
       Enum.map(socket.assigns.board, fn
@@ -64,6 +72,10 @@ defmodule PhoenixMultivitaminWeb.JeddahRedSeaBoardLive do
     {:noreply, assign(socket, :board, board)}
   end
 
+  # endregion: enum-map-2
+
+  # region: integer-parse-1
+  # focus: <<terminal
   defp parse_gate(<<terminal, digits::binary>>) when terminal in ?A..?D do
     case Integer.parse(digits) do
       {number, ""} when number in 1..40 -> {:ok, <<terminal>> <> Integer.to_string(number)}
@@ -72,6 +84,7 @@ defmodule PhoenixMultivitaminWeb.JeddahRedSeaBoardLive do
   end
 
   defp parse_gate(_gate), do: :error
+  # endregion: integer-parse-1
 
   @impl true
   def render(assigns) do

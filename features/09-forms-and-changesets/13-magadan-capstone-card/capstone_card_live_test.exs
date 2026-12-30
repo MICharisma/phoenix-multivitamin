@@ -28,7 +28,10 @@ defmodule PhoenixMultivitaminWeb.MagadanCapstoneCardLiveTest do
     })
     |> render_submit()
 
+    # region: repo-get-by-2
+    # focus: Repo.get_by
     assert has_element?(view, "#written-litres", "42000")
     assert Repo.get_by(MagadanFuelCard, litres: 42_000).clerk == "Stepan"
+    # endregion: repo-get-by-2
   end
 end

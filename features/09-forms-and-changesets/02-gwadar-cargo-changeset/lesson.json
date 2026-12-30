@@ -1,0 +1,58 @@
+{
+  "title": "Gwadar cargo changeset",
+  "source": "cargo_changeset_live.ex",
+  "steps": [
+    {
+      "label": "Send edits from the cargo form",
+      "api": "phx-change",
+      "regions": [
+        {
+          "name": "phx-change",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Unpack Parveen’s named fields",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "phx-change",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Cap a pallet at eight tonnes",
+      "api": "validate_number/3",
+      "regions": [
+        {
+          "name": "cargo_card.ex#validate-number-3",
+          "role": "primary"
+        },
+        {
+          "name": "handle-event-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Return errors as the clerk types",
+      "api": "to_form/2",
+      "regions": [
+        {
+          "name": "to-form-2",
+          "role": "primary"
+        },
+        {
+          "name": "cargo_card.ex#validate-number-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -25,6 +25,8 @@ defmodule PhoenixMultivitaminWeb.ConcepcionBiobioScopeLive do
   end
 
   @impl true
+  # region: cond
+  # focus: sudo_valid?
   def handle_event("unlock_master_plates", _params, socket) do
     scope = socket.assigns.current_scope
 
@@ -48,9 +50,12 @@ defmodule PhoenixMultivitaminWeb.ConcepcionBiobioScopeLive do
           |> put_flash(:error, "Sudo required")
       end
 
+    # endregion: cond
     {:noreply, socket}
   end
 
+  # region: put-authenticated-at-2
+  # focus: put_authenticated_at
   def handle_event("renew_session", _params, socket) do
     socket =
       case socket.assigns.current_scope do
@@ -60,6 +65,7 @@ defmodule PhoenixMultivitaminWeb.ConcepcionBiobioScopeLive do
             |> BiobioScope.put_authenticated_at(DateTime.utc_now())
 
           socket
+          |> clear_flash(:error)
           |> assign(:current_scope, refreshed)
           |> assign(:drawer_message, "Session renewed — sudo window reset")
 
@@ -69,6 +75,8 @@ defmodule PhoenixMultivitaminWeb.ConcepcionBiobioScopeLive do
 
     {:noreply, socket}
   end
+
+  # endregion: put-authenticated-at-2
 
   @impl true
   def render(assigns) do

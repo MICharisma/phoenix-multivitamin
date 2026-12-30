@@ -1,0 +1,44 @@
+{
+  "title": "Trabzon dispatch bell",
+  "source": "dispatch_bell_live.ex",
+  "steps": [
+    {
+      "label": "Mount a listener on the bell",
+      "api": "phx-hook",
+      "regions": [
+        {
+          "name": "phx-hook",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Send the east stand with each strike",
+      "api": "JS.dispatch/2",
+      "regions": [
+        {
+          "name": "js-dispatch-2",
+          "role": "primary"
+        },
+        {
+          "name": "phx-hook",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Count the chimes and name the stand",
+      "api": "ColocatedHook",
+      "regions": [
+        {
+          "name": "colocatedhook",
+          "role": "primary"
+        },
+        {
+          "name": "js-dispatch-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

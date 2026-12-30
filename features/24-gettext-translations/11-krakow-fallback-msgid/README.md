@@ -9,6 +9,8 @@ msgstr; the snow NOTAM msgid has none, so Gettext returns the English msgid.
 - An empty `msgstr ""` counts as untranslated.
 - `case` classifies which lines fell back.
 
+The two sample strings are known in advance. In general a translated string can equal its source, so equality alone cannot prove a translation is missing.
+
 **Files**
 
 | File | Role |

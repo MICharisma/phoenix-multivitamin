@@ -42,6 +42,8 @@ defmodule PhoenixMultivitaminWeb.AricaMorroScopeLiveTest do
     assert has_element?(view, "#runway-message", "Diego cleared runway 02")
   end
 
+  # region: render-click-1
+  # focus: "occupied"
   test "clerk Pilar cannot clear the runway", %{conn: conn} do
     {:ok, view, _html} =
       conn
@@ -59,6 +61,8 @@ defmodule PhoenixMultivitaminWeb.AricaMorroScopeLiveTest do
     assert has_element?(view, "#runway-message", "Marshaller role required")
     assert render(view) =~ "Forbidden"
   end
+
+  # endregion: render-click-1
 
   test "Tacna badge shows wrong-station refusal", %{conn: conn} do
     {:ok, view, _html} =

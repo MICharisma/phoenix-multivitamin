@@ -7,6 +7,8 @@
 defmodule PhoenixMultivitaminWeb.WhiteCityScope do
   @moduledoc false
 
+  # region: for-station-1
+  # focus: for_station
   @enforce_keys [:clerk, :station]
   defstruct [:clerk, :station]
 
@@ -19,4 +21,6 @@ defmodule PhoenixMultivitaminWeb.WhiteCityScope do
   def for_station(station) when is_binary(station) do
     %__MODULE__{clerk: "relief", station: station}
   end
+
+  # endregion: for-station-1
 end

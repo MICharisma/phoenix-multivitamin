@@ -1,0 +1,86 @@
+{
+  "title": "Rio Grande Fuegian watch",
+  "source": "fuegian_watch_live.ex",
+  "steps": [
+    {
+      "label": "Record a click on Belén’s desk",
+      "api": "update/3",
+      "regions": [
+        {
+          "name": "update-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Switch to midwatch in place",
+      "api": "push_patch/2",
+      "regions": [
+        {
+          "name": "push-patch-2",
+          "role": "primary"
+        },
+        {
+          "name": "update-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the click count across the patch",
+      "api": "assert_patch/2",
+      "regions": [
+        {
+          "name": "fuegian_watch_live_test.exs#assert-patch-2",
+          "role": "primary"
+        },
+        {
+          "name": "push-patch-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Hand the aircraft to the relief board",
+      "api": "push_navigate/2",
+      "regions": [
+        {
+          "name": "push-navigate-2",
+          "role": "primary"
+        },
+        {
+          "name": "fuegian_watch_live_test.exs#assert-patch-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Begin a new count there",
+      "api": "mount/3",
+      "regions": [
+        {
+          "name": "fuegian_relief_live.ex#mount-3",
+          "role": "primary"
+        },
+        {
+          "name": "push-navigate-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check what crossed the handover",
+      "api": "follow_redirect/3",
+      "regions": [
+        {
+          "name": "fuegian_watch_live_test.exs#follow-redirect-3",
+          "role": "primary"
+        },
+        {
+          "name": "fuegian_relief_live.ex#mount-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

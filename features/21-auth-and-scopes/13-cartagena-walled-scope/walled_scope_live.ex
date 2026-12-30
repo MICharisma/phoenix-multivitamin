@@ -46,6 +46,8 @@ defmodule PhoenixMultivitaminWeb.CartagenaWalledScopeLive do
   end
 
   @impl true
+  # region: renew-scope-1
+  # focus: renew_scope
   def handle_event("renew_session", _params, socket) do
     socket =
       case socket.assigns.current_scope do
@@ -63,6 +65,10 @@ defmodule PhoenixMultivitaminWeb.CartagenaWalledScopeLive do
     {:noreply, socket}
   end
 
+  # endregion: renew-scope-1
+
+  # region: broadcast-logout-1
+  # focus: broadcast_logout
   def handle_event("sign_out_harbour", _params, socket) do
     case socket.assigns.current_scope do
       %WalledScope{station: "CTG"} = scope ->
@@ -74,8 +80,17 @@ defmodule PhoenixMultivitaminWeb.CartagenaWalledScopeLive do
     end
   end
 
+  # endregion: broadcast-logout-1
+
   @impl true
-  def handle_info({:walled_logout, "CTG"}, socket) do
+  # region: unsubscribe-1
+  # focus: unsubscribe
+  def handle_info(
+        {:walled_logout, "CTG"},
+        %{assigns: %{current_scope: %WalledScope{station: "CTG"} = scope}} = socket
+      ) do
+    :ok = WalledAuth.unsubscribe(scope)
+
     {:noreply,
      socket
      |> assign(:current_scope, nil)
@@ -83,10 +98,12 @@ defmodule PhoenixMultivitaminWeb.CartagenaWalledScopeLive do
      |> assign(:slips, [])
      |> assign(:signed_out?, true)
      |> assign(:subscribed?, false)
+     |> assign(:renew_message, nil)
      |> put_flash(:info, "Signed out of Cartagena harbour")}
   end
 
   def handle_info({:walled_logout, _other}, socket), do: {:noreply, socket}
+  # endregion: unsubscribe-1
 
   @impl true
   def render(assigns) do

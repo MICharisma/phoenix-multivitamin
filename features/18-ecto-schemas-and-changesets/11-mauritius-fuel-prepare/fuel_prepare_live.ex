@@ -29,6 +29,8 @@ defmodule PhoenixMultivitaminWeb.MauritiusFuelPrepareLive do
     {:noreply, assign(socket, :form, to_form(changeset, as: :fuel_ticket))}
   end
 
+  # region: repo-insert-1
+  # focus: Repo.insert
   def handle_event("uplift_fuel", %{"fuel_ticket" => params}, socket) do
     changeset = MauritiusFuelTicket.changeset(%MauritiusFuelTicket{}, params)
 
@@ -43,6 +45,7 @@ defmodule PhoenixMultivitaminWeb.MauritiusFuelPrepareLive do
           assign(socket, :form, to_form(failed, as: :fuel_ticket))
       end
 
+    # endregion: repo-insert-1
     {:noreply, socket}
   end
 

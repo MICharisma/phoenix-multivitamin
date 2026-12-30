@@ -22,11 +22,14 @@ defmodule PhoenixMultivitaminWeb.LusakaHoldRemainingLiveTest do
     |> form("#hold-card-form", hold_card: %{hold_min: "25", burned_min: "8"})
     |> render_submit()
 
+    # region: assert
+    # focus: remaining_min
     assert has_element?(view, "#inserted-remaining", "17")
     assert has_element?(view, "#reloaded-remaining", "nil")
 
     card = Repo.get_by!(LusakaHoldCard, hold_min: 25, burned_min: 8)
     assert card.remaining_min == nil
     assert card.hold_min == 25
+    # endregion: assert
   end
 end

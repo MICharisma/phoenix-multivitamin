@@ -79,6 +79,8 @@ defmodule PhoenixMultivitaminWeb.PauPyreneesCallbackLive do
         </template>
       </section>
 
+      <%!-- region: channel-on --%>
+      <%!-- focus: .on("callout" --%>
       <script :type={Phoenix.LiveView.ColocatedHook} name=".PyreneesCallback">
         import {Socket} from "phoenix"
 
@@ -121,6 +123,7 @@ defmodule PhoenixMultivitaminWeb.PauPyreneesCallbackLive do
           }
         }
       </script>
+      <%!-- endregion: channel-on --%>
     </Layouts.app>
     """
   end

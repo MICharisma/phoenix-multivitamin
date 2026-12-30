@@ -1,0 +1,58 @@
+{
+  "title": "Aitutaki reset form",
+  "source": "reset_form_live.ex",
+  "steps": [
+    {
+      "label": "Read a valid lagoon passenger count",
+      "api": "apply_changes/1",
+      "regions": [
+        {
+          "name": "apply-changes-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Save the count and replace the form",
+      "api": "assign/3",
+      "regions": [
+        {
+          "name": "assign-3",
+          "role": "primary"
+        },
+        {
+          "name": "apply-changes-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Carry Moana and the aircraft into the next card",
+      "api": "to_form/2",
+      "regions": [
+        {
+          "name": "to-form-2",
+          "role": "primary"
+        },
+        {
+          "name": "assign-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Find nine on the board and a clean input",
+      "api": "render_submit/1",
+      "regions": [
+        {
+          "name": "reset_form_live_test.exs#render-submit-1",
+          "role": "primary"
+        },
+        {
+          "name": "to-form-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

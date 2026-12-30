@@ -1,0 +1,82 @@
+{
+  "title": "Punta Arenas austral load",
+  "source": "austral_load_controller.ex",
+  "steps": [
+    {
+      "label": "List Cristóbal’s loads in a stable order",
+      "api": "Enum.sort_by",
+      "regions": [
+        {
+          "name": "enum-sort-by",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Render one pallet or return a missing-load tuple",
+      "api": "Map.fetch",
+      "regions": [
+        {
+          "name": "map-fetch",
+          "role": "primary"
+        },
+        {
+          "name": "enum-sort-by",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Turn a missing pallet into a 404",
+      "api": "action_fallback",
+      "regions": [
+        {
+          "name": "load_fallback.ex#action-fallback",
+          "role": "primary"
+        },
+        {
+          "name": "map-fetch",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Require a destination and cargo for a new load",
+      "api": "Ecto.Changeset.cast",
+      "regions": [
+        {
+          "name": "ecto-changeset-cast",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep accepted cargo on the 201 path",
+      "api": "accept_load/1",
+      "regions": [
+        {
+          "name": "accept-load-1",
+          "role": "primary"
+        },
+        {
+          "name": "ecto-changeset-cast",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Report each rejected field through the same fallback",
+      "api": "Ecto.Changeset.traverse_errors",
+      "regions": [
+        {
+          "name": "load_fallback.ex#ecto-changeset-traverse-errors",
+          "role": "primary"
+        },
+        {
+          "name": "accept-load-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Guayaquil Guayas mailer",
+  "source": "guayas_mailer.ex",
+  "steps": [
+    {
+      "label": "Find the duty officer before addressing anything",
+      "api": "with",
+      "regions": [
+        {
+          "name": "with",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Copy the river desk and blind-copy two archives",
+      "api": "bcc/2",
+      "regions": [
+        {
+          "name": "bcc-2",
+          "role": "primary"
+        },
+        {
+          "name": "with",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Route answers to the hydrologist and prepare both bodies",
+      "api": "reply_to/2",
+      "regions": [
+        {
+          "name": "reply-to-2",
+          "role": "primary"
+        },
+        {
+          "name": "bcc-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Escape the notice fields in an HTML paragraph",
+      "api": "sigil_H/2",
+      "regions": [
+        {
+          "name": "sigil-h-2",
+          "role": "primary"
+        },
+        {
+          "name": "reply-to-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare how an ampersand travels in text and HTML",
+      "api": "assert",
+      "regions": [
+        {
+          "name": "guayas_mailer_live_test.exs#assert",
+          "role": "primary"
+        },
+        {
+          "name": "sigil-h-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

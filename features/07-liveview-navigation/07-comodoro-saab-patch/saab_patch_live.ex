@@ -12,32 +12,41 @@ defmodule PhoenixMultivitaminWeb.ComodoroSaabPatchLive do
   def mount(_params, _session, socket) do
     {:ok,
      socket
-     |> assign(:page_title, "Comodoro Saab patch")
-     |> assign(:clerk, "Facundo")
-     |> assign(:craft, "Saab 340")
+     |> assign_scenario("Comodoro Saab patch", "Facundo", "Saab 340")
      |> assign(:gusts, 0)}
   end
 
   @impl true
+  # region: handle-params-3
+  # focus: :pad
   def handle_params(params, _uri, socket) do
     pad = Map.get(params, "pad", "north")
     {:noreply, assign(socket, :pad, pad)}
   end
 
+  # endregion: handle-params-3
+
   @impl true
+  # region: update-3
+  # focus: update(:gusts
   def handle_event("gust_south", _params, socket) do
     {:noreply,
      socket
-     |> assign(:gusts, socket.assigns.gusts + 1)
+     |> update(:gusts, &(&1 + 1))
+     # endregion: update-3
+     # region: push-patch-2
+     # focus: push_patch
      |> push_patch(
        to: ~p"/features/07-liveview-navigation/07-comodoro-saab-patch?#{[pad: "south"]}"
      )}
   end
 
+  # endregion: push-patch-2
+
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · LiveView navigation · 07 · Comodoro Saab patch
       </p>
@@ -48,13 +57,15 @@ defmodule PhoenixMultivitaminWeb.ComodoroSaabPatchLive do
         The event bumps the gust count, then patches.
       </p>
 
-      <p id="clerk-name">{@clerk}</p>
-      <p id="craft-name">{@craft}</p>
+      <.scenario_identity clerk={@clerk} craft={@craft} />
       <p id="pad-name">{@pad}</p>
       <p id="gust-count">{@gusts}</p>
 
+      <%!-- region: phx-click --%>
+      <%!-- focus: phx-click --%>
       <button id="gust-south" type="button" phx-click="gust_south">Gust south</button>
-    </Layouts.catalog>
+      <%!-- endregion: phx-click --%>
+    </Layouts.app>
     """
   end
 end

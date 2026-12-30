@@ -12,6 +12,8 @@ defmodule PhoenixMultivitaminWeb.MedellinGuatapeMailer do
 
   @station_from {"José María Córdova watch", "watch@skrg.gov.co"}
 
+  # region: text-body-2
+  # focus: text_body
   def build_brief_email(%MedellinGuatapeWatchBrief{} = brief, recipient) do
     new()
     |> to(recipient)
@@ -20,6 +22,10 @@ defmodule PhoenixMultivitaminWeb.MedellinGuatapeMailer do
     |> text_body(text_body_for(brief))
   end
 
+  # endregion: text-body-2
+
+  # region: enum-join-2
+  # focus: to_string(
   defp text_body_for(%MedellinGuatapeWatchBrief{} = brief) do
     [
       "Medellín José María Córdova · Guatapé approach desk",
@@ -28,4 +34,6 @@ defmodule PhoenixMultivitaminWeb.MedellinGuatapeMailer do
     ]
     |> Enum.join("\n")
   end
+
+  # endregion: enum-join-2
 end

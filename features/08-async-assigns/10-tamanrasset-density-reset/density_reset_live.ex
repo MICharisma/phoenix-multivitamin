@@ -13,17 +13,25 @@ defmodule PhoenixMultivitaminWeb.TamanrassetDensityResetLive do
     {:ok,
      socket
      |> assign_scenario("Tamanrasset density reset", "Yasmina", "CASA C-295")
+     # region: assign-3
+     # focus: :oat_c
      |> assign(:oat_c, 34)
      |> fetch_card(reset?: false)}
+
+    # endregion: assign-3
   end
 
   @impl true
+  # region: handle-event-3
+  # focus: reset?: true
   def handle_event("recompute_card", _params, socket) do
     {:noreply,
      socket
      |> assign(:oat_c, 41)
      |> fetch_card(reset?: true)}
   end
+
+  # endregion: handle-event-3
 
   @impl true
   def render(assigns) do
@@ -40,14 +48,19 @@ defmodule PhoenixMultivitaminWeb.TamanrassetDensityResetLive do
       </p>
 
       <.scenario_identity clerk={@clerk} craft={@craft} />
+      <%!-- region: if --%>
+      <%!-- focus: @card.loading --%>
       <p :if={@card.loading} id="card-loading">Density card resetting.</p>
       <p :if={@card.ok?} id="card-value">{@card.result}</p>
+      <%!-- endregion: if --%>
 
       <button id="recompute-card" type="button" phx-click="recompute_card">Recompute</button>
     </Layouts.app>
     """
   end
 
+  # region: assign-async-4
+  # focus: reset: reset?
   defp fetch_card(socket, reset?: reset?) do
     oat = socket.assigns.oat_c
 
@@ -58,4 +71,6 @@ defmodule PhoenixMultivitaminWeb.TamanrassetDensityResetLive do
       reset: reset?
     )
   end
+
+  # endregion: assign-async-4
 end

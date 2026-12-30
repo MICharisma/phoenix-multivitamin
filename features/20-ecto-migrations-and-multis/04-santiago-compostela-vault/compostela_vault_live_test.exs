@@ -43,4 +43,15 @@ defmodule PhoenixMultivitaminWeb.SantiagoCompostelaVaultLiveTest do
     assert {:refused, message} = SantiagoSqliteConstraintProbe.try_add_check_constraint()
     assert message =~ "SQLite3 does not support ALTER TABLE ADD CONSTRAINT"
   end
+
+  # region: refute
+  # focus: missing_vault_code
+  test "an empty vault code is a required field error", %{conn: conn} do
+    {:ok, view, _} = live(conn, @path)
+    view |> form("#vault-form", vault_ticket: %{vault_code: "", litres: "40"}) |> render_submit()
+    assert has_element?(view, "#block-reason", "missing_vault_code")
+    refute Repo.exists?(SantiagoVaultTicket)
+  end
+
+  # endregion: refute
 end

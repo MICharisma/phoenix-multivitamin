@@ -5,7 +5,7 @@ Clerk Talia lists DHC-2 Beaver hops at Funafuti once. The count is an assign, no
 **What it teaches**
 
 - A stream may be consumed once per render.
-- Counts live in a separate assign.
+- The count lives in a separate assign. A second click on the same hop leaves the count alone.
 
 **Files**
 

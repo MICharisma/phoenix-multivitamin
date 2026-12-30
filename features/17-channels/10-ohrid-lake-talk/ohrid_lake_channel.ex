@@ -2,6 +2,8 @@ defmodule PhoenixMultivitaminWeb.OhridLakeChannel do
   use Phoenix.Channel
 
   @impl true
+  # region: string-split-2
+  # focus: String.split
   def join(topic, _payload, socket) do
     case topic |> String.split(":") |> sector() do
       {:ok, sector} -> {:ok, sector, assign(socket, :sector, sector)}
@@ -9,12 +11,16 @@ defmodule PhoenixMultivitaminWeb.OhridLakeChannel do
     end
   end
 
+  # endregion: string-split-2
+
   @impl true
   def handle_in("talk", %{"words" => words}, socket) do
     broadcast!(socket, "talk", %{callsign: socket.assigns.callsign, words: words})
     {:noreply, socket}
   end
 
+  # region: integer-parse-1
+  # focus: Integer.parse
   defp sector(["ohrid", "runway", runway]) when runway in ["02", "20"],
     do: {:ok, %{kind: "runway", name: "Runway #{runway}", frequency: "118.300"}}
 
@@ -27,6 +33,8 @@ defmodule PhoenixMultivitaminWeb.OhridLakeChannel do
         {:error, "Ohrid has stands 1 to 6"}
     end
   end
+
+  # endregion: integer-parse-1
 
   defp sector(["ohrid", "approach", side]) when side in ["lake", "galicica"],
     do:

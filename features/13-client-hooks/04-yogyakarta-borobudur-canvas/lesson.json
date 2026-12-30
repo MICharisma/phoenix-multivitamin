@@ -1,0 +1,72 @@
+{
+  "title": "Yogyakarta Borobudur canvas",
+  "source": "borobudur_canvas_live.ex",
+  "steps": [
+    {
+      "label": "Offer both pointer and keyboard access",
+      "api": "phx-hook",
+      "regions": [
+        {
+          "name": "phx-hook",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Convert the chosen point to a message in metres",
+      "api": "pushEvent",
+      "regions": [
+        {
+          "name": "pushevent",
+          "role": "primary"
+        },
+        {
+          "name": "phx-hook",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Confirm a whole point on the lane",
+      "api": "with",
+      "regions": [
+        {
+          "name": "with",
+          "role": "primary"
+        },
+        {
+          "name": "pushevent",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Return a reason for an out-of-bounds request",
+      "api": ":reply",
+      "regions": [
+        {
+          "name": "reply",
+          "role": "primary"
+        },
+        {
+          "name": "with",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Show the accepted meeting point",
+      "api": "assign/2",
+      "regions": [
+        {
+          "name": "assign-2",
+          "role": "primary"
+        },
+        {
+          "name": "with",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

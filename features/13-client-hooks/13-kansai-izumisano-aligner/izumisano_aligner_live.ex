@@ -26,12 +26,17 @@ defmodule PhoenixMultivitaminWeb.KansaiIzumisanoAlignerLive do
     {:reply, alignment_snapshot(socket), socket}
   end
 
+  # region: when
+  # focus: sequence == expected
   def handle_event(
         "align_nosewheel",
         %{"sequence" => sequence, "sensors" => sensors},
         %{assigns: %{sequence: expected, instrument_open?: true}} = socket
       )
       when is_integer(sequence) and sequence == expected do
+    # endregion: when
+    # region: push-event-3
+    # focus: push_event
     with {:ok, alignment} <- KansaiAlignment.measure(socket.assigns.alignment, sensors) do
       socket = assign(socket, alignment: alignment, sequence: expected + 1)
 
@@ -43,6 +48,8 @@ defmodule PhoenixMultivitaminWeb.KansaiIzumisanoAlignerLive do
     end
   end
 
+  # endregion: push-event-3
+
   def handle_event("align_nosewheel", _params, socket) do
     {:reply, %{accepted: false, reason: "stale_or_closed_instrument"}, socket}
   end
@@ -51,6 +58,8 @@ defmodule PhoenixMultivitaminWeb.KansaiIzumisanoAlignerLive do
     {:noreply, update(socket, :instrument_open?, &(!&1))}
   end
 
+  # region: alignment-snapshot-1
+  # focus: aligned?
   defp alignment_snapshot(socket) do
     %{
       sequence: socket.assigns.sequence,
@@ -58,6 +67,8 @@ defmodule PhoenixMultivitaminWeb.KansaiIzumisanoAlignerLive do
       aligned: KansaiAlignment.aligned?(socket.assigns.alignment)
     }
   end
+
+  # endregion: alignment-snapshot-1
 
   @impl true
   def render(assigns) do
@@ -79,20 +90,46 @@ defmodule PhoenixMultivitaminWeb.KansaiIzumisanoAlignerLive do
       <button id="toggle-aligner" type="button" phx-click="toggle_aligner">
         {if(@instrument_open?, do: "Stow alignment instrument", else: "Deploy alignment instrument")}
       </button>
-      <div :if={@instrument_open?} id="izumisano-aligner" phx-hook=".NosewheelAligner" phx-update="ignore"
-        class="scenario mt-6">
+      <%!-- region: phx-hook --%>
+      <%!-- focus: .NosewheelAligner --%>
+      <div
+        :if={@instrument_open?}
+        id="izumisano-aligner"
+        phx-hook=".NosewheelAligner"
+        phx-update="ignore"
+        class="scenario mt-6"
+      >
         <div class="grid gap-4 sm:grid-cols-2">
-          <.input id="left-wheel-sensor" type="number" name="left_wheel_mm" label="Left sensor (mm)"
-            value={@alignment.left_mm} min="-40" max="40" step="1"
-            class="block w-full rounded-lg border border-stone-400 bg-white px-3 py-2 text-stone-900 focus:border-green-800" />
-          <.input id="right-wheel-sensor" type="number" name="right_wheel_mm" label="Right sensor (mm)"
-            value={@alignment.right_mm} min="-40" max="40" step="1"
-            class="block w-full rounded-lg border border-stone-400 bg-white px-3 py-2 text-stone-900 focus:border-green-800" />
+          <.input
+            id="left-wheel-sensor"
+            type="number"
+            name="left_wheel_mm"
+            label="Left sensor (mm)"
+            value={@alignment.left_mm}
+            min="-40"
+            max="40"
+            step="1"
+            class="block w-full rounded-lg border border-stone-400 bg-white px-3 py-2 text-stone-900 focus:border-green-800"
+          />
+          <.input
+            id="right-wheel-sensor"
+            type="number"
+            name="right_wheel_mm"
+            label="Right sensor (mm)"
+            value={@alignment.right_mm}
+            min="-40"
+            max="40"
+            step="1"
+            class="block w-full rounded-lg border border-stone-400 bg-white px-3 py-2 text-stone-900 focus:border-green-800"
+          />
         </div>
         <button id="measure-nosewheel" type="button" disabled data-measure-wheel>Measure wheel alignment</button>
         <p data-alignment-lamp role="status">Connecting alignment instrument.</p>
       </div>
+      <%!-- endregion: phx-hook --%>
 
+      <%!-- region: pushevent --%>
+      <%!-- focus: sequence: this.sequence --%>
       <script :type={Phoenix.LiveView.ColocatedHook} name=".NosewheelAligner">
         export default {
           mounted() {
@@ -136,6 +173,7 @@ defmodule PhoenixMultivitaminWeb.KansaiIzumisanoAlignerLive do
           }
         }
       </script>
+      <%!-- endregion: pushevent --%>
     </Layouts.app>
     """
   end

@@ -1,0 +1,72 @@
+{
+  "title": "Doha Pearl floor bell",
+  "source": "pearl_floor_bell_live.ex",
+  "steps": [
+    {
+      "label": "Join the Pearl floor bell",
+      "api": "Endpoint.subscribe/1",
+      "regions": [
+        {
+          "name": "endpoint-subscribe-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Ring a gate by event name",
+      "api": "Endpoint.broadcast!/3",
+      "regions": [
+        {
+          "name": "endpoint-broadcast-3",
+          "role": "primary"
+        },
+        {
+          "name": "endpoint-subscribe-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the envelope at a listener",
+      "api": "assert_receive/2",
+      "regions": [
+        {
+          "name": "pearl_floor_bell_live_test.exs#assert-receive-2",
+          "role": "primary"
+        },
+        {
+          "name": "endpoint-broadcast-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Mark that gate as ringing",
+      "api": "MapSet.put/2",
+      "regions": [
+        {
+          "name": "mapset-put-2",
+          "role": "primary"
+        },
+        {
+          "name": "pearl_floor_bell_live_test.exs#assert-receive-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Silence just the named gate",
+      "api": "MapSet.delete/2",
+      "regions": [
+        {
+          "name": "mapset-delete-2",
+          "role": "primary"
+        },
+        {
+          "name": "mapset-put-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -18,15 +18,21 @@ defmodule PhoenixMultivitaminWeb.VientianeMekongGaugesLive do
   end
 
   @impl true
+  # region: reply
+  # focus: gauge_snapshot
   def handle_event("resume_gauges", %{"revision" => revision}, socket)
       when is_integer(revision) and revision >= 0 do
     {:reply, gauge_snapshot(socket), socket}
   end
 
+  # endregion: reply
+
   def handle_event("resume_gauges", _params, socket) do
     {:reply, %{accepted: false, reason: "invalid_revision"}, socket}
   end
 
+  # region: push-event-3
+  # focus: push_event
   def handle_event("post_monsoon", _params, socket) do
     socket =
       socket
@@ -36,6 +42,10 @@ defmodule PhoenixMultivitaminWeb.VientianeMekongGaugesLive do
     {:noreply, push_event(socket, "vientiane:gauges", gauge_snapshot(socket))}
   end
 
+  # endregion: push-event-3
+
+  # region: enum-reduce-3
+  # focus: Enum.reduce
   defp gauge_snapshot(socket) do
     readings =
       Enum.reduce(
@@ -47,6 +57,8 @@ defmodule PhoenixMultivitaminWeb.VientianeMekongGaugesLive do
     %{accepted: true, revision: socket.assigns.revision, readings: readings}
   end
 
+  # endregion: enum-reduce-3
+
   @impl true
   def render(assigns) do
     ~H"""
@@ -57,18 +69,22 @@ defmodule PhoenixMultivitaminWeb.VientianeMekongGaugesLive do
 
       <h1>Vientiane Mekong gauges</h1>
       <p class="lede">
-        Weather observer {@clerk} refreshes Wattay pressure and rain gauges for the {@craft}
-        after a socket interruption.
+        Weather observer {@clerk} refreshes Wattay pressure and rain gauges for the {@craft} after a socket interruption.
       </p>
       <.scenario_identity clerk={@clerk} craft={@craft} />
 
+      <%!-- region: phx-hook --%>
+      <%!-- focus: .MekongGauges --%>
       <div id="mekong-gauges" phx-hook=".MekongGauges" phx-update="ignore" class="scenario mt-6">
         <p data-link-state role="status">Waiting for gauge connection.</p>
         <p data-gauge-readings>No instrument snapshot yet.</p>
       </div>
+      <%!-- endregion: phx-hook --%>
       <p id="gauge-revision">Station revision {@revision}</p>
       <button id="post-monsoon" type="button" phx-click="post_monsoon">Post monsoon readings</button>
 
+      <%!-- region: reconnected --%>
+      <%!-- focus: reconnected() --%>
       <script :type={Phoenix.LiveView.ColocatedHook} name=".MekongGauges">
         export default {
           mounted() {
@@ -93,6 +109,7 @@ defmodule PhoenixMultivitaminWeb.VientianeMekongGaugesLive do
           destroyed() { this.removeHandleEvent(this.gaugeSubscription) }
         }
       </script>
+      <%!-- endregion: reconnected --%>
     </Layouts.app>
     """
   end

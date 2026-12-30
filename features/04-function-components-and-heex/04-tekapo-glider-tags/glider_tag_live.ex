@@ -33,10 +33,14 @@ defmodule PhoenixMultivitaminWeb.TekapoGliderTagsLive do
     {:noreply, assign(socket, :show_holding?, true)}
   end
 
+  # region: update-3
+  # focus: Enum.reject
   def handle_event("pull_glider_19", _params, socket) do
-    gliders = Enum.reject(socket.assigns.gliders, &(&1.id == "glider-19"))
-    {:noreply, assign(socket, :gliders, gliders)}
+    {:noreply,
+     update(socket, :gliders, fn gliders -> Enum.reject(gliders, &(&1.id == "glider-19")) end)}
   end
+
+  # endregion: update-3
 
   slot :inner_block, required: true
   attr :glider, :map, required: true
@@ -47,7 +51,10 @@ defmodule PhoenixMultivitaminWeb.TekapoGliderTagsLive do
     <article id={@id} class="scenario">
       <h2>Glider {String.replace(@glider.id, "glider-", "")}</h2>
       <p>Tape {@glider.tape}</p>
+      <%!-- region: render-slot-2 --%>
+      <%!-- focus: render_slot --%>
       <p id={"#{@id}-body"}>{render_slot(@inner_block, @glider)}</p>
+      <%!-- endregion: render-slot-2 --%>
     </article>
     """
   end
@@ -75,6 +82,8 @@ defmodule PhoenixMultivitaminWeb.TekapoGliderTagsLive do
       </div>
 
       <div id="glider-line">
+        <%!-- region: key --%>
+        <%!-- focus: :key= --%>
         <.glider_tag
           :let={tagged}
           :for={glider <- @gliders}
@@ -83,9 +92,13 @@ defmodule PhoenixMultivitaminWeb.TekapoGliderTagsLive do
           id={glider.id}
           glider={glider}
         >
+          <%!-- endregion: key --%>
+          <%!-- region: if --%>
+          <%!-- focus: tagged.released? --%>
           <span data-hours={tagged.hours}>{tagged.hours} hours</span>
           <span :if={tagged.released?} data-status="released">released, {tagged.line_nights} nights</span>
           <span :if={not tagged.released?} data-status="short">short wait, leave it</span>
+          <%!-- endregion: if --%>
         </.glider_tag>
       </div>
     </Layouts.catalog>

@@ -11,6 +11,7 @@ Clerk Haruto join-preloads the airline on each Boeing 787-9 crew row at Tokyo in
 
 | File | Role |
 | --- | --- |
+| [`schedule.exs`](schedule.exs) | Records shared by `mix setup` and the test |
 | [`airline.ex`](airline.ex) | Carrier schema |
 | [`crew.ex`](crew.ex) | Crew schema |
 | [`crew_desk.ex`](crew_desk.ex) | Join-preload query |

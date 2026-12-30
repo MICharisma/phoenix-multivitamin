@@ -13,12 +13,17 @@ defmodule PhoenixMultivitaminWeb.PrestwickAtlanticTitleLiveTest do
     assert html =~ "Airbus A380"
   end
 
+  # region: page-title-1
+  # focus: data-suffix
   test "retitling keeps the layout suffix", %{conn: conn} do
     {:ok, view, html} = live(conn, @path)
     assert page_title(view) == "Prestwick Atlantic title · Phoenix"
     assert html =~ ~s(data-suffix=" · Phoenix")
+    # endregion: page-title-1
+    # region: page-title-1-4
+    # focus: page_title
     render_click(element(view, "#retitle-crossing"))
     assert page_title(view) == "Prestwick A380 crossing"
-    assert html =~ ~s(data-suffix=" · Phoenix")
+    # endregion: page-title-1-4
   end
 end

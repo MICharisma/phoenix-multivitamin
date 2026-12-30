@@ -8,7 +8,7 @@ behaviour swapped through application config — no Mox. Tests write under
 
 - `Application.get_env/3` picks the behaviour implementation.
 - `AucklandMetarClient.Fake` is a real `@behaviour` module used only in test.
-- `@tag :tmp_dir` injects a fresh directory into the test context.
+- `@tag :tmp_dir` gives each test its own directory. The LiveView test points the vault there and restores the previous setting in `on_exit/1`.
 - `capture_log/1` asserts Logger output for the refused station.
 
 **Files**

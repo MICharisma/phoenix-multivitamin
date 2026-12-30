@@ -39,8 +39,11 @@ defmodule PhoenixMultivitaminWeb.FriedrichshafenDopeBoardLive do
   attr :tint, :string, required: true
   attr :loft_temp, :integer, required: true
 
+  # region: map-put
+  # focus: Map.put
   def map_put_chip(assigns) do
     assigns = Map.put(assigns, :fired_pass, "pass-#{System.unique_integer([:positive])}")
+    # endregion: map-put
 
     ~H"""
     <p id={"map-put-#{@chip_id}"}>
@@ -55,8 +58,11 @@ defmodule PhoenixMultivitaminWeb.FriedrichshafenDopeBoardLive do
   attr :tint, :string, required: true
   attr :loft_temp, :integer, required: true
 
+  # region: assign-3
+  # focus: assign(assigns
   def assign_chip(assigns) do
     assigns = assign(assigns, :fired_pass, "pass-#{System.unique_integer([:positive])}")
+    # endregion: assign-3
 
     ~H"""
     <p id={"assign-#{@chip_id}"}>
@@ -108,11 +114,14 @@ defmodule PhoenixMultivitaminWeb.FriedrichshafenDopeBoardLive do
 
       <div class="scenario">
         <h2>Map.put chip</h2>
+        <%!-- region: quiet-chip-1 --%>
+        <%!-- focus: quiet_chip --%>
         <.map_put_chip chip_id="envelope" tint={@tint} loft_temp={@loft_temp} />
         <h2>assign chip</h2>
         <.assign_chip chip_id="envelope" tint={@tint} loft_temp={@loft_temp} />
         <h2>Quiet chip</h2>
         <.quiet_chip tint={@tint} />
+        <%!-- endregion: quiet-chip-1 --%>
       </div>
     </Layouts.catalog>
     """

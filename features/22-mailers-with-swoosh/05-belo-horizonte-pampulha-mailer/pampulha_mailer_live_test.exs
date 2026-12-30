@@ -8,6 +8,8 @@ defmodule PhoenixMultivitaminWeb.BeloHorizontePampulhaMailerLiveTest do
 
   @path "/features/22-mailers-with-swoosh/05-belo-horizonte-pampulha-mailer"
 
+  # region: assert-email-sent-1
+  # focus: assert_email_sent
   test "release_lagoon_legs mails only the lagoon lane" do
     emails = BeloHorizontePampulhaMailer.release_lagoon_legs()
 
@@ -20,10 +22,16 @@ defmodule PhoenixMultivitaminWeb.BeloHorizontePampulhaMailerLiveTest do
     end)
   end
 
+  # endregion: assert-email-sent-1
+
+  # region: refute-email-sent-0
+  # focus: refute_email_sent
   test "holding the board leaves the Test mailbox empty" do
     assert :held = BeloHorizontePampulhaMailer.hold_all_legs()
     refute_email_sent()
   end
+
+  # endregion: refute-email-sent-0
 
   test "the board release path asserts email sent", %{conn: conn} do
     {:ok, view, _html} = live(conn, @path)

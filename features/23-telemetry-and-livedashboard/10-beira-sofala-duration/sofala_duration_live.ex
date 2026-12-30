@@ -3,7 +3,7 @@
 # Teaches:
 # - A LiveView can trigger Repo.query and surface the decoded row
 # - Repo query telemetry arrives as [:phoenix_multivitamin, :repo, :query]
-# - Enum.reduce/3 tallies how many successful pings the board has logged
+# - update/3 keeps an all-time count while the board displays only recent pings
 
 defmodule PhoenixMultivitaminWeb.BeiraSofalaDurationLive do
   @moduledoc false
@@ -24,18 +24,21 @@ defmodule PhoenixMultivitaminWeb.BeiraSofalaDurationLive do
   end
 
   @impl true
+  # region: update-3
+  # focus: update(
   def handle_event("ping_sofala", _params, socket) do
     socket =
       case BeiraSofalaDuration.run_ping() do
         {:ok, ping} ->
           socket
-          |> update(:pings, &[ping | &1])
-          |> assign(:ping_total, tally_pings([ping | socket.assigns.pings]))
+          |> update(:pings, &Enum.take([ping | &1], 12))
+          |> update(:ping_total, &(&1 + 1))
           |> assign(:last_error, nil)
 
         {:error, reason} ->
           socket
           |> assign(:last_error, inspect(reason))
+          # endregion: update-3
           |> put_flash(:error, "Sofala ping failed.")
       end
 
@@ -46,14 +49,10 @@ defmodule PhoenixMultivitaminWeb.BeiraSofalaDurationLive do
     {:noreply, socket |> assign(:pings, []) |> assign(:ping_total, 0)}
   end
 
-  defp tally_pings(pings) do
-    Enum.reduce(pings, 0, fn _ping, acc -> acc + 1 end)
-  end
-
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link>
         · Telemetry and LiveDashboard · 10 · Beira Sofala duration
@@ -90,7 +89,7 @@ defmodule PhoenixMultivitaminWeb.BeiraSofalaDurationLive do
           </li>
         </ul>
       </div>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 end

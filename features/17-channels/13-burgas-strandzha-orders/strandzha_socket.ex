@@ -8,6 +8,8 @@ defmodule PhoenixMultivitaminWeb.BurgasStrandzhaSocket do
   @roles ~w(tower helicopter lookout)
 
   @impl true
+  # region: connect-3
+  # focus: auth_token
   def connect(_params, socket, %{auth_token: auth_token} = connect_info) do
     case Phoenix.Token.verify(socket, @salt, auth_token, max_age: @watch_seconds) do
       {:ok, %{role: role, callsign: callsign}} when role in @roles ->
@@ -25,6 +27,8 @@ defmodule PhoenixMultivitaminWeb.BurgasStrandzhaSocket do
         {:error, %{reason: Atom.to_string(reason)}}
     end
   end
+
+  # endregion: connect-3
 
   def connect(_params, _socket, _connect_info_without_auth_token) do
     {:error, %{reason: "auth_token required"}}

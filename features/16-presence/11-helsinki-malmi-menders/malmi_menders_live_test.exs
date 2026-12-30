@@ -26,11 +26,14 @@ defmodule PhoenixMultivitaminWeb.HelsinkiMalmiMendersLiveTest do
 
     PresenceSync.track_peer(Presence, @topic, "Antti", %{trade: "powerplant"}, view)
     PresenceSync.track_peer(Presence, @topic, "Antti", %{trade: "powerplant"}, view)
+    # region: has-element-3
+    # focus: #tally-screens
     PresenceSync.track_peer(Presence, @topic, "Sanna", %{trade: "airframe"}, view)
 
     assert has_element?(view, "#tally-menders", "2")
     assert has_element?(view, "#tally-screens", "3")
     assert has_element?(view, "#tally-powerplant", "1")
+    # endregion: has-element-3
     assert has_element?(view, ".grade-thin", "Thin shift")
   end
 

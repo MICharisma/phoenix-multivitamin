@@ -1,8 +1,9 @@
 # Verified routes · 07 · Gibraltar staff gate
 
 Guard Amira works the staff gate at Gibraltar on the North Front. Crew
-and QNH are optional query keys. An empty or nil query drops the `?`. A
-`false` relief flag stays on the URL.
+and QNH are optional query keys. Log QNH with a blank crew, then choose
+**Omit crew**. The same pressure reading stays on the board while `crew=`
+disappears from the address. A `false` relief flag stays on the URL.
 
 **What it teaches**
 

@@ -23,6 +23,8 @@ defmodule PhoenixMultivitaminWeb.IquiqueNitrateScopeLive do
       |> assign(:notes, [])
       |> assign(:signed_out?, false)
 
+    # region: connected-1
+    # focus: connected?
     socket =
       if connected?(socket) and match?(%NitrateScope{}, scope) do
         :ok = NitrateBoards.subscribe(scope)
@@ -30,6 +32,8 @@ defmodule PhoenixMultivitaminWeb.IquiqueNitrateScopeLive do
       else
         assign(socket, :subscribed?, false)
       end
+
+    # endregion: connected-1
 
     {:ok, socket}
   end
@@ -63,27 +67,35 @@ defmodule PhoenixMultivitaminWeb.IquiqueNitrateScopeLive do
   end
 
   @impl true
-  def handle_info({:nitrate_note, station_id, body}, socket) do
-    note = %{id: "note-#{System.unique_integer([:positive])}", station_id: station_id, body: body}
+  # region: handle-info-2
+  # focus: station_id: station_id
+  def handle_info(
+        {:nitrate_note, station_id, body},
+        %{assigns: %{current_scope: %NitrateScope{station_id: station_id}}} = socket
+      ) do
+    note = %{id: "note-#{System.unique_integer([:positive])}", body: body}
     {:noreply, assign(socket, :notes, [note | socket.assigns.notes])}
   end
 
-  def handle_info({:nitrate_logout, station_id}, socket) do
-    socket =
-      case socket.assigns.current_scope do
-        %NitrateScope{station_id: ^station_id} ->
-          socket
-          |> assign(:current_scope, nil)
-          |> assign(:signed_out?, true)
-          |> assign(:subscribed?, false)
-          |> put_flash(:info, "Signed out of Iquique nitrate hangar")
+  # endregion: handle-info-2
 
-        _ ->
-          socket
-      end
+  # region: unsubscribe-1
+  # focus: NitrateBoards.unsubscribe
+  def handle_info(
+        {:nitrate_logout, station_id},
+        %{assigns: %{current_scope: %NitrateScope{station_id: station_id} = scope}} = socket
+      ) do
+    :ok = NitrateBoards.unsubscribe(scope)
 
-    {:noreply, socket}
+    {:noreply,
+     socket
+     |> assign(current_scope: nil, signed_out?: true, subscribed?: false, notes: [])
+     |> put_flash(:info, "Signed out of Iquique nitrate hangar")}
   end
+
+  def handle_info({:nitrate_note, _, _}, socket), do: {:noreply, socket}
+  def handle_info({:nitrate_logout, _}, socket), do: {:noreply, socket}
+  # endregion: unsubscribe-1
 
   @impl true
   def render(assigns) do

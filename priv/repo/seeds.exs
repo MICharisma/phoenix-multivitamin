@@ -1,11 +1,23 @@
-# Script for populating the database. You can run it as:
-#
-#     mix run priv/repo/seeds.exs
-#
-# Inside the script, you can read and write to any of your
-# repositories directly:
-#
-#     PhoenixMultivitamin.Repo.insert!(%PhoenixMultivitamin.SomeSchema{})
-#
-# We recommend using the bang functions (`insert!`, `update!`
-# and so on) as they will fail if something goes wrong.
+# Each query example owns a schedule of parent records and their associations.
+# Keep a desk's existing work intact when mix setup runs again.
+alias PhoenixMultivitamin.Repo
+
+schedules =
+  Path.expand("../../features/*/*/schedule.exs", __DIR__)
+  |> Path.wildcard()
+  |> Enum.map(fn path ->
+    {rows, _} = Code.eval_file(path)
+    rows
+  end)
+
+{:ok, _} =
+  Repo.transact(fn ->
+    loaded =
+      for [first | _] = rows <- schedules,
+          not Repo.exists?(first.__struct__) do
+        Enum.each(rows, &Repo.insert!/1)
+        first.__struct__
+      end
+
+    {:ok, loaded}
+  end)

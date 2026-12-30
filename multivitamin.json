@@ -5,6 +5,30 @@
   "grammar": "elixir",
   "repo": "MICharisma/phoenix-multivitamin",
   "features": [
-    "01-routing-and-plugs"
+    "01-routing-and-plugs",
+    "02-verified-routes",
+    "03-controllers-and-json",
+    "04-function-components-and-heex",
+    "05-core-components-and-layouts",
+    "06-liveview-lifecycle-and-events",
+    "07-liveview-navigation",
+    "08-async-assigns",
+    "09-forms-and-changesets",
+    "10-streams",
+    "11-live-components",
+    "12-js-commands",
+    "13-client-hooks",
+    "14-uploads",
+    "15-pubsub",
+    "16-presence",
+    "17-channels",
+    "18-ecto-schemas-and-changesets",
+    "19-ecto-queries-and-contexts",
+    "20-ecto-migrations-and-multis",
+    "21-auth-and-scopes",
+    "22-mailers-with-swoosh",
+    "23-telemetry-and-livedashboard",
+    "24-gettext-translations",
+    "25-testing"
   ]
 }

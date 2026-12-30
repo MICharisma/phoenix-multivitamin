@@ -39,9 +39,12 @@ defmodule PhoenixMultivitaminWeb.LisbonDelayRanksLive do
       <p id="delay-count">{@delay_count}</p>
 
       <ul id="delay-ranks">
+        <%!-- region: for --%>
+        <%!-- focus: delay.rank --%>
         <li :for={delay <- @delays} id={"delay-#{delay.id}"}>
           #{delay.rank} · {delay.airline} · {delay.minutes} min · {delay.craft}
         </li>
+        <%!-- endregion: for --%>
       </ul>
     </Layouts.app>
     """

@@ -34,6 +34,8 @@ defmodule PhoenixMultivitaminWeb.SaoJoseEmbraerTagsLive do
     {:noreply, assign(socket, :extra_ply?, true)}
   end
 
+  # region: slot-3
+  # focus: slot :ply
   slot :inner_block, required: true
 
   slot :ply, required: true do
@@ -46,6 +48,7 @@ defmodule PhoenixMultivitaminWeb.SaoJoseEmbraerTagsLive do
   end
 
   slot :footer
+  # endregion: slot-3
 
   attr :variant, :string, required: true
   attr :jig, :string, required: true
@@ -56,12 +59,17 @@ defmodule PhoenixMultivitaminWeb.SaoJoseEmbraerTagsLive do
     <article id={@id} class="scenario">
       <h2>{@variant}</h2>
       <p>Jig {@jig}</p>
+      <%!-- region: render-slot-1 --%>
+      <%!-- focus: render_slot(ply) --%>
       <p id={"#{@id}-note"}>{render_slot(@inner_block)}</p>
       <ul id={"#{@id}-plies"}>
         <li :for={ply <- @ply} data-ply={ply.size}>
-          {ply.size} ply at week {ply.week}
+          {ply.size} ply at week {ply.week}. {render_slot(ply)}
         </li>
       </ul>
+      <%!-- endregion: render-slot-1 --%>
+      <%!-- region: render-slot-1-4 --%>
+      <%!-- focus: @footer --%>
       <p :if={@grade != []} id={"#{@id}-grade"}>
         <span :for={grade <- @grade}>
           Grade {grade.count_per_frame} fasteners per frame. {render_slot(grade)}
@@ -69,6 +77,7 @@ defmodule PhoenixMultivitaminWeb.SaoJoseEmbraerTagsLive do
       </p>
       <p :if={@grade == []} id={"#{@id}-ungraded"}>Not graded this bay.</p>
       <footer id={"#{@id}-footer"}>{render_slot(@footer) || "No inspector noted."}</footer>
+      <%!-- endregion: render-slot-1-4 --%>
     </article>
     """
   end
@@ -98,7 +107,8 @@ defmodule PhoenixMultivitaminWeb.SaoJoseEmbraerTagsLive do
       </div>
 
       <.embraer_tag id="e175-wing" variant="E175 wing" jig="SJC-W-441">
-        Walk the wing at first light, south jig.
+        <%!-- region: if --%>
+        <%!-- focus: @extra_ply? --%> Walk the wing at first light, south jig.
         <:ply size="6 mm" week={4}>First layup.</:ply>
         <:ply size="4 mm" week={7}>Second layup.</:ply>
         <:ply :if={@extra_ply?} size="3 mm" week={9}>Close-out ply.</:ply>
@@ -108,6 +118,7 @@ defmodule PhoenixMultivitaminWeb.SaoJoseEmbraerTagsLive do
         <:footer>
           Inspector desk closing after the night shift.
         </:footer>
+        <%!-- endregion: if --%>
       </.embraer_tag>
 
       <.embraer_tag id="e175-nose" variant="E175 nose" jig="SJC-N-12">

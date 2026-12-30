@@ -47,6 +47,8 @@ defmodule PhoenixMultivitaminWeb.MayotteLagoonMetricsLiveTest do
       )
 
     assert {:ok, 36} = MayotteLagoonMetrics.cross_ferry("Barbatura", 36)
+    # region: assert-receive
+    # focus: assert_receive
     assert_receive {:probe, :ferry_crossing, %{passengers: 36}, %{ferry: "Barbatura"}}
 
     assert {:ok, 14.2} = MayotteLagoonMetrics.sound_depth(14.2)
@@ -55,6 +57,7 @@ defmodule PhoenixMultivitaminWeb.MayotteLagoonMetricsLiveTest do
     assert {:ok, %{quay: "Quay Mangrove"}} = MayotteLagoonMetrics.clear_slot("Quay Mangrove", 12)
 
     assert_receive {:probe, :slot_clearance, %{duration: duration}, %{quay: "Quay Mangrove"}}
+    # endregion: assert-receive
     assert duration > 0
 
     {:ok, view, _html} = live(conn, @path)

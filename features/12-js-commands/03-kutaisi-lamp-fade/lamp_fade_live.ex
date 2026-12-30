@@ -1,7 +1,7 @@
 # JS commands · 03 · Kutaisi lamp fade
 #
 # Teaches:
-# - JS.transition/1 for a lamp that fades
+# - JS.transition/2 for a lamp that fades
 # - A transition tuple with explicit duration and nonblocking execution
 
 defmodule PhoenixMultivitaminWeb.KutaisiLampFadeLive do
@@ -30,12 +30,14 @@ defmodule PhoenixMultivitaminWeb.KutaisiLampFadeLive do
 
       <.scenario_identity clerk={@clerk} craft={@craft} />
 
+      <%!-- region: js-transition-2 --%>
+      <%!-- focus: duration-700 --%>
       <button
         id="fade-lamp"
         type="button"
         phx-click={
           JS.transition(
-            {"transition-opacity ease-out", "opacity-100", "opacity-30"},
+            {"transition-opacity duration-700 ease-out", "opacity-100", "opacity-30"},
             to: "#threshold-lamp",
             time: 700,
             blocking: false
@@ -44,8 +46,12 @@ defmodule PhoenixMultivitaminWeb.KutaisiLampFadeLive do
       >
         Fade lamp
       </button>
+      <%!-- endregion: js-transition-2 --%>
 
+      <%!-- region: id --%>
+      <%!-- focus: threshold-lamp --%>
       <p id="threshold-lamp">Threshold bar lit.</p>
+      <%!-- endregion: id --%>
     </Layouts.app>
     """
   end

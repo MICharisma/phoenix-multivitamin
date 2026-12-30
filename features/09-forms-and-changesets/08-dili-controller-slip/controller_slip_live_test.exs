@@ -18,6 +18,7 @@ defmodule PhoenixMultivitaminWeb.DiliControllerSlipLiveTest do
     conn = get(conn, @new)
     html = html_response(conn, 200)
     assert html =~ "Dili controller slip"
+    assert length(Regex.scan(~r/name="_csrf_token"/, html)) == 1
     [_, token] = Regex.run(~r/csrf-token" content="([^"]+)"/, html)
 
     conn =

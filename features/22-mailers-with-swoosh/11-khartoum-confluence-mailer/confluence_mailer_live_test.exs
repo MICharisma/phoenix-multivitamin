@@ -19,10 +19,13 @@ defmodule PhoenixMultivitaminWeb.KhartoumConfluenceMailerLiveTest do
                "KRT-NILE-17"
              )
 
+    # region: assert
+    # focus: @board_url
     assert email.headers["X-Flight-Leg"] == "KRT-NILE-17"
     assert email.headers["X-Confluence-Station"] == "Khartoum"
     assert email.text_body =~ @board_url
     assert email.html_body =~ ~s(href="#{@board_url}")
+    # endregion: assert
   end
 
   test "relaying from the board shows the flight-leg header", %{conn: conn} do

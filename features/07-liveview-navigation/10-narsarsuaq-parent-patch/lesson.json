@@ -1,0 +1,72 @@
+{
+  "title": "Narsarsuaq parent patch",
+  "source": "parent_patch_live.ex",
+  "steps": [
+    {
+      "label": "Open Naja’s east pad from the board",
+      "api": "link/1",
+      "regions": [
+        {
+          "name": "link-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Check both the live action and the pad",
+      "api": "handle_params/3",
+      "regions": [
+        {
+          "name": "handle-params-3",
+          "role": "primary"
+        },
+        {
+          "name": "link-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Return to the board on the same socket",
+      "api": "link/1",
+      "regions": [
+        {
+          "name": "link-1-3",
+          "role": "primary"
+        },
+        {
+          "name": "handle-params-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Clear the pad on the parent route",
+      "api": "assign/2",
+      "regions": [
+        {
+          "name": "assign-2",
+          "role": "primary"
+        },
+        {
+          "name": "link-1-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send an unsupported pad back to the board",
+      "api": "push_patch/2",
+      "regions": [
+        {
+          "name": "push-patch-2",
+          "role": "primary"
+        },
+        {
+          "name": "handle-params-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

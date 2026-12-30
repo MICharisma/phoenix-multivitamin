@@ -9,6 +9,8 @@ defmodule PhoenixMultivitaminWeb.MaputoIndianOceanWaitLive do
   @moduledoc false
   use PhoenixMultivitaminWeb, :live_view
 
+  # region: endpoint-events
+  # focus: @endpoint_events
   @endpoint_events [
     [:phoenix, :endpoint, :start],
     [:phoenix, :endpoint, :stop]
@@ -19,13 +21,18 @@ defmodule PhoenixMultivitaminWeb.MaputoIndianOceanWaitLive do
     [:phoenix, :router_dispatch, :stop]
   ]
 
+  # endregion: endpoint-events
+
   @impl true
   def mount(_params, _session, socket) do
+    # region: make-ref-0
+    # focus: make_ref
     probe_id = {__MODULE__, :maputo_probe, make_ref()}
 
     socket =
       socket
       |> assign_scenario("Maputo Indian Ocean wait", "Anchia", "Dash 8 Q400")
+      # endregion: make-ref-0
       |> assign(:harbour, "Maputo")
       |> assign(:ocean, "Indian Ocean")
       |> assign(:catalogued_events, catalogue_events())
@@ -34,6 +41,8 @@ defmodule PhoenixMultivitaminWeb.MaputoIndianOceanWaitLive do
       |> assign(:listening?, false)
       |> assign(:probe_id, probe_id)
 
+    # region: telemetry-attach-many-4
+    # focus: :telemetry.attach_many
     socket =
       if connected?(socket) do
         events = @endpoint_events ++ @router_events
@@ -48,6 +57,8 @@ defmodule PhoenixMultivitaminWeb.MaputoIndianOceanWaitLive do
       else
         socket
       end
+
+    # endregion: telemetry-attach-many-4
 
     {:ok, socket}
   end
@@ -77,6 +88,8 @@ defmodule PhoenixMultivitaminWeb.MaputoIndianOceanWaitLive do
   end
 
   @impl true
+  # region: enum-take-2
+  # focus: Enum.take
   def handle_info({:maputo_probe, event, measurements, metadata}, socket) do
     probe = %{
       event: Enum.join(Enum.map(event, &to_string/1), "."),
@@ -92,9 +105,19 @@ defmodule PhoenixMultivitaminWeb.MaputoIndianOceanWaitLive do
      |> update(:probe_log, fn log -> Enum.take([probe | log], 12) end)}
   end
 
+  # endregion: enum-take-2
+
+  # region: map-take-2
+  # focus: Map.take
   def forward_probe(event, measurements, metadata, board) do
-    send(board, {:maputo_probe, event, measurements, metadata})
+    send(
+      board,
+      {:maputo_probe, event, Map.take(measurements, [:duration]),
+       Map.take(metadata, [:route, :plug])}
+    )
   end
+
+  # endregion: map-take-2
 
   defp catalogue_events do
     for event <- @endpoint_events ++ @router_events do
@@ -118,7 +141,7 @@ defmodule PhoenixMultivitaminWeb.MaputoIndianOceanWaitLive do
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link>
         · Telemetry and LiveDashboard · 09 · Maputo Indian Ocean wait
@@ -191,7 +214,7 @@ defmodule PhoenixMultivitaminWeb.MaputoIndianOceanWaitLive do
           </li>
         </ul>
       </div>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 end

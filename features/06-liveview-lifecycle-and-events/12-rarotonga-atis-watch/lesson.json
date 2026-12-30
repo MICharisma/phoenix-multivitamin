@@ -1,0 +1,72 @@
+{
+  "title": "Rarotonga ATIS watch",
+  "source": "atis_watch_live.ex",
+  "steps": [
+    {
+      "label": "Put the headset on before mounting the watch",
+      "api": "on_mount/1",
+      "regions": [
+        {
+          "name": "on-mount-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Listen for the watch’s incoming events",
+      "api": "attach_hook/4",
+      "regions": [
+        {
+          "name": "attach-hook-4",
+          "role": "primary"
+        },
+        {
+          "name": "on-mount-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Stamp an arrival and let the event continue",
+      "api": ":cont",
+      "regions": [
+        {
+          "name": "cont",
+          "role": "primary"
+        },
+        {
+          "name": "attach-hook-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Post the flight on the ATIS board",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "cont",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Finish calibration in the hook and skip the handler",
+      "api": ":halt",
+      "regions": [
+        {
+          "name": "halt",
+          "role": "primary"
+        },
+        {
+          "name": "attach-hook-4",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Sinop focus pad",
+  "source": "focus_pad_live.ex",
+  "steps": [
+    {
+      "label": "Put the pressure before the slot",
+      "api": "id",
+      "regions": [
+        {
+          "name": "id",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Aim straight at the slot",
+      "api": "JS.focus/1",
+      "regions": [
+        {
+          "name": "js-focus-1",
+          "role": "primary"
+        },
+        {
+          "name": "id",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Return to the first focusable field",
+      "api": "JS.focus_first/1",
+      "regions": [
+        {
+          "name": "js-focus-first-1",
+          "role": "primary"
+        },
+        {
+          "name": "js-focus-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

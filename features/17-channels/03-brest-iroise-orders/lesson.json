@@ -1,0 +1,82 @@
+{
+  "title": "Brest Iroise orders",
+  "source": "iroise_channel.ex",
+  "steps": [
+    {
+      "label": "Start an order book for one aircraft",
+      "api": "join/3",
+      "regions": [
+        {
+          "name": "join-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Check fluid type and cap each load",
+      "api": "is_map_key/2",
+      "regions": [
+        {
+          "name": "is-map-key-2",
+          "role": "primary"
+        },
+        {
+          "name": "join-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Number the order and keep it on the socket",
+      "api": ":reply",
+      "regions": [
+        {
+          "name": "reply",
+          "role": "primary"
+        },
+        {
+          "name": "is-map-key-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send the truck position without a receipt",
+      "api": ":noreply",
+      "regions": [
+        {
+          "name": "noreply",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Total the litres before closing orders",
+      "api": "Enum.sum_by/2",
+      "regions": [
+        {
+          "name": "enum-sum-by-2",
+          "role": "primary"
+        },
+        {
+          "name": "reply",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Wait for the order confirmation in the cab",
+      "api": "Channel.push",
+      "regions": [
+        {
+          "name": "iroise_orders_live.ex#channel-push",
+          "role": "primary"
+        },
+        {
+          "name": "enum-sum-by-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

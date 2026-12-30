@@ -10,9 +10,12 @@ defmodule PhoenixMultivitaminWeb.BumthangInnerCell do
   @impl true
   def render(assigns) do
     ~H"""
+    <%!-- region: render-1 --%>
+    <%!-- focus: @valley --%>
     <div id={@id}>
       <p id="inner-valley">{@valley}</p>
     </div>
+    <%!-- endregion: render-1 --%>
     """
   end
 end

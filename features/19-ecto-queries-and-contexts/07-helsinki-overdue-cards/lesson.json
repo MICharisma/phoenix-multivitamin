@@ -1,0 +1,86 @@
+{
+  "title": "Helsinki overdue cards",
+  "source": "overdue_desk.ex",
+  "steps": [
+    {
+      "label": "Define which maintenance cards need attention",
+      "api": "from/2",
+      "regions": [
+        {
+          "name": "from-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Bind each card to the outer aircraft",
+      "api": "parent_as/1",
+      "regions": [
+        {
+          "name": "parent-as-1",
+          "role": "primary"
+        },
+        {
+          "name": "from-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Select a tail once even if two cards are overdue",
+      "api": "exists/1",
+      "regions": [
+        {
+          "name": "exists-1",
+          "role": "primary"
+        },
+        {
+          "name": "parent-as-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Fetch only the cards that need attention",
+      "api": "preload/3",
+      "regions": [
+        {
+          "name": "preload-3",
+          "role": "primary"
+        },
+        {
+          "name": "from-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "List both jobs beside one registration",
+      "api": "Enum.map_join/3",
+      "regions": [
+        {
+          "name": "overdue_cards_live.ex#enum-map-join-3",
+          "role": "primary"
+        },
+        {
+          "name": "preload-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Leave the current card and the second aircraft off the board",
+      "api": "refute",
+      "regions": [
+        {
+          "name": "overdue_cards_live_test.exs#refute",
+          "role": "primary"
+        },
+        {
+          "name": "overdue_cards_live.ex#enum-map-join-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

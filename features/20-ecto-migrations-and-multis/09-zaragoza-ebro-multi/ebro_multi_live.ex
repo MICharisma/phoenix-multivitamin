@@ -22,6 +22,8 @@ defmodule PhoenixMultivitaminWeb.ZaragozaEbroMultiLive do
   end
 
   @impl true
+  # region: with
+  # focus: :step_names
   def handle_event("file_route", %{"draft" => params}, socket) do
     socket =
       with {:ok, results} <- ZaragozaEbroDesk.file_route(Map.get(params, "route", "")),
@@ -29,11 +31,13 @@ defmodule PhoenixMultivitaminWeb.ZaragozaEbroMultiLive do
         socket
         |> assign(:route, draft.route)
         |> assign(:status, filed.status)
-        |> assign(:step_names, results |> Map.keys() |> Enum.sort() |> Enum.join(","))
+        |> assign(:step_names, Enum.join(ZaragozaEbroDesk.step_names(), ","))
       else
         {:error, _step, _value, _changes} ->
           put_flash(socket, :error, "Could not file the Ebro draft")
       end
+
+    # endregion: with
 
     {:noreply, socket}
   end

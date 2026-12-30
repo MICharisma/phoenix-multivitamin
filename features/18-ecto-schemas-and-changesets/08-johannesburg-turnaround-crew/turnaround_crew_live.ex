@@ -27,6 +27,8 @@ defmodule PhoenixMultivitaminWeb.JohannesburgTurnaroundCrewLive do
   def handle_event("open_turnaround", %{"turnaround" => params}, socket) do
     changeset = built(params)
 
+    # region: repo-preload-2
+    # focus: Repo.preload
     socket =
       case Repo.insert(changeset) do
         {:ok, turnaround} ->
@@ -36,6 +38,7 @@ defmodule PhoenixMultivitaminWeb.JohannesburgTurnaroundCrewLive do
           |> assign(:crew_names, Enum.map(turnaround.crew_legs, & &1.name))
           |> assign(:form, blank_form())
 
+        # endregion: repo-preload-2
         {:error, failed} ->
           assign(socket, :form, to_form(failed, as: :turnaround))
       end

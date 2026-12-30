@@ -11,13 +11,16 @@ defmodule PhoenixMultivitaminWeb.YerevanAraratRelayLiveTest do
     {:ok, gyumri, _html} = live(build_conn(), @path <> "?desk=gyumri")
     Phoenix.PubSub.subscribe(PhoenixMultivitamin.PubSub, @topic)
 
+    # region: assert-receive-2
+    # focus: 1 report
     zvartnots |> form("#visibility-form", metres: "1800") |> render_submit()
 
     assert_receive {:ararat_visibility, %{desk: "Zvartnots tower", visibility_m: 1800}}
-    assert has_element?(zvartnots, "#report-count", "1 reports logged")
+    assert has_element?(zvartnots, "#report-count", "1 report logged")
     assert has_element?(zvartnots, "#visibility-log li", "You relayed 1800 m")
     assert has_element?(gyumri, "#desk-name", "Gyumri Shirak tower")
     assert has_element?(gyumri, "#visibility-log li", "Zvartnots tower: 1800 m")
+    # endregion: assert-receive-2
   end
 
   test "an unknown desk falls back to Zvartnots and bad visibility is not relayed", %{conn: conn} do

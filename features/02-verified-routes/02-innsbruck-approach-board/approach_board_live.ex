@@ -20,19 +20,26 @@ defmodule PhoenixMultivitaminWeb.InnsbruckApproachBoardLive do
   end
 
   @impl true
+  # region: map-get
+  # focus: Map.get
   def handle_params(params, _uri, socket) do
     loc = Map.get(params, "loc", "inner")
     radial = Map.get(params, "radial", "256")
+    # endregion: map-get
 
     {:noreply,
      socket
      |> assign(:loc, loc)
      |> assign(:radial, radial)
+     # region: approach-query-path
+     # focus: spaced_path
      |> assign(:inner_path, inner_approach_path())
      |> assign(:outer_path, outer_approach_path())
      |> assign(:keyword_path, approach_query_path(loc: "outer", radial: "256"))
      |> assign(:map_path, approach_query_path(%{"radial" => "256", "loc" => "outer"}))
      |> assign(:spaced_path, approach_query_path(loc: "inner", note: "inn valley"))}
+
+    # endregion: approach-query-path
   end
 
   @impl true
@@ -40,9 +47,13 @@ defmodule PhoenixMultivitaminWeb.InnsbruckApproachBoardLive do
     {:noreply, push_patch(socket, to: inner_approach_path())}
   end
 
+  # region: push-patch-2
+  # focus: push_patch
   def handle_event("show_outer", _params, socket) do
     {:noreply, push_patch(socket, to: outer_approach_path())}
   end
+
+  # endregion: push-patch-2
 
   def board_path, do: ~p"/features/02-verified-routes/02-innsbruck-approach-board"
 
@@ -50,9 +61,13 @@ defmodule PhoenixMultivitaminWeb.InnsbruckApproachBoardLive do
 
   def outer_approach_path, do: approach_query_path(loc: "outer", radial: "256")
 
+  # region: sigil-p-2
+  # focus: ?#{query}
   def approach_query_path(query) when is_list(query) or is_map(query) do
     ~p"/features/02-verified-routes/02-innsbruck-approach-board?#{query}"
   end
+
+  # endregion: sigil-p-2
 
   @impl true
   def render(assigns) do

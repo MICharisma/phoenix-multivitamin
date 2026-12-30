@@ -27,17 +27,20 @@ defmodule PhoenixMultivitaminWeb.LuqaQraGuardHouseLive do
   end
 
   @impl true
+  # region: live-action
+  # focus: case socket.assigns.live_action
   def handle_params(params, _uri, socket) do
     watch = Map.get(params, "watch", "day")
     gate = Map.get(params, "gate", "shut")
     pass = Map.get(params, "pass")
 
     surface =
-      cond do
-        socket.assigns.live_action == :relief -> :relief
-        socket.assigns.live_action == :pass -> :pass
-        true -> :board
+      case socket.assigns.live_action do
+        action when action in [:relief, :pass] -> action
+        _ -> :board
       end
+
+    # endregion: live-action
 
     {:noreply,
      socket
@@ -56,6 +59,8 @@ defmodule PhoenixMultivitaminWeb.LuqaQraGuardHouseLive do
 
   def board_path, do: ~p"/features/02-verified-routes/13-luqa-qra-guard-house"
 
+  # region: sigil-p-2
+  # focus: #{pass}
   def evening_board_path do
     ~p"/features/02-verified-routes/13-luqa-qra-guard-house?#{[watch: "evening"]}"
   end
@@ -66,7 +71,11 @@ defmodule PhoenixMultivitaminWeb.LuqaQraGuardHouseLive do
     ~p"/features/02-verified-routes/13-luqa-qra-guard-house/passes/#{pass}"
   end
 
+  # endregion: sigil-p-2
+
   @impl true
+  # region: push-patch-2
+  # focus: push_patch
   def handle_event("patch_evening", _params, socket) do
     {:noreply, push_patch(socket, to: evening_board_path())}
   end
@@ -75,6 +84,10 @@ defmodule PhoenixMultivitaminWeb.LuqaQraGuardHouseLive do
     {:noreply, push_navigate(socket, to: relief_path())}
   end
 
+  # endregion: push-patch-2
+
+  # region: deliver-pass-3
+  # focus: deliver_pass
   def handle_event("issue_qra_pass", _params, socket) do
     {:ok, email} =
       LuqaQraGuardHouseMailer.deliver_pass(
@@ -82,6 +95,8 @@ defmodule PhoenixMultivitaminWeb.LuqaQraGuardHouseLive do
         socket.assigns.guard_email,
         "qra"
       )
+
+    # endregion: deliver-pass-3
 
     {:noreply,
      socket

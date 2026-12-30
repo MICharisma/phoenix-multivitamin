@@ -18,6 +18,8 @@ defmodule PhoenixMultivitamin.SantiagoVaultTicket do
     timestamps(type: :utc_datetime)
   end
 
+  # region: unique-constraint-3
+  # focus: unique_constraint
   def changeset(ticket, attrs) do
     ticket
     |> cast(attrs, [:clerk, :craft, :vault_code, :litres])
@@ -25,4 +27,6 @@ defmodule PhoenixMultivitamin.SantiagoVaultTicket do
     |> validate_number(:litres, greater_than: 0)
     |> unique_constraint(:vault_code)
   end
+
+  # endregion: unique-constraint-3
 end

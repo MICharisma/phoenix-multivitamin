@@ -13,6 +13,8 @@ defmodule PhoenixMultivitaminWeb.SionAlpineFaultLineLiveTest do
   end
 
   test "a removed route warns at compile time with no route path" do
+    # region: compile-probe-1
+    # focus: collapsed-ridge
     {stderr, diagnostics, mod} =
       compile_probe("""
         def collapsed_ridge_path do
@@ -20,12 +22,17 @@ defmodule PhoenixMultivitaminWeb.SionAlpineFaultLineLiveTest do
         end
       """)
 
+    # endregion: compile-probe-1
+
+    # region: assert-1
+    # focus: no route path
     message = "#{stderr} #{inspect(diagnostics)}"
     assert message =~ "no route path"
     assert message =~ "PhoenixMultivitaminWeb.Router"
     assert message =~ "collapsed-ridge"
 
     assert mod.collapsed_ridge_path() == "#{@path}/collapsed-ridge"
+    # endregion: assert-1
   end
 
   test "a fully dynamic last segment still warns when the stand-in path misses" do
@@ -41,6 +48,8 @@ defmodule PhoenixMultivitaminWeb.SionAlpineFaultLineLiveTest do
   end
 
   test "two adjacent dynamic segments skip the missing-route warning" do
+    # region: sigil-p-2-4
+    # focus: ~p
     {stderr, diagnostics, mod} =
       compile_probe("""
         def unverifiable_span_path(feature, span) do
@@ -48,9 +57,14 @@ defmodule PhoenixMultivitaminWeb.SionAlpineFaultLineLiveTest do
         end
       """)
 
+    # endregion: sigil-p-2-4
+
+    # region: refute-1
+    # focus: refute
     message = "#{stderr} #{inspect(diagnostics)}"
     refute message =~ "no route path"
     refute message =~ "collapsed-ridge"
+    # endregion: refute-1
 
     assert mod.unverifiable_span_path(
              "02-verified-routes",

@@ -47,11 +47,14 @@ defmodule PhoenixMultivitaminWeb.SharjahCreekHailLiveTest do
     )
     |> render_submit()
 
+    # region: refute-received-1
+    # focus: refute_received
     assert has_element?(tower, "#hail-form", "UAE registration")
     assert has_element?(tower, "#hail-form", "less than or equal to 1500")
     assert Repo.aggregate(SharjahCreekHail, :count) == 0
     refute_received {SharjahCreekHails, :hail_logged, _hail}
     assert has_element?(tower, "#creek-hails-empty")
+    # endregion: refute-received-1
   end
 
   test "saved hails load on mount before any broadcast", %{conn: conn} do

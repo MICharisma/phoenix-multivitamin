@@ -27,10 +27,15 @@ defmodule PhoenixMultivitaminWeb.MarrakechAtisFeedTest do
     refute Map.has_key?(body, "error")
   end
 
+  test "a scalar cannot stand in for the posted fields", %{conn: conn} do
+    reply = conn |> post(@atis, %{atis: "CHARLIE"}) |> json_response(422)
+    assert %{"errors" => %{"info" => [_], "wind" => [_]}} = reply
+  end
+
   test "a short info line is 422 from the fallback changeset map", %{conn: conn} do
     conn = post(conn, @atis, %{atis: %{info: "CH", wind: "25014KT"}})
     body = json_response(conn, 422)
     assert body["error"] == "invalid_atis"
-    assert body["errors"]["info"] == ["should be at least %{count} character(s)"]
+    assert body["errors"]["info"] == ["should be at least 8 character(s)"]
   end
 end

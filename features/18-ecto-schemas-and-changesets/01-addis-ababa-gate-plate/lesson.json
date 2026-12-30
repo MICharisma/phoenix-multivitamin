@@ -1,0 +1,58 @@
+{
+  "title": "Addis Ababa gate plate",
+  "source": "gate_plate.ex",
+  "steps": [
+    {
+      "label": "Give the gate plate a passenger count and pushback time",
+      "api": "embedded_schema",
+      "regions": [
+        {
+          "name": "embedded-schema",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Convert submitted values and require a positive count",
+      "api": "cast/3",
+      "regions": [
+        {
+          "name": "cast-3",
+          "role": "primary"
+        },
+        {
+          "name": "embedded-schema",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Show gate errors as the clerk types",
+      "api": "Map.put/3",
+      "regions": [
+        {
+          "name": "gate_plate_live.ex#map-put-3",
+          "role": "primary"
+        },
+        {
+          "name": "cast-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Post a valid plate without writing a row",
+      "api": "Ecto.Changeset.apply_action/2",
+      "regions": [
+        {
+          "name": "gate_plate_live.ex#ecto-changeset-apply-action-2",
+          "role": "primary"
+        },
+        {
+          "name": "gate_plate_live.ex#map-put-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

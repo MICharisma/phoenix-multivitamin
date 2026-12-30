@@ -23,6 +23,8 @@ defmodule PhoenixMultivitaminWeb.BusanGwangalliWaterfallLive do
   end
 
   @impl true
+  # region: enum-max-by-2
+  # focus: Enum.max_by
   def handle_event("scan_gwangalli", %{"band" => band}, socket) do
     case Map.fetch(@spectra, band) do
       {:ok, channels} ->
@@ -33,12 +35,20 @@ defmodule PhoenixMultivitaminWeb.BusanGwangalliWaterfallLive do
           |> Enum.map(fn {frequency, strength} -> %{mhz: frequency, strength: strength} end)
 
         peak = Enum.max_by(bins, & &1.strength)
+        # endregion: enum-max-by-2
 
+        # region: push-event-3
+        # focus: scope:
         {:noreply,
          socket
          |> assign(:scan_status, "#{band}: #{length(bins)} audible training carriers")
-         |> push_event("busan:spectrum", %{scope: band <> "-waterfall", bins: bins, peak_mhz: peak.mhz})}
+         |> push_event("busan:spectrum", %{
+           scope: band <> "-waterfall",
+           bins: bins,
+           peak_mhz: peak.mhz
+         })}
 
+      # endregion: push-event-3
       :error ->
         {:noreply, assign(socket, :scan_status, "Choose the air or ground receiver")}
     end
@@ -58,18 +68,20 @@ defmodule PhoenixMultivitaminWeb.BusanGwangalliWaterfallLive do
 
       <h1>Busan Gwangalli waterfall</h1>
       <p class="lede">
-        Radio technician {@clerk} compares air and ground training spectra before the {@craft}
-        departs for a Gwangalli rescue drill.
+        Radio technician {@clerk} compares air and ground training spectra before the {@craft} departs for a Gwangalli rescue drill.
       </p>
       <.scenario_identity clerk={@clerk} craft={@craft} />
 
       <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        <%!-- region: let --%>
+        <%!-- focus: :legend --%>
         <.waterfall id="air-waterfall" band="air" data-station="Gwangalli air training">
-          <:legend unit="MHz" :let={band}>{String.upcase(band)} rescue training</:legend>
+          <:legend :let={band} unit="MHz">{String.upcase(band)} rescue training</:legend>
         </.waterfall>
         <.waterfall id="ground-waterfall" band="ground" data-station="Gwangalli ground training">
-          <:legend unit="MHz" :let={band}>{String.upcase(band)} crew training</:legend>
+          <:legend :let={band} unit="MHz">{String.upcase(band)} crew training</:legend>
         </.waterfall>
+        <%!-- endregion: let --%>
       </div>
       <div class="watch-actions">
         <button id="scan-air" type="button" phx-click="scan_gwangalli" phx-value-band="air">Scan air receiver</button>
@@ -90,13 +102,26 @@ defmodule PhoenixMultivitaminWeb.BusanGwangalliWaterfallLive do
 
   defp waterfall(assigns) do
     ~H"""
+    <%!-- region: phx-hook --%>
+    <%!-- focus: .Waterfall --%>
     <section id={@id} phx-hook=".Waterfall" phx-update="ignore" data-band={@band} {@rest}>
-      <p :for={legend <- @legend} data-waterfall-legend>{render_slot(legend, @band)} · {legend.unit}</p>
-      <canvas width="300" height="160" class="max-w-full" role="img" aria-label={@band <> " training spectrum"}>
+      <p :for={legend <- @legend} data-waterfall-legend>
+        {render_slot(legend, @band)} · {legend.unit}
+      </p>
+      <canvas
+        width="300"
+        height="160"
+        class="max-w-full"
+        role="img"
+        aria-label={@band <> " training spectrum"}
+      >
         Training spectrum waterfall.
       </canvas>
       <p data-waterfall-peak aria-live="polite">No carrier scan yet.</p>
     </section>
+    <%!-- endregion: phx-hook --%>
+    <%!-- region: handleevent --%>
+    <%!-- focus: scope !== this.el.id --%>
     <script :type={Phoenix.LiveView.ColocatedHook} name=".Waterfall">
       export default {
         mounted() {
@@ -116,6 +141,7 @@ defmodule PhoenixMultivitaminWeb.BusanGwangalliWaterfallLive do
         destroyed() { this.removeHandleEvent(this.spectrumSubscription) }
       }
     </script>
+    <%!-- endregion: handleevent --%>
     """
   end
 end

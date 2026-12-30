@@ -11,9 +11,12 @@ defmodule PhoenixMultivitaminWeb.SierrasScope do
 
   @type t :: %__MODULE__{clerk: String.t(), station: String.t()}
 
+  # region: for-clerk-1
+  # focus: "Emilia"
   def for_clerk("Emilia") do
     %__MODULE__{clerk: "Emilia", station: "COR"}
   end
 
   def for_clerk(_), do: nil
+  # endregion: for-clerk-1
 end

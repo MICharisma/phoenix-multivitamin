@@ -19,19 +19,29 @@ defmodule PhoenixMultivitaminWeb.CairnsReefClickBoardLive do
   end
 
   @impl true
+  # region: update-3
+  # focus: update(
   def handle_event("log_bommie", _params, socket) do
+    state = if socket.assigns.reef_state == :hold, do: :hold, else: :caution
+
     {:noreply,
      socket
-     |> update(:hazards, &["Bommie marked east of Green Island" | &1])
-     |> assign(:reef_state, :caution)}
+     |> update(:hazards, &Enum.take(["Bommie marked east of Green Island" | &1], 12))
+     |> assign(:reef_state, state)}
   end
 
+  # endregion: update-3
+
+  # region: assign-3
+  # focus: :hold
   def handle_event("log_turtle", _params, socket) do
     {:noreply,
      socket
-     |> update(:hazards, &["Green turtle raft on the reef flat" | &1])
+     |> update(:hazards, &Enum.take(["Green turtle raft on the reef flat" | &1], 12))
      |> assign(:reef_state, :hold)}
   end
+
+  # endregion: assign-3
 
   def handle_event("clear_reef", _params, %{assigns: %{hazards: []}} = socket) do
     {:noreply, put_flash(socket, :info, "Reef already clear for Marlee.")}

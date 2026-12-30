@@ -5,6 +5,8 @@ defmodule PhoenixMultivitaminWeb.DubrovnikStandCrew do
 
   @turnaround_roles MapSet.new(~w(marshaller loader fueller))
 
+  # region: enum-uniq-1
+  # focus: Enum.uniq
   def from_presence({stand, %{metas: metas}}) do
     agents =
       metas
@@ -15,6 +17,10 @@ defmodule PhoenixMultivitaminWeb.DubrovnikStandCrew do
     %__MODULE__{stand: stand, agents: agents}
   end
 
+  # endregion: enum-uniq-1
+
+  # region: mapset-difference-2
+  # focus: MapSet.difference
   def missing_roles(%__MODULE__{agents: agents}) do
     staffed = MapSet.new(agents, &elem(&1, 1))
 
@@ -22,4 +28,6 @@ defmodule PhoenixMultivitaminWeb.DubrovnikStandCrew do
     |> MapSet.difference(staffed)
     |> Enum.sort()
   end
+
+  # endregion: mapset-difference-2
 end

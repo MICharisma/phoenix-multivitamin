@@ -3,40 +3,57 @@
 # Teaches:
 # - Positive and negative limits trim opposite ends of a stream
 # - A zipped comprehension builds the tape rows
+# - Delete and reinsert a row to move it between ends
 
 defmodule PhoenixMultivitaminWeb.MoheLimitTapeLive do
   @moduledoc false
   use PhoenixMultivitaminWeb, :live_view
 
   @impl true
+  # region: enum-zip-2
+  # focus: Enum.zip
   def mount(_params, _session, socket) do
     tapes =
       for {id, body} <- Enum.zip(~w(one two three), ["Ice fog", "Rime on the vane", "QNH 1011"]) do
         %{id: id, body: body}
       end
 
+    # endregion: enum-zip-2
+
+    # region: stream-4
+    # focus: limit: 3
     {:ok,
      socket
      |> assign_scenario("Mohe limit tape", "Bai", "Comac ARJ21")
      |> stream(:tapes, tapes, limit: 3)}
   end
 
+  # endregion: stream-4
+
+  @aurora %{id: "aurora", body: "Aurora over the Amur"}
+
   @impl true
+  # region: stream-insert-4
+  # focus: limit: 3
   def handle_event("prepend_aurora", _params, socket) do
     {:noreply,
-     stream_insert(socket, :tapes, %{id: "aurora", body: "Aurora over the Amur"},
-       at: 0,
-       limit: 3
-     )}
+     socket
+     |> stream_delete(:tapes, @aurora)
+     |> stream_insert(:tapes, @aurora, at: 0, limit: 3)}
   end
 
+  # endregion: stream-insert-4
+
+  # region: stream-insert-4-4
+  # focus: limit: -3
   def handle_event("append_aurora", _params, socket) do
     {:noreply,
-     stream_insert(socket, :tapes, %{id: "aurora", body: "Aurora over the Amur"},
-       at: -1,
-       limit: -3
-     )}
+     socket
+     |> stream_delete(:tapes, @aurora)
+     |> stream_insert(:tapes, @aurora, at: -1, limit: -3)}
   end
+
+  # endregion: stream-insert-4-4
 
   @impl true
   def render(assigns) do
@@ -48,8 +65,8 @@ defmodule PhoenixMultivitaminWeb.MoheLimitTapeLive do
 
       <h1>Mohe limit tape</h1>
       <p class="lede">
-        Clerk {@clerk} keeps three {@craft} tape lines at Mohe. A new aurora
-        line pushes QNH off the end.
+        Clerk {@clerk} keeps three {@craft} tape lines at Mohe. Send the aurora to either
+        end of the tape and watch which line falls off.
       </p>
 
       <.scenario_identity clerk={@clerk} craft={@craft} />

@@ -3,15 +3,18 @@
 # Teaches:
 # - Gettext.put_locale/2 in handle_params switches the process locale from a query
 # - put_locale is process-dictionary state; each LiveView mount process needs it
-# - Guards reject unsupported locale atoms before the board paints
+# - Function heads distinguish a supported tag, a rejected tag and a missing tag
 
 defmodule PhoenixMultivitaminWeb.SaoPauloPutLocaleLive do
   @moduledoc false
   use PhoenixMultivitaminWeb, :live_view
   use Gettext, backend: PhoenixMultivitaminWeb.SaoPauloGettext
+  # region: supported
+  # focus: @supported
 
   @backend PhoenixMultivitaminWeb.SaoPauloGettext
   @supported ~w(pt en)
+  # endregion: supported
 
   @impl true
   def mount(_params, _session, socket) do
@@ -26,35 +29,36 @@ defmodule PhoenixMultivitaminWeb.SaoPauloPutLocaleLive do
      |> assign(:rejected_locale, nil)}
   end
 
+  # region: handle-params-3
+  # focus: when locale
   @impl true
-  def handle_params(%{"locale" => locale}, _uri, socket) when locale in @supported do
+  def handle_params(%{"locale" => locale}, _uri, socket) when locale in @supported,
+    do: paint(socket, locale, nil)
+
+  # endregion: handle-params-3
+
+  # region: handle-params-3-3
+  # focus: rejected
+  def handle_params(%{"locale" => rejected}, _uri, socket) when is_binary(rejected),
+    do: paint(socket, "pt", rejected)
+
+  def handle_params(_params, _uri, socket), do: paint(socket, "pt", nil)
+  # endregion: handle-params-3-3
+
+  # region: gettext-put-locale-2
+  # focus: Gettext.put_locale
+  defp paint(socket, locale, rejected) do
     Gettext.put_locale(@backend, locale)
 
     {:noreply,
-     socket
-     |> assign(:locale, locale)
-     |> assign(:rejected_locale, nil)
-     |> assign(:pushback_line, gettext("Cleared for pushback at Congonhas"))}
+     assign(socket,
+       locale: locale,
+       rejected_locale: rejected,
+       pushback_line: gettext("Cleared for pushback at Congonhas")
+     )}
   end
 
-  def handle_params(%{"locale" => locale}, _uri, socket) do
-    Gettext.put_locale(@backend, "pt")
-
-    {:noreply,
-     socket
-     |> assign(:locale, "pt")
-     |> assign(:rejected_locale, locale)
-     |> assign(:pushback_line, gettext("Cleared for pushback at Congonhas"))}
-  end
-
-  def handle_params(_params, _uri, socket) do
-    Gettext.put_locale(@backend, "pt")
-
-    {:noreply,
-     socket
-     |> assign(:locale, "pt")
-     |> assign(:pushback_line, gettext("Cleared for pushback at Congonhas"))}
-  end
+  # endregion: gettext-put-locale-2
 
   @impl true
   def render(assigns) do
@@ -73,7 +77,7 @@ defmodule PhoenixMultivitaminWeb.SaoPauloPutLocaleLive do
       <.scenario_identity clerk={@clerk} craft={@craft} />
       <p id="locale">{@locale}</p>
       <p :if={@rejected_locale} id="rejected-locale">{@rejected_locale}</p>
-      <p id="pushback-line">{@pushback_line}</p>
+      <p id="pushback-line" lang={@locale}>{@pushback_line}</p>
 
       <.link
         id="locale-pt"

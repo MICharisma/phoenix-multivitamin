@@ -1,0 +1,72 @@
+{
+  "title": "Funafuti once stream",
+  "source": "once_stream_live.ex",
+  "steps": [
+    {
+      "label": "Count the initial list before streaming it",
+      "api": "length/1",
+      "regions": [
+        {
+          "name": "length-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Accept Nukufetau once, even on a double click",
+      "api": "update/3",
+      "regions": [
+        {
+          "name": "update-3",
+          "role": "primary"
+        },
+        {
+          "name": "length-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Show the count and close the button",
+      "api": "disabled",
+      "regions": [
+        {
+          "name": "disabled",
+          "role": "primary"
+        },
+        {
+          "name": "update-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Walk the hop stream only here",
+      "api": ":for",
+      "regions": [
+        {
+          "name": "for",
+          "role": "primary"
+        },
+        {
+          "name": "disabled",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send the event twice to check the guard",
+      "api": "render_click/2",
+      "regions": [
+        {
+          "name": "once_stream_live_test.exs#render-click-2",
+          "role": "primary"
+        },
+        {
+          "name": "update-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

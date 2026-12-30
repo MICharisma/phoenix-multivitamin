@@ -17,6 +17,8 @@ defmodule PhoenixMultivitaminWeb.CuritibaWireMailer do
     {"nose-gear.csv", "station,torque\nnose,38\n"}
   ]
 
+  # region: text-body-2
+  # focus: text_body
   def deliver_cook_cards(mechanic) do
     base =
       new()
@@ -25,6 +27,10 @@ defmodule PhoenixMultivitaminWeb.CuritibaWireMailer do
       |> subject("Cook cards for #{mechanic}")
       |> text_body("#{mechanic}: torque cook cards for the A320 wire loft.")
 
+    # endregion: text-body-2
+
+    # region: attachment-new-2
+    # focus: Attachment.new
     email =
       Enum.reduce(@cards, base, fn {filename, body}, email ->
         attachment =
@@ -37,15 +43,25 @@ defmodule PhoenixMultivitaminWeb.CuritibaWireMailer do
         attachment(email, attachment)
       end)
 
+    # endregion: attachment-new-2
+
+    # region: mailer-deliver-1
+    # focus: Mailer.deliver
     {:ok, _} = Mailer.deliver(email)
     {:ok, email}
   end
 
+  # endregion: mailer-deliver-1
+
+  # region: for
+  # focus: %Attachment
   def attachment_summary(%Swoosh.Email{attachments: attachments}) do
     for %Attachment{filename: filename, type: type, content_type: content_type} <- attachments do
       %{filename: filename, type: type, content_type: content_type}
     end
   end
+
+  # endregion: for
 
   defp slug(name), do: name |> String.downcase() |> String.replace(" ", "-")
 end

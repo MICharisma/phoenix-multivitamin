@@ -18,10 +18,14 @@ defmodule PhoenixMultivitamin.SalamancaPlazaLine do
     timestamps(type: :utc_datetime)
   end
 
+  # region: validate-number-3
+  # focus: validate_number
   def changeset(line, attrs) do
     line
     |> cast(attrs, [:part, :qty, :salamanca_plaza_order_id])
     |> validate_required([:part, :qty, :salamanca_plaza_order_id])
     |> validate_number(:qty, greater_than: 0)
   end
+
+  # endregion: validate-number-3
 end

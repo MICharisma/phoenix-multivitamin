@@ -1,0 +1,346 @@
+[
+  {
+    "id": "ice-watch",
+    "title": "Before the first departure",
+    "intro": "The night watch has a departure to clear and an icing probe that won’t answer. Follow the checks from the first clock tick to the departure board.",
+    "stops": [
+      {
+        "slot": "F06E01",
+        "task": "Compare the paper log with the connected night watch. Which one starts a clock?"
+      },
+      {
+        "slot": "F02E03",
+        "task": "Give the incoming shift a link to the dawn watch, even if its name contains a space."
+      },
+      {
+        "slot": "F08E04",
+        "task": "Run Berfin’s probe without power. Restore power and retry the same check."
+      },
+      {
+        "slot": "F09E11",
+        "task": "Try to submit an out-of-range ice reading, then stamp a valid card."
+      },
+      {
+        "slot": "F04E13",
+        "task": "Put a packed-ice warning on an occupied stand alongside its turn counts."
+      },
+      {
+        "slot": "F10E01",
+        "task": "Follow a departure through the board and find the key that stays with it."
+      }
+    ]
+  },
+  {
+    "id": "relief-flight",
+    "title": "Hold the rescue flight",
+    "intro": "A winch crew has to stand down. Three training stations show how to refuse entry, recover from a failed drill and keep the aircraft on the relief assignment.",
+    "stops": [
+      {
+        "slot": "F01E02",
+        "task": "Arrive at Sigrid’s pad without the ticket. Find the instruction that stops dispatch."
+      },
+      {
+        "slot": "F08E11",
+        "task": "Break the hoist in a linked task and check that a fresh crew can start the drill again."
+      },
+      {
+        "slot": "F07E04",
+        "task": "Move Aput from the medevac pad to the hold and verify which details travel with the Dash 8."
+      }
+    ]
+  },
+  {
+    "id": "cold-front",
+    "title": "Reopen a frozen stand",
+    "intro": "The crew needs a de-icing pad, a blade report and a way to count each frost check. Build those parts separately and finish by testing the parent board.",
+    "stops": [
+      {
+        "slot": "F01E10",
+        "task": "Compare the two pads at Kiruna and find which options are fixed during initialization."
+      },
+      {
+        "slot": "F12E01",
+        "task": "Open the blade report and check the switch describes whether the drawer is visible."
+      },
+      {
+        "slot": "F11E01",
+        "task": "Follow a tap into one frost cell. What keeps its count separate from the next cell?"
+      },
+      {
+        "slot": "F11E12",
+        "task": "Let the parent clock advance and check the cell keeps the same mount number."
+      },
+      {
+        "slot": "F25E06",
+        "task": "Tap Elspeth’s cell, compare both counters and send a note back to that cell."
+      }
+    ]
+  },
+  {
+    "id": "weigh-in",
+    "title": "From bag tag to cargo total",
+    "intro": "A consignment starts as a draft. Follow the weight through validation and grouping, then see how the desk explains a rejected load.",
+    "stops": [
+      {
+        "slot": "F05E07",
+        "task": "Edit Deniz’s cargo draft and try closing the dialog before confirming it."
+      },
+      {
+        "slot": "F09E02",
+        "task": "Test the upper limit on Parveen’s pallet and find the error on the form."
+      },
+      {
+        "slot": "F03E07",
+        "task": "Submit Kato’s manifest and inspect how the pallet fields reach the controller."
+      },
+      {
+        "slot": "F18E02",
+        "task": "Remove one bag, add another and check each tag against its own weight limit."
+      },
+      {
+        "slot": "F19E09",
+        "task": "Compare the airlines by total weight and the number of legs behind each total."
+      },
+      {
+        "slot": "F24E13",
+        "task": "Give Noor a load sheet with missing fields and read the errors in the selected language."
+      }
+    ]
+  },
+  {
+    "id": "night-relief",
+    "title": "Who has the desk?",
+    "intro": "The schedule names the next controller. Check their access, announce the handover, then distinguish one operator with two consoles from two people on watch.",
+    "stops": [
+      {
+        "slot": "F19E01",
+        "task": "Read the posted assignments in role order before the shift changes."
+      },
+      {
+        "slot": "F21E13",
+        "task": "Compare the harbours a controller can see before and after signing out."
+      },
+      {
+        "slot": "F15E01",
+        "task": "Open two Baku desks and publish the new controller and sector from just one."
+      },
+      {
+        "slot": "F16E09",
+        "task": "Follow a licence lookup from a batch of arrivals to the roster."
+      },
+      {
+        "slot": "F16E13",
+        "task": "Connect twice under one call sign, then close a console. Who remains on the list?"
+      },
+      {
+        "slot": "F25E09",
+        "task": "Start fresh sessions for Aroha and Tane and confirm they see different watches."
+      }
+    ]
+  },
+  {
+    "id": "tower-radio",
+    "title": "A voice on the net",
+    "intro": "A new dispatcher takes a station, calls a crew and waits for an answer. Track who is allowed to hear each message.",
+    "stops": [
+      {
+        "slot": "F13E01",
+        "task": "Check the local clock that marks the start of the watch and how it stops on departure."
+      },
+      {
+        "slot": "F17E01",
+        "task": "Try an expired shift before connecting the dispatcher with a valid one."
+      },
+      {
+        "slot": "F17E09",
+        "task": "Join the radio net and announce a relief operator before leaving."
+      },
+      {
+        "slot": "F17E13",
+        "task": "Follow one numbered order from the tower to the helicopter. Check what the lookout receives."
+      },
+      {
+        "slot": "F25E07",
+        "task": "Compare a reply to the caller with a broadcast to the runway, then try a blank call."
+      }
+    ]
+  },
+  {
+    "id": "dispatch-packet",
+    "title": "The missing page",
+    "intro": "A packet is ready for dispatch except for one failed copy. Follow the upload from the form to storage and make sure a retry counts only what arrived.",
+    "stops": [
+      {
+        "slot": "F14E02",
+        "task": "Type the captain’s name and change the selected logbook. Check which field survives."
+      },
+      {
+        "slot": "F14E03",
+        "task": "Pick three manifests and compare the individual receipts with the batch."
+      },
+      {
+        "slot": "F14E08",
+        "task": "Start a transfer by dropping a track onto the marked area."
+      },
+      {
+        "slot": "F14E10",
+        "task": "Trace Madina’s signed destination from the server to the browser that sends the file."
+      },
+      {
+        "slot": "F14E13",
+        "task": "Leave one copy pending, retry it and reconcile the stored count."
+      },
+      {
+        "slot": "F22E06",
+        "task": "Inspect the two CSV attachments the mechanic receives with one set of instructions."
+      }
+    ]
+  },
+  {
+    "id": "word-for-open",
+    "title": "What does “open” mean?",
+    "intro": "A multilingual operations desk has to distinguish a gate from a stand, preserve flight codes and switch languages for a visiting crew.",
+    "stops": [
+      {
+        "slot": "F24E05",
+        "task": "Send competing language preferences and predict the ATIS language before opening the desk."
+      },
+      {
+        "slot": "F24E04",
+        "task": "Paint both Arabic labels for “open” and find the context that separates them."
+      },
+      {
+        "slot": "F24E09",
+        "task": "Read the flight and stand in Nour’s Arabic call. Omit the bindings to see exactly what survives."
+      },
+      {
+        "slot": "F24E10",
+        "task": "Give the taxiway brief in English and check Fahad’s next message returns to Arabic."
+      },
+      {
+        "slot": "F24E01",
+        "task": "End the exercise with the Reykjavík hold-short button. Compare its text with the direct translation."
+      }
+    ]
+  },
+  {
+    "id": "ash-watch",
+    "title": "After the ash alert",
+    "intro": "An ash report reaches a dispatcher. Record what was seen, handle a missing measurement, and follow the notice until one flight can clear its hold.",
+    "stops": [
+      {
+        "slot": "F09E10",
+        "task": "Submit an ash report with a missing value, then correct it before posting."
+      },
+      {
+        "slot": "F08E05",
+        "task": "Follow the altitude lookup on success and again when the task exits."
+      },
+      {
+        "slot": "F18E12",
+        "task": "Set the validity window on a draft notice without saving a database row."
+      },
+      {
+        "slot": "F22E10",
+        "task": "Inspect the rejected runway notice and find the recipients that would have received it."
+      },
+      {
+        "slot": "F23E12",
+        "task": "Count the open volcanic holds and release one flight on the dispatch board."
+      },
+      {
+        "slot": "F25E12",
+        "task": "Follow a caldera update to two subscribers. Check the beacon shuts down at the end of the watch."
+      }
+    ]
+  },
+  {
+    "id": "closing-the-books",
+    "title": "Close the dispatch ledger",
+    "intro": "One flight can produce several records. Follow a successful write, provoke a duplicate and prove the next test starts with a clean ledger.",
+    "stops": [
+      {
+        "slot": "F20E01",
+        "task": "Inspect a reversible change to a weather table and find out what can be checked without applying it."
+      },
+      {
+        "slot": "F20E07",
+        "task": "Create a manifest and use the returned ID on a fuel slip in the same transaction."
+      },
+      {
+        "slot": "F20E09",
+        "task": "Read the ordered steps that take the Barcelona route from draft to filed."
+      },
+      {
+        "slot": "F20E13",
+        "task": "Seal a batch and attach its closing note. Try the same code again and inspect what was saved."
+      },
+      {
+        "slot": "F25E08",
+        "task": "Post the Otago fuel slip inside the sandbox and check another test starts at zero."
+      }
+    ]
+  },
+  {
+    "id": "two-clocks",
+    "title": "Which clock is slow?",
+    "intro": "A forty-five-minute turnaround flashes past in a fraction of a second. Work out what the timers measure and how to follow the same work across two boards.",
+    "stops": [
+      {
+        "slot": "F23E01",
+        "task": "Listen for one ferry on two boards. Close the first and inspect the handlers left behind."
+      },
+      {
+        "slot": "F23E02",
+        "task": "Find the scheduled minutes and the runtime in microseconds on the same report."
+      },
+      {
+        "slot": "F23E08",
+        "task": "Park a jet and wait for the second board to catch up on the next poll."
+      },
+      {
+        "slot": "F23E10",
+        "task": "Compare the time spent querying the depot with the total time the repository reports."
+      },
+      {
+        "slot": "F23E11",
+        "task": "Match a pair of mount spans before timing Fara’s first crate entry."
+      }
+    ]
+  },
+  {
+    "id": "outbound-checks",
+    "title": "A test flight across the Pacific",
+    "intro": "Take a test crew from Port Moresby to Auckland. At each stop, choose the smallest check that proves the crew can continue.",
+    "stops": [
+      {
+        "slot": "F25E01",
+        "task": "Compare Kila’s wind and station in the HTML board and the JSON export."
+      },
+      {
+        "slot": "F25E02",
+        "task": "Record a turtle first. Check a later caution leaves the aircraft on hold."
+      },
+      {
+        "slot": "F25E03",
+        "task": "Overfill the tank on the form, then send a valid slip to the south bay."
+      },
+      {
+        "slot": "F25E04",
+        "task": "Check which Broome button changes the URL and which one takes you to another LiveView."
+      },
+      {
+        "slot": "F25E05",
+        "task": "Compare the static wind board with the result after the task finishes."
+      },
+      {
+        "slot": "F25E11",
+        "task": "Run the pressure examples as tests and try values beyond both limits."
+      },
+      {
+        "slot": "F25E13",
+        "task": "Read the archived Auckland weather from a temporary file and check a refused report leaves no file."
+      }
+    ]
+  }
+]

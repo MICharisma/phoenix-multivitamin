@@ -8,6 +8,8 @@ defmodule PhoenixMultivitamin.CapeTownDutyCard do
   use Ecto.Schema
   import Ecto.Changeset
 
+  # region: ecto-enum
+  # focus: Ecto.Enum
   embedded_schema do
     field :clerk, :string
     field :craft, :string
@@ -16,6 +18,10 @@ defmodule PhoenixMultivitamin.CapeTownDutyCard do
       values: [briefing: "briefing", airborne: "airborne", released: "released"]
   end
 
+  # endregion: ecto-enum
+
+  # region: cast-3
+  # focus: :status
   def changeset(card, attrs) do
     card
     |> cast(attrs, [:clerk, :craft, :status])
@@ -23,6 +29,10 @@ defmodule PhoenixMultivitamin.CapeTownDutyCard do
     |> validate_release()
   end
 
+  # endregion: cast-3
+
+  # region: get-field-2
+  # focus: :released
   defp validate_release(changeset) do
     case get_field(changeset, :status) do
       :released ->
@@ -32,4 +42,6 @@ defmodule PhoenixMultivitamin.CapeTownDutyCard do
         changeset
     end
   end
+
+  # endregion: get-field-2
 end

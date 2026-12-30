@@ -11,6 +11,8 @@ defmodule PhoenixMultivitaminWeb.ReykjavikCrewBoardLive do
   alias PhoenixMultivitamin.ReykjavikCrewBoard
 
   @impl true
+  # region: list-posted-assignments-0
+  # focus: list_posted_assignments
   def mount(_params, _session, socket) do
     assignments = ReykjavikCrewBoard.list_posted_assignments()
 
@@ -19,6 +21,8 @@ defmodule PhoenixMultivitaminWeb.ReykjavikCrewBoardLive do
      |> assign_scenario("Reykjavik crew board", "Sigríður", "Boeing 757-200")
      |> assign(:assignments, assignments)
      |> assign(:posted_count, length(assignments))}
+
+    # endregion: list-posted-assignments-0
   end
 
   @impl true
@@ -40,9 +44,12 @@ defmodule PhoenixMultivitaminWeb.ReykjavikCrewBoardLive do
       <p id="posted-count">{@posted_count}</p>
 
       <ul id="posted-assignments">
+        <%!-- region: for --%>
+        <%!-- focus: assignment.role --%>
         <li :for={assignment <- @assignments} id={"assignment-#{assignment.id}"}>
           <span class="role">{assignment.role}</span> · {assignment.clerk}
         </li>
+        <%!-- endregion: for --%>
       </ul>
     </Layouts.app>
     """

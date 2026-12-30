@@ -21,15 +21,22 @@ defmodule PhoenixMultivitaminWeb.AntananarivoDesignatorLive do
   end
 
   @impl true
+  # region: map-put-3
+  # focus: :validate
   def handle_event("validate_designator", %{"designator" => params}, socket) do
     changeset =
       %AntananarivoDesignator{}
       |> AntananarivoDesignator.changeset(params)
       |> Map.put(:action, :validate)
 
-    {:noreply, assign(socket, :form, to_form(changeset, as: :designator))}
+    {:noreply,
+     assign(socket, duplicate_blocked?: false, form: to_form(changeset, as: :designator))}
   end
 
+  # endregion: map-put-3
+
+  # region: repo-insert-1
+  # focus: Repo.insert
   def handle_event("reserve_designator", %{"designator" => params}, socket) do
     changeset = AntananarivoDesignator.changeset(%AntananarivoDesignator{}, params)
 
@@ -41,11 +48,22 @@ defmodule PhoenixMultivitaminWeb.AntananarivoDesignatorLive do
           |> assign(:duplicate_blocked?, false)
           |> assign(:form, blank_form())
 
+        # endregion: repo-insert-1
+
+        # region: keyword-get-values-2
+        # focus: :unique
         {:error, failed} ->
+          duplicate? =
+            failed.errors
+            |> Keyword.get_values(:callsign)
+            |> Enum.any?(fn {_message, opts} -> opts[:constraint] == :unique end)
+
           socket
-          |> assign(:duplicate_blocked?, Keyword.has_key?(failed.errors, :callsign))
+          |> assign(:duplicate_blocked?, duplicate?)
           |> assign(:form, to_form(failed, as: :designator))
       end
+
+    # endregion: keyword-get-values-2
 
     {:noreply, socket}
   end

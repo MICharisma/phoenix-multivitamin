@@ -1,7 +1,7 @@
 # Ecto migrations and multis · 07 · Santander Cantabria multi
 #
 # Teaches:
-# - Two Multi.insert/3 steps land together through Repo.transaction/1
+# - Two Multi.insert/3 steps land together through Repo.transact/1
 # - Map pattern matching unpacks the named results
 
 defmodule PhoenixMultivitaminWeb.SantanderCantabriaMultiLive do
@@ -21,23 +21,25 @@ defmodule PhoenixMultivitaminWeb.SantanderCantabriaMultiLive do
   end
 
   @impl true
+  # region: to-form-2
+  # focus: changeset.errors
   def handle_event("file_pair", %{"pair" => params}, socket) do
-    litres =
-      case Integer.parse(Map.get(params, "litres", "")) do
-        {value, _} -> value
-        :error -> 0
-      end
-
     socket =
-      case SantanderCantabriaDesk.file_pair(Map.get(params, "destination", ""), litres) do
+      case SantanderCantabriaDesk.file_pair(Map.get(params, "destination", ""), params["litres"]) do
         {:ok, %{manifest: manifest, fuel_slip: slip}} ->
           socket
           |> assign(:destination, manifest.destination)
           |> assign(:litres, slip.litres)
+          |> assign(:form, to_form(params, as: :pair))
 
         {:error, _step, changeset, _changes} ->
-          assign(socket, :form, to_form(changeset, as: :pair))
+          socket
+          |> assign(:destination, nil)
+          |> assign(:litres, nil)
+          |> assign(:form, to_form(params, as: :pair, errors: changeset.errors))
       end
+
+    # endregion: to-form-2
 
     {:noreply, socket}
   end

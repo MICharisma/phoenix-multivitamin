@@ -35,6 +35,8 @@ defmodule PhoenixMultivitaminWeb.LjubljanaTripleBridgeReliefLiveTest do
     view |> element("#status-on_break") |> render_click()
     PresenceSync.settle(Presence, view)
 
+    # region: assert-received-1
+    # focus: leaves
     assert_received %Phoenix.Socket.Broadcast{
       event: "presence_diff",
       payload: %{joins: joins, leaves: leaves}
@@ -42,8 +44,12 @@ defmodule PhoenixMultivitaminWeb.LjubljanaTripleBridgeReliefLiveTest do
 
     assert Map.keys(joins) == ["Mojca"]
     assert Map.keys(leaves) == ["Mojca"]
+    # endregion: assert-received-1
+    # region: phx-ref-prev
+    # focus: phx_ref_prev
     assert %{"Mojca" => %{metas: [%{status: "on_break", phx_ref_prev: previous}]}} = joins
     assert %{"Mojca" => %{metas: [%{status: "on_position", phx_ref: ^previous}]}} = leaves
+    # endregion: phx-ref-prev
   end
 
   test "an unknown status is refused and the meta is untouched", %{conn: conn} do

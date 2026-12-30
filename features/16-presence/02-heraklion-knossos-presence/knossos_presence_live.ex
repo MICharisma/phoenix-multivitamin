@@ -17,11 +17,15 @@ defmodule PhoenixMultivitaminWeb.HeraklionKnossosPresenceLive do
   @duty_supervisor "Eleni"
 
   @impl true
+  # region: presence-track-4
+  # focus: Presence.track
   def mount(%{"controller" => controller} = params, _session, socket) do
     if connected?(socket) do
       Phoenix.PubSub.subscribe(PhoenixMultivitamin.PubSub, @topic)
       {:ok, _ref} = Presence.track(self(), @topic, controller, %{position: position(params)})
     end
+
+    # endregion: presence-track-4
 
     {:ok,
      socket
@@ -40,6 +44,8 @@ defmodule PhoenixMultivitaminWeb.HeraklionKnossosPresenceLive do
   defp position(%{"position" => position}) when position in @positions, do: position
   defp position(_params), do: "ground"
 
+  # region: enum-flat-map-2
+  # focus: Enum.flat_map
   defp refresh_tower(socket) do
     staffing =
       @topic
@@ -49,16 +55,26 @@ defmodule PhoenixMultivitaminWeb.HeraklionKnossosPresenceLive do
       end)
       |> Enum.group_by(&elem(&1, 0), &elem(&1, 1))
 
+    # endregion: enum-flat-map-2
+
+    # region: presence-get-by-key-2
+    # focus: get_by_key
     assign(socket,
       staffing: staffing,
       supervisor_watch: supervisor_watch(Presence.get_by_key(@topic, @duty_supervisor))
     )
   end
 
+  # endregion: presence-get-by-key-2
+
+  # region: supervisor-watch-1
+  # focus: supervisor_watch([])
   defp supervisor_watch([]), do: {:absent, @duty_supervisor}
 
   defp supervisor_watch(%{metas: [%{position: position} | _]}),
     do: {:on_watch, @duty_supervisor, position}
+
+  # endregion: supervisor-watch-1
 
   @impl true
   def render(assigns) do

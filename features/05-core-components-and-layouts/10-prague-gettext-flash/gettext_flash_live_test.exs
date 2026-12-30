@@ -13,12 +13,19 @@ defmodule PhoenixMultivitaminWeb.PragueGettextFlashLiveTest do
   end
 
   test "hold short puts a gettext flash through the layout", %{conn: conn} do
+    # region: has-element-2
+    # focus: #flash-info
     {:ok, view, _html} = live(conn, @path)
     html = render_click(element(view, "#hold-short"))
     assert html =~ "Hold short of the threshold"
     assert has_element?(view, "#flash-info")
+    # endregion: has-element-2
 
+    # region: gettext-gettext
+    # focus: Gettext.gettext
     assert Gettext.gettext(PhoenixMultivitaminWeb.Gettext, "Hold short of the threshold") ==
              "Hold short of the threshold"
+
+    # endregion: gettext-gettext
   end
 end

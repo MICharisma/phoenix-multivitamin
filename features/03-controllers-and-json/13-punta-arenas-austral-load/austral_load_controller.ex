@@ -29,6 +29,8 @@ defmodule PhoenixMultivitaminWeb.PuntaArenasAustralLoadController do
     }
   }
 
+  # region: enum-sort-by
+  # focus: Enum.sort_by
   def index(conn, _params) do
     loads =
       @loads
@@ -38,6 +40,10 @@ defmodule PhoenixMultivitaminWeb.PuntaArenasAustralLoadController do
     json(conn, %{station: "SCCI", loads: loads})
   end
 
+  # endregion: enum-sort-by
+
+  # region: map-fetch
+  # focus: Map.fetch
   def show(conn, %{"id" => id}) do
     case Map.fetch(@loads, id) do
       {:ok, load} ->
@@ -50,20 +56,30 @@ defmodule PhoenixMultivitaminWeb.PuntaArenasAustralLoadController do
       :error ->
         {:error, :not_found}
     end
+
+    # endregion: map-fetch
   end
 
-  def create(conn, %{"load" => params}) do
+  # region: accept-load-1
+  # focus: accept_load
+  def create(conn, %{"load" => params}) when is_map(params) do
     case accept_load(params) do
       {:ok, load} ->
         conn
         |> put_status(:created)
         |> json(%{load: load})
 
-      {:error, reason} ->
-        {:error, reason}
+      {:error, _} = rejection ->
+        rejection
     end
   end
 
+  # endregion: accept-load-1
+
+  def create(_conn, _params), do: accept_load(%{})
+
+  # region: ecto-changeset-cast
+  # focus: Ecto.Changeset.cast
   defp accept_load(params) do
     types = %{destination: :string, cargo: :string}
 
@@ -73,6 +89,8 @@ defmodule PhoenixMultivitaminWeb.PuntaArenasAustralLoadController do
     |> Ecto.Changeset.validate_length(:destination, min: 6)
     |> unwrap_load()
   end
+
+  # endregion: ecto-changeset-cast
 
   defp unwrap_load(%Ecto.Changeset{valid?: true} = changeset) do
     {:ok,

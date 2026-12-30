@@ -11,6 +11,8 @@ defmodule PhoenixMultivitaminWeb.AucklandApronCountLive do
   alias PhoenixMultivitamin.AucklandApronDesk
 
   @impl true
+  # region: assign-3
+  # focus: :free_count
   def mount(_params, _session, socket) do
     {:ok,
      socket
@@ -18,6 +20,8 @@ defmodule PhoenixMultivitaminWeb.AucklandApronCountLive do
      |> assign(:occupied_count, AucklandApronDesk.occupied_stand_count())
      |> assign(:free_count, AucklandApronDesk.free_stand_count())}
   end
+
+  # endregion: assign-3
 
   @impl true
   def render(assigns) do

@@ -8,12 +8,18 @@ defmodule PhoenixMultivitaminWeb.LuxorNileMailerLiveTest do
 
   @path "/features/22-mailers-with-swoosh/10-luxor-nile-mailer"
 
+  # region: refute-email-sent-0
+  # focus: :from_not_set
   test "deliver_without_from returns {:error, :from_not_set} and never mails" do
     assert {:error, :from_not_set, email} = LuxorNileMailer.deliver_without_from("Nour")
     assert email.from == nil
     refute_email_sent()
   end
 
+  # endregion: refute-email-sent-0
+
+  # region: assert
+  # focus: :runway_closed
   test "runway-closed subjects fail through the custom adapter" do
     assert {:error, {:runway_closed, to}, email} =
              LuxorNileMailer.deliver_runway_status("Nour", :closed)
@@ -22,6 +28,8 @@ defmodule PhoenixMultivitaminWeb.LuxorNileMailerLiveTest do
     assert email.subject =~ "runway-closed"
     refute_email_sent()
   end
+
+  # endregion: assert
 
   test "runway-open subjects succeed through the custom adapter" do
     assert {:ok, email, %{id: "nile-ok"}} = LuxorNileMailer.deliver_runway_status("Nour", :open)

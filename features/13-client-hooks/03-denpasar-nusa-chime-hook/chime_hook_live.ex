@@ -18,18 +18,29 @@ defmodule PhoenixMultivitaminWeb.DenpasarNusaChimeHookLive do
   end
 
   @impl true
+  # region: update-3
+  # focus: :bell_present?
   def handle_event("pack_bell", _params, socket) do
     {:noreply, update(socket, :bell_present?, &(!&1))}
   end
 
-  def handle_event("hear_boarding_chime", %{"strikes" => strikes},
-        %{assigns: %{bell_present?: true}} = socket)
+  # endregion: update-3
+
+  # region: handle-event-3
+  # focus: bell_present?:
+  def handle_event(
+        "hear_boarding_chime",
+        %{"strikes" => strikes},
+        %{assigns: %{bell_present?: true}} = socket
+      )
       when is_integer(strikes) and strikes in 1..3 do
     {:noreply,
      socket
      |> update(:chime_count, &(&1 + strikes))
      |> assign(:chime_status, "Nusa Penida boarding call heard")}
   end
+
+  # endregion: handle-event-3
 
   def handle_event("hear_boarding_chime", _params, socket) do
     {:noreply, assign(socket, :chime_status, "Unpack the bell and use one to three strikes")}
@@ -51,21 +62,39 @@ defmodule PhoenixMultivitaminWeb.DenpasarNusaChimeHookLive do
       <.scenario_identity clerk={@clerk} craft={@craft} />
 
       <div class="watch-actions">
-        <button id="ring-nusa" type="button" disabled={!@bell_present?}
-          phx-click={JS.dispatch("denpasar:boarding-chime", detail: %{strikes: 2})}>
+        <%!-- region: js-dispatch-2 --%>
+        <%!-- focus: detail: --%>
+        <button
+          id="ring-nusa"
+          type="button"
+          disabled={!@bell_present?}
+          phx-click={JS.dispatch("denpasar:boarding-chime", detail: %{strikes: 2})}
+        >
           Rehearse two strikes
         </button>
+        <%!-- endregion: js-dispatch-2 --%>
         <button id="pack-bell" type="button" phx-click="pack_bell">
           {if(@bell_present?, do: "Pack the bell", else: "Unpack the bell")}
         </button>
       </div>
-      <div :if={@bell_present?} id="nusa-bell" phx-hook=".BoardingChime" phx-update="ignore"
-        class="scenario" aria-live="polite">
+      <%!-- region: if --%>
+      <%!-- focus: @bell_present? --%>
+      <div
+        :if={@bell_present?}
+        id="nusa-bell"
+        phx-hook=".BoardingChime"
+        phx-update="ignore"
+        class="scenario"
+        aria-live="polite"
+      >
         <p data-chime-caption>Waiting for a boarding call.</p>
       </div>
+      <%!-- endregion: if --%>
       <p id="chime-count">{@chime_count} strikes heard</p>
       <p id="chime-status" role="status">{@chime_status}</p>
 
+      <%!-- region: destroyed --%>
+      <%!-- focus: removeEventListener --%>
       <script :type={Phoenix.LiveView.ColocatedHook} name=".BoardingChime">
         export default {
           mounted() {
@@ -80,6 +109,7 @@ defmodule PhoenixMultivitaminWeb.DenpasarNusaChimeHookLive do
           }
         }
       </script>
+      <%!-- endregion: destroyed --%>
     </Layouts.app>
     """
   end

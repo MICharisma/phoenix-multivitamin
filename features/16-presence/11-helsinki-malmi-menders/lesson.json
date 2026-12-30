@@ -1,0 +1,72 @@
+{
+  "title": "Helsinki Malmi menders",
+  "source": "malmi_menders_live.ex",
+  "steps": [
+    {
+      "label": "Identify the observing shift lead",
+      "api": "case",
+      "regions": [
+        {
+          "name": "case",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Track the repair crew alone",
+      "api": "Presence.track/4",
+      "regions": [
+        {
+          "name": "presence-track-4",
+          "role": "primary"
+        },
+        {
+          "name": "case",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Start every trade at zero",
+      "api": "Map.new/2",
+      "regions": [
+        {
+          "name": "map-new-2",
+          "role": "primary"
+        },
+        {
+          "name": "presence-track-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Count one person per key and every open screen",
+      "api": "Enum.reduce/3",
+      "regions": [
+        {
+          "name": "enum-reduce-3",
+          "role": "primary"
+        },
+        {
+          "name": "map-new-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check two menders have three screens",
+      "api": "has_element?/3",
+      "regions": [
+        {
+          "name": "malmi_menders_live_test.exs#has-element-3",
+          "role": "primary"
+        },
+        {
+          "name": "enum-reduce-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

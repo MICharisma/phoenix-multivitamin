@@ -9,54 +9,57 @@ defmodule PhoenixMultivitaminWeb.DiliControllerSlipController do
 
   alias PhoenixMultivitamin.DiliCnSlip
 
-  def new(conn, _params) do
-    form =
-      %DiliCnSlip{}
-      |> DiliCnSlip.changeset(%{"clerk" => "Rosa", "craft" => "IPTN CN-235"})
-      |> Phoenix.Component.to_form(as: :cn_slip)
+  plug :assign_desk
 
-    conn
-    |> assign(:page_title, "Dili controller slip")
-    |> assign(:flash, conn.assigns[:flash] || %{})
-    |> assign(:clerk, "Rosa")
-    |> assign(:craft, "IPTN CN-235")
-    |> assign(:form, form)
-    |> render(:new)
+  # region: new-2
+  # focus: render_form
+  def new(conn, _params) do
+    changeset =
+      DiliCnSlip.changeset(%DiliCnSlip{}, %{"clerk" => "Rosa", "craft" => "IPTN CN-235"})
+
+    render_form(conn, changeset)
   end
 
+  # endregion: new-2
+
+  # region: apply-action-2
+  # focus: redirect
   def create(conn, %{"cn_slip" => params}) do
     changeset = DiliCnSlip.changeset(%DiliCnSlip{}, params)
 
-    if changeset.valid? do
-      slip = Ecto.Changeset.apply_changes(changeset)
+    case Ecto.Changeset.apply_action(changeset, :insert) do
+      {:ok, slip} ->
+        redirect(conn,
+          to:
+            ~p"/features/09-forms-and-changesets/08-dili-controller-slip/slips/#{slip.destination}"
+        )
 
-      redirect(conn,
-        to:
-          ~p"/features/09-forms-and-changesets/08-dili-controller-slip/slips/#{slip.destination}"
-      )
-    else
-      form =
-        changeset
-        |> Map.put(:action, :insert)
-        |> Phoenix.Component.to_form(as: :cn_slip)
-
-      conn
-      |> assign(:page_title, "Dili controller slip")
-      |> assign(:flash, conn.assigns[:flash] || %{})
-      |> assign(:clerk, "Rosa")
-      |> assign(:craft, "IPTN CN-235")
-      |> assign(:form, form)
-      |> render(:new)
+      # endregion: apply-action-2
+      # region: render-3
+      # focus: render_form
+      {:error, invalid} ->
+        render_form(conn, invalid)
     end
   end
 
+  # endregion: render-3
+
   def show(conn, %{"destination" => destination}) do
+    render(conn, :show, destination: destination)
+  end
+
+  # region: to-form-2
+  # focus: to_form
+  defp render_form(conn, changeset) do
+    render(conn, :new, form: Phoenix.Component.to_form(changeset, as: :cn_slip))
+  end
+
+  # endregion: to-form-2
+
+  defp assign_desk(conn, _opts) do
     conn
     |> assign(:page_title, "Dili controller slip")
-    |> assign(:flash, conn.assigns[:flash] || %{})
     |> assign(:clerk, "Rosa")
     |> assign(:craft, "IPTN CN-235")
-    |> assign(:destination, destination)
-    |> render(:show)
   end
 end

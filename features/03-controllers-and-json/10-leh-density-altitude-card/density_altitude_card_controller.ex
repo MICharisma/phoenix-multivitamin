@@ -20,9 +20,14 @@ defmodule PhoenixMultivitaminWeb.LehDensityAltitudeCardController do
     |> render(:show)
   end
 
+  # region: with
+  # focus: parse_reading
   def create(conn, %{"card" => %{"oat_c" => oat, "elevation_ft" => elevation}}) do
     with {oat_c, ""} <- parse_reading(oat),
          {elevation_ft, ""} <- parse_reading(elevation) do
+      # endregion: with
+      # region: put-status-2
+      # focus: density_altitude_ft
       card = %{
         engineer: "Tenzin",
         craft: "Antonov An-32",
@@ -34,20 +39,33 @@ defmodule PhoenixMultivitaminWeb.LehDensityAltitudeCardController do
       conn
       |> put_status(:created)
       |> json(%{card: card, nested: true})
+
+      # endregion: put-status-2
+      # region: json-2
+      # focus: card_reading_invalid
     else
       _invalid_reading ->
         conn
         |> put_status(:unprocessable_entity)
         |> json(%{error: "card_reading_invalid", nested: true})
     end
+
+    # endregion: json-2
   end
 
+  # region: create-2
+  # focus: card_missing
   def create(conn, _params) do
     conn
     |> put_status(:unprocessable_entity)
     |> json(%{error: "card_missing", nested: false})
   end
 
+  # endregion: create-2
+
+  # region: integer-parse
+  # focus: Integer.parse
   defp parse_reading(reading) when is_binary(reading), do: Integer.parse(reading)
   defp parse_reading(_reading), do: :error
+  # endregion: integer-parse
 end

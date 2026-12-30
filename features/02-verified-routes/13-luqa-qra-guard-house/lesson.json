@@ -1,0 +1,86 @@
+{
+  "title": "Luqa QRA guard house",
+  "source": "guard_house_controller.ex",
+  "steps": [
+    {
+      "label": "Arrive at the guard house through the gate",
+      "api": "redirect/2",
+      "regions": [
+        {
+          "name": "redirect-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Select a board, relief shift or pass from the route",
+      "api": "live_action",
+      "regions": [
+        {
+          "name": "guard_house_live.ex#live-action",
+          "role": "primary"
+        },
+        {
+          "name": "redirect-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Build an evening query and a pass segment",
+      "api": "sigil_p/2",
+      "regions": [
+        {
+          "name": "guard_house_live.ex#sigil-p-2",
+          "role": "primary"
+        },
+        {
+          "name": "guard_house_live.ex#live-action",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Change the watch in place or navigate to relief",
+      "api": "push_patch/2",
+      "regions": [
+        {
+          "name": "guard_house_live.ex#push-patch-2",
+          "role": "primary"
+        },
+        {
+          "name": "guard_house_live.ex#sigil-p-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Turn the two paths into links a guard can open remotely",
+      "api": "url/1",
+      "regions": [
+        {
+          "name": "guard_house_mailer.ex#url-1",
+          "role": "primary"
+        },
+        {
+          "name": "guard_house_live.ex#sigil-p-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Issue the QRA pass to the guard on duty",
+      "api": "deliver_pass/3",
+      "regions": [
+        {
+          "name": "guard_house_live.ex#deliver-pass-3",
+          "role": "primary"
+        },
+        {
+          "name": "guard_house_mailer.ex#url-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

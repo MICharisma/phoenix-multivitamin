@@ -9,19 +9,21 @@ defmodule PhoenixMultivitaminWeb.SocotraDeadConnectLive do
   use PhoenixMultivitaminWeb, :live_view
 
   @impl true
+  # region: connected-1
+  # focus: connected?(socket)
   def mount(_params, _session, socket) do
     {:ok,
      socket
-     |> assign(:page_title, "Socotra dead connect")
-     |> assign(:clerk, "Nadir")
-     |> assign(:craft, "Antonov An-26")
+     |> assign_scenario("Socotra dead connect", "Nadir", "Antonov An-26")
      |> assign(:connected_mount?, connected?(socket))}
   end
+
+  # endregion: connected-1
 
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · LiveView navigation · 12 · Socotra dead connect
       </p>
@@ -32,8 +34,9 @@ defmodule PhoenixMultivitaminWeb.SocotraDeadConnectLive do
         dead render. The socket then connects.
       </p>
 
-      <p id="clerk-name">{@clerk}</p>
-      <p id="craft-name">{@craft}</p>
+      <.scenario_identity clerk={@clerk} craft={@craft} />
+      <%!-- region: if --%>
+      <%!-- focus: @connected_mount? --%>
       <p id="mount-banner">
         <%= if @connected_mount? do %>
           Socket connected on the Socotra threshold.
@@ -41,7 +44,8 @@ defmodule PhoenixMultivitaminWeb.SocotraDeadConnectLive do
           Dead render of the Socotra threshold.
         <% end %>
       </p>
-    </Layouts.catalog>
+      <%!-- endregion: if --%>
+    </Layouts.app>
     """
   end
 end

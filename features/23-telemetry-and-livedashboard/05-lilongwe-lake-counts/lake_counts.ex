@@ -14,6 +14,8 @@ defmodule PhoenixMultivitaminWeb.LilongweLakeCounts do
 
   def event_name, do: @event
 
+  # region: last-value-2
+  # focus: last_value
   def metrics do
     [
       last_value("lilongwe.malawi.visibility.metres",
@@ -24,6 +26,10 @@ defmodule PhoenixMultivitaminWeb.LilongweLakeCounts do
     ]
   end
 
+  # endregion: last-value-2
+
+  # region: telemetry-execute-3
+  # focus: :telemetry.execute
   def report(%LilongweLakeReading{} = reading) do
     :telemetry.execute(
       @event,
@@ -37,6 +43,8 @@ defmodule PhoenixMultivitaminWeb.LilongweLakeCounts do
 
     {:ok, reading}
   end
+
+  # endregion: telemetry-execute-3
 
   def describe_metrics do
     for %mod{} = metric <- metrics() do

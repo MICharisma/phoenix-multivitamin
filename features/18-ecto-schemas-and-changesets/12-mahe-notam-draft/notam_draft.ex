@@ -7,6 +7,8 @@ defmodule PhoenixMultivitamin.MaheNotamDraft do
   @moduledoc false
   import Ecto.Changeset
 
+  # region: types
+  # focus: @types
   @types %{
     clerk: :string,
     craft: :string,
@@ -14,7 +16,10 @@ defmodule PhoenixMultivitamin.MaheNotamDraft do
     body: :string,
     valid_hours: :integer
   }
+  # endregion: types
 
+  # region: cast-3
+  # focus: {%{}, @types}
   def changeset(attrs) when is_map(attrs) do
     {%{}, @types}
     |> cast(attrs, Map.keys(@types))
@@ -23,6 +28,8 @@ defmodule PhoenixMultivitamin.MaheNotamDraft do
     |> validate_length(:body, min: 12, max: 280)
     |> validate_number(:valid_hours, greater_than: 0, less_than_or_equal_to: 72)
   end
+
+  # endregion: cast-3
 
   def types, do: @types
 end

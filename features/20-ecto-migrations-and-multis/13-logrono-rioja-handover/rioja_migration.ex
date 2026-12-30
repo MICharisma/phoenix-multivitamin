@@ -18,6 +18,8 @@ defmodule PhoenixMultivitamin.LogronoRiojaMigration do
       timestamps(type: :utc_datetime)
     end
 
+    # region: unique-index-2
+    # focus: unique_index
     create unique_index(:logrono_rioja_batches, [:batch_code])
 
     create table(:logrono_rioja_notes) do
@@ -30,5 +32,6 @@ defmodule PhoenixMultivitamin.LogronoRiojaMigration do
     end
 
     create index(:logrono_rioja_notes, [:logrono_rioja_batch_id])
+    # endregion: unique-index-2
   end
 end

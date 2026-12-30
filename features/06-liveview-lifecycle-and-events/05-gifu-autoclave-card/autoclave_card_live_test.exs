@@ -50,4 +50,14 @@ defmodule PhoenixMultivitaminWeb.GifuAutoclaveCardLiveTest do
     assert has_element?(view, "#card-lines", "Vent closed on Autoclave 3")
     assert has_element?(view, "#last-blur", "none")
   end
+
+  test "partial readings leave the last complete cure card in place", %{conn: conn} do
+    {:ok, view, _} = live(conn, @path)
+    view |> element("#temperature-field") |> render_blur(%{"value" => "180"})
+    view |> element("#temperature-field") |> render_blur(%{"value" => "242x"})
+    view |> element("#cure-minutes-field") |> render_blur(%{"value" => "-10"})
+    assert has_element?(view, "#temperature-f", "180")
+    assert has_element?(view, "#cure-minutes", "—")
+    assert has_element?(view, "#card-lines", "Enter whole minutes")
+  end
 end

@@ -16,9 +16,13 @@ defmodule PhoenixMultivitaminWeb.VisbyGotlandPresence do
   @unlisted %{site: "unlisted site", operator: "unlisted operator"}
 
   @impl true
+  # region: fetch-2
+  # focus: Map.merge
   def fetch(_topic, presences) do
     Map.new(presences, fn {call_sign, presence} ->
       {call_sign, Map.merge(presence, Map.get(@stations, call_sign, @unlisted))}
     end)
   end
+
+  # endregion: fetch-2
 end

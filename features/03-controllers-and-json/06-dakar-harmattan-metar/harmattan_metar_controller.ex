@@ -19,18 +19,31 @@ defmodule PhoenixMultivitaminWeb.DakarHarmattanMetarController do
     dust: "harmattan"
   }
 
+  # region: get-format-1
+  # focus: get_format
   def show(conn, _params) do
-    case get_format(conn) do
-      "json" ->
-        json(conn, %{metar: @metar, format: get_format(conn)})
+    format = get_format(conn)
+    # endregion: get-format-1
 
+    # region: json-2
+    # focus: json(
+    case format do
+      "json" ->
+        json(conn, %{metar: @metar, format: format})
+
+      # endregion: json-2
+
+      # region: render-2
+      # focus: render(:show)
       _ ->
         conn
         |> assign(:page_title, "Dakar harmattan METAR")
         |> assign(:flash, conn.assigns[:flash] || %{})
         |> assign(:metar, @metar)
-        |> assign(:format_name, get_format(conn))
+        |> assign(:format_name, format)
         |> render(:show)
     end
+
+    # endregion: render-2
   end
 end

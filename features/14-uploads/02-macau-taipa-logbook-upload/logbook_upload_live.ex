@@ -22,28 +22,44 @@ defmodule PhoenixMultivitaminWeb.MacauTaipaLogbookUploadLive do
   end
 
   @impl true
+  # region: handle-event-3
+  # focus: captain_form
   def handle_event("check_captain", %{"logbook" => captain_params}, socket) do
     {:noreply, assign(socket, :form, captain_form(captain_params))}
   end
 
+  # endregion: handle-event-3
+
+  # region: with
+  # focus: String.trim
   def handle_event("file_logbook", %{"logbook" => %{"captain" => captain}}, socket)
       when is_binary(captain) do
     with true <- String.trim(captain) != "",
          :ready <- readiness(socket, :logbook) do
-      [sectors] = consume_uploaded_entries(socket, :logbook, fn %{path: path}, _entry ->
-        count =
-          path
-          |> File.read!()
-          |> String.split("\n", trim: true)
-          |> Enum.reject(&(String.trim(&1) == ""))
-          |> length()
-        {:ok, count}
-      end)
+      # endregion: with
+      # region: string-split-3
+      # focus: Enum.reject
+      [sectors] =
+        consume_uploaded_entries(socket, :logbook, fn %{path: path}, _entry ->
+          count =
+            path
+            |> File.read!()
+            |> String.split("\n", trim: true)
+            |> Enum.reject(&(String.trim(&1) == ""))
+            |> length()
 
-      {:noreply, assign(socket, :logbook_receipt, "#{String.trim(captain)} · #{sectors} sectors")}
+          {:ok, count}
+        end)
+
+      route = ngettext("%{count} sector", "%{count} sectors", sectors)
+      {:noreply, assign(socket, :logbook_receipt, "#{String.trim(captain)} · #{route}")}
+      # endregion: string-split-3
     else
-      false -> {:noreply, put_flash(socket, :error, "Name the captain before filing the logbook.")}
-      status -> {:noreply, put_flash(socket, :error, readiness_message(status))}
+      false ->
+        {:noreply, put_flash(socket, :error, "Name the captain before filing the logbook.")}
+
+      status ->
+        {:noreply, put_flash(socket, :error, readiness_message(status))}
     end
   end
 
@@ -73,14 +89,29 @@ defmodule PhoenixMultivitaminWeb.MacauTaipaLogbookUploadLive do
         </p>
       </header>
       <.scenario_identity clerk={@clerk} craft={@craft} />
-      <.form for={@form} id="logbook-form" phx-change="check_captain" phx-submit="file_logbook"
-        class="scenario my-6 space-y-4">
+      <%!-- region: form-1 --%>
+      <%!-- focus: @form[:captain] --%>
+      <.form
+        for={@form}
+        id="logbook-form"
+        phx-change="check_captain"
+        phx-submit="file_logbook"
+        class="scenario my-6 space-y-4"
+      >
         <.input field={@form[:captain]} label="Captain" type="text" />
         <label for={@uploads.logbook.ref} class="block font-semibold">Sector logbook</label>
-        <.live_file_input upload={@uploads.logbook} class="block w-full rounded-lg border border-stone-300 p-3" />
+        <.live_file_input
+          upload={@uploads.logbook}
+          class="block w-full rounded-lg border border-stone-300 p-3"
+        />
         <.upload_queue id="logbook-queue" upload={@uploads.logbook} />
-        <button id="file-logbook" type="submit" phx-disable-with="Filing…"
-          class="rounded-lg bg-green-900 px-5 py-2 text-white transition hover:bg-green-800 disabled:opacity-50">
+        <%!-- endregion: form-1 --%>
+        <button
+          id="file-logbook"
+          type="submit"
+          phx-disable-with="Filing…"
+          class="rounded-lg bg-green-900 px-5 py-2 text-white transition hover:bg-green-800 disabled:opacity-50"
+        >
           File sector logbook
         </button>
       </.form>

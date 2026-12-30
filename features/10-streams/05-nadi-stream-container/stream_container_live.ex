@@ -12,13 +12,21 @@ defmodule PhoenixMultivitaminWeb.NadiStreamContainerLive do
     {:ok,
      socket
      |> assign_scenario("Nadi stream container", "Litia", "Boeing 737-800")
+     # region: stream-3
+     # focus: :slots
      |> stream(:slots, [%{id: "nadi-west", label: "Nadi west"}])}
+
+    # endregion: stream-3
   end
 
   @impl true
+  # region: stream-insert-3
+  # focus: stream_insert
   def handle_event("add_momi", _params, socket) do
     {:noreply, stream_insert(socket, :slots, %{id: "momi", label: "Momi"})}
   end
+
+  # endregion: stream-insert-3
 
   @impl true
   def render(assigns) do
@@ -38,9 +46,12 @@ defmodule PhoenixMultivitaminWeb.NadiStreamContainerLive do
 
       <button id="add-momi" type="button" phx-click="add_momi">Add Momi</button>
 
+      <%!-- region: phx-update --%>
+      <%!-- focus: phx-update --%>
       <div id="slots" phx-update="stream">
         <p :for={{id, slot} <- @streams.slots} id={id}>{slot.label}</p>
       </div>
+      <%!-- endregion: phx-update --%>
     </Layouts.app>
     """
   end

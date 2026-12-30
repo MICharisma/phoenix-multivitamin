@@ -8,6 +8,8 @@ defmodule PhoenixMultivitamin.VigoBayCard do
   use Ecto.Schema
   import Ecto.Changeset
 
+  # region: belongs-to-3
+  # focus: foreign_key:
   schema "vigo_bay_cards" do
     field :clerk, :string
     field :craft, :string
@@ -16,6 +18,8 @@ defmodule PhoenixMultivitamin.VigoBayCard do
 
     timestamps(type: :utc_datetime)
   end
+
+  # endregion: belongs-to-3
 
   def changeset(card, attrs) do
     card

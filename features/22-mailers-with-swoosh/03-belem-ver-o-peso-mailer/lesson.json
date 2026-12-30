@@ -1,0 +1,58 @@
+{
+  "title": "Belém Ver-o-Peso mailer",
+  "source": "ver_o_peso_mailer.ex",
+  "steps": [
+    {
+      "label": "Admit only aircraft cleared for the market lane",
+      "api": "when",
+      "regions": [
+        {
+          "name": "when",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Retain the message alongside the adapter’s response",
+      "api": "Mailer.deliver/1",
+      "regions": [
+        {
+          "name": "mailer-deliver-1",
+          "role": "primary"
+        },
+        {
+          "name": "when",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Show a sent, held or failed dispatch",
+      "api": "case",
+      "regions": [
+        {
+          "name": "ver_o_peso_mailer_live.ex#case",
+          "role": "primary"
+        },
+        {
+          "name": "mailer-deliver-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the Hercules out of the mailbox",
+      "api": "refute_email_sent/0",
+      "regions": [
+        {
+          "name": "ver_o_peso_mailer_live_test.exs#refute-email-sent-0",
+          "role": "primary"
+        },
+        {
+          "name": "when",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

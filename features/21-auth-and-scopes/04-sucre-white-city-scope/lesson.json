@@ -1,0 +1,58 @@
+{
+  "title": "Sucre white-city scope",
+  "source": "white_city_scope.ex",
+  "steps": [
+    {
+      "label": "Build an alternative station scope",
+      "api": "for_station/1",
+      "regions": [
+        {
+          "name": "for-station-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "List only the slips available at Sucre",
+      "api": "Enum.filter/2",
+      "regions": [
+        {
+          "name": "white_city_boards.ex#enum-filter-2",
+          "role": "primary"
+        },
+        {
+          "name": "for-station-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Refuse an individual slip outside that board",
+      "api": "get_slip!/2",
+      "regions": [
+        {
+          "name": "white_city_boards.ex#get-slip-2",
+          "role": "primary"
+        },
+        {
+          "name": "white_city_boards.ex#enum-filter-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Try the same slip from two stations",
+      "api": "assert_raise/3",
+      "regions": [
+        {
+          "name": "white_city_scope_live_test.exs#assert-raise-3",
+          "role": "primary"
+        },
+        {
+          "name": "white_city_boards.ex#get-slip-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

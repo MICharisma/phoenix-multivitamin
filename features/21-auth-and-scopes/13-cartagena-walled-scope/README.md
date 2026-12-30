@@ -6,7 +6,7 @@ Clerk Catalina runs the walled-harbour seaplane desk at Cartagena (CTG) for a DH
 
 - Capstone: plug (`Plug.call`), `on_mount` require, scoped context
 - `list_harbour_slips/1` only returns slips for CTG
-- Session renewal updates `authenticated_at`
+- Session renewal updates `authenticated_at` on the current socket. Signing out clears the connected boards and unsubscribes them. A new browser session is outside this example.
 - Logout broadcasts on the scoped harbour topic
 - Wrong station (Barranquilla / BAQ) is refused
 

@@ -1,0 +1,72 @@
+{
+  "title": "Santa Cruz oriente scope",
+  "source": "oriente_scope.ex",
+  "steps": [
+    {
+      "label": "Choose Renata’s station",
+      "api": "for_renata/0",
+      "regions": [
+        {
+          "name": "for-renata-0",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Filter the ledger before returning rows",
+      "api": "for",
+      "regions": [
+        {
+          "name": "oriente_ledger.ex#for",
+          "role": "primary"
+        },
+        {
+          "name": "for-renata-0",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Add up just the visible kilograms",
+      "api": "Enum.reduce/3",
+      "regions": [
+        {
+          "name": "oriente_ledger.ex#enum-reduce-3",
+          "role": "primary"
+        },
+        {
+          "name": "oriente_ledger.ex#for",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Collect distinct stations in the result",
+      "api": "for",
+      "regions": [
+        {
+          "name": "oriente_ledger.ex#for-4",
+          "role": "primary"
+        },
+        {
+          "name": "oriente_ledger.ex#for",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify every shipment belongs to Viru Viru",
+      "api": "Enum.all?/2",
+      "regions": [
+        {
+          "name": "oriente_scope_live_test.exs#enum-all-2",
+          "role": "primary"
+        },
+        {
+          "name": "oriente_ledger.ex#for-4",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

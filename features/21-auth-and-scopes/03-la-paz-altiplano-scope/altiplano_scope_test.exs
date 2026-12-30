@@ -8,6 +8,8 @@ defmodule PhoenixMultivitaminWeb.LaPazAltiplanoScopeTest do
 
   @path "/features/21-auth-and-scopes/03-la-paz-altiplano-scope"
 
+  # region: redirected-to-1
+  # focus: conn.halted
   test "missing token redirects to the roster path and halts", %{conn: conn} do
     opts = AltiplanoRequireAuth.init([])
 
@@ -20,6 +22,8 @@ defmodule PhoenixMultivitaminWeb.LaPazAltiplanoScopeTest do
     assert conn.halted
     refute Map.has_key?(conn.assigns, :current_scope)
   end
+
+  # endregion: redirected-to-1
 
   test "valid altiplano_token assigns Camila's scope", %{conn: conn} do
     opts = AltiplanoRequireAuth.init([])
@@ -35,6 +39,8 @@ defmodule PhoenixMultivitaminWeb.LaPazAltiplanoScopeTest do
     assert %AltiplanoScope{clerk: "Camila", station: "LPB"} = conn.assigns.current_scope
   end
 
+  # region: assert-raise-2
+  # focus: AlreadySentError
   test "call_without_halt redirects but leaves the conn unhalted", %{conn: conn} do
     opts = AltiplanoRequireAuth.init([])
 
@@ -52,6 +58,8 @@ defmodule PhoenixMultivitaminWeb.LaPazAltiplanoScopeTest do
       |> send_resp(200, "oxygen crib still open")
     end
   end
+
+  # endregion: assert-raise-2
 
   test "LiveView without a token shows the oxygen roster", %{conn: conn} do
     {:ok, view, _html} = live(conn, @path)

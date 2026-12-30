@@ -1,0 +1,58 @@
+{
+  "title": "Tamanrasset density reset",
+  "source": "density_reset_live.ex",
+  "steps": [
+    {
+      "label": "Calculate the first density card at 34 degrees",
+      "api": "assign/3",
+      "regions": [
+        {
+          "name": "assign-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Request a fresh card as the day heats up",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "assign-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pass the reset choice through to the task",
+      "api": "assign_async/4",
+      "regions": [
+        {
+          "name": "assign-async-4",
+          "role": "primary"
+        },
+        {
+          "name": "handle-event-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Replace the old altitude while the new one loads",
+      "api": ":if",
+      "regions": [
+        {
+          "name": "if",
+          "role": "primary"
+        },
+        {
+          "name": "assign-async-4",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "title": "Doha composed desk",
+  "source": "composed_desk_live.ex",
+  "steps": [
+    {
+      "label": "Read a complete nonnegative cargo threshold",
+      "api": "Integer.parse/1",
+      "regions": [
+        {
+          "name": "integer-parse-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Build one query behind the desk’s public function",
+      "api": "list_legs/1",
+      "regions": [
+        {
+          "name": "composed_desk.ex#list-legs-1",
+          "role": "primary"
+        },
+        {
+          "name": "integer-parse-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Name the flight binding and skip a blank airline",
+      "api": "from/2",
+      "regions": [
+        {
+          "name": "composed_desk.ex#from-2",
+          "role": "primary"
+        },
+        {
+          "name": "composed_desk.ex#list-legs-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Add a status constraint only when present",
+      "api": "where/3",
+      "regions": [
+        {
+          "name": "composed_desk.ex#where-3",
+          "role": "primary"
+        },
+        {
+          "name": "composed_desk.ex#from-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Apply the cargo floor and break destination ties by ID",
+      "api": "order_by/3",
+      "regions": [
+        {
+          "name": "composed_desk.ex#order-by-3",
+          "role": "primary"
+        },
+        {
+          "name": "composed_desk.ex#where-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Remove the boarding filter and find Muscat",
+      "api": "render_change/1",
+      "regions": [
+        {
+          "name": "composed_desk_live_test.exs#render-change-1",
+          "role": "primary"
+        },
+        {
+          "name": "composed_desk.ex#order-by-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

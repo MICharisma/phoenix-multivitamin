@@ -13,8 +13,11 @@ defmodule PhoenixMultivitaminWeb.YerevanAraratRelayLive do
   @desks %{"zvartnots" => "Zvartnots tower", "gyumri" => "Gyumri Shirak tower"}
 
   @impl true
+  # region: pubsub-subscribe-2
+  # focus: subscribe
   def mount(%{"desk" => desk}, _session, socket) when is_map_key(@desks, desk) do
     if connected?(socket), do: Phoenix.PubSub.subscribe(PhoenixMultivitamin.PubSub, @topic)
+    # endregion: pubsub-subscribe-2
 
     {:ok,
      socket
@@ -25,11 +28,16 @@ defmodule PhoenixMultivitaminWeb.YerevanAraratRelayLive do
   def mount(_params, session, socket), do: mount(%{"desk" => "zvartnots"}, session, socket)
 
   @impl true
+  # region: integer-parse-1
+  # focus: visibility_m
   def handle_event("relay_visibility", %{"metres" => metres}, socket) do
     case Integer.parse(metres) do
       {visibility_m, ""} when visibility_m in 50..10_000 ->
         report = %{desk: socket.assigns.desk, visibility_m: visibility_m}
+        # endregion: integer-parse-1
 
+        # region: pubsub-broadcast-from-4
+        # focus: self()
         Phoenix.PubSub.broadcast_from(
           PhoenixMultivitamin.PubSub,
           self(),
@@ -39,23 +47,33 @@ defmodule PhoenixMultivitaminWeb.YerevanAraratRelayLive do
 
         {:noreply, log_report(socket, report)}
 
+      # endregion: pubsub-broadcast-from-4
+
       _unreadable ->
         {:noreply, put_flash(socket, :error, "Visibility must be 50 to 10,000 metres")}
     end
   end
 
   @impl true
+  # region: handle-info-2
+  # focus: :ararat_visibility
   def handle_info({:ararat_visibility, %{visibility_m: metres} = report}, socket)
       when is_integer(metres) do
     {:noreply, log_report(socket, report)}
   end
 
+  # endregion: handle-info-2
+
+  # region: log-report-2
+  # focus: desk ==
   defp log_report(socket, %{desk: desk, visibility_m: metres}) do
     line =
       if desk == socket.assigns.desk, do: "You relayed #{metres} m", else: "#{desk}: #{metres} m"
 
     update(socket, :reports, &[line | &1])
   end
+
+  # endregion: log-report-2
 
   @impl true
   def render(assigns) do
@@ -92,7 +110,9 @@ defmodule PhoenixMultivitaminWeb.YerevanAraratRelayLive do
         </button>
       </form>
 
-      <p id="report-count">{length(@reports)} reports logged</p>
+      <p id="report-count">
+        {ngettext("%{count} report logged", "%{count} reports logged", length(@reports))}
+      </p>
       <ol id="visibility-log" class="watch-log">
         <li :for={line <- @reports}>{line}</li>
       </ol>

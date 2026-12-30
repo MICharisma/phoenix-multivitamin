@@ -13,9 +13,9 @@ defmodule PhoenixMultivitamin.VitoriaBasqueDesk do
   alias PhoenixMultivitamin.VitoriaBasqueReceipt
   alias PhoenixMultivitamin.VitoriaHandoverResult
 
-  def hand_over(bay, souls) when is_binary(bay) and is_integer(souls) do
-    receipt_code = "VIT-" <> String.upcase(String.slice(bay, 0, 3)) <> "-#{souls}"
-
+  # region: multi-insert-3
+  # focus: :handover
+  def hand_over(bay, souls) when is_binary(bay) do
     Multi.new()
     |> Multi.insert(
       :handover,
@@ -26,13 +26,22 @@ defmodule PhoenixMultivitamin.VitoriaBasqueDesk do
         souls: souls
       })
     )
+    # endregion: multi-insert-3
+    # region: multi-insert-3-2
+    # focus: receipt_code
     |> Multi.insert(:receipt, fn %{handover: handover} ->
+      prefix = handover.bay |> String.slice(0, 3) |> String.upcase()
+      receipt_code = "VIT-#{prefix}-#{handover.souls}"
+
       VitoriaBasqueReceipt.changeset(%VitoriaBasqueReceipt{}, %{
         receipt_code: receipt_code,
         vitoria_basque_handover_id: handover.id
       })
     end)
-    |> Repo.transaction()
+    |> Repo.transact()
+    # endregion: multi-insert-3-2
+    # region: case
+    # focus: %VitoriaHandoverResult
     |> case do
       {:ok, %{handover: handover, receipt: receipt}} ->
         {:ok,
@@ -45,5 +54,7 @@ defmodule PhoenixMultivitamin.VitoriaBasqueDesk do
       {:error, step, value, changes} ->
         {:error, step, value, changes}
     end
+
+    # endregion: case
   end
 end

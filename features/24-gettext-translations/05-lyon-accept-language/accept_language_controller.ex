@@ -9,6 +9,8 @@ defmodule PhoenixMultivitaminWeb.LyonAcceptLanguageController do
   use PhoenixMultivitaminWeb, :controller
   use Gettext, backend: PhoenixMultivitaminWeb.LyonGettext
 
+  # region: gettext-1
+  # focus: gettext(
   def show(conn, _params) do
     conn
     |> assign(:page_title, "Lyon Accept-Language")
@@ -19,4 +21,6 @@ defmodule PhoenixMultivitaminWeb.LyonAcceptLanguageController do
     |> assign(:atis_line, gettext("ATIS information Alpha available"))
     |> render(:show)
   end
+
+  # endregion: gettext-1
 end

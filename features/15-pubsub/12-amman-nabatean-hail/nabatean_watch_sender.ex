@@ -1,5 +1,7 @@
 defmodule PhoenixMultivitaminWeb.NabateanWatchSender do
   @moduledoc false
+  # region: pubsub-sender
+  # focus: target in
   @behaviour Phoenix.PubSub.Sender
 
   @impl true
@@ -9,4 +11,5 @@ defmodule PhoenixMultivitaminWeb.NabateanWatchSender do
   end
 
   def send(_pid, _watch, {:nabatean_hail, _other_watch, _text}, state), do: state
+  # endregion: pubsub-sender
 end

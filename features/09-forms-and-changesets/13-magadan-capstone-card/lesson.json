@@ -1,0 +1,86 @@
+{
+  "title": "Magadan capstone card",
+  "source": "capstone_card_live.ex",
+  "steps": [
+    {
+      "label": "Put cargo and souls under one payload",
+      "api": "inputs_for/1",
+      "regions": [
+        {
+          "name": "inputs-for-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Validate it with the fuel request",
+      "api": "cast_embed/3",
+      "regions": [
+        {
+          "name": "fuel_card.ex#cast-embed-3",
+          "role": "primary"
+        },
+        {
+          "name": "inputs-for-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the payload limits",
+      "api": "validate_number/3",
+      "regions": [
+        {
+          "name": "payload.ex#validate-number-3",
+          "role": "primary"
+        },
+        {
+          "name": "fuel_card.ex#cast-embed-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Preview the card while Stepan edits",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "payload.ex#validate-number-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Write the card or return its errors",
+      "api": "Repo.insert/1",
+      "regions": [
+        {
+          "name": "repo-insert-1",
+          "role": "primary"
+        },
+        {
+          "name": "handle-event-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Confirm the fuel reached the database",
+      "api": "Repo.get_by/2",
+      "regions": [
+        {
+          "name": "capstone_card_live_test.exs#repo-get-by-2",
+          "role": "primary"
+        },
+        {
+          "name": "repo-insert-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

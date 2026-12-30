@@ -19,18 +19,22 @@ defmodule PhoenixMultivitaminWeb.IvaloRecoverDeskLive do
 
     {:ok,
      socket
-     |> assign(:page_title, "Ivalo recover desk")
-     |> assign(:clerk, "Sisko")
-     |> assign(:craft, "Fokker 50")
+     |> assign_scenario("Ivalo recover desk", "Sisko", "Fokker 50")
      |> assign(:recovered?, false)
      |> assign(:form, to_form(changeset, as: :deice_card))}
   end
 
   @impl true
+  # region: phx-change
+  # focus: "validate_deice"
   def handle_event("validate_deice", %{"deice_card" => params}, socket) do
     {:noreply, assign(socket, :form, form_from(params, :validate))}
   end
 
+  # endregion: phx-change
+
+  # region: handle-event-3
+  # focus: :recovered?
   def handle_event("recover_deice", %{"deice_card" => params}, socket) do
     {:noreply,
      socket
@@ -38,10 +42,12 @@ defmodule PhoenixMultivitaminWeb.IvaloRecoverDeskLive do
      |> assign(:form, form_from(params, :validate))}
   end
 
+  # endregion: handle-event-3
+
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · Forms and changesets · 07 · Ivalo recover desk
       </p>
@@ -52,29 +58,35 @@ defmodule PhoenixMultivitaminWeb.IvaloRecoverDeskLive do
         recovers the fluid through phx-auto-recover.
       </p>
 
-      <p id="clerk-name">{@clerk}</p>
-      <p id="craft-name">{@craft}</p>
+      <.scenario_identity clerk={@clerk} craft={@craft} />
       <p id="recover-state">{if @recovered?, do: "recovered", else: "fresh"}</p>
 
+      <%!-- region: phx-auto-recover --%>
+      <%!-- focus: phx-auto-recover --%>
       <.form
         for={@form}
         id="deice-card-form"
         phx-change="validate_deice"
         phx-auto-recover="recover_deice"
       >
+        <%!-- endregion: phx-auto-recover --%>
         <.input field={@form[:clerk]} label="Clerk" />
         <.input field={@form[:craft]} label="Craft" />
         <.input field={@form[:fluid]} label="Fluid" />
         <.input field={@form[:tank_c]} type="number" label="Tank Celsius" />
       </.form>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 
+  # region: to-form-2
+  # focus: to_form
   defp form_from(params, action) do
     %IvaloDeiceCard{}
     |> IvaloDeiceCard.changeset(params)
     |> Map.put(:action, action)
     |> to_form(as: :deice_card)
   end
+
+  # endregion: to-form-2
 end

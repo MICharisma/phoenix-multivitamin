@@ -1,0 +1,78 @@
+{
+  "title": "Milford Sound permits",
+  "source": "milford_permit_live.ex",
+  "steps": [
+    {
+      "label": "Choose the heading from the permit class",
+      "api": "assign_new/3",
+      "regions": [
+        {
+          "name": "assign-new-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Use the selected level around the heading",
+      "api": "dynamic_tag/1",
+      "regions": [
+        {
+          "name": "dynamic-tag-1",
+          "role": "primary"
+        },
+        {
+          "name": "assign-new-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Put Hemi on the permit once",
+      "api": "update/3",
+      "regions": [
+        {
+          "name": "update-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Put a dot between passengers",
+      "api": "intersperse/1",
+      "regions": [
+        {
+          "name": "intersperse-1",
+          "role": "primary"
+        },
+        {
+          "name": "update-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Rebuild the dispatcher form after an edit",
+      "api": "to_form/2",
+      "regions": [
+        {
+          "name": "to-form-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Tell whether the dispatcher field was touched",
+      "api": "used_input?/1",
+      "regions": [
+        {
+          "name": "used-input-1",
+          "role": "primary"
+        },
+        {
+          "name": "to-form-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -11,15 +11,13 @@ defmodule PhoenixMultivitaminWeb.DiliControllerSlipLive do
   def mount(_params, _session, socket) do
     {:ok,
      socket
-     |> assign(:page_title, "Dili controller slip")
-     |> assign(:clerk, "Rosa")
-     |> assign(:craft, "IPTN CN-235")}
+     |> assign_scenario("Dili controller slip", "Rosa", "IPTN CN-235")}
   end
 
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · Forms and changesets · 08 · Dili controller slip
       </p>
@@ -29,8 +27,7 @@ defmodule PhoenixMultivitaminWeb.DiliControllerSlipLive do
         Clerk {@clerk} files the {@craft} through a controller, not a LiveView.
       </p>
 
-      <p id="clerk-name">{@clerk}</p>
-      <p id="craft-name">{@craft}</p>
+      <.scenario_identity clerk={@clerk} craft={@craft} />
 
       <p>
         <.link
@@ -40,7 +37,7 @@ defmodule PhoenixMultivitaminWeb.DiliControllerSlipLive do
           Open the controller form
         </.link>
       </p>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 end

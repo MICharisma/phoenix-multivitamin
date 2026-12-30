@@ -38,10 +38,30 @@ defmodule PhoenixMultivitaminWeb.LogronoRiojaHandoverLiveTest do
     assert has_element?(view, "#sealed-code", "RJ-4400")
 
     view
+    # region: repo-aggregate-2
+    # focus: "batch"
     |> form("#batch-form", batch: %{batch_code: "RJ-4400", note_body: "second seal"})
     |> render_submit()
 
     assert has_element?(view, "#failed-step", "batch")
     assert Repo.aggregate(LogronoRiojaBatch, :count) == 1
   end
+
+  # endregion: repo-aggregate-2
+
+  # region: refute
+  # focus: "note"
+  test "a missing note rolls back the open batch and the seal", %{conn: conn} do
+    {:ok, view, _} = live(conn, @path)
+
+    render_submit(view, "seal_batch", %{
+      "batch" => %{"batch_code" => "RJ-4310", "note_body" => ""}
+    })
+
+    assert has_element?(view, "#failed-step", "note")
+    refute Repo.exists?(LogronoRiojaBatch)
+    refute Repo.exists?(LogronoRiojaNote)
+  end
+
+  # endregion: refute
 end

@@ -1,0 +1,68 @@
+{
+  "title": "Luxor Nile mailer",
+  "source": "nile_mailer.ex",
+  "steps": [
+    {
+      "label": "Try a notice that has no sender",
+      "api": "Mailer.deliver/1",
+      "regions": [
+        {
+          "name": "mailer-deliver-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Check the failure occurs before delivery",
+      "api": "refute_email_sent/0",
+      "regions": [
+        {
+          "name": "nile_mailer_live_test.exs#refute-email-sent-0",
+          "role": "primary"
+        },
+        {
+          "name": "mailer-deliver-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Refuse a closed runway in a custom adapter",
+      "api": "deliver/2",
+      "regions": [
+        {
+          "name": "nile_failing_adapter.ex#deliver-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Choose that adapter for a runway update",
+      "api": "with",
+      "regions": [
+        {
+          "name": "with",
+          "role": "primary"
+        },
+        {
+          "name": "nile_failing_adapter.ex#deliver-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Preserve the intended recipients on failure",
+      "api": "assert",
+      "regions": [
+        {
+          "name": "nile_mailer_live_test.exs#assert",
+          "role": "primary"
+        },
+        {
+          "name": "with",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

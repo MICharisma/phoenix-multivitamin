@@ -27,10 +27,15 @@ defmodule PhoenixMultivitaminWeb.OverbergLampRoundLive do
   end
 
   @impl true
+  # region: get-in-2
+  # focus: _target
   def handle_event("record_lamp", %{"_target" => ["round", field]} = params, socket) do
     value = get_in(params, ["round", field]) || "uninspected"
     round = Map.put(socket.assigns.round, field, value)
+    # endregion: get-in-2
 
+    # region: assign-3
+    # focus: last_target
     {:noreply,
      socket
      |> assign(:round, round)
@@ -38,11 +43,17 @@ defmodule PhoenixMultivitaminWeb.OverbergLampRoundLive do
      |> prepend_line("#{label(field)} set to #{value}")}
   end
 
+  # endregion: assign-3
+
+  # region: map-merge
+  # focus: Map.merge
   def handle_event("record_lamp", params, socket) do
     round = Map.merge(socket.assigns.round, Map.get(params, "round", %{}))
 
     {:noreply, assign(socket, :round, round)}
   end
+
+  # endregion: map-merge
 
   @impl true
   def render(assigns) do
@@ -75,8 +86,11 @@ defmodule PhoenixMultivitaminWeb.OverbergLampRoundLive do
         <dd id="beacon-state">{@round["tower_beacon"]}</dd>
       </dl>
 
+      <%!-- region: phx-change --%>
+      <%!-- focus: phx-change --%>
       <form id="lamp-round-form" phx-change="record_lamp" class="scenario">
         <h2>Round sheet</h2>
+        <%!-- endregion: phx-change --%>
         <label>
           Runway PAPI
           <select id="runway-papi" name="round[runway_papi]">

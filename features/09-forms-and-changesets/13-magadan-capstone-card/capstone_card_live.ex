@@ -15,18 +15,22 @@ defmodule PhoenixMultivitaminWeb.MagadanCapstoneCardLive do
   def mount(_params, _session, socket) do
     {:ok,
      socket
-     |> assign(:page_title, "Magadan capstone card")
-     |> assign(:clerk, "Stepan")
-     |> assign(:craft, "Antonov An-124")
+     |> assign_scenario("Magadan capstone card", "Stepan", "Antonov An-124")
      |> assign(:written_litres, nil)
      |> assign(:form, blank_form())}
   end
 
   @impl true
+  # region: handle-event-3
+  # focus: :validate
   def handle_event("validate_card", %{"fuel_card" => params}, socket) do
     {:noreply, assign(socket, :form, form_from(params, :validate))}
   end
 
+  # endregion: handle-event-3
+
+  # region: repo-insert-1
+  # focus: Repo.insert
   def handle_event("save_card", %{"fuel_card" => params}, socket) do
     changeset = built(params, :insert)
 
@@ -41,13 +45,15 @@ defmodule PhoenixMultivitaminWeb.MagadanCapstoneCardLive do
           assign(socket, :form, to_form(failed, as: :fuel_card))
       end
 
+    # endregion: repo-insert-1
+
     {:noreply, socket}
   end
 
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · Forms and changesets · 13 · Magadan capstone card
       </p>
@@ -58,8 +64,7 @@ defmodule PhoenixMultivitaminWeb.MagadanCapstoneCardLive do
         and writes it at Magadan.
       </p>
 
-      <p id="clerk-name">{@clerk}</p>
-      <p id="craft-name">{@craft}</p>
+      <.scenario_identity clerk={@clerk} craft={@craft} />
       <p :if={@written_litres} id="written-litres">{@written_litres}</p>
 
       <.form
@@ -71,13 +76,16 @@ defmodule PhoenixMultivitaminWeb.MagadanCapstoneCardLive do
         <.input field={@form[:clerk]} label="Clerk" />
         <.input field={@form[:craft]} label="Craft" />
         <.input field={@form[:litres]} type="number" label="Litres" />
+        <%!-- region: inputs-for-1 --%>
+        <%!-- focus: :let={payload} --%>
         <.inputs_for :let={payload} field={@form[:payload]}>
           <.input field={payload[:cargo_kg]} type="number" label="Cargo kilograms" />
           <.input field={payload[:souls]} type="number" label="Souls" />
         </.inputs_for>
+        <%!-- endregion: inputs-for-1 --%>
         <.button id="write-card" type="submit">Write the card</.button>
       </.form>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 

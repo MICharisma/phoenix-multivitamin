@@ -3,21 +3,35 @@ defmodule PhoenixMultivitamin.WellingtonTagRangeTest do
 
   alias PhoenixMultivitamin.WellingtonRangeLog
 
+  # region: moduletag
+  # focus: @moduletag
   @moduletag :cook_strait
+  # endregion: moduletag
 
+  # region: setup-all
+  # focus: setup_all
   setup_all do
     {:ok, station: "Wellington International", craft: "Dash 8-300"}
   end
 
-  setup %{craft: craft} = context do
-    sector = Map.get(context, :sector, :cook)
-    log = craft |> then(fn _ -> WellingtonRangeLog.open!(sector) end)
-    {:ok, log: log, craft: craft}
+  # endregion: setup-all
+
+  # region: setup
+  # focus: setup %
+  setup %{sector: sector} do
+    {:ok, log: WellingtonRangeLog.open!(sector)}
   end
 
+  # endregion: setup
+
+  # region: describetag
+  # focus: @describetag
   describe "Cook Strait boarding" do
     @describetag sector: :cook
+    # endregion: describetag
 
+    # region: assert
+    # focus: WellingtonRangeLog.label
     test "boards Moana's Dash with souls from setup_all", %{
       log: log,
       craft: craft,
@@ -28,6 +42,10 @@ defmodule PhoenixMultivitamin.WellingtonTagRangeTest do
       assert station == "Wellington International"
     end
 
+    # endregion: assert
+
+    # region: tag
+    # focus: @tag
     @tag souls: 12
     test "a tagged souls count overrides the default boarding", %{
       log: log,
@@ -38,8 +56,12 @@ defmodule PhoenixMultivitamin.WellingtonTagRangeTest do
       assert boarded.souls == 12
       assert boarded.sector == :cook
     end
+
+    # endregion: tag
   end
 
+  # region: describetag-7
+  # focus: @describetag
   describe "Harbour boarding" do
     @describetag sector: :harbour
 
@@ -48,4 +70,6 @@ defmodule PhoenixMultivitamin.WellingtonTagRangeTest do
       assert WellingtonRangeLog.label(boarded) == "Harbour · Dash 8-300 · 36 souls"
     end
   end
+
+  # endregion: describetag-7
 end

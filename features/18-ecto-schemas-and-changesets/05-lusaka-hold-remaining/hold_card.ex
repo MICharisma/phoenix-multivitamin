@@ -8,6 +8,8 @@ defmodule PhoenixMultivitamin.LusakaHoldCard do
   use Ecto.Schema
   import Ecto.Changeset
 
+  # region: field-3
+  # focus: virtual: true
   schema "lusaka_hold_cards" do
     field :clerk, :string
     field :craft, :string
@@ -18,6 +20,10 @@ defmodule PhoenixMultivitamin.LusakaHoldCard do
     timestamps(type: :utc_datetime)
   end
 
+  # endregion: field-3
+
+  # region: validate-number-3
+  # focus: :burned_min
   def changeset(card, attrs) do
     card
     |> cast(attrs, [:clerk, :craft, :hold_min, :burned_min, :remaining_min])
@@ -27,6 +33,10 @@ defmodule PhoenixMultivitamin.LusakaHoldCard do
     |> put_remaining()
   end
 
+  # endregion: validate-number-3
+
+  # region: put-change-3
+  # focus: put_change
   defp put_remaining(changeset) do
     hold = get_field(changeset, :hold_min)
     burned = get_field(changeset, :burned_min)
@@ -42,4 +52,6 @@ defmodule PhoenixMultivitamin.LusakaHoldCard do
         changeset
     end
   end
+
+  # endregion: put-change-3
 end

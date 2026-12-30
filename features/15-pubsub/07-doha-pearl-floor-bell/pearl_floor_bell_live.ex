@@ -16,8 +16,11 @@ defmodule PhoenixMultivitaminWeb.DohaPearlFloorBellLive do
   @gates ~w(C1 C12 D4 E21)
 
   @impl true
+  # region: endpoint-subscribe-1
+  # focus: Endpoint.subscribe
   def mount(_params, _session, socket) do
     if connected?(socket), do: Endpoint.subscribe(@topic)
+    # endregion: endpoint-subscribe-1
 
     {:ok,
      socket
@@ -31,10 +34,14 @@ defmodule PhoenixMultivitaminWeb.DohaPearlFloorBellLive do
   end
 
   @impl true
+  # region: endpoint-broadcast-3
+  # focus: Endpoint.broadcast!
   def handle_event("ring_bell", %{"gate" => gate}, socket) when gate in @gates do
     Endpoint.broadcast!(@topic, "ring", %{gate: gate, rung_by: socket.assigns.clerk})
     {:noreply, socket}
   end
+
+  # endregion: endpoint-broadcast-3
 
   def handle_event("ring_bell", _params, socket) do
     {:noreply, put_flash(socket, :error, "That gate is not on the Pearl transfer floor")}
@@ -46,6 +53,8 @@ defmodule PhoenixMultivitaminWeb.DohaPearlFloorBellLive do
   end
 
   @impl true
+  # region: mapset-put-2
+  # focus: MapSet.put
   def handle_info(%Broadcast{event: "ring", payload: %{gate: gate, rung_by: who}}, socket) do
     {:noreply,
      socket
@@ -53,9 +62,15 @@ defmodule PhoenixMultivitaminWeb.DohaPearlFloorBellLive do
      |> update(:bell_log, &["#{who} rang #{gate}" | &1])}
   end
 
+  # endregion: mapset-put-2
+
+  # region: mapset-delete-2
+  # focus: MapSet.delete
   def handle_info(%Broadcast{event: "silence", payload: %{gate: gate}}, socket) do
     {:noreply, update(socket, :ringing, &MapSet.delete(&1, gate))}
   end
+
+  # endregion: mapset-delete-2
 
   @impl true
   def render(assigns) do

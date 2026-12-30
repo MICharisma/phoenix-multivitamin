@@ -11,6 +11,8 @@ defmodule PhoenixMultivitaminWeb.SierrasAuth do
 
   alias PhoenixMultivitaminWeb.SierrasScope
 
+  # region: on-mount-4
+  # focus: :mount_optional
   def on_mount(:mount_optional, _params, session, socket) do
     scope =
       case session do
@@ -20,4 +22,6 @@ defmodule PhoenixMultivitaminWeb.SierrasAuth do
 
     {:cont, assign(socket, current_scope: scope)}
   end
+
+  # endregion: on-mount-4
 end

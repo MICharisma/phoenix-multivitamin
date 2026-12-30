@@ -11,7 +11,10 @@ defmodule PhoenixMultivitaminWeb.KisumuWinamMetricsLive do
 
   alias PhoenixMultivitaminWeb.KisumuWinamEmitter
 
-  @handler_id {__MODULE__, :winam_board}
+  # region: defp
+  # focus: handler_id
+  defp handler_id, do: {__MODULE__, self()}
+  # endregion: defp
 
   @impl true
   def mount(_params, _session, socket) do
@@ -23,7 +26,7 @@ defmodule PhoenixMultivitaminWeb.KisumuWinamMetricsLive do
       |> assign(:crossings, [])
       |> assign(:handler_status, :idle)
       |> assign(:attach_error, nil)
-      |> assign(:handler_ref, @handler_id)
+      |> assign(:handler_ref, handler_id())
 
     socket =
       if connected?(socket) do
@@ -44,10 +47,14 @@ defmodule PhoenixMultivitaminWeb.KisumuWinamMetricsLive do
   end
 
   @impl true
+  # region: telemetry-detach-1
+  # focus: :telemetry.detach
   def terminate(_reason, _socket) do
-    _ = :telemetry.detach(@handler_id)
+    _ = :telemetry.detach(handler_id())
     :ok
   end
+
+  # endregion: telemetry-detach-1
 
   @impl true
   def handle_event("cross_ferry", %{"ferry" => ferry}, socket) do
@@ -74,14 +81,18 @@ defmodule PhoenixMultivitaminWeb.KisumuWinamMetricsLive do
     {:noreply, prepend_crossing(socket, ferry, passengers)}
   end
 
+  # region: telemetry-attach-4
+  # focus: :telemetry.attach
   defp attach_board_handler do
     :telemetry.attach(
-      @handler_id,
+      handler_id(),
       KisumuWinamEmitter.event_name(),
       &__MODULE__.handle_winam_event/4,
       %{board: self()}
     )
   end
+
+  # endregion: telemetry-attach-4
 
   def handle_winam_event(_event, %{passengers: passengers}, %{ferry: ferry}, %{board: board}) do
     send(board, {:winam_crossing, ferry, passengers})
@@ -100,7 +111,7 @@ defmodule PhoenixMultivitaminWeb.KisumuWinamMetricsLive do
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link>
         · Telemetry and LiveDashboard · 01 · Kisumu Winam metrics
@@ -149,12 +160,12 @@ defmodule PhoenixMultivitaminWeb.KisumuWinamMetricsLive do
         <h2>Heard crossings</h2>
         <p :if={@crossings == []} id="empty-crossings">No ferry has reported yet.</p>
         <ul>
-          <li :for={crossing <- @crossings} id={"crossing-#{crossing.ferry}"}>
+          <li :for={crossing <- @crossings}>
             {crossing.ferry}: {crossing.passengers} passengers at {crossing.at}
           </li>
         </ul>
       </div>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 end

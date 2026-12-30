@@ -36,6 +36,8 @@ defmodule PhoenixMultivitaminWeb.LilongweLakeCountsLiveTest do
         self()
       )
 
+    # region: assert-receive
+    # focus: assert_receive
     assert {:ok, ^reading} = LilongweLakeCounts.report(reading)
 
     assert_receive {:malawi, %{metres: 8500},
@@ -43,6 +45,7 @@ defmodule PhoenixMultivitaminWeb.LilongweLakeCountsLiveTest do
   end
 
   test "the board posts visibility and shows the latest gauge", %{conn: conn} do
+    # endregion: assert-receive
     :ok =
       :telemetry.attach(
         @handler_id,

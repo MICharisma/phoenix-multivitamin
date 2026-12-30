@@ -6,7 +6,7 @@ Abdullah stacks Hajj arrivals over the Hijaz fixes at Prince Mohammad bin Abdula
 
 - `broadcast/3` reaches the cluster, `local_broadcast/3` this node, `direct_broadcast/4` one named node.
 - `node_name/1` names this node; on a single node every reach lands on the same desks.
-- A map of function captures picks the reach; `with`/`else` turns an unknown reach into a flash.
+- Parse positive whole minutes before choosing the delivery function from a map. `with` returns separate feedback for an invalid duration and an unknown reach.
 
 **Files**
 

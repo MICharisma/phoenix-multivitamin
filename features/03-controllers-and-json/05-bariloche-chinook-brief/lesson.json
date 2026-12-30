@@ -1,0 +1,44 @@
+{
+  "title": "Bariloche Chinook brief",
+  "source": "chinook_brief_controller.ex",
+  "steps": [
+    {
+      "label": "Mark Sofía’s valley brief as accepted",
+      "api": "put_status/2",
+      "regions": [
+        {
+          "name": "put-status-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Supply the helicopter and valley to the template",
+      "api": "render/3",
+      "regions": [
+        {
+          "name": "render-3",
+          "role": "primary"
+        },
+        {
+          "name": "put-status-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Display the brief with its status in the response body",
+      "api": "show/1",
+      "regions": [
+        {
+          "name": "chinook_brief_html.ex#show-1",
+          "role": "primary"
+        },
+        {
+          "name": "render-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

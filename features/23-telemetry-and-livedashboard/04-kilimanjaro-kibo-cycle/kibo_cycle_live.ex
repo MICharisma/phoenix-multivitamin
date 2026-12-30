@@ -11,7 +11,7 @@ defmodule PhoenixMultivitaminWeb.KilimanjaroKiboCycleLive do
 
   alias PhoenixMultivitaminWeb.KilimanjaroKiboCycle
 
-  @handler_id {__MODULE__, :kibo_board}
+  defp handler_id, do: {__MODULE__, self()}
 
   @impl true
   def mount(_params, _session, socket) do
@@ -26,15 +26,18 @@ defmodule PhoenixMultivitaminWeb.KilimanjaroKiboCycleLive do
 
     socket =
       if connected?(socket) do
+        # region: telemetry-attach-many-4
+        # focus: :telemetry.attach_many
         :ok =
           :telemetry.attach_many(
-            @handler_id,
+            handler_id(),
             KilimanjaroKiboCycle.event_names(),
             &__MODULE__.forward_leg/4,
             self()
           )
 
         assign(socket, :listening?, true)
+        # endregion: telemetry-attach-many-4
       else
         socket
       end
@@ -44,26 +47,30 @@ defmodule PhoenixMultivitaminWeb.KilimanjaroKiboCycleLive do
 
   @impl true
   def terminate(_reason, _socket) do
-    _ = :telemetry.detach(@handler_id)
+    _ = :telemetry.detach(handler_id())
     :ok
   end
 
+  # region: map-fetch-2
+  # focus: Map.fetch
+  @phases %{"ascent" => :ascent, "summit" => :summit, "descent" => :descent}
+
   @impl true
   def handle_event("fly_leg", %{"phase" => phase, "altitude" => altitude}, socket) do
-    phase_atom = String.to_existing_atom(phase)
-    altitude_ft = String.to_integer(altitude)
+    with {:ok, leg} <- Map.fetch(@phases, phase),
+         {feet, ""} <- Integer.parse(altitude),
+         {:ok, _} <- KilimanjaroKiboCycle.fly(leg, feet) do
+      {:noreply, clear_flash(socket, :error)}
+    else
+      {:error, :grounded} ->
+        {:noreply, put_flash(socket, :error, "The Caravan needs a positive altitude.")}
 
-    socket =
-      case KilimanjaroKiboCycle.fly(phase_atom, altitude_ft) do
-        {:ok, _leg} ->
-          socket
-
-        {:error, :grounded} ->
-          put_flash(socket, :error, "The Caravan needs a positive altitude before it climbs.")
-      end
-
-    {:noreply, socket}
+      _ ->
+        {:noreply, put_flash(socket, :error, "Choose a Kibo phase and a whole altitude in feet.")}
+    end
   end
+
+  # endregion: map-fetch-2
 
   def handle_event("fly_leg", _params, socket) do
     {:noreply, put_flash(socket, :error, "Name the Kibo phase before Neema clears the leg.")}
@@ -89,7 +96,7 @@ defmodule PhoenixMultivitaminWeb.KilimanjaroKiboCycleLive do
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link>
         · Telemetry and LiveDashboard · 04 · Kilimanjaro Kibo cycle
@@ -155,12 +162,12 @@ defmodule PhoenixMultivitaminWeb.KilimanjaroKiboCycleLive do
         <h2>Heard legs</h2>
         <p :if={@legs == []} id="empty-legs">No Kibo leg has fired yet.</p>
         <ul>
-          <li :for={leg <- @legs} id={"leg-#{leg.phase}"}>
+          <li :for={leg <- @legs}>
             {leg.phase} · {leg.altitude_ft} ft
           </li>
         </ul>
       </div>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 

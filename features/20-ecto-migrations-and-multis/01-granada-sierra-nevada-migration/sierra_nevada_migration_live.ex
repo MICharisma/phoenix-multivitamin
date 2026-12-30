@@ -74,14 +74,22 @@ defmodule PhoenixMultivitaminWeb.GranadaSierraNevadaMigrationLive do
     """
   end
 
+  # region: repo-insert-1
+  # focus: Repo.insert
   defp insert_metar(params) do
     %GranadaMetarCard{}
     |> GranadaMetarCard.changeset(params)
     |> Repo.insert()
   end
 
+  # endregion: repo-insert-1
+
+  # region: function-exported-3
+  # focus: function_exported?
   defp migration_exports_change? do
     {:module, _} = Code.ensure_loaded(GranadaMetarCardsMigration)
     function_exported?(GranadaMetarCardsMigration, :change, 0)
   end
+
+  # endregion: function-exported-3
 end

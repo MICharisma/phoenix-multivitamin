@@ -12,6 +12,8 @@ defmodule PhoenixMultivitaminWeb.DubaiCargoHoldsLive do
 
   @impl true
   def mount(_params, _session, socket) do
+    # region: repo-all-1
+    # focus: list_sealed_holds
     holds = DubaiCargoHolds.list_sealed_holds()
 
     {:ok,
@@ -19,6 +21,8 @@ defmodule PhoenixMultivitaminWeb.DubaiCargoHoldsLive do
      |> assign_scenario("Dubai cargo holds", "Amira", "Boeing 777F")
      |> assign(:holds, holds)
      |> assign(:sealed_count, length(holds))}
+
+    # endregion: repo-all-1
   end
 
   @impl true

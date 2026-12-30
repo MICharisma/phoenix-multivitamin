@@ -2,7 +2,8 @@
 
 Range tech Eirik arms the ALV stack at Andøya Space. The connected mount
 pushes `arm_stack` to a colocated hook. Each pulse pushes `sound_stack`. A
-hook can also ask `stack_status` and get a `{:reply, map, socket}`.
+click on **Check stack status** asks `stack_status` and prints the reply
+beside the pulse display.
 
 **What it teaches**
 

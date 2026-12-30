@@ -18,26 +18,37 @@ defmodule PhoenixMultivitaminWeb.OsloExtractHangarLive do
   ]
 
   @impl true
+  # region: new-2
+  # focus: OsloHangarPlate.new
   def mount(_params, _session, socket) do
     Gettext.put_locale(PhoenixMultivitaminWeb.OsloGettext, "nb")
     plate = OsloHangarPlate.new("LN-NIE", "Bay 3")
 
+    # endregion: new-2
     {:ok,
      socket
      |> assign_scenario("Oslo extract hangar", "Ingrid", "737-800")
      |> assign(:page_title, "Oslo extract hangar")
      |> assign(:station, "Oslo Gardermoen")
      |> assign(:airline, "Norwegian")
+     # region: gettext-1
+     # focus: gettext(
      |> assign(:plate, plate)
      |> assign(:extracted_msgids, @extracted_msgids)
      |> assign(:bay_line, gettext("Hangar bay clear"))
      |> assign(:stamp_line, nil)}
   end
 
+  # endregion: gettext-1
+
   @impl true
+  # region: gettext-1-4
+  # focus: gettext(
   def handle_event("stamp_plate", _params, socket) do
     {:noreply, assign(socket, :stamp_line, gettext("Plate stamped for inspection"))}
   end
+
+  # endregion: gettext-1-4
 
   @impl true
   def render(assigns) do
@@ -58,16 +69,16 @@ defmodule PhoenixMultivitaminWeb.OsloExtractHangarLive do
       <.scenario_identity clerk={@clerk} craft={@craft} />
       <p id="plate-tail">{@plate.tail}</p>
       <p id="plate-bay">{@plate.bay}</p>
-      <p id="bay-line">{@bay_line}</p>
+      <p id="bay-line" lang="nb">{@bay_line}</p>
 
       <ul id="extracted-msgids">
-        <li :for={msgid <- @extracted_msgids} id={"msgid-#{msgid}"}>{msgid}</li>
+        <li :for={msgid <- @extracted_msgids}>{msgid}</li>
       </ul>
 
       <button id="stamp-plate" type="button" phx-click="stamp_plate">
         Stamp plate
       </button>
-      <p :if={@stamp_line} id="stamp-line">{@stamp_line}</p>
+      <p :if={@stamp_line} id="stamp-line" lang="nb">{@stamp_line}</p>
     </Layouts.app>
     """
   end

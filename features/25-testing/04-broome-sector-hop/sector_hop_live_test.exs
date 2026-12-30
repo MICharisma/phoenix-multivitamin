@@ -6,6 +6,8 @@ defmodule PhoenixMultivitaminWeb.BroomeSectorHopLiveTest do
   @path "/features/25-testing/04-broome-sector-hop"
   @hold @path <> "/hold"
 
+  # region: assert-patch-2
+  # focus: assert_patch
   test "assert_patch keeps the mount when Pearl opens", %{conn: conn} do
     {:ok, view, _html} = live(conn, @path)
     assert has_element?(view, "#sector-name", "cable")
@@ -15,6 +17,10 @@ defmodule PhoenixMultivitaminWeb.BroomeSectorHopLiveTest do
     assert has_element?(view, "#sector-name", "pearl")
   end
 
+  # endregion: assert-patch-2
+
+  # region: follow-redirect-3
+  # focus: follow_redirect
   test "follow_redirect lands on the hold board", %{conn: conn} do
     {:ok, view, _html} = live(conn, @path)
 
@@ -27,4 +33,6 @@ defmodule PhoenixMultivitaminWeb.BroomeSectorHopLiveTest do
     assert has_element?(hold_view, "#surface-name", "hold")
     assert has_element?(hold_view, "#clerk-name", "Jarrah")
   end
+
+  # endregion: follow-redirect-3
 end

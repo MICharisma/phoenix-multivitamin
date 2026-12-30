@@ -17,17 +17,25 @@ defmodule PhoenixMultivitaminWeb.YogyakartaBorobudurCanvasLive do
   end
 
   @impl true
+  # region: with
+  # focus: metres in 0..1000
   def handle_event("mark_tow_point", %{"position" => %{"metres" => metres}}, socket) do
     with true <- is_integer(metres),
          true <- metres in 0..1000 do
       {:reply, %{accepted: true, metres: metres},
        assign(socket, tow_metres: metres, tow_status: "Tow rendezvous accepted")}
+
+      # endregion: with
+      # region: reply
+      # focus: accepted: false
     else
       false ->
         {:reply, %{accepted: false, reason: "outside_tow_lane"},
          assign(socket, :tow_status, "Choose whole metres within the 1000 m tow lane")}
     end
   end
+
+  # endregion: reply
 
   def handle_event("mark_tow_point", _params, socket) do
     {:reply, %{accepted: false, reason: "missing_position"}, socket}
@@ -48,17 +56,30 @@ defmodule PhoenixMultivitaminWeb.YogyakartaBorobudurCanvasLive do
       </p>
       <.scenario_identity clerk={@clerk} craft={@craft} />
 
+      <%!-- region: phx-hook --%>
+      <%!-- focus: data-tow-midpoint --%>
       <div id="borobudur-lane" phx-hook=".TowCanvas" phx-update="ignore" class="scenario mt-6">
-        <canvas width="600" height="100" class="max-w-full cursor-crosshair" role="img"
-          aria-label="Tow rendezvous along a 1000 metre lane">
+        <canvas
+          width="600"
+          height="100"
+          class="max-w-full cursor-crosshair"
+          role="img"
+          aria-label="Tow rendezvous along a 1000 metre lane"
+        >
           Use the midpoint button if canvas is unavailable.
         </canvas>
         <button id="tow-midpoint" type="button" data-tow-midpoint>Choose the 500 m midpoint</button>
         <p data-tow-reply aria-live="polite">No tow point sent.</p>
       </div>
+      <%!-- endregion: phx-hook --%>
+      <%!-- region: assign-2 --%>
+      <%!-- focus: @tow_metres --%>
       <p id="tow-metres">{@tow_metres} m</p>
       <p id="tow-status" role="status">{@tow_status}</p>
+      <%!-- endregion: assign-2 --%>
 
+      <%!-- region: pushevent --%>
+      <%!-- focus: this.pushEvent --%>
       <script :type={Phoenix.LiveView.ColocatedHook} name=".TowCanvas">
         export default {
           mounted() {
@@ -95,6 +116,7 @@ defmodule PhoenixMultivitaminWeb.YogyakartaBorobudurCanvasLive do
           }
         }
       </script>
+      <%!-- endregion: pushevent --%>
     </Layouts.app>
     """
   end

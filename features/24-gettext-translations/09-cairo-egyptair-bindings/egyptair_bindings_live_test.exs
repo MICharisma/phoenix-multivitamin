@@ -23,6 +23,8 @@ defmodule PhoenixMultivitaminWeb.CairoEgyptairBindingsLiveTest do
     html = render_click(element(view, "#activate-MS780"))
     assert html =~ "رحلة MS780 إلى موقف C4"
 
+    # region: with-log-1
+    # focus: with_log
     {html, log} =
       with_log(fn ->
         render_click(element(view, "#broken-bindings"))
@@ -30,5 +32,13 @@ defmodule PhoenixMultivitaminWeb.CairoEgyptairBindingsLiveTest do
 
     assert html =~ "رحلة %{flight} إلى موقف %{stand}"
     assert log =~ "missing Gettext bindings"
+  end
+
+  # endregion: with-log-1
+
+  test "only a call on the manifest has a stand to interpolate", %{conn: conn} do
+    {:ok, view, _} = live(conn, @path)
+    assert render_click(view, "activate", %{"flight" => "MS000"}) =~ "Choose a flight"
+    assert render_click(element(view, "#activate-MS802")) =~ "رحلة MS802 إلى موقف B9"
   end
 end

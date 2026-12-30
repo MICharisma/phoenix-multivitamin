@@ -20,17 +20,19 @@ defmodule PhoenixMultivitaminWeb.JohannesburgBayFiltersLive do
   end
 
   @impl true
-  def handle_event("filter_bays", %{"bay" => bay, "status" => status}, socket) do
-    filters =
-      %{}
-      |> maybe_put(:bay, bay)
-      |> maybe_put(:status, status)
+  # region: ecto-changeset-cast-3
+  # focus: :integer
+  def handle_event("filter_bays", params, socket) do
+    types = %{bay: :string, status: :string, min_defects: :integer}
+    filters = Ecto.Changeset.cast({%{}, types}, params, Map.keys(types)).changes
 
     {:noreply,
      socket
      |> assign(:filters, filters)
      |> load_cards()}
   end
+
+  # endregion: ecto-changeset-cast-3
 
   @impl true
   def render(assigns) do
@@ -50,13 +52,16 @@ defmodule PhoenixMultivitaminWeb.JohannesburgBayFiltersLive do
       <p id="card-count">{@card_count}</p>
 
       <form id="bay-filter-form" phx-change="filter_bays">
-        <label>
-          Bay <input id="bay-input" type="text" name="bay" value={Map.get(@filters, :bay, "")} />
-        </label>
-        <label>
-          Status
-          <input id="status-input" type="text" name="status" value={Map.get(@filters, :status, "")} />
-        </label>
+        <.input id="bay-input" name="bay" label="Bay" value={@filters[:bay]} />
+        <.input id="status-input" name="status" label="Status" value={@filters[:status]} />
+        <.input
+          id="defects-input"
+          type="number"
+          name="min_defects"
+          label="Minimum open defects"
+          value={@filters[:min_defects]}
+          min="0"
+        />
       </form>
 
       <ul id="bay-cards">
@@ -75,7 +80,4 @@ defmodule PhoenixMultivitaminWeb.JohannesburgBayFiltersLive do
     |> assign(:cards, cards)
     |> assign(:card_count, length(cards))
   end
-
-  defp maybe_put(map, _key, ""), do: map
-  defp maybe_put(map, key, value), do: Map.put(map, key, value)
 end

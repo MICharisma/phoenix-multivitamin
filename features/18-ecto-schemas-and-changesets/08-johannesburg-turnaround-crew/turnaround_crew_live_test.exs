@@ -32,9 +32,12 @@ defmodule PhoenixMultivitaminWeb.JohannesburgTurnaroundCrewLiveTest do
     })
     |> render_submit()
 
+    # region: assert
+    # focus: crew_legs
     assert has_element?(view, "#crew-Lindiwe", "Lindiwe")
 
     turnaround = Repo.get_by!(JohannesburgTurnaround, stand: "B4") |> Repo.preload(:crew_legs)
     assert hd(turnaround.crew_legs).name == "Lindiwe"
+    # endregion: assert
   end
 end

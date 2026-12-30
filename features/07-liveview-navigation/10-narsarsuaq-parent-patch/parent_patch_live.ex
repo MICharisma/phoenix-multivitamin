@@ -18,22 +18,34 @@ defmodule PhoenixMultivitaminWeb.NarsarsuaqParentPatchLive do
   end
 
   @impl true
+  # region: handle-params-3
+  # focus: when pad
   def handle_params(%{"pad" => pad}, _uri, %{assigns: %{live_action: :pad}} = socket)
       when pad in ~w(east) do
     {:noreply, assign(socket, pad: pad, surface: :pad)}
   end
 
+  # endregion: handle-params-3
+
+  # region: assign-2
+  # focus: pad: nil
   def handle_params(_params, _uri, %{assigns: %{live_action: action}} = socket)
       when action != :pad do
     {:noreply, assign(socket, pad: nil, surface: :board)}
   end
 
+  # endregion: assign-2
+
+  # region: push-patch-2
+  # focus: push_patch
   def handle_params(_params, _uri, socket) do
     {:noreply,
      socket
      |> assign(pad: nil, surface: :board)
      |> push_patch(to: ~p"/features/07-liveview-navigation/10-narsarsuaq-parent-patch")}
   end
+
+  # endregion: push-patch-2
 
   @impl true
   def render(assigns) do
@@ -54,18 +66,24 @@ defmodule PhoenixMultivitaminWeb.NarsarsuaqParentPatchLive do
       <p id="pad-name">{@pad || "none"}</p>
       <p id="mount-count">{@mounts}</p>
 
+      <%!-- region: link-1 --%>
+      <%!-- focus: patch= --%>
       <.link
         id="open-east-pad"
         patch={~p"/features/07-liveview-navigation/10-narsarsuaq-parent-patch/pads/east"}
       >
         East pad
       </.link>
+      <%!-- endregion: link-1 --%>
+      <%!-- region: link-1-3 --%>
+      <%!-- focus: patch= --%>
       <.link
         id="back-to-board"
         patch={~p"/features/07-liveview-navigation/10-narsarsuaq-parent-patch"}
       >
         Back to board
       </.link>
+      <%!-- endregion: link-1-3 --%>
     </Layouts.app>
     """
   end

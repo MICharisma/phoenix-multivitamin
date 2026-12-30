@@ -4,52 +4,33 @@ defmodule PhoenixMultivitaminWeb.BuenosAiresLedgerStreamLiveTest do
   import Phoenix.LiveViewTest
 
   alias PhoenixMultivitamin.BuenosAiresLedgerDesk
-  alias PhoenixMultivitamin.BuenosAiresLedgerLine
-  alias PhoenixMultivitamin.Repo
 
   @path "/features/19-ecto-queries-and-contexts/12-buenos-aires-ledger-stream"
 
+  # region: has-element-3
+  # focus: 8200
   test "stream inside a transaction sums ledger litres", %{conn: conn} do
-    now = DateTime.utc_now() |> DateTime.truncate(:second)
-
-    for {entry, litres} <- [
-          {"uplift bowser 1", 4200},
-          {"uplift bowser 2", 3800},
-          {"top-off", 200}
-        ] do
-      {:ok, _} =
-        Repo.insert(%BuenosAiresLedgerLine{
-          clerk: "Valentina",
-          craft: "Boeing 737-800",
-          entry: entry,
-          litres: litres,
-          inserted_at: now,
-          updated_at: now
-        })
-    end
-
+    insert_schedule!(__DIR__)
     {:ok, view, _html} = live(conn, @path)
     assert has_element?(view, "#total-litres", "8200")
   end
 
+  # endregion: has-element-3
+
+  # region: enumerable-impl-for-1
+  # focus: Enumerable.impl_for
   test "Repo.stream outside a transaction raises only when reduced", %{conn: _conn} do
-    now = DateTime.utc_now() |> DateTime.truncate(:second)
-
-    {:ok, _} =
-      Repo.insert(%BuenosAiresLedgerLine{
-        clerk: "Valentina",
-        craft: "Boeing 737-800",
-        entry: "stray line",
-        litres: 10,
-        inserted_at: now,
-        updated_at: now
-      })
-
+    insert_schedule!(__DIR__)
     stream = BuenosAiresLedgerDesk.open_litres_stream()
-    assert is_function(stream) or match?(%Stream{}, stream)
+    assert Enumerable.impl_for(stream)
+    # endregion: enumerable-impl-for-1
 
+    # region: assert-raise-3
+    # focus: Enum.sum
     assert_raise RuntimeError, ~r/cannot reduce stream outside of transaction/, fn ->
-      BuenosAiresLedgerDesk.stream_outside_transaction!()
+      Enum.sum(stream)
     end
+
+    # endregion: assert-raise-3
   end
 end

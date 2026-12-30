@@ -1,0 +1,72 @@
+{
+  "title": "Christchurch watch session",
+  "source": "watch_session_live.ex",
+  "steps": [
+    {
+      "label": "Read the controller from the watch session",
+      "api": "Map.get/3",
+      "regions": [
+        {
+          "name": "map-get-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Match the name to one of three watches",
+      "api": "defp",
+      "regions": [
+        {
+          "name": "defp",
+          "role": "primary"
+        },
+        {
+          "name": "map-get-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Open Christchurch without a saved name",
+      "api": "live/2",
+      "regions": [
+        {
+          "name": "watch_session_live_test.exs#live-2",
+          "role": "primary"
+        },
+        {
+          "name": "defp",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Seed Aroha before opening the evening watch",
+      "api": "init_test_session/2",
+      "regions": [
+        {
+          "name": "watch_session_live_test.exs#init-test-session-2",
+          "role": "primary"
+        },
+        {
+          "name": "map-get-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Start a new session and confirm Tane takes midwatch",
+      "api": "has_element?/3",
+      "regions": [
+        {
+          "name": "watch_session_live_test.exs#has-element-3",
+          "role": "primary"
+        },
+        {
+          "name": "watch_session_live_test.exs#init-test-session-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -17,6 +17,8 @@ defmodule PhoenixMultivitaminWeb.PauPyreneesChannel do
   end
 
   @impl true
+  # region: map-merge-2
+  # focus: Map.merge
   def handle_in("page_crew", payload, %{assigns: %{role: "dispatcher"}} = socket) do
     case Map.fetch(@valleys, payload["valley"]) do
       {:ok, valley} ->
@@ -27,6 +29,10 @@ defmodule PhoenixMultivitaminWeb.PauPyreneesChannel do
           |> Map.put(:paged_by, socket.assigns.callsign)
           |> Map.put(:paged_at, DateTime.utc_now() |> DateTime.truncate(:second))
 
+        # endregion: map-merge-2
+
+        # region: broadcast-3
+        # focus: broadcast!
         broadcast!(socket, "callout", callout)
         {:reply, {:ok, %{eta_min: valley.flight_min}}, socket}
 
@@ -35,12 +41,18 @@ defmodule PhoenixMultivitaminWeb.PauPyreneesChannel do
     end
   end
 
+  # endregion: broadcast-3
+
   def handle_in("page_crew", _payload, socket) do
     {:reply, {:error, %{reason: "only the CODIS dispatcher pages Dragon 64"}}, socket}
   end
 
+  # region: handle-in-3
+  # focus: "crew_ready"
   def handle_in("acknowledge", _payload, %{assigns: %{role: role, callsign: callsign}} = socket) do
     broadcast!(socket, "crew_ready", %{role: role, callsign: callsign})
     {:noreply, socket}
   end
+
+  # endregion: handle-in-3
 end

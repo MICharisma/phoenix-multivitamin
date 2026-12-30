@@ -16,6 +16,8 @@ defmodule PhoenixMultivitaminWeb.CasablancaRamDomainLiveTest do
     assert Gettext.gettext(CasablancaGettext, "Ramp clear for pushback") ==
              "Aire libre pour le repoussage"
 
+    # region: render-click-1
+    # focus: #gate-Z99
     {:ok, view, html} = live(conn, @path)
     assert html =~ "Aire libre pour le repoussage"
 
@@ -25,4 +27,6 @@ defmodule PhoenixMultivitaminWeb.CasablancaRamDomainLiveTest do
     html = render_click(element(view, "#gate-Z99"))
     assert html =~ "Porte inconnue"
   end
+
+  # endregion: render-click-1
 end

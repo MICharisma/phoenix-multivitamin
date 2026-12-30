@@ -48,6 +48,8 @@ defmodule PhoenixMultivitaminWeb.PantelleriaChannelDeskLive do
         <p data-desk-lamp role="status">Joining the anemometer channel.</p>
       </section>
 
+      <%!-- region: channel-push --%>
+      <%!-- focus: this.sampling --%>
       <script :type={Phoenix.LiveView.ColocatedHook} name=".PantelleriaDesk">
         import {Socket} from "phoenix"
 
@@ -91,6 +93,7 @@ defmodule PhoenixMultivitaminWeb.PantelleriaChannelDeskLive do
           }
         }
       </script>
+      <%!-- endregion: channel-push --%>
     </Layouts.app>
     """
   end

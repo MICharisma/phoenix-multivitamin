@@ -17,9 +17,13 @@ defmodule PhoenixMultivitaminWeb.WoomeraTelemetryTagsLive do
      |> assign(:page_title, "Woomera telemetry tags")
      |> assign(:range, "Woomera range")
      |> assign(:tagger, "Darcy")
+     # region: phoenix-html-safe
+     # focus: :safe
      |> assign(:note, ~s|<range-stamp lot="WO-24-8">apogee beacon</range-stamp>|)
      |> assign(:glyph, {:safe, "<span id=\"range-glyph\">WO</span>"})
      |> assign(:show_raw?, false)}
+
+    # endregion: phoenix-html-safe
   end
 
   @impl true
@@ -46,19 +50,28 @@ defmodule PhoenixMultivitaminWeb.WoomeraTelemetryTagsLive do
     ~H"""
     <article id={@id} class="scenario" {@rest}>
       <h2>Brant {@code}</h2>
+      <%!-- region: printable-note-2 --%>
+      <%!-- focus: printable_note --%>
       <p id={"#{@id}-note"}>
         {printable_note(@raw_note?, @note)}
       </p>
       <p id={"#{@id}-glyph"}>{@glyph}</p>
+      <%!-- endregion: printable-note-2 --%>
+      <%!-- region: render-slot-2 --%>
+      <%!-- focus: render_slot --%>
       <footer :for={stamp <- @stamp}>
         <span>{stamp.label}</span> {render_slot(stamp, @code)}
       </footer>
+      <%!-- endregion: render-slot-2 --%>
     </article>
     """
   end
 
+  # region: raw-1
+  # focus: raw(note)
   defp printable_note(true, note), do: raw(note)
   defp printable_note(false, note), do: note
+  # endregion: raw-1
 
   @impl true
   def render(assigns) do
@@ -91,9 +104,12 @@ defmodule PhoenixMultivitaminWeb.WoomeraTelemetryTagsLive do
         raw_note?={@show_raw?}
         data-note={@note}
       >
+        <%!-- region: let --%>
+        <%!-- focus: :let= --%>
         <:stamp :let={code} label="Range stamp">
           <span id="range-stamp-code">{code}</span>
         </:stamp>
+        <%!-- endregion: let --%>
       </.telemetry_tag>
     </Layouts.app>
     """

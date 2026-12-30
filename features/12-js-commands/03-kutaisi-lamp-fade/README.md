@@ -1,6 +1,6 @@
 # JS commands · 03 · Kutaisi lamp fade
 
-Clerk Tamari fades the threshold lamp on a Embraer ERJ-145.
+Clerk Tamari fades the threshold lamp on an Embraer ERJ-145.
 
 **What it teaches**
 

@@ -4,7 +4,7 @@ defmodule PhoenixMultivitaminWeb.DohaHamadCapstoneHTML do
 
   def show(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/features/24-gettext-translations/13-doha-hamad-capstone"}>
           Catalog map
@@ -22,15 +22,24 @@ defmodule PhoenixMultivitaminWeb.DohaHamadCapstoneHTML do
       <p id="craft-name">{@craft}</p>
       <p id="locale">{@locale}</p>
       <p id="locale-source">{@locale_source}</p>
-      <p id="bag-line" data-bags={@bags}>{@bag_line}</p>
-      <p id="gate-line">{@gate_line}</p>
+      <p
+        id="bag-line"
+        lang={@locale}
+        dir={if @locale == "ar", do: "rtl", else: "ltr"}
+        data-bags={@bags}
+      >
+        {@bag_line}
+      </p>
+      <p id="gate-line" lang={@locale} dir={if @locale == "ar", do: "rtl", else: "ltr"}>
+        {@gate_line}
+      </p>
 
       <ul id="error-lines">
         <li :for={{field, line} <- @error_lines} id={"error-#{field}"}>
-          {field}: {line}
+          {field}: <bdi lang={@locale}>{line}</bdi>
         </li>
       </ul>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 end

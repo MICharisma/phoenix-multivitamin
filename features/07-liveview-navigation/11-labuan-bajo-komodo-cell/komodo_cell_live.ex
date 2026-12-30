@@ -12,19 +12,23 @@ defmodule PhoenixMultivitaminWeb.LabuanBajoKomodoCellLive do
   def mount(_params, _session, socket) do
     {:ok,
      socket
-     |> assign(:page_title, "Labuan Bajo Komodo cell")
-     |> assign(:clerk, "Wayan")
-     |> assign(:craft, "Cessna 208")
+     |> assign_scenario("Labuan Bajo Komodo cell", "Wayan", "Cessna 208")
      |> assign(:mounts, 1)}
   end
 
   @impl true
+  # region: handle-params-3
+  # focus: :stand
   def handle_params(params, _uri, socket) do
     stand = Map.get(params, "stand", "komodo")
     {:noreply, assign(socket, :stand, stand)}
   end
 
+  # endregion: handle-params-3
+
   @impl true
+  # region: handle-info-2
+  # focus: push_patch
   def handle_info({:open_stand, stand}, socket) do
     {:noreply,
      push_patch(socket,
@@ -32,10 +36,12 @@ defmodule PhoenixMultivitaminWeb.LabuanBajoKomodoCellLive do
      )}
   end
 
+  # endregion: handle-info-2
+
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · LiveView navigation · 11 · Labuan Bajo Komodo cell
       </p>
@@ -46,8 +52,7 @@ defmodule PhoenixMultivitaminWeb.LabuanBajoKomodoCellLive do
         sends the stand. This parent patches.
       </p>
 
-      <p id="clerk-name">{@clerk}</p>
-      <p id="craft-name">{@craft}</p>
+      <.scenario_identity clerk={@clerk} craft={@craft} />
       <p id="stand-name">{@stand}</p>
       <p id="mount-count">{@mounts}</p>
 
@@ -57,7 +62,7 @@ defmodule PhoenixMultivitaminWeb.LabuanBajoKomodoCellLive do
         clerk={@clerk}
         craft={@craft}
       />
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 end

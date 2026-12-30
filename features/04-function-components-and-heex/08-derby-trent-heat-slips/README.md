@@ -9,8 +9,9 @@ cell name: assigns do not leak through the call stack.
 - Function components call other function components in the same module.
 - Each child is invoked with explicit attrs. A chip given `label={@alloy}`
   cannot read `@heat.cell`.
-- Adding a fan-case stage appends another nested row without rewriting the
-  slip component.
+- `Access.filter/1` selects the heat. A second click keeps one fan-case row
+  and a single alloy chip because `Enum.uniq_by/2` uses the same stage name
+  as the `:key` on the row.
 
 **Files**
 

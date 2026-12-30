@@ -38,16 +38,24 @@ defmodule PhoenixMultivitaminWeb.KeflavikJetstreamTableLive do
   end
 
   @impl true
-  def handle_event("log_knot", %{"delta" => delta}, socket) do
-    {delta, _} = Integer.parse(delta)
+  # region: string-to-integer
+  # focus: String.to_integer
+  def handle_event("log_knot", %{"delta" => step}, socket) when step in ["1", "-1"] do
+    delta = String.to_integer(step)
     knots = max(socket.assigns.knots + delta, 0)
 
+    # endregion: string-to-integer
+    # region: assign-3
+    # focus: :click_count
     {:noreply,
      socket
      |> assign(:knots, knots)
      |> assign(:click_count, socket.assigns.click_count + 1)
      |> prepend_line("#{knots} kn on the #{socket.assigns.reach.name}")}
   end
+
+  def handle_event("log_knot", _params, socket), do: {:noreply, socket}
+  # endregion: assign-3
 
   @impl true
   def render(assigns) do
@@ -98,6 +106,8 @@ defmodule PhoenixMultivitaminWeb.KeflavikJetstreamTableLive do
       </dl>
 
       <div class="watch-actions">
+        <%!-- region: phx-throttle --%>
+        <%!-- focus: phx-throttle --%>
         <button
           id="plus-knot"
           type="button"
@@ -107,6 +117,7 @@ defmodule PhoenixMultivitaminWeb.KeflavikJetstreamTableLive do
         >
           +1 kn
         </button>
+        <%!-- endregion: phx-throttle --%>
         <button
           id="minus-knot"
           type="button"

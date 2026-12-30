@@ -18,6 +18,8 @@ defmodule PhoenixMultivitaminWeb.AbuDhabiYasStandCallLiveTest do
     assert has_element?(stand_32, "#inbound-32", "No aircraft called")
   end
 
+  # region: find-live-child-2
+  # focus: find_live_child
   test "the marshal's reply comes back to the dispatcher on the same topic", %{conn: conn} do
     {:ok, ramp, _html} = live(conn, @path)
     stand_32 = find_live_child(ramp, "marshal-32")
@@ -27,6 +29,7 @@ defmodule PhoenixMultivitaminWeb.AbuDhabiYasStandCallLiveTest do
 
     assert has_element?(ramp, "#ready-32", "Stand 32 ready · Joseph")
     refute has_element?(ramp, "#ready-31")
+    # endregion: find-live-child-2
   end
 
   test "a marshal without an inbound aircraft cannot report ready", %{conn: conn} do

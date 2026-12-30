@@ -1,0 +1,58 @@
+{
+  "title": "Kota Kinabalu monsoon card",
+  "source": "monsoon_card_live.ex",
+  "steps": [
+    {
+      "label": "Put four radar readings on one button",
+      "api": "phx-value",
+      "regions": [
+        {
+          "name": "phx-value",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Read the mode and apparatus with defaults",
+      "api": "Map.get",
+      "regions": [
+        {
+          "name": "map-get",
+          "role": "primary"
+        },
+        {
+          "name": "phx-value",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Turn the selected cell pattern into a watch entry",
+      "api": "case",
+      "regions": [
+        {
+          "name": "case",
+          "role": "primary"
+        },
+        {
+          "name": "map-get",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Show that the numbers arrived as strings",
+      "api": "is_binary",
+      "regions": [
+        {
+          "name": "is-binary",
+          "role": "primary"
+        },
+        {
+          "name": "case",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

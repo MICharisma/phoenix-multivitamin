@@ -35,6 +35,8 @@ defmodule PhoenixMultivitaminWeb.AricaMorroScopeLive do
   end
 
   @impl true
+  # region: handle-event-3
+  # focus: MorroAuth.clear_runway
   def handle_event("clear_runway", _params, socket) do
     case MorroAuth.clear_runway(socket.assigns.current_scope) do
       {:ok, :runway_cleared} ->
@@ -51,6 +53,8 @@ defmodule PhoenixMultivitaminWeb.AricaMorroScopeLive do
          |> put_flash(:error, "Forbidden")}
     end
   end
+
+  # endregion: handle-event-3
 
   @impl true
   def render(assigns) do

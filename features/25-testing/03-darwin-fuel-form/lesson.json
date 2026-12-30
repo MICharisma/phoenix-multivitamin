@@ -1,0 +1,86 @@
+{
+  "title": "Darwin fuel form",
+  "source": "fuel_slip.ex",
+  "steps": [
+    {
+      "label": "Set the tank limits and permitted bays",
+      "api": "validate_number/3",
+      "regions": [
+        {
+          "name": "validate-number-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Mark a validation pass before rendering its errors",
+      "api": "to_form/2",
+      "regions": [
+        {
+          "name": "fuel_form_live.ex#to-form-2",
+          "role": "primary"
+        },
+        {
+          "name": "validate-number-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Type 5,000 litres and find the error beside the field",
+      "api": "render_change/1",
+      "regions": [
+        {
+          "name": "fuel_form_live_test.exs#render-change-1",
+          "role": "primary"
+        },
+        {
+          "name": "fuel_form_live.ex#to-form-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Post a valid slip and reset the form to its bay",
+      "api": "Ecto.Changeset.apply_action/2",
+      "regions": [
+        {
+          "name": "fuel_form_live.ex#ecto-changeset-apply-action-2",
+          "role": "primary"
+        },
+        {
+          "name": "validate-number-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send 1,800 litres south",
+      "api": "render_submit/1",
+      "regions": [
+        {
+          "name": "fuel_form_live_test.exs#render-submit-1",
+          "role": "primary"
+        },
+        {
+          "name": "fuel_form_live.ex#ecto-changeset-apply-action-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check that zero litres never produces a posted slip",
+      "api": "refute",
+      "regions": [
+        {
+          "name": "fuel_form_live_test.exs#refute",
+          "role": "primary"
+        },
+        {
+          "name": "fuel_form_live.ex#ecto-changeset-apply-action-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

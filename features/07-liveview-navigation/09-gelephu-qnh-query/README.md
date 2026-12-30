@@ -4,7 +4,8 @@ Clerk Pema keeps QNH 1021 on a Dornier 228 at Gelephu while patching from mornin
 
 **What it teaches**
 
-- Query params survive a patch that only changes another key.
+- Choose **Post morning QNH 1021**, then **Patch evening**. The second URL
+  includes the pressure explicitly. Omitting it would restore the default of 1013.
 - `handle_params/3` still sees the kept QNH.
 
 **Files**

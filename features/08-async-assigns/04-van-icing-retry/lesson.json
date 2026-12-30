@@ -1,0 +1,58 @@
+{
+  "title": "Van icing retry",
+  "source": "icing_retry_live.ex",
+  "steps": [
+    {
+      "label": "Start Berfin’s watch with a dark probe",
+      "api": "assign/3",
+      "regions": [
+        {
+          "name": "assign-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Copy only the flag into the task",
+      "api": "assign_async/3",
+      "regions": [
+        {
+          "name": "assign-async-3",
+          "role": "primary"
+        },
+        {
+          "name": "assign-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Show the probe failure",
+      "api": ":if",
+      "regions": [
+        {
+          "name": "if",
+          "role": "primary"
+        },
+        {
+          "name": "assign-async-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Power the probe and ask again",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "if",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

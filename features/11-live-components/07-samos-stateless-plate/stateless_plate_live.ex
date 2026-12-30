@@ -13,15 +13,13 @@ defmodule PhoenixMultivitaminWeb.SamosStatelessPlateLive do
   def mount(_params, _session, socket) do
     {:ok,
      socket
-     |> assign(:page_title, "Samos stateless plate")
-     |> assign(:clerk, "Eleni")
-     |> assign(:craft, "Socata TBM 900")}
+     |> assign_scenario("Samos stateless plate", "Eleni", "Socata TBM 900")}
   end
 
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · LiveComponents · 07 · Samos stateless plate
       </p>
@@ -32,9 +30,10 @@ defmodule PhoenixMultivitaminWeb.SamosStatelessPlateLive do
         still requires an id.
       </p>
 
-      <p id="clerk-name">{@clerk}</p>
-      <p id="craft-name">{@craft}</p>
+      <.scenario_identity clerk={@clerk} craft={@craft} />
 
+      <%!-- region: live-component-1 --%>
+      <%!-- focus: id="samos-plate" --%>
       <.live_component
         module={SamosStatelessPlate}
         id="samos-plate"
@@ -42,7 +41,8 @@ defmodule PhoenixMultivitaminWeb.SamosStatelessPlateLive do
         craft={@craft}
         qnh="1016"
       />
-    </Layouts.catalog>
+      <%!-- endregion: live-component-1 --%>
+    </Layouts.app>
     """
   end
 end

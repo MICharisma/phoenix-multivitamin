@@ -23,42 +23,33 @@ defmodule PhoenixMultivitaminWeb.VigoRiasBaixasMigrationLive do
   end
 
   @impl true
+  # region: repo-transact-1
+  # focus: with {:ok
   def handle_event("moor_bay", %{"bay" => params}, socket) do
-    cargo =
-      case Integer.parse(Map.get(params, "cargo_kg", "")) do
-        {kg, _} -> kg
-        :error -> 0
-      end
+    stand = VigoStand.changeset(%VigoStand{}, %{label: params["label"], harbour: "Bouzas"})
 
     result =
-      %VigoStand{}
-      |> VigoStand.changeset(%{
-        label: Map.get(params, "label", "Ría-4"),
-        harbour: "Bouzas"
-      })
-      |> Repo.insert()
-      |> then(fn
-        {:ok, stand} ->
-          %VigoBayCard{}
-          |> VigoBayCard.changeset(%{
-            clerk: "Carme",
-            craft: "Dash 8-400",
-            cargo_kg: cargo,
-            vigo_stand_id: stand.id
-          })
-          |> Repo.insert()
-          |> then(fn
-            {:ok, card} -> {:ok, stand, card}
-            {:error, changeset} -> {:error, changeset}
-          end)
-
-        {:error, changeset} ->
-          {:error, changeset}
+      Repo.transact(fn ->
+        with {:ok, stand} <- Repo.insert(stand),
+             card =
+               VigoBayCard.changeset(%VigoBayCard{}, %{
+                 clerk: socket.assigns.clerk,
+                 craft: socket.assigns.craft,
+                 cargo_kg: params["cargo_kg"],
+                 vigo_stand_id: stand.id
+               }),
+             {:ok, _card} <- Repo.insert(card) do
+          {:ok, stand}
+        end
       end)
+
+    # endregion: repo-transact-1
 
     socket =
       case result do
-        {:ok, stand, _card} ->
+        # region: for
+        # focus: cargo_kg >=
+        {:ok, stand} ->
           heavy =
             for card <- Repo.all(VigoBayCard), card.cargo_kg >= 1000 do
               %{id: card.id, cargo_kg: card.cargo_kg, stand_id: card.vigo_stand_id}
@@ -67,9 +58,12 @@ defmodule PhoenixMultivitaminWeb.VigoRiasBaixasMigrationLive do
           socket
           |> assign(:stand_label, stand.label)
           |> assign(:heavy_bays, heavy)
+          |> assign(:form, to_form(params, as: :bay))
+
+        # endregion: for
 
         {:error, changeset} ->
-          assign(socket, :form, to_form(changeset, as: :bay))
+          assign(socket, :form, to_form(params, as: :bay, errors: changeset.errors))
       end
 
     {:noreply, socket}

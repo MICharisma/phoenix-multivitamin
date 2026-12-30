@@ -17,6 +17,8 @@ defmodule PhoenixMultivitaminWeb.JakartaHalimNeedleHookLive do
   end
 
   @impl true
+  # region: integer-parse-1
+  # focus: {degrees, ""}
   def handle_event("turn_needle", %{"bearing" => bearing}, socket) when is_binary(bearing) do
     case Integer.parse(bearing) do
       {degrees, ""} when degrees >= 0 and degrees < 360 ->
@@ -26,6 +28,8 @@ defmodule PhoenixMultivitaminWeb.JakartaHalimNeedleHookLive do
         {:noreply, assign(socket, :bearing_status, "Use a whole bearing from 0 to 359")}
     end
   end
+
+  # endregion: integer-parse-1
 
   def handle_event("turn_needle", _params, socket) do
     {:noreply, assign(socket, :bearing_status, "Bearing must arrive as text")}
@@ -47,19 +51,27 @@ defmodule PhoenixMultivitaminWeb.JakartaHalimNeedleHookLive do
       <.scenario_identity clerk={@clerk} craft={@craft} />
 
       <div class="scenario mt-6">
+        <%!-- region: phx-update --%>
+        <%!-- focus: data-bearing --%>
         <div id="halim-needle" phx-hook=".HeadingNeedle" phx-update="ignore" data-bearing={@bearing}>
           <canvas width="240" height="160" role="img" aria-label="Aircraft heading needle">
             Heading needle requires canvas support.
           </canvas>
           <p data-bearing-change>Initial heading.</p>
         </div>
+        <%!-- endregion: phx-update --%>
         <p id="bearing-readout">{@bearing}°</p>
         <p id="bearing-status" role="status">{@bearing_status}</p>
+        <%!-- region: phx-value-bearing --%>
+        <%!-- focus: phx-value-bearing --%>
         <button id="face-apron" type="button" phx-click="turn_needle" phx-value-bearing="120">
           Face the east apron
         </button>
+        <%!-- endregion: phx-value-bearing --%>
       </div>
 
+      <%!-- region: beforeupdate --%>
+      <%!-- focus: beforeUpdate() --%>
       <script :type={Phoenix.LiveView.ColocatedHook} name=".HeadingNeedle">
         export default {
           mounted() { this.drawNeedle() },
@@ -83,6 +95,7 @@ defmodule PhoenixMultivitaminWeb.JakartaHalimNeedleHookLive do
           }
         }
       </script>
+      <%!-- endregion: beforeupdate --%>
     </Layouts.app>
     """
   end

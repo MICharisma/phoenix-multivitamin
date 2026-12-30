@@ -10,10 +10,15 @@ defmodule PhoenixMultivitaminWeb.RarotongaAtisWatchLive do
   @moduledoc false
   use PhoenixMultivitaminWeb, :live_view
 
+  # region: on-mount-1
+  # focus: on_mount
   on_mount {__MODULE__, :don_headset}
+  # endregion: on-mount-1
 
   alias PhoenixMultivitaminWeb.RarotongaAtisBooth
 
+  # region: attach-hook-4
+  # focus: attach_hook
   def on_mount(:don_headset, _params, _session, socket) do
     RarotongaAtisBooth.record_don()
 
@@ -26,6 +31,8 @@ defmodule PhoenixMultivitaminWeb.RarotongaAtisWatchLive do
 
     {:cont, socket}
   end
+
+  # endregion: attach-hook-4
 
   @impl true
   def mount(_params, _session, socket) do
@@ -40,12 +47,16 @@ defmodule PhoenixMultivitaminWeb.RarotongaAtisWatchLive do
   end
 
   @impl true
+  # region: handle-event-3
+  # focus: mark_arrival
   def handle_event("mark_arrival", %{"flight" => flight}, socket) do
     {:noreply,
      socket
      |> assign(:last_mark, "A350 arrival")
      |> prepend_line("A350-900 flight #{flight} on the Rarotonga ATIS")}
   end
+
+  # endregion: handle-event-3
 
   def handle_event("mark_squall", _params, socket) do
     {:noreply,
@@ -130,6 +141,8 @@ defmodule PhoenixMultivitaminWeb.RarotongaAtisWatchLive do
     """
   end
 
+  # region: halt
+  # focus: :halt
   defp stamp_mark("calibrate_atis", _params, socket) do
     RarotongaAtisBooth.record_hook("calibrate_atis")
 
@@ -139,10 +152,16 @@ defmodule PhoenixMultivitaminWeb.RarotongaAtisWatchLive do
      |> prepend_line("ATIS calibrated in the on_mount hook; LiveView callback skipped")}
   end
 
+  # endregion: halt
+
+  # region: cont
+  # focus: :cont
   defp stamp_mark("mark_arrival", _params, socket) do
     RarotongaAtisBooth.record_hook("mark_arrival")
     {:cont, assign(socket, :last_mark, "pending A350 arrival")}
   end
+
+  # endregion: cont
 
   defp stamp_mark(_event, _params, socket) do
     {:cont, socket}

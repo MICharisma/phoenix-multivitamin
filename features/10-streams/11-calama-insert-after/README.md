@@ -4,7 +4,7 @@ Clerk Rocío slides a mid sector for the Boeing 787-8 after Chuquicamata north.
 
 **What it teaches**
 
-- `stream_insert/4` with `at: 1` inserts after a given row.
+- `stream_insert/4` with `at: 1` puts the sector immediately after the first row. The index starts at zero.
 
 **Files**
 

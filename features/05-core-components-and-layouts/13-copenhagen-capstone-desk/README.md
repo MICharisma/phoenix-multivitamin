@@ -7,7 +7,7 @@ board uses the catalog layout, a core table, a modal, and a flash.
 
 - Capstone: layout, flash, core table, and a modal on one desk.
 - The page still does not call `flash_group`.
-- Confirming the modal is enough to toast.
+- Confirming the hold changes A17 to held, leaves B09 empty and gives Freja a flash.
 
 **Files**
 

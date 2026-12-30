@@ -16,18 +16,16 @@ defmodule PhoenixMultivitaminWeb.TaupoBeaconReceiveLive do
       socket
       |> assign_scenario("Taupō beacon receive", "Hine", "Squirrel AS350")
       |> assign(:ticks, [])
+      |> assign(:callsign, "ZK-HNZ")
       |> assign(:beacon_pid, nil)
 
     socket =
       if connected?(socket) do
-        {:ok, pid} = TaupoBeacon.start_link("ZK-HNZ")
+        {:ok, pid} = TaupoBeacon.start_link(socket.assigns.callsign)
         :ok = TaupoBeacon.subscribe(pid)
-
-        socket
-        |> assign(:beacon_pid, pid)
-        |> assign(:callsign, "ZK-HNZ")
+        assign(socket, :beacon_pid, pid)
       else
-        assign(socket, :callsign, "ZK-HNZ")
+        socket
       end
 
     {:ok, socket}
@@ -40,11 +38,15 @@ defmodule PhoenixMultivitaminWeb.TaupoBeaconReceiveLive do
     {:noreply, socket}
   end
 
+  # region: handle-info-2
+  # focus: handle_info
   @impl true
   def handle_info({:taupo_beacon, callsign, note}, socket) do
     tick = "#{callsign}: #{note}"
-    {:noreply, update(socket, :ticks, &[tick | &1])}
+    {:noreply, update(socket, :ticks, &Enum.take([tick | &1], 12))}
   end
+
+  # endregion: handle-info-2
 
   @impl true
   def render(assigns) do

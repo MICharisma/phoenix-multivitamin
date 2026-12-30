@@ -562,7 +562,9 @@ starting `assign_async` again.
 
 **What happens.** The hoist function calls
 `Process.exit(self(), :hoist_cable_snap)`. The dead `get` still renders.
-`live/2` exits `:hoist_cable_snap`. The assign never becomes `.failed`.
+The **Simulate cable failure** click starts the linked task and the view
+exits with `:hoist_cable_snap`. The assign never becomes `.failed`.
+The drill waits for a click so a reconnect can mount normally.
 
 **Why it matters.** Guides say LiveView wraps async errors. A raw exit
 of the linked task is not a wrapped failure. It is the LiveView dying.
@@ -627,7 +629,7 @@ value.
 
 ## JS commands
 
-### `JS.set_attribute/1` encodes as `set_attr`
+### `JS.set_attribute/2` encodes as `set_attr`
 
 **What happens.** The Bukhara button calls
 `JS.set_attribute({"data-fog", "thick"}, to: "#fog-flag")`. The rendered
@@ -636,12 +638,12 @@ value.
 **Why it matters.** A test or hook that greps the Elixir function name
 misses the command that actually shipped to the browser.
 
-**What to do.** Assert `set_attr` in HTML. Keep `JS.set_attribute/1` in
+**What to do.** Assert `set_attr` in HTML. Keep `JS.set_attribute/2` in
 the template.
 
 **Seen in:** [Bukhara fog flag](features/12-js-commands/06-bukhara-fog-flag/).
 
-### `JS.ignore_attributes/1` encodes as `ignore_attrs`
+### `JS.ignore_attributes/2` encodes as `ignore_attrs`
 
 **What happens.** The Ittoqqortoormiit dialog mounts
 `JS.ignore_attributes(["open"], to: "#icing-dialog")`. The rendered
@@ -652,9 +654,26 @@ DOM.
 and the client opcode are not spelled the same.
 
 **What to do.** Assert `ignore_attrs` in HTML. Keep
-`JS.ignore_attributes/1` in the template.
+`JS.ignore_attributes/2` in the template.
 
 **Seen in:** [Ittoqqortoormiit ignore](features/12-js-commands/11-ittoqqortoormiit-ignore/).
+
+## Uploads
+
+### Replacing a completion handler leaves the form on “Filing…”
+
+**What happens.** The Samarkand PUT returned 201 and the progress bar
+filled. The original transport registered `entry.onDone` to abort an
+unfinished request. That replaced LiveView’s own completion callback,
+so the pending form never submitted.
+
+**What to do.** Register cleanup with `entry.onCancel` and
+`onViewError`. Reserve 100% for the successful response. Check the
+receipt in the browser as well as the bytes on disk. Disconnecting
+during a paused PUT aborts it, and after reconnection a new transfer
+can complete.
+
+**Seen in** [Samarkand silk upload](features/14-uploads/10-samarkand-silk-upload/).
 
 ## PubSub
 
@@ -912,7 +931,7 @@ consumes the stream, and a regex written from the guides' "must be run
 inside a transaction" phrase will miss the real message.
 
 **What to do.** Wrap the stream and its consumption in
-`Repo.transaction/2`. Assert on `"cannot reduce stream outside of
+`Repo.transact/2`. Assert on `"cannot reduce stream outside of
 transaction"` when testing the failure path.
 
 **Seen in:** [Buenos Aires ledger stream](features/19-ecto-queries-and-contexts/12-buenos-aires-ledger-stream/).
@@ -953,16 +972,16 @@ missing parent, or look the parent up before insert. Do not expect
 
 ### SQLite refuses `NOT NULL` without `DEFAULT` on a populated table
 
-**What happens.** After a row exists in `coruna_hercules_cabinets`,
+**What happens.** After a row exists in the temporary `cabinet_probe` table,
 `ALTER TABLE … ADD COLUMN forbidden_mark TEXT NOT NULL` returns an
 error whose message mentions `NOT NULL` (or that a default is required).
 The same alter with `DEFAULT 0` is what the migration used for
 `lamp_hours`.
 
 **Why it matters.** An alter that looks fine on an empty table fails the
-moment production already has rows. SQLite is stricter here than a
-Postgres `ADD COLUMN … NOT NULL` that rewrites with a default in one
-step.
+moment the table has rows. The example creates its own populated temporary
+table on a checked-out connection, then drops it even when the probe fails.
+The actual cabinet schema stays unchanged.
 
 **What to do.** When adding a `null: false` column in a migration that
 may run against existing rows, pass `default:`. Probe the refusal in
@@ -1201,16 +1220,17 @@ second time returns `{:error, :already_exists}`. It does not raise. A later
 attempt leaves the first handler in place and the board may think attach
 failed when the listener is already live.
 
-**What to do.** Treat `{:error, :already_exists}` as a branch. Detach in
-`terminate/2`. Do not assume attach always returns `:ok`.
+**What to do.** For a per-board handler, include the LiveView PID in the ID
+and detach that ID in `terminate/2`. The two-board test closes one view and
+uses `:telemetry.list_handlers/1` to check that the second listener survives.
 
 **Seen in:** [Kisumu Winam metrics](features/23-telemetry-and-livedashboard/01-kisumu-winam-metrics/).
 
 ### A raising telemetry handler is auto-detached
 
 **What happens.** A Kibo handler attached with `attach_many/4` raises on the
-summit event. Telemetry detaches that handler id from every event in the
-list. Later ascent and descent emits are silent. A follow-up `detach/1`
+ascent event. Telemetry detaches that handler ID from every event in the
+list. The later descent sends no message to that handler. A follow-up `detach/1`
 returns `{:error, :not_found}`.
 
 **Why it matters.** One bad clause for one event removes the whole
@@ -1247,8 +1267,9 @@ stop events: the disconnected mount, then the connected mount.
 Production traffic that only hits the connected path still differs from
 LiveViewTest.
 
-**What to do.** Assert a count of two under `live/2`, or filter on
-`connected?(socket)` metadata if you need a single path.
+**What to do.** Check `connected?(socket)` in each start event and match
+its `telemetry_span_context` with the corresponding stop. This distinguishes
+the static render from the connected mount even when their view names agree.
 
 **Seen in:** [Toamasina vanilla gauge](features/23-telemetry-and-livedashboard/11-toamasina-vanilla-gauge/).
 

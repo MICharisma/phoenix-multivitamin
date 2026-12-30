@@ -13,6 +13,8 @@ defmodule PhoenixMultivitaminWeb.PantelleriaDeskChannel do
   @shear_kt 15
 
   @impl true
+  # region: send-2
+  # focus: :after_join
   def join("pantelleria:anemometers", payload, socket) do
     cadence_ms = payload |> Map.get("cadence_ms", 2_000) |> max(10) |> min(10_000)
     send(self(), :after_join)
@@ -21,12 +23,20 @@ defmodule PhoenixMultivitaminWeb.PantelleriaDeskChannel do
      assign(socket, cadence_ms: cadence_ms, samples: @headwind_samples, last: nil, generation: 0)}
   end
 
+  # endregion: send-2
+
   @impl true
+  # region: push-3
+  # focus: "wind_table"
   def handle_info(:after_join, socket) do
     push(socket, "wind_table", %{runway: "08/26", sensors: @sensors, shear_kt: @shear_kt})
     {:noreply, schedule_sample(socket)}
   end
 
+  # endregion: push-3
+
+  # region: with
+  # focus: abs(change)
   def handle_info({:sample, generation}, %{assigns: %{generation: generation}} = socket) do
     [sample | rest] = socket.assigns.samples
     push(socket, "anemometer", sample)
@@ -39,9 +49,16 @@ defmodule PhoenixMultivitaminWeb.PantelleriaDeskChannel do
     {:noreply, socket |> assign(samples: rest ++ [sample], last: sample) |> schedule_sample()}
   end
 
+  # endregion: with
+
+  # region: handle-info-2
+  # focus: _stale_generation
   def handle_info({:sample, _stale_generation}, socket), do: {:noreply, socket}
+  # endregion: handle-info-2
 
   @impl true
+  # region: assign-3
+  # focus: :generation
   def handle_in("pause_sampling", _payload, socket) do
     {:reply, {:ok, %{sensor_paused: socket.assigns.last && socket.assigns.last.sensor}},
      assign(socket, :generation, socket.assigns.generation + 1)}
@@ -51,6 +68,8 @@ defmodule PhoenixMultivitaminWeb.PantelleriaDeskChannel do
     {:reply, :ok,
      socket |> assign(:generation, socket.assigns.generation + 1) |> schedule_sample()}
   end
+
+  # endregion: assign-3
 
   defp schedule_sample(%{assigns: %{cadence_ms: cadence_ms, generation: generation}} = socket) do
     Process.send_after(self(), {:sample, generation}, cadence_ms)

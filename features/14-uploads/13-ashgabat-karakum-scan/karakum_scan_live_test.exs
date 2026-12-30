@@ -10,29 +10,47 @@ defmodule PhoenixMultivitaminWeb.AshgabatKarakumScanLiveTest do
 
   test "withdrawn plates are excluded and the remaining bytes are stored privately", %{conn: conn} do
     {:ok, view, _html} = live(conn, @path)
-    plates = file_input(view, "#plates-form", :plates, [
-      flight_file("karakum.pdf", "%PDF-desert-dispatch", "application/pdf"),
-      flight_file("superseded.pdf", "%PDF-outdated", "application/pdf")
-    ])
+
+    plates =
+      file_input(view, "#plates-form", :plates, [
+        flight_file("karakum.pdf", "%PDF-desert-dispatch", "application/pdf"),
+        flight_file("superseded.pdf", "%PDF-outdated", "application/pdf")
+      ])
+
     render_upload(plates, "karakum.pdf")
     view |> element("#plates-queue article:last-of-type button") |> render_click()
     view |> form("#plates-form") |> render_submit()
-    assert has_element?(view, "#stored-count", "1 plates stored")
+    assert has_element?(view, "#stored-count", "1 plate stored")
     assert has_element?(view, "#storage-notice", "Packet stored")
     assert has_element?(view, "#stored-plates li", "karakum.pdf")
     refute has_element?(view, "#stored-plates li", "superseded.pdf")
     refute has_element?(view, "#plates-queue article")
 
-    [destination] =
+    # region: lazyhtml-attribute-2
+    # focus: Archive.root
+    refute render(view) =~ Archive.root()
+
+    ["stored-plate-" <> uuid] =
       view
       |> render()
       |> LazyHTML.from_fragment()
       |> LazyHTML.query("#stored-plates li")
-      |> LazyHTML.attribute("data-path")
-    on_exit(fn -> File.rm_rf(Path.dirname(destination)) end)
+      |> LazyHTML.attribute("id")
+
+    [destination] = Path.wildcard(Path.join([Archive.root(), "*", uuid]))
+    # endregion: lazyhtml-attribute-2
+
+    on_exit(fn ->
+      File.rm(destination)
+      File.rmdir(Path.dirname(destination))
+    end)
+
+    # region: file-read-1
+    # focus: File.read!
     assert String.starts_with?(destination, Archive.root() <> "/")
     refute String.ends_with?(destination, "karakum.pdf")
     assert File.read!(destination) == "%PDF-desert-dispatch"
+    # endregion: file-read-1
   end
 
   @tag :tmp_dir

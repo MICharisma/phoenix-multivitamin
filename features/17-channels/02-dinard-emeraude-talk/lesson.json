@@ -1,0 +1,72 @@
+{
+  "title": "Dinard Émeraude talk",
+  "source": "emeraude_socket.ex",
+  "steps": [
+    {
+      "label": "Look up the crew member by badge",
+      "api": "Map.fetch/2",
+      "regions": [
+        {
+          "name": "map-fetch-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Match the Dinard stand and flight to the roster",
+      "api": "join/3",
+      "regions": [
+        {
+          "name": "emeraude_channel.ex#join-3",
+          "role": "primary"
+        },
+        {
+          "name": "map-fetch-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Show a rejected stand alongside a successful join",
+      "api": "Channel.join",
+      "regions": [
+        {
+          "name": "emeraude_talk_live.ex#channel-join",
+          "role": "primary"
+        },
+        {
+          "name": "emeraude_channel.ex#join-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Let a marshaller announce chocks on",
+      "api": "broadcast!/3",
+      "regions": [
+        {
+          "name": "emeraude_channel.ex#broadcast-3",
+          "role": "primary"
+        },
+        {
+          "name": "emeraude_channel.ex#join-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Tell other crew why the call was refused",
+      "api": ":reply",
+      "regions": [
+        {
+          "name": "emeraude_channel.ex#reply",
+          "role": "primary"
+        },
+        {
+          "name": "emeraude_channel.ex#broadcast-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

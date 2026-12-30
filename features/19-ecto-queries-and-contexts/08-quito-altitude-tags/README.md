@@ -11,6 +11,7 @@ Clerk Lucía matches Boeing 767-300F cargo labels at Quito with a SQLite-safe `l
 
 | File | Role |
 | --- | --- |
+| [`schedule.exs`](schedule.exs) | Records shared by `mix setup` and the test |
 | [`cargo_tag.ex`](cargo_tag.ex) | Tag schema |
 | [`tag_desk.ex`](tag_desk.ex) | Fragment query context |
 | [`altitude_tags_live.ex`](altitude_tags_live.ex) | Matched tag board |

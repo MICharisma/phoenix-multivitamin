@@ -8,11 +8,16 @@
 defmodule PhoenixMultivitaminWeb.MezquitaScope do
   @moduledoc false
 
+  # region: enforce-keys
+  # focus: @enforce_keys
   @enforce_keys [:controller, :station]
   defstruct [:controller, :station]
 
   @type t :: %__MODULE__{controller: String.t(), station: String.t()}
+  # endregion: enforce-keys
 
+  # region: for-controller-2
+  # focus: "lucia-cor"
   def for_controller(nil, _station), do: nil
 
   def for_controller(badge, station) when is_binary(badge) and is_binary(station) do
@@ -21,4 +26,6 @@ defmodule PhoenixMultivitaminWeb.MezquitaScope do
       _ -> nil
     end
   end
+
+  # endregion: for-controller-2
 end

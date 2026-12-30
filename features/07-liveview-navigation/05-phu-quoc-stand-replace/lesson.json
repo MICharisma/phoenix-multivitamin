@@ -1,0 +1,44 @@
+{
+  "title": "Phu Quoc stand replace",
+  "source": "stand_replace_live.ex",
+  "steps": [
+    {
+      "label": "Start Linh at A3 when no stand is named",
+      "api": "Map.get",
+      "regions": [
+        {
+          "name": "map-get",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Replace the current history entry with B7",
+      "api": "push_patch/2",
+      "regions": [
+        {
+          "name": "push-patch-2",
+          "role": "primary"
+        },
+        {
+          "name": "map-get",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Confirm the new address and the first replacement",
+      "api": "assert_patch/2",
+      "regions": [
+        {
+          "name": "stand_replace_live_test.exs#assert-patch-2",
+          "role": "primary"
+        },
+        {
+          "name": "push-patch-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

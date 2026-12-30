@@ -10,6 +10,8 @@ defmodule PhoenixMultivitaminWeb.SamarkandArchiveController do
 
   alias PhoenixMultivitamin.SamarkandArchive, as: Archive
 
+  # region: verify-1
+  # focus: Archive.verify
   def create(conn, %{"token" => token}) do
     case Archive.verify(token) do
       {:ok, %{key: key, bytes: bytes}} -> receive_inventory(conn, key, bytes)
@@ -17,6 +19,10 @@ defmodule PhoenixMultivitaminWeb.SamarkandArchiveController do
     end
   end
 
+  # endregion: verify-1
+
+  # region: read-body-2
+  # focus: byte_size
   defp receive_inventory(conn, key, bytes) do
     case read_body(conn, length: 20_001) do
       {:ok, contents, conn} ->
@@ -24,10 +30,21 @@ defmodule PhoenixMultivitaminWeb.SamarkandArchiveController do
              :ok <- Archive.store(key, contents) do
           send_resp(conn, :created, "Inventory archived")
         else
-          false -> send_resp(conn, :unprocessable_entity, "Inventory size does not match the signed size.")
-          {:error, :eexist} -> send_resp(conn, :conflict, "Inventory already archived")
-          {:error, _reason} -> send_resp(conn, :service_unavailable, "The archive is unavailable.")
+          false ->
+            send_resp(
+              conn,
+              :unprocessable_entity,
+              "Inventory size does not match the signed size."
+            )
+
+          {:error, :eexist} ->
+            send_resp(conn, :conflict, "Inventory already archived")
+
+          {:error, _reason} ->
+            send_resp(conn, :service_unavailable, "The archive is unavailable.")
         end
+
+      # endregion: read-body-2
 
       {:more, _contents, conn} ->
         send_resp(conn, :request_entity_too_large, "Inventory exceeds the archive limit.")

@@ -37,8 +37,13 @@ defmodule PhoenixMultivitaminWeb.GdanskMotlawaPresenceLive do
     do: {:noreply, assign_dispatch(socket)}
 
   defp assign_dispatch(socket) do
+    # region: presence-list-1
+    # focus: Presence.list
     presences = Presence.list(@topic)
+    # endregion: presence-list-1
 
+    # region: enum-sort-by-2
+    # focus: length(&1.devices)
     dispatchers =
       presences
       |> Enum.map(fn {name, %{metas: metas}} ->
@@ -46,10 +51,16 @@ defmodule PhoenixMultivitaminWeb.GdanskMotlawaPresenceLive do
       end)
       |> Enum.sort_by(&{-length(&1.devices), &1.name})
 
+    # endregion: enum-sort-by-2
+
+    # region: for
+    # focus: Map.update
     by_device =
       for {name, %{metas: metas}} <- presences, %{device: device} <- metas, reduce: %{} do
         index -> Map.update(index, device, [name], &Enum.uniq([name | &1]))
       end
+
+    # endregion: for
 
     assign(socket, dispatchers: dispatchers, by_device: by_device)
   end

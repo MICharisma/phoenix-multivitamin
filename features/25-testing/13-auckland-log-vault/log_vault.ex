@@ -10,19 +10,22 @@ defmodule PhoenixMultivitamin.AucklandLogVault do
 
   alias PhoenixMultivitamin.AucklandMetarClient
 
+  # region: with
+  # focus: File.write
   def archive(station, directory) when is_binary(station) and is_binary(directory) do
-    File.mkdir_p!(directory)
+    path = Path.join(directory, "#{station}.json")
 
-    case AucklandMetarClient.fetch(station) do
-      {:ok, metar} ->
-        path = Path.join(directory, "#{station}.json")
-        File.write!(path, Jason.encode!(metar))
-        Logger.info("archived Waitematā METAR for #{station}")
-        {:ok, path}
-
+    with {:ok, metar} <- AucklandMetarClient.fetch(station),
+         :ok <- File.mkdir_p(directory),
+         :ok <- File.write(path, Jason.encode!(metar)) do
+      Logger.info("archived Waitematā METAR for #{station}")
+      {:ok, path}
+    else
       {:error, reason} ->
         Logger.warning("Waitematā vault refused #{station}: #{inspect(reason)}")
         {:error, reason}
     end
   end
+
+  # endregion: with
 end

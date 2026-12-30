@@ -1,0 +1,58 @@
+{
+  "title": "Quetta ok board",
+  "source": "ok_board_live.ex",
+  "steps": [
+    {
+      "label": "Fetch the pressure as an integer",
+      "api": "assign_async/3",
+      "regions": [
+        {
+          "name": "assign-async-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Show the value only when it’s ready",
+      "api": "AsyncResult",
+      "regions": [
+        {
+          "name": "asyncresult",
+          "role": "primary"
+        },
+        {
+          "name": "assign-async-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the pending HTTP response",
+      "api": "html_response/2",
+      "regions": [
+        {
+          "name": "ok_board_live_test.exs#html-response-2",
+          "role": "primary"
+        },
+        {
+          "name": "asyncresult",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the settled pressure and aircraft together",
+      "api": "render_async/1",
+      "regions": [
+        {
+          "name": "ok_board_live_test.exs#render-async-1",
+          "role": "primary"
+        },
+        {
+          "name": "ok_board_live_test.exs#html-response-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

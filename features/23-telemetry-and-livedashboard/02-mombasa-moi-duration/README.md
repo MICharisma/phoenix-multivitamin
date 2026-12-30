@@ -7,7 +7,7 @@ runs inside `:telemetry.span/3` so start and stop share a span context.
 
 - `:telemetry.span/3` emits `EventPrefix ++ [start]` then `[stop]`.
 - The span function may return `{result, measurements, metadata}`.
-- Stop carries `duration`; both events share `telemetry_span_context`.
+- Stop carries the elapsed `duration` in native units and the scheduled `turnaround_minutes` in minutes. Both events share `telemetry_span_context`.
 
 **Files**
 

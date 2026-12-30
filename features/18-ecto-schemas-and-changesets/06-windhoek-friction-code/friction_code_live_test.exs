@@ -25,4 +25,17 @@ defmodule PhoenixMultivitaminWeb.WindhoekFrictionCodeLiveTest do
     assert has_element?(view, "#stored-friction", "MEDIUM")
     assert Repo.get_by!(WindhoekFrictionReading, runway: "26").friction == "MEDIUM"
   end
+
+  # region: load-1
+  # focus: CodeType.load
+  test "casting tidies user input while dump and load require a known code" do
+    alias PhoenixMultivitamin.WindhoekFrictionCode, as: CodeType
+    assert CodeType.cast(" good ") == {:ok, "GOOD"}
+    assert CodeType.dump("GOOD") == {:ok, "GOOD"}
+    assert CodeType.load("GOOD") == {:ok, "GOOD"}
+    assert CodeType.dump("ICE") == :error
+    assert CodeType.load("ICE") == :error
+  end
+
+  # endregion: load-1
 end

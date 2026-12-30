@@ -27,6 +27,7 @@ defmodule PhoenixMultivitaminWeb.MilfordSoundPermitsLiveTest do
     refute has_element?(view, "h3#permit-heading")
 
     view |> element("#add-hemi") |> render_click()
+    view |> element("#add-hemi") |> render_click()
     assert has_element?(view, "#party-line", "Hemi")
     assert has_element?(view, "#party-count", "4 in the party")
   end

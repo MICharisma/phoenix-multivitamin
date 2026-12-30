@@ -13,11 +13,14 @@ defmodule PhoenixMultivitaminWeb.PamplonaSanFerminMultiLiveTest do
 
     view
     |> form("#plate-form", plate: %{stand: "SF-7", litres: "4500"})
+    # region: repo-get-by-2
+    # focus: Repo.get_by!
     |> render_submit()
 
     assert has_element?(view, "#stamped-stand", "SF-7")
     assert has_element?(view, "#gate-fee", "240")
     assert Repo.get_by!(PamplonaPlate, stand: "SF-7").gate_fee_eur == 240
+    # endregion: repo-get-by-2
   end
 
   test "non-positive litres never starts the multi", %{conn: conn} do

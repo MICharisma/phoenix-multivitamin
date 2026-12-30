@@ -18,13 +18,21 @@ defmodule PhoenixMultivitaminWeb.GuadalajaraFuelFlashLive do
   end
 
   @impl true
+  # region: put-flash-3
+  # focus: :info
   def handle_event("post_bowser", _params, socket) do
     {:noreply, put_flash(socket, :info, "Luz posted Jet A-1 on stand 12")}
   end
 
+  # endregion: put-flash-3
+
+  # region: put-flash-3-3
+  # focus: :error
   def handle_event("spill_bowser", _params, socket) do
     {:noreply, put_flash(socket, :error, "Jet A-1 spill on the hydrant pit")}
   end
+
+  # endregion: put-flash-3-3
 
   @impl true
   def render(assigns) do
@@ -41,10 +49,13 @@ defmodule PhoenixMultivitaminWeb.GuadalajaraFuelFlashLive do
         layout. This page only puts it.
       </p>
 
+      <%!-- region: phx-click --%>
+      <%!-- focus: phx-click --%>
       <div class="watch-switcher">
         <button id="post-bowser" type="button" phx-click="post_bowser">Post the bowser</button>
         <button id="spill-bowser" type="button" phx-click="spill_bowser">Log a spill</button>
       </div>
+      <%!-- endregion: phx-click --%>
     </Layouts.catalog>
     """
   end

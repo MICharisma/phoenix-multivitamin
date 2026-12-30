@@ -24,6 +24,8 @@ defmodule PhoenixMultivitaminWeb.OshFilterResetLive do
   end
 
   @impl true
+  # region: stream-4
+  # focus: reset: true
   def handle_event("filter_east", %{"kind" => kind}, socket) do
     with {:ok, legs} <- filter_legs(kind) do
       {:noreply,
@@ -36,6 +38,10 @@ defmodule PhoenixMultivitaminWeb.OshFilterResetLive do
     end
   end
 
+  # endregion: stream-4
+
+  # region: for
+  # focus: ^kind
   defp filter_legs("all"), do: {:ok, @legs}
 
   defp filter_legs(kind) when kind in ~w(east west) do
@@ -43,6 +49,7 @@ defmodule PhoenixMultivitaminWeb.OshFilterResetLive do
   end
 
   defp filter_legs(_kind), do: {:error, :unknown_direction}
+  # endregion: for
 
   @impl true
   def render(assigns) do
@@ -60,6 +67,8 @@ defmodule PhoenixMultivitaminWeb.OshFilterResetLive do
       <.scenario_identity clerk={@clerk} craft={@craft} />
       <p id="filter-name">{@filter}</p>
 
+      <%!-- region: phx-value-kind --%>
+      <%!-- focus: phx-value-kind --%>
       <button
         :for={kind <- ~w(all east west)}
         id={"filter-" <> kind}
@@ -69,6 +78,7 @@ defmodule PhoenixMultivitaminWeb.OshFilterResetLive do
       >
         {String.capitalize(kind)} legs
       </button>
+      <%!-- endregion: phx-value-kind --%>
 
       <div id="legs" phx-update="stream">
         <div :for={{id, leg} <- @streams.legs} id={id}>

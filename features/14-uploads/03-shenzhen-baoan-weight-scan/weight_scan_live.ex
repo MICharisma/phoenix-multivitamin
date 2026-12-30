@@ -19,7 +19,11 @@ defmodule PhoenixMultivitaminWeb.ShenzhenBaoanWeightScanLive do
      |> assign_scenario("Shenzhen Baoan weight scan", "Mei", "Boeing 777F")
      |> assign(form: upload_form(), gross_kg: 0)
      |> stream(:receipts, [])
+     # region: allow-upload-3
+     # focus: :weights
      |> allow_upload(:weights, accept: [".csv"], max_entries: 3, max_file_size: 20_000)}
+
+    # endregion: allow-upload-3
   end
 
   @impl true
@@ -28,21 +32,31 @@ defmodule PhoenixMultivitaminWeb.ShenzhenBaoanWeightScanLive do
   def handle_event("file_weights", _params, socket) do
     case readiness(socket, :weights) do
       :ready ->
-        receipts = consume_uploaded_entries(socket, :weights, fn %{path: path}, entry ->
-          kilograms =
-            for row <- String.split(File.read!(path), "\n", trim: true),
-                [_pallet, weight] <- [String.split(row, ",")],
-                {kg, ""} <- [Integer.parse(String.trim(weight))],
-                kg > 0,
-                reduce: 0 do
-              total -> total + kg
-            end
+        # region: for
+        # focus: reduce: 0
+        receipts =
+          consume_uploaded_entries(socket, :weights, fn %{path: path}, entry ->
+            kilograms =
+              for row <- String.split(File.read!(path), "\n", trim: true),
+                  [_pallet, weight] <- [String.split(row, ",")],
+                  {kg, ""} <- [Integer.parse(String.trim(weight))],
+                  kg > 0,
+                  reduce: 0 do
+                total -> total + kg
+              end
 
-          {:ok, %WeightReceipt{id: entry.uuid, filename: entry.client_name, kilograms: kilograms}}
-        end)
+            {:ok,
+             %WeightReceipt{id: entry.uuid, filename: entry.client_name, kilograms: kilograms}}
+          end)
 
+        # endregion: for
+
+        # region: stream-3
+        # focus: :gross_kg
         gross_kg = Enum.reduce(receipts, socket.assigns.gross_kg, &(&1.kilograms + &2))
         {:noreply, socket |> assign(:gross_kg, gross_kg) |> stream(:receipts, receipts)}
+
+      # endregion: stream-3
 
       status ->
         {:noreply, put_flash(socket, :error, readiness_message(status))}
@@ -64,20 +78,35 @@ defmodule PhoenixMultivitaminWeb.ShenzhenBaoanWeightScanLive do
         </p>
       </header>
       <.scenario_identity clerk={@clerk} craft={@craft} />
-      <.form for={@form} id="weights-form" phx-change="check_weights" phx-submit="file_weights"
-        class="scenario my-6 space-y-4">
+      <.form
+        for={@form}
+        id="weights-form"
+        phx-change="check_weights"
+        phx-submit="file_weights"
+        class="scenario my-6 space-y-4"
+      >
         <label for={@uploads.weights.ref} class="block font-semibold">Pallet weights</label>
-        <.live_file_input upload={@uploads.weights} class="block w-full rounded-lg border border-stone-300 p-3" />
+        <.live_file_input
+          upload={@uploads.weights}
+          class="block w-full rounded-lg border border-stone-300 p-3"
+        />
         <.upload_queue id="weights-queue" upload={@uploads.weights} />
-        <button id="file-weights" type="submit" phx-disable-with="Filing…"
-          class="rounded-lg bg-green-900 px-5 py-2 text-white transition hover:bg-green-800 disabled:opacity-50">
+        <button
+          id="file-weights"
+          type="submit"
+          phx-disable-with="Filing…"
+          class="rounded-lg bg-green-900 px-5 py-2 text-white transition hover:bg-green-800 disabled:opacity-50"
+        >
           File pallet weights
         </button>
       </.form>
+      <%!-- region: for-6 --%>
+      <%!-- focus: @streams.receipts --%>
       <p id="gross-weight">{@gross_kg} kg</p>
       <ul id="weight-receipts" phx-update="stream" class="watch-log">
         <li :for={{dom_id, receipt} <- @streams.receipts} id={dom_id}>{to_string(receipt)}</li>
       </ul>
+      <%!-- endregion: for-6 --%>
     </Layouts.app>
     """
   end

@@ -1,0 +1,72 @@
+{
+  "title": "Lusaka hold remaining",
+  "source": "hold_card.ex",
+  "steps": [
+    {
+      "label": "Keep minutes remaining off the database table",
+      "api": "field/3",
+      "regions": [
+        {
+          "name": "field-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Check the hold and the time already spent",
+      "api": "validate_number/3",
+      "regions": [
+        {
+          "name": "validate-number-3",
+          "role": "primary"
+        },
+        {
+          "name": "field-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Calculate the balance or flag an overrun",
+      "api": "put_change/3",
+      "regions": [
+        {
+          "name": "put-change-3",
+          "role": "primary"
+        },
+        {
+          "name": "validate-number-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the stored card back immediately",
+      "api": "Repo.get!/2",
+      "regions": [
+        {
+          "name": "hold_remaining_live.ex#repo-get-2",
+          "role": "primary"
+        },
+        {
+          "name": "put-change-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare 17 minutes on insert with nil on reload",
+      "api": "assert",
+      "regions": [
+        {
+          "name": "hold_remaining_live_test.exs#assert",
+          "role": "primary"
+        },
+        {
+          "name": "hold_remaining_live.ex#repo-get-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

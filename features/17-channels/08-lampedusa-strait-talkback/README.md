@@ -7,7 +7,7 @@ Coordinator Rosaria Matina at MRCC Roma acknowledges each transmission from Guar
 - `join/3` builds its assigns from connect assigns, the topic, and the join payload.
 - A guard on `is_map_key/2` defaults a missing `last_seq` by calling `join/3` again.
 - The reply replays only transmissions after `last_seq`; `handle_in/3` accepts acknowledgements in order.
-- The JS client passes join params as a closure, so every rejoin sends the latest acknowledged seq.
+- Keyboard and pointer users can acknowledge each transmission with a button. A closure sends the latest acknowledged sequence on rejoin.
 
 **Files**
 

@@ -1,0 +1,86 @@
+{
+  "title": "Batumi front stream",
+  "source": "notam.ex",
+  "steps": [
+    {
+      "label": "Require an id and a message",
+      "api": "defstruct",
+      "regions": [
+        {
+          "name": "defstruct",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Teach the notice how to print itself",
+      "api": "String.Chars",
+      "regions": [
+        {
+          "name": "notam_label.ex#string-chars",
+          "role": "primary"
+        },
+        {
+          "name": "defstruct",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Prepare sea and mountain advisories",
+      "api": "struct",
+      "regions": [
+        {
+          "name": "front_stream_live.ex#struct",
+          "role": "primary"
+        },
+        {
+          "name": "notam_label.ex#string-chars",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Look up the issued notice and put it first",
+      "api": "stream_insert/4",
+      "regions": [
+        {
+          "name": "front_stream_live.ex#stream-insert-4",
+          "role": "primary"
+        },
+        {
+          "name": "front_stream_live.ex#struct",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Print the body through its protocol",
+      "api": "to_string/1",
+      "regions": [
+        {
+          "name": "front_stream_live.ex#to-string-1",
+          "role": "primary"
+        },
+        {
+          "name": "front_stream_live.ex#stream-insert-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Try an unknown id without disturbing the swell",
+      "api": "render_click/3",
+      "regions": [
+        {
+          "name": "front_stream_live_test.exs#render-click-3",
+          "role": "primary"
+        },
+        {
+          "name": "front_stream_live.ex#stream-insert-4",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

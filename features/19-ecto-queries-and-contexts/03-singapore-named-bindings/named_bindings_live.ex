@@ -12,6 +12,8 @@ defmodule PhoenixMultivitaminWeb.SingaporeNamedBindingsLive do
 
   @impl true
   def mount(_params, _session, socket) do
+    # region: list-flights-for-iata-1
+    # focus: "SQ"
     flights = SingaporeHubDesk.list_flights_for_iata("SQ")
 
     {:ok,
@@ -19,6 +21,8 @@ defmodule PhoenixMultivitaminWeb.SingaporeNamedBindingsLive do
      |> assign_scenario("Singapore named bindings", "Mei Ling", "Airbus A350-900")
      |> assign(:flights, flights)
      |> assign(:flight_count, length(flights))}
+
+    # endregion: list-flights-for-iata-1
   end
 
   @impl true

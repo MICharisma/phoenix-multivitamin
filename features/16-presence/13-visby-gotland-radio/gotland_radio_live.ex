@@ -37,6 +37,8 @@ defmodule PhoenixMultivitaminWeb.VisbyGotlandRadioLive do
   end
 
   @impl true
+  # region: netpresence-update-4
+  # focus: NetPresence.update
   def handle_event(
         "retune",
         %{"retune" => %{"frequency" => entered}},
@@ -50,6 +52,7 @@ defmodule PhoenixMultivitaminWeb.VisbyGotlandRadioLive do
         NetPresence.update(self(), @topic, socket.assigns.clerk, &%{&1 | frequency: frequency})
 
       {:noreply, assign(socket, frequency: frequency, form: retune_form(frequency))}
+      # endregion: netpresence-update-4
     else
       _rejected ->
         error = {"must be an airband frequency from 118.000 to 136.975 MHz", []}
@@ -61,10 +64,15 @@ defmodule PhoenixMultivitaminWeb.VisbyGotlandRadioLive do
     {:noreply, put_flash(socket, :error, "Sign on to the net before retuning.")}
   end
 
+  # region: netpresence-untrack-3
+  # focus: NetPresence.untrack
   def handle_event("sign_off", _params, %{assigns: %{clerk: call_sign}} = socket) do
     :ok = NetPresence.untrack(self(), @topic, call_sign)
     {:noreply, assign(socket, :on_net?, false)}
   end
+
+  def handle_event("sign_on", _params, %{assigns: %{on_net?: true}} = socket),
+    do: {:noreply, socket}
 
   def handle_event(
         "sign_on",
@@ -75,7 +83,11 @@ defmodule PhoenixMultivitaminWeb.VisbyGotlandRadioLive do
     {:noreply, assign(socket, :on_net?, true)}
   end
 
+  # endregion: netpresence-untrack-3
+
   @impl true
+  # region: stream-4
+  # focus: limit: -10
   def handle_info(%Broadcast{event: "presence_diff"}, socket) do
     net = RadioNet.from_presences(NetPresence.list(@topic))
 
@@ -90,6 +102,8 @@ defmodule PhoenixMultivitaminWeb.VisbyGotlandRadioLive do
      |> stream(:radio_log, log_lines, limit: -10)}
   end
 
+  # endregion: stream-4
+
   defp retune_form(frequency, errors \\ []) do
     to_form(%{"frequency" => frequency}, as: :retune, errors: errors)
   end
@@ -99,7 +113,13 @@ defmodule PhoenixMultivitaminWeb.VisbyGotlandRadioLive do
   defp log_line({:console_opened, call_sign, count}), do: "#{call_sign} opened console #{count}"
 
   defp log_line({:console_closed, call_sign, count}),
-    do: "#{call_sign} is down to #{count} console(s)"
+    do:
+      ngettext(
+        "%{station} is down to %{count} console",
+        "%{station} is down to %{count} consoles",
+        count,
+        station: call_sign
+      )
 
   defp log_line({:retuned, call_sign, frequencies}),
     do: "#{call_sign} now on #{Enum.join(frequencies, " and ")}"

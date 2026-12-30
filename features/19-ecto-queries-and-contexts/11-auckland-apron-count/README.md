@@ -11,6 +11,7 @@ Clerk Mere counts occupied and free ATR 72-500 stands at Auckland with `Repo.agg
 
 | File | Role |
 | --- | --- |
+| [`schedule.exs`](schedule.exs) | Records shared by `mix setup` and the test |
 | [`apron_stand.ex`](apron_stand.ex) | Stand schema |
 | [`apron_desk.ex`](apron_desk.ex) | Aggregate context |
 | [`apron_count_live.ex`](apron_count_live.ex) | Count board |

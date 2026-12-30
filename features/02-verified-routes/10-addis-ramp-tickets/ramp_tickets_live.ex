@@ -23,9 +23,13 @@ defmodule PhoenixMultivitaminWeb.AddisRampTicketsLive do
 
   def board_path, do: ~p"/features/02-verified-routes/10-addis-ramp-tickets"
 
+  # region: sigil-p-2
+  # focus: ~p
   def lane_path(lane) do
     ~p"/features/02-verified-routes/10-addis-ramp-tickets/kiosk/lane/#{lane}"
   end
+
+  # endregion: sigil-p-2
 
   @impl true
   def render(assigns) do

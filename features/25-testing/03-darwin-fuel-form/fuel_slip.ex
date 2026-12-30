@@ -14,6 +14,8 @@ defmodule PhoenixMultivitamin.DarwinFuelSlip do
     field :bay, :string
   end
 
+  # region: validate-number-3
+  # focus: validate_number
   def changeset(slip \\ %__MODULE__{}, attrs) do
     slip
     |> cast(attrs, [:litres, :bay])
@@ -21,4 +23,6 @@ defmodule PhoenixMultivitamin.DarwinFuelSlip do
     |> validate_number(:litres, greater_than: 0, less_than_or_equal_to: 3_200)
     |> validate_inclusion(:bay, ~w(north south))
   end
+
+  # endregion: validate-number-3
 end

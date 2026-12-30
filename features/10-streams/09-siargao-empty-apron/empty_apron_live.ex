@@ -12,13 +12,21 @@ defmodule PhoenixMultivitaminWeb.SiargaoEmptyApronLive do
     {:ok,
      socket
      |> assign_scenario("Siargao empty apron", "Ligaya", "Quest Kodiak 100")
+     # region: stream-3
+     # focus: :stands
      |> stream(:stands, [])}
+
+    # endregion: stream-3
   end
 
   @impl true
+  # region: stream-insert-3
+  # focus: stream_insert
   def handle_event("park_cloud", _params, socket) do
     {:noreply, stream_insert(socket, :stands, %{id: "cloud9", name: "Cloud 9"})}
   end
+
+  # endregion: stream-insert-3
 
   @impl true
   def render(assigns) do
@@ -39,10 +47,16 @@ defmodule PhoenixMultivitaminWeb.SiargaoEmptyApronLive do
         Park Cloud 9
       </button>
 
+      <%!-- region: only-block --%>
+      <%!-- focus: only:block --%>
       <div id="stands" phx-update="stream">
         <p class="hidden only:block" id="empty-apron">Apron is empty.</p>
+        <%!-- endregion: only-block --%>
+        <%!-- region: for --%>
+        <%!-- focus: @streams.stands --%>
         <p :for={{id, stand} <- @streams.stands} id={id}>{stand.name}</p>
       </div>
+      <%!-- endregion: for --%>
     </Layouts.app>
     """
   end

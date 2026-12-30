@@ -11,19 +11,26 @@ defmodule PhoenixMultivitaminWeb.DuxfordHangarBoardLive do
 
   @impl true
   def mount(_params, _session, socket) do
+    # region: assign-3
+    # focus: :craft
     {:ok,
      socket
      |> assign(:page_title, "Duxford hangar board")
      |> assign(:curator, "Gwendolen")
      |> assign(:craft, "Hawker Hurricane")}
+
+    # endregion: assign-3
   end
 
   @impl true
+  # region: layouts-app-1
+  # focus: live_action: :app
   def render(%{live_action: :app} = assigns) do
     ~H"""
     <Layouts.app flash={@flash}>
       <p id="app-surface">App layout</p>
       <h1>Duxford hangar board</h1>
+      # endregion: layouts-app-1
       <p class="lede">
         Curator {@curator} hangs the {@craft} under the generator app chrome.
         The root layout still owns the HTML shell.
@@ -38,6 +45,8 @@ defmodule PhoenixMultivitaminWeb.DuxfordHangarBoardLive do
     """
   end
 
+  # region: layouts-catalog-1
+  # focus: <Layouts.catalog
   def render(assigns) do
     ~H"""
     <Layouts.catalog flash={@flash}>
@@ -45,13 +54,15 @@ defmodule PhoenixMultivitaminWeb.DuxfordHangarBoardLive do
         <.link navigate={~p"/"}>Catalog</.link>
         · Core components and layouts · 01 · Duxford hangar board
       </p>
-
+      # endregion: layouts-catalog-1
       <h1>Duxford hangar board</h1>
       <p class="lede">
         Curator {@curator} keeps the {@craft} card in the vitamin-bottle layout.
         The hangar path wraps the same LiveView in <code>Layouts.app</code>.
       </p>
 
+      <%!-- region: link-1 --%>
+      <%!-- focus: href= --%>
       <div class="watch-switcher">
         <.link
           id="open-app-hangar"
@@ -60,6 +71,7 @@ defmodule PhoenixMultivitaminWeb.DuxfordHangarBoardLive do
           Open the app-layout hangar
         </.link>
       </div>
+      <%!-- endregion: link-1 --%>
     </Layouts.catalog>
     """
   end

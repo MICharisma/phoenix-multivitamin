@@ -34,27 +34,33 @@ defmodule PhoenixMultivitaminWeb.HahnweideWorkCardsLive do
     {:noreply, assign(socket, :dope_note?, false)}
   end
 
+  # region: slot-3
+  # focus: slot :dope
   slot :inner_block, required: true
   slot :dope
   attr :id, :string, required: true
   attr :station, :map, required: true
   attr :yield_station?, :boolean, default: true
+  # endregion: slot-3
 
   def work_card(assigns) do
-    assigns =
-      assign(
-        assigns,
-        :argument,
-        if(assigns.yield_station?, do: assigns.station)
-      )
-
     ~H"""
     <article id={@id} class="scenario">
       <h2>Bay {@station.name}</h2>
+      <%!-- region: render-slot-2 --%>
+      <%!-- focus: render_slot(@inner_block, --%>
       <p id={"#{@id}-yield"}>
-        {render_slot(@inner_block, @argument)}
+        <%= if @yield_station? do %>
+          {render_slot(@inner_block, @station)}
+        <% else %>
+          {render_slot(@inner_block)}
+        <% end %>
       </p>
+      <%!-- endregion: render-slot-2 --%>
+      <%!-- region: render-slot-1-5 --%>
+      <%!-- focus: render_slot(@dope) --%>
       <p id={"#{@id}-dope"}>{render_slot(@dope) || "No dope scheduled this week."}</p>
+      <%!-- endregion: render-slot-1-5 --%>
     </article>
     """
   end
@@ -84,16 +90,22 @@ defmodule PhoenixMultivitaminWeb.HahnweideWorkCardsLive do
         <button id="skip-dope" type="button" phx-click="skip_dope">Skip dope note</button>
       </div>
 
+      <%!-- region: let --%>
+      <%!-- focus: :let= --%>
       <.work_card :let={station} id="yield-card" station={@station}>
         Timber {station.timber}, siding {station.siding}, at the {station.name}.
         <:dope :if={@dope_note?}>
           Four coats of nitrate, 24 hours between.
         </:dope>
       </.work_card>
+      <%!-- endregion: let --%>
 
+      <%!-- region: render-slot-1 --%>
+      <%!-- focus: if station --%>
       <.work_card :let={station} id="nil-card" station={@station} yield_station?={false}>
         {if station, do: "got a station", else: "no station yielded"}
       </.work_card>
+      <%!-- endregion: render-slot-1 --%>
     </Layouts.catalog>
     """
   end

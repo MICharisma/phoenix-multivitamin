@@ -14,4 +14,14 @@ defmodule PhoenixMultivitaminWeb.FunafutiOnceStreamLiveTest do
     assert has_element?(view, "#hop-count", "2")
     assert has_element?(view, "#hops", "Nukufetau")
   end
+
+  # region: render-click-2
+  # focus: 1..2
+  test "two clicks in flight still add only one stop", %{conn: conn} do
+    {:ok, view, _} = live(conn, @path)
+    for _ <- 1..2, do: render_click(view, "add_nukufetau")
+    assert has_element?(view, "#hop-count", "2")
+    assert has_element?(view, "#add-nukufetau[disabled]")
+    # endregion: render-click-2
+  end
 end

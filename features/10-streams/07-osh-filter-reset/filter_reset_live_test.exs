@@ -27,6 +27,8 @@ defmodule PhoenixMultivitaminWeb.OshFilterResetLiveTest do
     assert has_element?(view, "#flash-error")
   end
 
+  # region: render-click-1
+  # focus: #filter-all
   test "the same filter callback can restore all legs", %{conn: conn} do
     {:ok, view, _html} = live(conn, @path)
     view |> element("#filter-east") |> render_click()
@@ -35,5 +37,6 @@ defmodule PhoenixMultivitaminWeb.OshFilterResetLiveTest do
 
     assert has_element?(view, "#filter-name", "all")
     assert has_element?(view, "#leg-khujand")
+    # endregion: render-click-1
   end
 end

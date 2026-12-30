@@ -4,7 +4,7 @@ Clerk Aput sends a Dash 8-300 from the Iqaluit pad to the hold board with a `<.l
 
 **What it teaches**
 
-- `<.link navigate={~p}>` is the HEEx live_redirect.
+- `<.link navigate={~p}>` opens a different LiveView.
 - The hold board is a different LiveView.
 
 **Files**

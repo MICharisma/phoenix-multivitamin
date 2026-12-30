@@ -31,6 +31,7 @@ defmodule PhoenixMultivitaminWeb.GuayaquilGuayasMailerLive do
       {:ok, email} ->
         {:noreply,
          socket
+         |> clear_flash(:error)
          |> assign(:officer, officer)
          |> assign(:compose_status, :ready)
          |> assign(:last_subject, email.subject)
@@ -43,6 +44,13 @@ defmodule PhoenixMultivitaminWeb.GuayaquilGuayasMailerLive do
         {:noreply,
          socket
          |> assign(:compose_status, :rejected)
+         |> assign(
+           last_subject: nil,
+           last_cc: nil,
+           last_bcc_count: 0,
+           last_reply_to: nil,
+           html_preview: nil
+         )
          |> put_flash(:error, "No Guayas officer named #{officer}")}
     end
   end

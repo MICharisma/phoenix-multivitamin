@@ -6,7 +6,7 @@ Nour issues runway hazard warnings at Rafic Hariri International. One broadcast 
 
 - Capstone: two desks, one `broadcast_from!/4`, no echo on the issuing desk.
 - PubSub fans the warning out; each receiving desk replies point-to-point with `send/2`.
-- `handle_params/3` picks the desk; streams re-insert a warning when its acknowledgements change.
+- `handle_params/3` picks the desk. Keep the 20 latest issues and use `update_only: true` so a delayed reply cannot restore a warning that has left the board.
 
 **Files**
 

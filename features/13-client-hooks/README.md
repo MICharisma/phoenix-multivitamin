@@ -50,7 +50,7 @@ merged `data-*` attributes and pushed events. Stream rows retain stable IDs.
 The colocated compiler scopes `.HookName` to its defining module and bundles
 it through the existing LiveSocket hook registry.
 
-Run the feature scaffolding with:
+To exercise the server callbacks, run
 
 ```sh
 mix test features/13-client-hooks
@@ -63,4 +63,4 @@ browser, try packing/unpacking the Denpasar bell, parking a Pak Ou row,
 resizing the Songshan pad, and stowing/redeploying the Kansai instrument.
 For Vientiane, use `window.liveSocket.disconnect()` and
 `window.liveSocket.connect()` in the console to exercise reconnect recovery.
-No browser behavior is recorded as a discovery until verified.
+After reconnecting, compare the new gauge readings with the station revision. The desk restarts at revision 1.

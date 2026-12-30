@@ -8,10 +8,15 @@ defmodule PhoenixMultivitaminWeb.PortoAlegreGauchoHTML do
   @moduledoc false
   use PhoenixMultivitaminWeb, :html
 
+  # region: slot-2
+  # focus: inner_block
   attr :station, :string, required: true
   attr :craft, :string, required: true
   slot :inner_block, required: true
+  # endregion: slot-2
 
+  # region: render-slot-1
+  # focus: render_slot
   def mail_layout(assigns) do
     ~H"""
     <div id="gaucho-mail-layout" style="font-family: Georgia, serif; color: #1c1917;">
@@ -27,6 +32,10 @@ defmodule PhoenixMultivitaminWeb.PortoAlegreGauchoHTML do
     """
   end
 
+  # endregion: render-slot-1
+
+  # region: mail-layout-1
+  # focus: <.mail_layout
   def wind_notice(assigns) do
     ~H"""
     <.mail_layout station={@station} craft={@craft}>
@@ -38,9 +47,15 @@ defmodule PhoenixMultivitaminWeb.PortoAlegreGauchoHTML do
     """
   end
 
+  # endregion: mail-layout-1
+
+  # region: phoenix-html-safe-to-iodata-1
+  # focus: to_iodata
   def render_to_string(function_component, assigns) do
     function_component.(assigns)
     |> Phoenix.HTML.Safe.to_iodata()
     |> IO.iodata_to_binary()
   end
+
+  # endregion: phoenix-html-safe-to-iodata-1
 end

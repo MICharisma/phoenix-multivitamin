@@ -23,6 +23,8 @@ defmodule PhoenixMultivitaminWeb.DubrovnikWallsCrewLive do
 
     socket = assign_scenario(socket, "Dubrovnik walls crew", agent, "Croatia Airlines A220-300")
 
+    # region: presence-track-4
+    # focus: @roles
     cond do
       role not in @roles ->
         {:ok, socket |> put_flash(:error, "#{role} is not a turnaround role.") |> assign_stands()}
@@ -31,6 +33,8 @@ defmodule PhoenixMultivitaminWeb.DubrovnikWallsCrewLive do
         Phoenix.PubSub.subscribe(PhoenixMultivitamin.PubSub, @topic)
         {:ok, _ref} = Presence.track(self(), @topic, stand, %{agent: agent, role: role})
         {:ok, assign_stands(socket)}
+
+      # endregion: presence-track-4
 
       true ->
         {:ok, assign_stands(socket)}
@@ -42,6 +46,8 @@ defmodule PhoenixMultivitaminWeb.DubrovnikWallsCrewLive do
     do: {:noreply, assign_stands(socket)}
 
   defp assign_stands(socket) do
+    # region: presence-list-1
+    # focus: StandCrew.from_presence
     stands =
       @topic
       |> Presence.list()
@@ -50,6 +56,8 @@ defmodule PhoenixMultivitaminWeb.DubrovnikWallsCrewLive do
 
     assign(socket, :stands, stands)
   end
+
+  # endregion: presence-list-1
 
   @impl true
   def render(assigns) do

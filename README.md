@@ -1,11 +1,13 @@
 # Phoenix Multivitamin
 
+[Read the highlighted source](https://micharisma.github.io/phoenix-multivitamin/) · [Choose a story](https://micharisma.github.io/phoenix-multivitamin/#/stories?catalog=phoenix) · [Combine libraries](https://micharisma.github.io/multivitamin-web/#/combinations?catalog=phoenix)
+
 Thirteen samples of healthy code for each feature of the
 [Phoenix](https://www.phoenixframework.org) web framework. This is the Phoenix
 sibling of
-[Stimulus Multivitamin](https://github.com/mikeymicrophone/stimulus-multivitamin)
+[Stimulus Multivitamin](https://github.com/MICharisma/stimulus-multivitamin)
 and
-[RubyLLM Multivitamin](https://github.com/mikeymicrophone/rubyllm-multivitamin).
+[RubyLLM Multivitamin](https://github.com/MICharisma/rubyllm-multivitamin).
 
 | Supplement Facts | |
 | --- | --- |
@@ -34,9 +36,16 @@ so you can see the same feature applied in thirteen different shapes.
 Every scenario uses real, domain-meaningful names. You will not find
 placeholder names here.
 
-The bottle is just opening: 25 features, 13 scenarios each, 325 of 325 bottled.
-The reference scenario that later ones copy is
-[LiveView lifecycle and events · 01 · Akureyri night watch](features/06-liveview-lifecycle-and-events/01-akureyri-night-watch/).
+## Read a story
+
+The [twelve guided stories](stories.json) visit all 25 features.
+Start with [Before the first departure](https://micharisma.github.io/phoenix-multivitamin/#/stories?catalog=phoenix&story=ice-watch).
+Compare the paper and connected versions of the [Akureyri night watch](features/06-liveview-lifecycle-and-events/01-akureyri-night-watch/),
+retry an icing probe and follow an ice reading through to the departure board.
+
+For an exercise with two browsers, open [Which clock is slow?](https://micharisma.github.io/phoenix-multivitamin/#/stories?catalog=phoenix&story=two-clocks).
+Read the highlighted callbacks and assertions on Pages. Run the Phoenix app locally
+to open two copies of the same board, close one and watch the other keep receiving events.
 
 ## Run the examples locally
 
@@ -50,13 +59,14 @@ mix phx.server
 
 Then open [http://localhost:4000](http://localhost:4000) for the catalog.
 
-`mix setup` fetches dependencies, creates the SQLite database, and builds
-assets. `mix phx.server` serves the catalog and every bottled scenario.
+`mix setup` fetches dependencies, creates the SQLite database, loads
+sample schedules for empty query desks, and builds assets. `mix phx.server` serves the catalog and every bottled scenario.
 
-Run the tests:
+Run the Elixir tests and the browser uploader tests with Node.js 22 or later.
 
 ```sh
 mix test
+node --test test/js/flight_archive_test.mjs
 ```
 
 `mix test` creates the test database, migrates it, and runs every ExUnit

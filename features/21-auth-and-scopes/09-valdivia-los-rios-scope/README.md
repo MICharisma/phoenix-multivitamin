@@ -5,9 +5,11 @@ Clerk Pascual redeems a magic fog-link token at Valdivia (ZAL) on the river estu
 **What it teaches**
 
 - Magic-link / token flow where a token becomes a Scope
-- `mint_login_token/1` and `redeem_login_token/1` via `Base.encode64` / decode
+- `mint_login_token/1` and `redeem_login_token/1` use [Phoenix.Token](https://hexdocs.pm/phoenix/Phoenix.Token.html) with a desk-specific salt and a 15-minute lifetime. Only the clerk and station enter the scope.
 - `with` for the redeem pipeline steps
 - Session key `"los_rios_token"`; socket has `:current_scope` and does not have `:current_user`
+
+The desk mints its own demonstration link. It can be redeemed again until expiry. Real sign-in would deliver it privately and record consumption for single use.
 
 **Files**
 

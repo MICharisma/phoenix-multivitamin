@@ -5,6 +5,8 @@
 
 defmodule PhoenixMultivitamin.AucklandMetarClient.Fake do
   @moduledoc false
+  # region: behaviour
+  # focus: @behaviour
   @behaviour PhoenixMultivitamin.AucklandMetarClient
 
   @impl true
@@ -23,4 +25,6 @@ defmodule PhoenixMultivitamin.AucklandMetarClient.Fake do
         {:error, {:unknown_station, other}}
     end
   end
+
+  # endregion: behaviour
 end

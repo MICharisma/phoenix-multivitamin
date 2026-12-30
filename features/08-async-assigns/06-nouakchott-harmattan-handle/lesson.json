@@ -1,0 +1,58 @@
+{
+  "title": "Nouakchott harmattan handle",
+  "source": "harmattan_handle_live.ex",
+  "steps": [
+    {
+      "label": "Mark visibility pending before work starts",
+      "api": "AsyncResult.loading/0",
+      "regions": [
+        {
+          "name": "asyncresult-loading-0",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Record the distance through dust",
+      "api": "AsyncResult.ok/2",
+      "regions": [
+        {
+          "name": "asyncresult-ok-2",
+          "role": "primary"
+        },
+        {
+          "name": "asyncresult-loading-0",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the exit reason on failure",
+      "api": "AsyncResult.failed/2",
+      "regions": [
+        {
+          "name": "asyncresult-failed-2",
+          "role": "primary"
+        },
+        {
+          "name": "asyncresult-loading-0",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Match each state to one line on Mariem’s desk",
+      "api": ":if",
+      "regions": [
+        {
+          "name": "if",
+          "role": "primary"
+        },
+        {
+          "name": "asyncresult-failed-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

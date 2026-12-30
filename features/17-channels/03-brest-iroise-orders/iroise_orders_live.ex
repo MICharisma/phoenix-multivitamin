@@ -57,6 +57,8 @@ defmodule PhoenixMultivitaminWeb.BrestIroiseOrdersLive do
         <p data-orders-lamp role="status">Connecting to the de-icing desk.</p>
       </section>
 
+      <%!-- region: channel-push --%>
+      <%!-- focus: await pushAsync --%>
       <script :type={Phoenix.LiveView.ColocatedHook} name=".IroiseOrders">
         import {Socket} from "phoenix"
 
@@ -107,6 +109,7 @@ defmodule PhoenixMultivitaminWeb.BrestIroiseOrdersLive do
           }
         }
       </script>
+      <%!-- endregion: channel-push --%>
     </Layouts.app>
     """
   end

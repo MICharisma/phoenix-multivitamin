@@ -11,6 +11,8 @@ defmodule PhoenixMultivitaminWeb.QuitoAltitudeTagsLive do
   alias PhoenixMultivitamin.QuitoTagDesk
 
   @impl true
+  # region: list-tags-matching-1
+  # focus: "oxygen"
   def mount(_params, _session, socket) do
     tags = QuitoTagDesk.list_tags_matching("oxygen")
 
@@ -19,6 +21,8 @@ defmodule PhoenixMultivitaminWeb.QuitoAltitudeTagsLive do
      |> assign_scenario("Quito altitude tags", "Lucía", "Boeing 767-300F")
      |> assign(:tags, tags)
      |> assign(:tag_count, length(tags))}
+
+    # endregion: list-tags-matching-1
   end
 
   @impl true

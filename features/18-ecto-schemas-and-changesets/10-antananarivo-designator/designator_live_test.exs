@@ -25,11 +25,21 @@ defmodule PhoenixMultivitaminWeb.AntananarivoDesignatorLiveTest do
     assert has_element?(view, "#written-callsign", "MDG441")
     assert Repo.get_by!(AntananarivoDesignator, callsign: "MDG441")
 
+    # region: refute
+    # focus: refute
     view
     |> form("#designator-form", designator: %{callsign: "MDG441"})
     |> render_submit()
 
     assert has_element?(view, "#duplicate-blocked", "duplicate blocked")
     assert has_element?(view, "#designator-form", "has already been taken")
+
+    form = form(view, "#designator-form", designator: %{callsign: "MD"})
+    render_change(form)
+    refute has_element?(view, "#duplicate-blocked")
+    render_submit(form)
+    assert has_element?(view, "#designator-form", "should be at least 4 character")
+    refute has_element?(view, "#duplicate-blocked")
+    # endregion: refute
   end
 end

@@ -1,0 +1,72 @@
+{
+  "title": "Santander Cantabria multi",
+  "source": "cantabria_desk.ex",
+  "steps": [
+    {
+      "label": "Name the manifest as the first write",
+      "api": "Multi.insert/3",
+      "regions": [
+        {
+          "name": "multi-insert-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Build a fuel slip from its generated ID",
+      "api": "Multi.insert/3",
+      "regions": [
+        {
+          "name": "multi-insert-3-2",
+          "role": "primary"
+        },
+        {
+          "name": "multi-insert-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Commit both steps together",
+      "api": "Repo.transact/1",
+      "regions": [
+        {
+          "name": "repo-transact-1",
+          "role": "primary"
+        },
+        {
+          "name": "multi-insert-3-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Preserve both inputs on a failed step",
+      "api": "to_form/2",
+      "regions": [
+        {
+          "name": "cantabria_multi_live.ex#to-form-2",
+          "role": "primary"
+        },
+        {
+          "name": "repo-transact-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Confirm zero litres rolls back the manifest too",
+      "api": "Repo.aggregate/2",
+      "regions": [
+        {
+          "name": "cantabria_multi_live_test.exs#repo-aggregate-2",
+          "role": "primary"
+        },
+        {
+          "name": "repo-transact-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Nadi stream container",
+  "source": "stream_container_live.ex",
+  "steps": [
+    {
+      "label": "Identify the container and its direct children",
+      "api": "phx-update",
+      "regions": [
+        {
+          "name": "phx-update",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Open the west slot first",
+      "api": "stream/3",
+      "regions": [
+        {
+          "name": "stream-3",
+          "role": "primary"
+        },
+        {
+          "name": "phx-update",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Add Momi without replacing the container",
+      "api": "stream_insert/3",
+      "regions": [
+        {
+          "name": "stream-insert-3",
+          "role": "primary"
+        },
+        {
+          "name": "stream-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Find both slots after the change",
+      "api": "has_element?/3",
+      "regions": [
+        {
+          "name": "stream_container_live_test.exs#has-element-3",
+          "role": "primary"
+        },
+        {
+          "name": "stream-insert-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

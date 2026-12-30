@@ -1,0 +1,86 @@
+{
+  "title": "Maputo Indian Ocean wait",
+  "source": "indian_ocean_wait_live.ex",
+  "steps": [
+    {
+      "label": "Pair the endpoint events with the router events",
+      "api": "@endpoint_events",
+      "regions": [
+        {
+          "name": "endpoint-events",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give this board a fresh probe identifier",
+      "api": "make_ref/0",
+      "regions": [
+        {
+          "name": "make-ref-0",
+          "role": "primary"
+        },
+        {
+          "name": "endpoint-events",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Attach a single listener after connection",
+      "api": ":telemetry.attach_many/4",
+      "regions": [
+        {
+          "name": "telemetry-attach-many-4",
+          "role": "primary"
+        },
+        {
+          "name": "make-ref-0",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Forward timing and routing fields without the request body",
+      "api": "Map.take/2",
+      "regions": [
+        {
+          "name": "map-take-2",
+          "role": "primary"
+        },
+        {
+          "name": "telemetry-attach-many-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep a short history at the stand",
+      "api": "Enum.take/2",
+      "regions": [
+        {
+          "name": "enum-take-2",
+          "role": "primary"
+        },
+        {
+          "name": "map-take-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Trace one request through all four dispatch events",
+      "api": "assert_receive",
+      "regions": [
+        {
+          "name": "indian_ocean_wait_live_test.exs#assert-receive",
+          "role": "primary"
+        },
+        {
+          "name": "telemetry-attach-many-4",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Dubai cargo holds",
+  "source": "cargo_holds.ex",
+  "steps": [
+    {
+      "label": "Keep the holds that have been sealed",
+      "api": "where/3",
+      "regions": [
+        {
+          "name": "where-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Sort by hold code before fetching",
+      "api": "order_by/3",
+      "regions": [
+        {
+          "name": "order-by-3",
+          "role": "primary"
+        },
+        {
+          "name": "where-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Count the holds returned by the context",
+      "api": "Repo.all/1",
+      "regions": [
+        {
+          "name": "cargo_holds_live.ex#repo-all-1",
+          "role": "primary"
+        },
+        {
+          "name": "order-by-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "See A and C in order with B missing",
+      "api": "refute",
+      "regions": [
+        {
+          "name": "cargo_holds_live_test.exs#refute",
+          "role": "primary"
+        },
+        {
+          "name": "cargo_holds_live.ex#repo-all-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

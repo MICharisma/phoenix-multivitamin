@@ -22,4 +22,14 @@ defmodule PhoenixMultivitaminWeb.VitoriaBasqueMultiLiveTest do
     assert handover.souls == 42
     assert Repo.get_by!(VitoriaBasqueReceipt, vitoria_basque_handover_id: handover.id)
   end
+
+  # region: has-element-3
+  # focus: VIT-SUR-1
+  test "a single passenger gets a singular receipt", %{conn: conn} do
+    {:ok, view, _} = live(conn, @path)
+    view |> form("#handover-form", handover: %{bay: "Sur-5", souls: "01"}) |> render_submit()
+    assert has_element?(view, "#result-line", ~r/VIT-SUR-1 · 1 soul$/)
+  end
+
+  # endregion: has-element-3
 end

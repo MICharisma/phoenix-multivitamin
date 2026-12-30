@@ -1,0 +1,72 @@
+{
+  "title": "Almaty Tian Shan upload",
+  "source": "tien_shan_upload_live.ex",
+  "steps": [
+    {
+      "label": "Start each track as soon as it arrives",
+      "api": "allow_upload/3",
+      "regions": [
+        {
+          "name": "allow-upload-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Tag the drop area with the upload reference",
+      "api": "phx-drop-target",
+      "regions": [
+        {
+          "name": "phx-drop-target",
+          "role": "primary"
+        },
+        {
+          "name": "allow-upload-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Consume one finished track and stream its digest",
+      "api": "consume_uploaded_entry/3",
+      "regions": [
+        {
+          "name": "consume-uploaded-entry-3",
+          "role": "primary"
+        },
+        {
+          "name": "phx-drop-target",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Leave incomplete tracks alone",
+      "api": "receive_track/3",
+      "regions": [
+        {
+          "name": "receive-track-3",
+          "role": "primary"
+        },
+        {
+          "name": "consume-uploaded-entry-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the second track stays queued until ready",
+      "api": "render_upload/3",
+      "regions": [
+        {
+          "name": "tien_shan_upload_live_test.exs#render-upload-3",
+          "role": "primary"
+        },
+        {
+          "name": "receive-track-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

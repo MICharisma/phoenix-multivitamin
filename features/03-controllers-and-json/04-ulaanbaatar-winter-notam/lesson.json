@@ -1,0 +1,54 @@
+{
+  "title": "Ulaanbaatar winter NOTAM",
+  "source": "winter_notam_controller.ex",
+  "steps": [
+    {
+      "label": "Look up a winter notice by series",
+      "api": "Map.fetch",
+      "regions": [
+        {
+          "name": "map-fetch",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Return JSON for the absent notice",
+      "api": "action_fallback",
+      "regions": [
+        {
+          "name": "notam_fallback.ex#action-fallback",
+          "role": "primary"
+        },
+        {
+          "name": "map-fetch",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Trigger the separate runway conversion error",
+      "api": "String.to_integer",
+      "regions": [
+        {
+          "name": "string-to-integer",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Handle that exception inside the action",
+      "api": "rescue",
+      "regions": [
+        {
+          "name": "rescue",
+          "role": "primary"
+        },
+        {
+          "name": "string-to-integer",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

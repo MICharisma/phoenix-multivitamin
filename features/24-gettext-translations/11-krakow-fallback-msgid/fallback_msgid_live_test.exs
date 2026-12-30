@@ -15,6 +15,8 @@ defmodule PhoenixMultivitaminWeb.KrakowFallbackMsgidLiveTest do
     assert Gettext.gettext(KrakowGettext, "Snow NOTAM pending review") ==
              "Snow NOTAM pending review"
 
+    # region: assert
+    # focus: #notam-line
     {:ok, view, html} = live(conn, @path)
     assert html =~ "Płyta odladzania otwarta"
     assert html =~ "Snow NOTAM pending review"
@@ -24,4 +26,6 @@ defmodule PhoenixMultivitaminWeb.KrakowFallbackMsgidLiveTest do
     html = render_click(element(view, "#classify"))
     assert html =~ "de-ice translated; NOTAM fell back to msgid"
   end
+
+  # endregion: assert
 end

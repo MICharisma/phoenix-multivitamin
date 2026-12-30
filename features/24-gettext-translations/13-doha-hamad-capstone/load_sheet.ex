@@ -8,6 +8,8 @@ defmodule PhoenixMultivitaminWeb.DohaLoadSheet do
     field :bags, :integer
   end
 
+  # region: validate-number-3
+  # focus: validate_number
   def changeset(sheet, attrs) do
     sheet
     |> cast(attrs, [:flight, :bags])
@@ -15,6 +17,10 @@ defmodule PhoenixMultivitaminWeb.DohaLoadSheet do
     |> validate_number(:bags, greater_than: 0)
   end
 
+  # endregion: validate-number-3
+
+  # region: gettext-dngettext-6
+  # focus: Gettext.dngettext
   def translate_errors(changeset) do
     backend = PhoenixMultivitaminWeb.DohaGettext
 
@@ -30,4 +36,6 @@ defmodule PhoenixMultivitaminWeb.DohaLoadSheet do
       {field, translated}
     end)
   end
+
+  # endregion: gettext-dngettext-6
 end

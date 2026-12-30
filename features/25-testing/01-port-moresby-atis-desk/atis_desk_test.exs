@@ -14,6 +14,8 @@ defmodule PhoenixMultivitaminWeb.PortMoresbyAtisDeskTest do
     assert has_element?(view, "#clerk-name", "Kila")
   end
 
+  # region: html-response-2
+  # focus: html_response
   test "show/2 renders the ATIS as HTML", %{conn: conn} do
     conn = get(conn, @atis)
     html = html_response(conn, 200)
@@ -23,6 +25,10 @@ defmodule PhoenixMultivitaminWeb.PortMoresbyAtisDeskTest do
     assert html =~ "Dash 8-200"
   end
 
+  # endregion: html-response-2
+
+  # region: json-response-2
+  # focus: json_response
   test "export/2 returns the same ATIS as JSON without the HTML view", %{conn: conn} do
     conn = get(conn, @export)
     body = json_response(conn, 200)
@@ -30,10 +36,11 @@ defmodule PhoenixMultivitaminWeb.PortMoresbyAtisDeskTest do
     assert body["atis"]["station"] == "AYPY"
     assert body["atis"]["observer"] == "Kila"
     assert body["atis"]["information"] == "Charlie"
-    refute html_response_like?(conn)
-  end
-
-  defp html_response_like?(conn) do
-    conn.resp_body =~ "<html"
+    # endregion: json-response-2
+    # region: get-resp-header-2
+    # focus: get_resp_header
+    assert [content_type] = get_resp_header(conn, "content-type")
+    assert String.starts_with?(content_type, "application/json")
+    # endregion: get-resp-header-2
   end
 end

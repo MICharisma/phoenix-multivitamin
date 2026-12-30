@@ -18,12 +18,15 @@ defmodule PhoenixMultivitaminWeb.DakarHarmattanMetarHTML do
       <dl class="station-meta">
         <dt>Station</dt>
         <dd id="metar-station">{@metar.station}</dd>
+        <%!-- region: show-1 --%>
+        <%!-- focus: @format_name --%>
         <dt>Weather</dt>
         <dd id="metar-weather">{@metar.weather}</dd>
         <dt>Format</dt>
         <dd id="metar-format">{@format_name}</dd>
         <dt>Observer</dt>
         <dd id="metar-observer">{@metar.observer}</dd>
+        <%!-- endregion: show-1 --%>
       </dl>
 
       <p class="breadcrumbs">

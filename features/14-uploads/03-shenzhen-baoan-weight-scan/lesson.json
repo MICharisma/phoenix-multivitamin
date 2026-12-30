@@ -1,0 +1,86 @@
+{
+  "title": "Shenzhen Baoan weight scan",
+  "source": "weight_receipt.ex",
+  "steps": [
+    {
+      "label": "Define a receipt for each manifest",
+      "api": "defstruct",
+      "regions": [
+        {
+          "name": "defstruct",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Accept a batch of three files",
+      "api": "allow_upload/3",
+      "regions": [
+        {
+          "name": "weight_scan_live.ex#allow-upload-3",
+          "role": "primary"
+        },
+        {
+          "name": "defstruct",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Accumulate the positive integer weights",
+      "api": "for",
+      "regions": [
+        {
+          "name": "weight_scan_live.ex#for",
+          "role": "primary"
+        },
+        {
+          "name": "weight_scan_live.ex#allow-upload-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Add the batch to the running cargo total",
+      "api": "stream/3",
+      "regions": [
+        {
+          "name": "weight_scan_live.ex#stream-3",
+          "role": "primary"
+        },
+        {
+          "name": "weight_scan_live.ex#for",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Give each receipt a printable label",
+      "api": "String.Chars",
+      "regions": [
+        {
+          "name": "weight_receipt_label.ex#string-chars",
+          "role": "primary"
+        },
+        {
+          "name": "weight_scan_live.ex#stream-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Show both the total and its source files",
+      "api": ":for",
+      "regions": [
+        {
+          "name": "weight_scan_live.ex#for-6",
+          "role": "primary"
+        },
+        {
+          "name": "weight_receipt_label.ex#string-chars",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Addis ramp tickets",
+  "source": "addis_ramp_kiosk.ex",
+  "steps": [
+    {
+      "label": "Declare the lane inside the kiosk router",
+      "api": "Phoenix.Router",
+      "regions": [
+        {
+          "name": "phoenix-router",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Compare the local lane with its forwarded path",
+      "api": "path/2",
+      "regions": [
+        {
+          "name": "addis_ramp_lane_controller.ex#path-2",
+          "role": "primary"
+        },
+        {
+          "name": "phoenix-router",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Include the kiosk prefix when linking from the ramp board",
+      "api": "sigil_p/2",
+      "regions": [
+        {
+          "name": "ramp_tickets_live.ex#sigil-p-2",
+          "role": "primary"
+        },
+        {
+          "name": "addis_ramp_lane_controller.ex#path-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

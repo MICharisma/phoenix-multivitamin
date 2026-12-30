@@ -39,9 +39,12 @@ defmodule PhoenixMultivitaminWeb.TokyoJoinPreloadLive do
       <p id="crew-count">{@crew_count}</p>
 
       <ul id="tokyo-crews">
+        <%!-- region: for --%>
+        <%!-- focus: crew.tokyo_airline --%>
         <li :for={crew <- @crews} id={"crew-#{crew.id}"}>
           {crew.role} · {crew.clerk} · {crew.tokyo_airline.name} ({crew.tokyo_airline.iata})
         </li>
+        <%!-- endregion: for --%>
       </ul>
     </Layouts.app>
     """

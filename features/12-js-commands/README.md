@@ -26,14 +26,14 @@ Official reference: [JS commands](https://hexdocs.pm/phoenix_live_view/Phoenix.L
 | --- | --- |
 | 01 | JS.toggle/1 on a drawer |
 | 02 | JS.show/1 and JS.hide/1 on a ticket |
-| 03 | JS.transition/1 for a lamp that fades |
+| 03 | JS.transition/2 for a lamp that fades |
 | 04 | JS.push/1 combined with a client command |
-| 05 | JS.add_class/1 and JS.remove_class/1 |
-| 06 | JS.set_attribute/1 on a fog flag |
+| 05 | JS.add_class/2 and JS.remove_class/2 |
+| 06 | JS.set_attribute/2 on a fog flag |
 | 07 | JS.focus/1 and JS.focus_first/1 |
-| 08 | JS.dispatch/1 of a custom event |
+| 08 | JS.dispatch/2 of a custom event |
 | 09 | to: targeting a different element |
 | 10 | Composing commands with the pipe |
-| 11 | JS.ignore_attributes/1 during a patch |
-| 12 | exec from a server-pushed command |
+| 11 | JS.ignore_attributes/2 during a patch |
+| 12 | JS.exec/2 reads a server-rendered command |
 | 13 | Capstone: toggle, push, and a transition on one board |

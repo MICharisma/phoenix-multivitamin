@@ -67,6 +67,8 @@ defmodule PhoenixMultivitaminWeb.BurgasStrandzhaOrdersTest do
     assert_reply ref, :ok, %{order_no: 1, grid: "SN-14"}
     assert_broadcast "drop_order", %{radio_discrete: "122.450", water_source: "Veleka mouth"}
 
+    # region: assert-push-2
+    # focus: not is_map_key
     # Each subscribed channel process pushes its own intercepted copy.
     assert_push "drop_order", %{
       radio_discrete: "122.450",
@@ -83,6 +85,7 @@ defmodule PhoenixMultivitaminWeb.BurgasStrandzhaOrdersTest do
 
     ref = push(lookout, "order_drop", %{landing_zone: "Strandzha peak"})
     assert_reply ref, :error, %{reason: "only Burgas Tower orders Strandzha drops"}
+    # endregion: assert-push-2
   end
 
   test "longpoll answers status 410 with a session token when the auth token is good" do

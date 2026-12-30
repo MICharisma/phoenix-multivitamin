@@ -1,0 +1,86 @@
+{
+  "title": "Pantelleria channel desk",
+  "source": "pantelleria_channel.ex",
+  "steps": [
+    {
+      "label": "Defer sampling until the desk has joined",
+      "api": "send/2",
+      "regions": [
+        {
+          "name": "send-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Seed the display with the wind table",
+      "api": "push/3",
+      "regions": [
+        {
+          "name": "push-3",
+          "role": "primary"
+        },
+        {
+          "name": "send-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare successive samples for shear",
+      "api": "with",
+      "regions": [
+        {
+          "name": "with",
+          "role": "primary"
+        },
+        {
+          "name": "push-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Invalidate the current timer when sampling pauses",
+      "api": "assign/3",
+      "regions": [
+        {
+          "name": "assign-3",
+          "role": "primary"
+        },
+        {
+          "name": "with",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Drop late readings from the previous run",
+      "api": "handle_info/2",
+      "regions": [
+        {
+          "name": "handle-info-2",
+          "role": "primary"
+        },
+        {
+          "name": "assign-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pause and restart the live trace",
+      "api": "Channel.push",
+      "regions": [
+        {
+          "name": "channel_desk_live.ex#channel-push",
+          "role": "primary"
+        },
+        {
+          "name": "handle-info-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

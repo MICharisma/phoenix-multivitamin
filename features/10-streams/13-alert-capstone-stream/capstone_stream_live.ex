@@ -16,26 +16,38 @@ defmodule PhoenixMultivitaminWeb.AlertCapstoneStreamLive do
   end
 
   @impl true
+  # region: stream-insert-3
+  # focus: MapSet.put
   def handle_event("add_lincoln", _params, socket) do
     {:noreply,
      socket
-     |> assign(:apron_count, socket.assigns.apron_count + 1)
+     |> update(:open_ids, &MapSet.put(&1, "lincoln"))
      |> stream_insert(:aprons, %{id: "lincoln", name: "Lincoln Sea"})}
   end
 
+  # endregion: stream-insert-3
+
+  # region: stream-delete-3
+  # focus: stream_delete
   def handle_event("clear_alert", _params, socket) do
     {:noreply,
      socket
-     |> assign(:apron_count, socket.assigns.apron_count - 1)
+     |> update(:open_ids, &MapSet.delete(&1, "alert"))
      |> stream_delete(:aprons, %{id: "alert", name: "Alert pad"})}
   end
 
+  # endregion: stream-delete-3
+
+  # region: stream-4
+  # focus: reset: true
   def handle_event("reset_empty", _params, socket) do
     {:noreply,
      socket
-     |> assign(:apron_count, 0)
+     |> assign(:open_ids, MapSet.new())
      |> stream(:aprons, [], reset: true)}
   end
+
+  # endregion: stream-4
 
   @impl true
   def render(assigns) do
@@ -51,7 +63,10 @@ defmodule PhoenixMultivitaminWeb.AlertCapstoneStreamLive do
       </p>
 
       <.scenario_identity clerk={@clerk} craft={@craft} />
-      <p id="apron-count">{@apron_count}</p>
+      <%!-- region: mapset-size-1 --%>
+      <%!-- focus: MapSet.size --%>
+      <p id="apron-count">{MapSet.size(@open_ids)}</p>
+      <%!-- endregion: mapset-size-1 --%>
 
       <button id="add-lincoln" type="button" phx-click="add_lincoln">
         Add Lincoln Sea
@@ -71,9 +86,13 @@ defmodule PhoenixMultivitaminWeb.AlertCapstoneStreamLive do
     """
   end
 
+  # region: mapset-new-1
+  # focus: MapSet.new
   defp reset_board(socket) do
     socket
-    |> assign(:apron_count, 1)
+    |> assign(:open_ids, MapSet.new(["alert"]))
     |> stream(:aprons, [%{id: "alert", name: "Alert pad"}])
   end
+
+  # endregion: mapset-new-1
 end

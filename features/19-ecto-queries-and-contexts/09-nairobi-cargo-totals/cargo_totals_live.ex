@@ -11,6 +11,8 @@ defmodule PhoenixMultivitaminWeb.NairobiCargoTotalsLive do
   alias PhoenixMultivitamin.NairobiCargoTotals
 
   @impl true
+  # region: airline-totals-above-1
+  # focus: 3000
   def mount(_params, _session, socket) do
     totals = NairobiCargoTotals.airline_totals_above(3000)
 
@@ -19,6 +21,8 @@ defmodule PhoenixMultivitaminWeb.NairobiCargoTotalsLive do
      |> assign_scenario("Nairobi cargo totals", "Wanjiku", "Boeing 747-400F")
      |> assign(:totals, totals)
      |> assign(:airline_count, length(totals))}
+
+    # endregion: airline-totals-above-1
   end
 
   @impl true
@@ -40,9 +44,16 @@ defmodule PhoenixMultivitaminWeb.NairobiCargoTotalsLive do
       <p id="airline-count">{@airline_count}</p>
 
       <ul id="cargo-totals">
-        <li :for={total <- @totals} id={"total-#{total.airline}"}>
-          {total.airline} · {total.total_kg} kg · {total.legs} legs
+        <%!-- region: ngettext-3 --%>
+        <%!-- focus: ngettext --%>
+        <li :for={total <- @totals} id={"total-#{URI.encode(total.airline)}"}>
+          {total.airline} · {total.total_kg} kg · {ngettext(
+            "%{count} leg",
+            "%{count} legs",
+            total.legs
+          )}
         </li>
+        <%!-- endregion: ngettext-3 --%>
       </ul>
     </Layouts.app>
     """

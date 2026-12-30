@@ -7,7 +7,7 @@ is 201 JSON from the action. A two-letter stub is `{:error, changeset}` —
 **What it teaches**
 
 - `action_fallback/1` runs when the action returns an error tuple.
-- A valid create returns the conn; only the error tuple is delegated.
+- `Ecto.Changeset.apply_action/2` accepts the two fields or returns the errors for translation.
 - Changeset errors become a JSON map, not an HTML 500.
 
 **Files**

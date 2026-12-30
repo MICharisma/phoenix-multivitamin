@@ -1,7 +1,7 @@
 # Async assigns · 08 · Aktau cancel watch
 #
 # Teaches:
-# - cancel_async/3 kills the in-flight METAR when the watch changes
+# - Give cancel_async/2 the AsyncResult returned by assign_async, not a start_async task name
 # - The cancelled result is {:exit, {:shutdown, :cancel}}
 
 defmodule PhoenixMultivitaminWeb.AktauCancelWatchLive do
@@ -16,8 +16,10 @@ defmodule PhoenixMultivitaminWeb.AktauCancelWatchLive do
   end
 
   @impl true
+  # region: handle-params-3
+  # focus: maybe_cancel_metar
   def handle_params(params, _uri, socket) do
-    watch = Map.get(params, "watch", "evening")
+    watch = if params["watch"] == "midwatch", do: "midwatch", else: "evening"
 
     socket =
       socket
@@ -28,13 +30,19 @@ defmodule PhoenixMultivitaminWeb.AktauCancelWatchLive do
     {:noreply, socket}
   end
 
+  # endregion: handle-params-3
+
   @impl true
+  # region: push-patch-2
+  # focus: push_patch
   def handle_event("patch_midwatch", _params, socket) do
     {:noreply,
      push_patch(socket,
        to: ~p"/features/08-async-assigns/08-aktau-cancel-watch?#{[watch: "midwatch"]}"
      )}
   end
+
+  # endregion: push-patch-2
 
   @impl true
   def render(assigns) do
@@ -61,19 +69,23 @@ defmodule PhoenixMultivitaminWeb.AktauCancelWatchLive do
     """
   end
 
+  # region: cancel-async-2
+  # focus: cancel_async
   defp maybe_cancel_metar(socket) do
-    if socket.assigns[:metar] do
-      cancel_async(socket, :metar)
-    else
-      socket
+    case socket.assigns[:metar] do
+      nil -> socket
+      previous -> cancel_async(socket, previous)
     end
   end
 
+  # endregion: cancel-async-2
+
+  # region: assign-async-3
+  # focus: 5_000
   defp fetch_metar(socket, watch) do
     assign_async(socket, :metar, fn ->
       if watch == "evening" do
         receive do
-          :never -> {:ok, %{metar: "evening late"}}
         after
           5_000 -> {:ok, %{metar: "evening late"}}
         end
@@ -82,4 +94,6 @@ defmodule PhoenixMultivitaminWeb.AktauCancelWatchLive do
       end
     end)
   end
+
+  # endregion: assign-async-3
 end

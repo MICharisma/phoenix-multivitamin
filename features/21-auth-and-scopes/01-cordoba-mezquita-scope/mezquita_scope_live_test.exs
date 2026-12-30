@@ -14,6 +14,8 @@ defmodule PhoenixMultivitaminWeb.CordobaMezquitaScopeLiveTest do
     refute has_element?(view, "#mezquita-board")
   end
 
+  # region: put-session-3
+  # focus: put_session
   test "mezquita_badge session builds a scope for Lucía at COR", %{conn: conn} do
     {:ok, view, _html} =
       conn
@@ -26,4 +28,6 @@ defmodule PhoenixMultivitaminWeb.CordobaMezquitaScopeLiveTest do
     assert has_element?(view, "#desk-state", "Mezquita hangar open")
     refute has_element?(view, "#guest-board")
   end
+
+  # endregion: put-session-3
 end

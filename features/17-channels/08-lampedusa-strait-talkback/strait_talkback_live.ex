@@ -50,6 +50,8 @@ defmodule PhoenixMultivitaminWeb.LampedusaStraitTalkbackLive do
         <p data-talkback-lamp role="status">Joining the strait talkback.</p>
       </section>
 
+      <%!-- region: sessionstorage-setitem --%>
+      <%!-- focus: sessionStorage.setItem --%>
       <script :type={Phoenix.LiveView.ColocatedHook} name=".StraitTalkback">
         import {Socket} from "phoenix"
 
@@ -73,7 +75,7 @@ defmodule PhoenixMultivitaminWeb.LampedusaStraitTalkbackLive do
             this.talkback.join().receive("ok", reply => this.replay(reply))
 
             this.list.addEventListener("click", ({target}) => {
-              const seq = Number(target.closest("[data-seq]")?.dataset.seq)
+              const seq = Number(target.closest("button[data-seq]")?.dataset.seq)
               if (!seq) return
               this.talkback.push("acknowledge", {seq})
                 .receive("ok", ({acknowledged_seq}) => {
@@ -91,8 +93,11 @@ defmodule PhoenixMultivitaminWeb.LampedusaStraitTalkbackLive do
           replay({missed, head_seq, signature}) {
             this.list.replaceChildren(...missed.map(({seq, station, text}) => {
               const line = document.createElement("li")
-              line.dataset.seq = seq
-              line.textContent = `${seq}/${head_seq} ${station}: ${text} (click to acknowledge)`
+              const acknowledge = document.createElement("button")
+              acknowledge.type = "button"
+              acknowledge.dataset.seq = seq
+              acknowledge.textContent = `${seq}/${head_seq} ${station}: ${text} · Acknowledge`
+              line.append(acknowledge)
               return line
             }))
             this.lamp.textContent = `${signature}: ${missed.length} unacknowledged after #${this.lastSeq}.`
@@ -102,6 +107,7 @@ defmodule PhoenixMultivitaminWeb.LampedusaStraitTalkbackLive do
           }
         }
       </script>
+      <%!-- endregion: sessionstorage-setitem --%>
     </Layouts.app>
     """
   end

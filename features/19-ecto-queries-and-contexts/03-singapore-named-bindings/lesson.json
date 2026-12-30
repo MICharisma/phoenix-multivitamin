@@ -1,0 +1,72 @@
+{
+  "title": "Singapore named bindings",
+  "source": "hub_desk.ex",
+  "steps": [
+    {
+      "label": "Name each side of the flight and airline join",
+      "api": "assoc/2",
+      "regions": [
+        {
+          "name": "assoc-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Match the IATA code and sort by flight number",
+      "api": "as/1",
+      "regions": [
+        {
+          "name": "as-1",
+          "role": "primary"
+        },
+        {
+          "name": "assoc-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Combine flight and carrier fields into one row",
+      "api": "select/3",
+      "regions": [
+        {
+          "name": "select-3",
+          "role": "primary"
+        },
+        {
+          "name": "as-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Set the Singapore desk to SQ",
+      "api": "list_flights_for_iata/1",
+      "regions": [
+        {
+          "name": "named_bindings_live.ex#list-flights-for-iata-1",
+          "role": "primary"
+        },
+        {
+          "name": "select-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check both SQ flights appear and MH608 stays out",
+      "api": "refute",
+      "regions": [
+        {
+          "name": "named_bindings_live_test.exs#refute",
+          "role": "primary"
+        },
+        {
+          "name": "named_bindings_live.ex#list-flights-for-iata-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

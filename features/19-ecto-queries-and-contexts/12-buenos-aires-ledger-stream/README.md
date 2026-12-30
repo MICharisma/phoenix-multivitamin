@@ -4,13 +4,14 @@ Clerk Valentina streams Boeing 737-800 fuel ledger lines at Buenos Aires inside 
 
 **What it teaches**
 
-- `Repo.stream/2` inside `Repo.transaction/2` with `Enum.reduce/3`.
+- `Repo.stream/2` inside `Repo.transact/2` with `Enum.reduce/3`.
 - Streaming outside a transaction raises (confirmed in the test).
 
 **Files**
 
 | File | Role |
 | --- | --- |
+| [`schedule.exs`](schedule.exs) | Records shared by `mix setup` and the test |
 | [`ledger_line.ex`](ledger_line.ex) | Ledger schema |
 | [`ledger_desk.ex`](ledger_desk.ex) | Stream-in-transaction context |
 | [`ledger_stream_live.ex`](ledger_stream_live.ex) | Sum board |

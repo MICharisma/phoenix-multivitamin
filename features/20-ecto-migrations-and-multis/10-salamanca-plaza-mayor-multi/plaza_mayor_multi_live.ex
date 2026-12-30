@@ -27,17 +27,11 @@ defmodule PhoenixMultivitaminWeb.SalamancaPlazaMayorMultiLive do
 
   @impl true
   def handle_event("place_order", %{"order" => params}, socket) do
-    qty =
-      case Integer.parse(Map.get(params, "qty", "")) do
-        {value, _} -> value
-        :error -> 0
-      end
-
     socket =
       case SalamancaPlazaDesk.place_order(
              Map.get(params, "stand", ""),
              Map.get(params, "part", ""),
-             qty
+             params["qty"]
            ) do
         {:ok, %{order: order}} ->
           socket

@@ -12,6 +12,8 @@ defmodule PhoenixMultivitaminWeb.VarnaGoldenSandsChannel do
   end
 
   @impl true
+  # region: task-async-3
+  # focus: Task.async
   def handle_in(
         "request_ctot",
         %{"flight" => flight, "eobt" => eobt, "destination" => destination},
@@ -27,6 +29,10 @@ defmodule PhoenixMultivitaminWeb.VarnaGoldenSandsChannel do
           socket.assigns.latency_ms
         ])
 
+      # endregion: task-async-3
+
+      # region: socket-ref-1
+      # focus: socket_ref
       pending = Map.put(socket.assigns.pending, task.ref, {flight, socket_ref(socket)})
       {:noreply, assign(socket, :pending, pending)}
     else
@@ -38,7 +44,11 @@ defmodule PhoenixMultivitaminWeb.VarnaGoldenSandsChannel do
     end
   end
 
+  # endregion: socket-ref-1
+
   @impl true
+  # region: reply-2
+  # focus: reply(slot_request
   def handle_info({ref, result}, %{assigns: %{pending: pending}} = socket)
       when is_map_key(pending, ref) do
     Process.demonitor(ref, [:flush])
@@ -46,6 +56,8 @@ defmodule PhoenixMultivitaminWeb.VarnaGoldenSandsChannel do
     reply(slot_request, result)
     {:noreply, assign(socket, :pending, pending)}
   end
+
+  # endregion: reply-2
 
   def handle_info({:DOWN, ref, :process, _pid, reason}, %{assigns: %{pending: pending}} = socket)
       when is_map_key(pending, ref) do

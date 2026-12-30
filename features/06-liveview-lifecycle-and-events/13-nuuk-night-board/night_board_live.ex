@@ -28,6 +28,8 @@ defmodule PhoenixMultivitaminWeb.NuukNightBoardLive do
   }
 
   @impl true
+  # region: connected-1
+  # focus: send(self()
   def mount(_params, _session, socket) do
     connected_mount? = connected?(socket)
 
@@ -40,18 +42,15 @@ defmodule PhoenixMultivitaminWeb.NuukNightBoardLive do
       |> assign(:tick_count, 0)
       |> assign(:clock_armed?, connected_mount?)
 
-    socket =
-      if connected_mount? do
-        send(self(), :board_tick)
-        socket
-      else
-        socket
-      end
+    if connected_mount?, do: send(self(), :board_tick)
+    # endregion: connected-1
 
     {:ok, socket}
   end
 
   @impl true
+  # region: handle-params-3
+  # focus: watch_key
   def handle_params(params, _uri, socket) do
     watch_key = Map.get(params, "watch", "first")
     watch = Map.get(@watches, watch_key, @watches["first"])
@@ -63,6 +62,8 @@ defmodule PhoenixMultivitaminWeb.NuukNightBoardLive do
      |> assign(:station_clock, watch.clock)}
   end
 
+  # endregion: handle-params-3
+
   @impl true
   def handle_event("log_inbound_flight", %{"flight" => flight}, socket) do
     {:noreply,
@@ -72,6 +73,8 @@ defmodule PhoenixMultivitaminWeb.NuukNightBoardLive do
      )}
   end
 
+  # region: handle-event-3
+  # focus: log_outbound_flight
   def handle_event("log_outbound_flight", %{"flight" => flight}, socket) do
     {:noreply,
      prepend_line(
@@ -80,22 +83,30 @@ defmodule PhoenixMultivitaminWeb.NuukNightBoardLive do
      )}
   end
 
+  # endregion: handle-event-3
+
   @impl true
+  # region: handle-info-2
+  # focus: Time.add
   def handle_info(:board_tick, socket) do
     if socket.assigns.clock_armed? do
       Process.send_after(self(), :board_tick, 60_000)
     end
 
+    next_minute = Time.add(socket.assigns.station_clock, 60, :second)
+
     {:noreply,
      socket
-     |> assign(:station_clock, Time.add(socket.assigns.station_clock, 60, :second))
-     |> assign(:tick_count, socket.assigns.tick_count + 1)
-     |> prepend_line(
-       "Board clock ticked to #{Calendar.strftime(Time.add(socket.assigns.station_clock, 60, :second), "%H:%M")}"
-     )}
+     |> assign(:station_clock, next_minute)
+     |> update(:tick_count, &(&1 + 1))
+     |> prepend_line("Board clock ticked to #{Calendar.strftime(next_minute, "%H:%M")}")}
   end
 
+  # endregion: handle-info-2
+
   @impl true
+  # region: terminate-2
+  # focus: terminate
   def terminate(reason, socket) do
     NuukDepartureDesk.record(%{
       controller: socket.assigns[:watch] && socket.assigns.watch.controller,
@@ -106,6 +117,8 @@ defmodule PhoenixMultivitaminWeb.NuukNightBoardLive do
 
     :ok
   end
+
+  # endregion: terminate-2
 
   @impl true
   def render(assigns) do

@@ -8,6 +8,8 @@ defmodule PhoenixMultivitamin.GranadaMetarCardsMigration do
   @moduledoc false
   use Ecto.Migration
 
+  # region: change-0
+  # focus: create table
   def change do
     create table(:granada_metar_cards) do
       add :clerk, :string, null: false
@@ -18,4 +20,6 @@ defmodule PhoenixMultivitamin.GranadaMetarCardsMigration do
       timestamps(type: :utc_datetime)
     end
   end
+
+  # endregion: change-0
 end

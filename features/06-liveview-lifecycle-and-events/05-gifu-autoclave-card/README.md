@@ -10,6 +10,7 @@ is a click.
   `render_blur/2` in LiveViewTest is the stand-in for that focus loss.
 - The blur payload is the value you pass plus any `phx-value-*` on that
   field. It is not a form change: the rest of the cure card is not sent.
+- A partial number leaves the last complete reading on the card.
 - A later blur can complete a cure that an earlier blur started. Click
   events on the same view stay separate.
 

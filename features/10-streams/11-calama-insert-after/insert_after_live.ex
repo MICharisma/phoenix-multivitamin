@@ -1,7 +1,7 @@
 # Streams · 11 · Calama insert after
 #
 # Teaches:
-# - Insert after a given id
+# - Insert after the first row by position
 
 defmodule PhoenixMultivitaminWeb.CalamaInsertAfterLive do
   @moduledoc false
@@ -12,16 +12,24 @@ defmodule PhoenixMultivitaminWeb.CalamaInsertAfterLive do
     {:ok,
      socket
      |> assign_scenario("Calama insert after", "Rocío", "Boeing 787-8")
+     # region: stream-3
+     # focus: "north"
      |> stream(:sectors, [
        %{id: "north", name: "Chuquicamata north"},
        %{id: "south", name: "Loa south"}
      ])}
+
+    # endregion: stream-3
   end
 
   @impl true
+  # region: stream-insert-4
+  # focus: at: 1
   def handle_event("insert_mid", _params, socket) do
     {:noreply, stream_insert(socket, :sectors, %{id: "mid", name: "Calama mid"}, at: 1)}
   end
+
+  # endregion: stream-insert-4
 
   @impl true
   def render(assigns) do

@@ -18,12 +18,16 @@ defmodule PhoenixMultivitaminWeb.SchipholPrintTicketLive do
   end
 
   @impl true
+  # region: live-action
+  # focus: :print
   def render(%{live_action: :print} = assigns) do
     ~H"""
     <Layouts.catalog flash={@flash}>
       <.print_jacket marshal={@marshal} craft={@craft} />
     </Layouts.catalog>
     """
+
+    # endregion: live-action
   end
 
   def render(assigns) do
@@ -41,12 +45,15 @@ defmodule PhoenixMultivitaminWeb.SchipholPrintTicketLive do
       </p>
 
       <div class="watch-switcher">
+        <%!-- region: link-1 --%>
+        <%!-- focus: href= --%>
         <.link
           id="open-print"
           href={~p"/features/05-core-components-and-layouts/11-schiphol-print-ticket/print"}
         >
           Open the print jacket
         </.link>
+        <%!-- endregion: link-1 --%>
       </div>
     </Layouts.catalog>
     """
@@ -54,6 +61,8 @@ defmodule PhoenixMultivitaminWeb.SchipholPrintTicketLive do
 
   defp print_jacket(assigns) do
     ~H"""
+    <%!-- region: print-jacket-1 --%>
+    <%!-- focus: print-banner --%>
     <article id="print-jacket" class="scenario">
       <p id="print-banner">print jacket</p>
       <h1>Schiphol print ticket</h1>
@@ -63,6 +72,7 @@ defmodule PhoenixMultivitaminWeb.SchipholPrintTicketLive do
       </p>
       <p id="marshal-name">{@marshal}</p>
     </article>
+    <%!-- endregion: print-jacket-1 --%>
     """
   end
 end

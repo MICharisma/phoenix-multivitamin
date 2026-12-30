@@ -17,23 +17,40 @@ defmodule PhoenixMultivitaminWeb.AlmatyTienShanUploadLive do
      |> assign_scenario("Almaty Tian Shan upload", "Aigerim", "Mil Mi-171")
      |> assign(form: upload_form(), track_count: 0)
      |> stream(:tracks, [])
-     |> allow_upload(:tracks, accept: [".txt"], max_entries: 3, max_file_size: 20_000,
-       auto_upload: true, progress: &receive_track/3)}
+     # region: allow-upload-3
+     # focus: auto_upload:
+     |> allow_upload(:tracks,
+       accept: [".txt"],
+       max_entries: 3,
+       max_file_size: 20_000,
+       auto_upload: true,
+       progress: &receive_track/3
+     )}
+
+    # endregion: allow-upload-3
   end
 
   @impl true
   def handle_event("check_tracks", _params, socket), do: {:noreply, socket}
 
+  # region: consume-uploaded-entry-3
+  # focus: done?: true
   defp receive_track(:tracks, %{done?: true} = entry, socket) do
-    track = consume_uploaded_entry(socket, entry, fn %{path: path} ->
-      digest = :crypto.hash(:sha256, File.read!(path)) |> Base.encode16(case: :lower)
-      {:ok, %{id: entry.uuid, name: entry.client_name, digest: digest}}
-    end)
+    track =
+      consume_uploaded_entry(socket, entry, fn %{path: path} ->
+        digest = :crypto.hash(:sha256, File.read!(path)) |> Base.encode16(case: :lower)
+        {:ok, %{id: entry.uuid, name: entry.client_name, digest: digest}}
+      end)
 
     {:noreply, socket |> stream_insert(:tracks, track) |> update(:track_count, &(&1 + 1))}
   end
 
+  # endregion: consume-uploaded-entry-3
+
+  # region: receive-track-3
+  # focus: _entry
   defp receive_track(:tracks, _entry, socket), do: {:noreply, socket}
+  # endregion: receive-track-3
 
   @impl true
   def render(assigns) do
@@ -50,16 +67,23 @@ defmodule PhoenixMultivitaminWeb.AlmatyTienShanUploadLive do
         </p>
       </header>
       <.scenario_identity clerk={@clerk} craft={@craft} />
-      <.form for={@form} id="tracks-form" phx-change="check_tracks"
-        class="scenario my-6 space-y-4">
-        <div id="track-drop" phx-drop-target={@uploads.tracks.ref}
-          class="rounded-xl border-2 border-dashed border-green-800 p-8 transition hover:bg-green-50">
+      <.form for={@form} id="tracks-form" phx-change="check_tracks" class="scenario my-6 space-y-4">
+        <%!-- region: phx-drop-target --%>
+        <%!-- focus: phx-drop-target --%>
+        <div
+          id="track-drop"
+          phx-drop-target={@uploads.tracks.ref}
+          class="rounded-xl border-2 border-dashed border-green-800 p-8 transition hover:bg-green-50"
+        >
           <label for={@uploads.tracks.ref}>Drop rescue-track logs or choose files</label>
           <.live_file_input upload={@uploads.tracks} class="mt-3 block w-full" />
         </div>
+        <%!-- endregion: phx-drop-target --%>
         <.upload_queue id="tracks-queue" upload={@uploads.tracks} />
       </.form>
-      <p id="track-count">{@track_count} tracks received</p>
+      <p id="track-count">
+        {ngettext("%{count} track received", "%{count} tracks received", @track_count)}
+      </p>
       <ul id="track-receipts" phx-update="stream" class="watch-log">
         <li :for={{dom_id, track} <- @streams.tracks} id={dom_id}>
           {track.name} · <code>{track.digest}</code>

@@ -10,7 +10,7 @@ defmodule PhoenixMultivitaminWeb.MayotteLagoonMetricsLive do
 
   alias PhoenixMultivitaminWeb.MayotteLagoonMetrics
 
-  @handler_id {__MODULE__, :lagoon_board}
+  defp handler_id, do: {__MODULE__, self()}
 
   @impl true
   def mount(_params, _session, socket) do
@@ -25,9 +25,11 @@ defmodule PhoenixMultivitaminWeb.MayotteLagoonMetricsLive do
 
     socket =
       if connected?(socket) do
+        # region: telemetry-attach-many-4
+        # focus: :telemetry.attach_many
         :ok =
           :telemetry.attach_many(
-            @handler_id,
+            handler_id(),
             [
               MayotteLagoonMetrics.crossing_event(),
               MayotteLagoonMetrics.depth_event(),
@@ -40,6 +42,7 @@ defmodule PhoenixMultivitaminWeb.MayotteLagoonMetricsLive do
         assign(socket, :listening?, true)
       else
         socket
+        # endregion: telemetry-attach-many-4
       end
 
     {:ok, socket}
@@ -47,7 +50,7 @@ defmodule PhoenixMultivitaminWeb.MayotteLagoonMetricsLive do
 
   @impl true
   def terminate(_reason, _socket) do
-    _ = :telemetry.detach(@handler_id)
+    _ = :telemetry.detach(handler_id())
     :ok
   end
 
@@ -93,6 +96,8 @@ defmodule PhoenixMultivitaminWeb.MayotteLagoonMetricsLive do
     send(pid, {:lagoon, :depth, "#{depth} m"})
   end
 
+  # region: system-convert-time-unit-3-5
+  # focus: :millisecond
   def forward_lagoon(
         [:mayotte, :lagoon, :slot_clearance],
         %{duration: duration},
@@ -103,10 +108,12 @@ defmodule PhoenixMultivitaminWeb.MayotteLagoonMetricsLive do
     send(pid, {:lagoon, :clearance, "#{quay}: #{ms} ms"})
   end
 
+  # endregion: system-convert-time-unit-3-5
+
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link>
         · Telemetry and LiveDashboard · 13 · Mayotte lagoon metrics
@@ -148,7 +155,7 @@ defmodule PhoenixMultivitaminWeb.MayotteLagoonMetricsLive do
           </li>
         </ul>
       </div>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 end

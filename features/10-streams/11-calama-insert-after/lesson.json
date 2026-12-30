@@ -1,0 +1,44 @@
+{
+  "title": "Calama insert after",
+  "source": "insert_after_live.ex",
+  "steps": [
+    {
+      "label": "Put north ahead of south",
+      "api": "stream/3",
+      "regions": [
+        {
+          "name": "stream-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Slip Calama into the second position",
+      "api": "stream_insert/4",
+      "regions": [
+        {
+          "name": "stream-insert-4",
+          "role": "primary"
+        },
+        {
+          "name": "stream-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the order of all three names",
+      "api": "render_click/1",
+      "regions": [
+        {
+          "name": "insert_after_live_test.exs#render-click-1",
+          "role": "primary"
+        },
+        {
+          "name": "stream-insert-4",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -32,11 +32,18 @@ defmodule PhoenixMultivitaminWeb.TurkuArchipelagoCrewLiveTest do
     pilot =
       PresenceSync.track_peer(Presence, @topic, "Saara", %{post: "Utö fuel barge"}, coordinator)
 
+    # region: send-2
+    # focus: previous-console
+    %{metas: [%{phx_ref: ref}]} = Presence.get_by_key(@topic, "Saara")
     PresenceSync.drop(Presence, pilot, coordinator)
     assert has_element?(coordinator, "#silent-Saara")
 
-    send(coordinator.pid, {:fade, "Saara"})
+    send(coordinator.pid, {:fade, "Saara", "previous-console"})
+    assert has_element?(coordinator, "#silent-Saara")
+
+    send(coordinator.pid, {:fade, "Saara", ref})
     refute has_element?(coordinator, "#silent-Saara")
+    # endregion: send-2
   end
 
   test "a crew member who comes back is taken out of radio silence", %{conn: conn} do

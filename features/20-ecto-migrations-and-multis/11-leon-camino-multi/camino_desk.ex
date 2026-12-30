@@ -12,6 +12,8 @@ defmodule PhoenixMultivitamin.LeonCaminoDesk do
   alias PhoenixMultivitamin.LeonCaminoStamp
   alias PhoenixMultivitamin.Repo
 
+  # region: multi-merge-2
+  # focus: Map.fetch!
   def walk_leg(from_icao, to_icao, stamp)
       when is_binary(from_icao) and is_binary(to_icao) and is_binary(stamp) do
     Multi.new()
@@ -20,9 +22,13 @@ defmodule PhoenixMultivitamin.LeonCaminoDesk do
       leg = Map.fetch!(changes, :leg)
       stamp_multi(leg, stamp)
     end)
-    |> Repo.transaction()
+    |> Repo.transact()
   end
 
+  # endregion: multi-merge-2
+
+  # region: multi-insert-3
+  # focus: :leg
   defp leg_multi(from_icao, to_icao) do
     Multi.new()
     |> Multi.insert(
@@ -36,6 +42,10 @@ defmodule PhoenixMultivitamin.LeonCaminoDesk do
     )
   end
 
+  # endregion: multi-insert-3
+
+  # region: multi-insert-3-4
+  # focus: leg.id
   defp stamp_multi(leg, stamp) do
     Multi.new()
     |> Multi.insert(
@@ -46,4 +56,6 @@ defmodule PhoenixMultivitamin.LeonCaminoDesk do
       })
     )
   end
+
+  # endregion: multi-insert-3-4
 end

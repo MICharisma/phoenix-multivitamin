@@ -27,6 +27,8 @@ defmodule PhoenixMultivitaminWeb.MaheNotamDraftLive do
   def handle_event("file_notam", %{"notam_draft" => params}, socket) do
     changeset = MaheNotamDraft.changeset(params) |> Map.put(:action, :insert)
 
+    # region: ecto-changeset-apply-action-2
+    # focus: :__struct__
     socket =
       case Ecto.Changeset.apply_action(changeset, :insert) do
         {:ok, draft} when is_map(draft) ->
@@ -37,6 +39,7 @@ defmodule PhoenixMultivitaminWeb.MaheNotamDraftLive do
 
         {:error, failed} ->
           assign(socket, :form, to_form(failed, as: :notam_draft))
+          # endregion: ecto-changeset-apply-action-2
       end
 
     {:noreply, socket}

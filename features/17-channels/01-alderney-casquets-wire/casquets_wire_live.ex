@@ -29,6 +29,8 @@ defmodule PhoenixMultivitaminWeb.AlderneyCasquetsWireLive do
   end
 
   @impl true
+  # region: endpoint-broadcast-3
+  # focus: "disconnect"
   def handle_event("sign_off_desk", _params, %{assigns: %{desk: desk}} = socket) do
     PhoenixMultivitaminWeb.Endpoint.broadcast(
       AlderneyCasquetsSocket.desk_topic(desk),
@@ -38,6 +40,8 @@ defmodule PhoenixMultivitaminWeb.AlderneyCasquetsWireLive do
 
     {:noreply, assign(socket, signed_off?: true, shift_token: "")}
   end
+
+  # endregion: endpoint-broadcast-3
 
   @impl true
   def render(assigns) do
@@ -71,6 +75,8 @@ defmodule PhoenixMultivitaminWeb.AlderneyCasquetsWireLive do
         {if(@signed_off?, do: "North desk signed off", else: "Sign off the north desk")}
       </button>
 
+      <%!-- region: socket-channel --%>
+      <%!-- focus: .channel( --%>
       <script :type={Phoenix.LiveView.ColocatedHook} name=".CasquetsWire">
         import {Socket} from "phoenix"
 
@@ -78,8 +84,7 @@ defmodule PhoenixMultivitaminWeb.AlderneyCasquetsWireLive do
           mounted() {
             this.lamp = this.el.querySelector("[data-wire-lamp]")
             this.socket = new Socket(this.el.dataset.socketPath, {
-              params: () => ({shift_token: this.el.dataset.shiftToken}),
-              logger: (kind, msg, data) => console.debug(`casquets ${kind}: ${msg}`, data)
+              params: () => ({shift_token: this.el.dataset.shiftToken})
             })
             this.socket.onOpen(() => this.lamp.textContent = "Wire open.")
             this.socket.onError(() => this.lamp.textContent = "Wire refused or dropped; retrying.")
@@ -104,6 +109,7 @@ defmodule PhoenixMultivitaminWeb.AlderneyCasquetsWireLive do
           }
         }
       </script>
+      <%!-- endregion: socket-channel --%>
     </Layouts.app>
     """
   end

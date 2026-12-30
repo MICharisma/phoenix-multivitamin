@@ -10,6 +10,8 @@ defmodule PhoenixMultivitaminWeb.RigaDaugavaPresence do
   alias PhoenixMultivitaminWeb.RigaOperatorRoster
 
   @impl true
+  # region: fetch-2
+  # focus: RigaOperatorRoster.profiles
   def fetch(_topic, presences) do
     profiles = presences |> Map.keys() |> RigaOperatorRoster.profiles()
 
@@ -17,4 +19,6 @@ defmodule PhoenixMultivitaminWeb.RigaDaugavaPresence do
       {licence, Map.put(presence, :profile, profiles[licence])}
     end
   end
+
+  # endregion: fetch-2
 end

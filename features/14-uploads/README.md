@@ -50,10 +50,11 @@ need a browser. Accepted extensions/MIME types do not prove file contents are sa
 The local examples read files before their temporary paths are removed; only
 Samarkand and Ashgabat retain bytes. Their READMEs describe storage and cleanup.
 
-Tests are scaffolding written for Phoenix 1.8.15 / LiveView 1.2. Elixir and Mix
-were unavailable while bottling this feature; CI must compile, format, and run them.
+Run the server tests and the standalone archive transport tests from the
+repository root. The latter use Node’s built-in test runner.
 
 ```sh
 mix test features/14-uploads
+node --test test/js/flight_archive_test.mjs
 mix precommit
 ```

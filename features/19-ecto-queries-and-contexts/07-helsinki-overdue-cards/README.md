@@ -11,6 +11,7 @@ Clerk Aino keeps ATR 72-600 tails at Helsinki that still have an overdue work ca
 
 | File | Role |
 | --- | --- |
+| [`schedule.exs`](schedule.exs) | Records shared by `mix setup` and the test |
 | [`aircraft.ex`](aircraft.ex) | Tail schema |
 | [`work_card.ex`](work_card.ex) | Maintenance card schema |
 | [`overdue_desk.ex`](overdue_desk.ex) | Exists subquery context |

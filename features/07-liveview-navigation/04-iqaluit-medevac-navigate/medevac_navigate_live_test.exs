@@ -11,6 +11,8 @@ defmodule PhoenixMultivitaminWeb.IqaluitMedevacNavigateLiveTest do
     assert has_element?(view, "#clerk-name", "Aput")
     assert has_element?(view, "#surface-name", "pad")
 
+    # region: follow-redirect-3
+    # focus: follow_redirect
     {:ok, hold, _html} =
       view
       |> element("#open-hold")
@@ -19,5 +21,6 @@ defmodule PhoenixMultivitaminWeb.IqaluitMedevacNavigateLiveTest do
 
     assert has_element?(hold, "#surface-name", "hold")
     assert has_element?(hold, "#craft-name", "Dash 8-300")
+    # endregion: follow-redirect-3
   end
 end

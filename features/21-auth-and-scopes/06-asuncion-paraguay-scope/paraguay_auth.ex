@@ -12,6 +12,8 @@ defmodule PhoenixMultivitaminWeb.ParaguayAuth do
 
   alias PhoenixMultivitaminWeb.ParaguayScope
 
+  # region: on-mount-4
+  # focus: :halt
   def on_mount(:require, _params, session, socket) do
     case ParaguayScope.from_token(session["paraguay_token"]) do
       %ParaguayScope{} = scope ->
@@ -21,4 +23,6 @@ defmodule PhoenixMultivitaminWeb.ParaguayAuth do
         {:halt, redirect(socket, to: "/")}
     end
   end
+
+  # endregion: on-mount-4
 end

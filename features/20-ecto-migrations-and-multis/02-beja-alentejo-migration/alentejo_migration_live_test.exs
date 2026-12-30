@@ -16,6 +16,8 @@ defmodule PhoenixMultivitaminWeb.BejaAlentejoMigrationLiveTest do
     refute function_exported?(BejaApronSlipsMigration, :change, 0)
 
     {:ok, view, _html} = live(conn, @path)
+    # region: repo-get-by-2
+    # focus: Repo.get_by!
     assert has_element?(view, "#migration-direction", "up_and_down")
 
     view
@@ -25,4 +27,6 @@ defmodule PhoenixMultivitaminWeb.BejaAlentejoMigrationLiveTest do
     assert has_element?(view, "#written-stand", "B7")
     assert Repo.get_by!(BejaApronSlip, stand: "B7").chocks_on
   end
+
+  # endregion: repo-get-by-2
 end

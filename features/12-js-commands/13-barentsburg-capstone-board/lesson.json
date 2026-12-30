@@ -1,0 +1,86 @@
+{
+  "title": "Barentsburg capstone board",
+  "source": "capstone_board_live.ex",
+  "steps": [
+    {
+      "label": "Connect the label to Lars’s open state",
+      "api": "phx-click",
+      "regions": [
+        {
+          "name": "phx-click",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Move the drawer locally",
+      "api": "JS.toggle/1",
+      "regions": [
+        {
+          "name": "js-toggle-1",
+          "role": "primary"
+        },
+        {
+          "name": "phx-click",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Dip the coal lamp without holding the patch",
+      "api": "JS.transition/3",
+      "regions": [
+        {
+          "name": "js-transition-3",
+          "role": "primary"
+        },
+        {
+          "name": "js-toggle-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Log the click on the server",
+      "api": "JS.push/2",
+      "regions": [
+        {
+          "name": "js-push-2",
+          "role": "primary"
+        },
+        {
+          "name": "js-transition-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Flip the recorded state",
+      "api": "update/3",
+      "regions": [
+        {
+          "name": "update-3",
+          "role": "primary"
+        },
+        {
+          "name": "js-push-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Open and close the same drawer",
+      "api": "render_click/1",
+      "regions": [
+        {
+          "name": "capstone_board_live_test.exs#render-click-1",
+          "role": "primary"
+        },
+        {
+          "name": "update-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

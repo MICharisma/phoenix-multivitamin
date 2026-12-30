@@ -13,22 +13,24 @@ defmodule PhoenixMultivitaminWeb.PetropavlovskCapstoneRackLive do
   def mount(_params, _session, socket) do
     {:ok,
      socket
-     |> assign(:page_title, "Petropavlovsk capstone rack")
-     |> assign(:clerk, "Yegor")
-     |> assign(:craft, "Kamov Ka-27")
+     |> assign_scenario("Petropavlovsk capstone rack", "Yegor", "Kamov Ka-27")
      |> assign(:last_hail, "quiet")
      |> assign(:pads, ["avacha", "bezymianny"])}
   end
 
   @impl true
+  # region: handle-info-2
+  # focus: :last_hail
   def handle_info({:hail, site}, socket) do
     {:noreply, assign(socket, :last_hail, site)}
   end
 
+  # endregion: handle-info-2
+
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · LiveComponents · 13 · Petropavlovsk capstone rack
       </p>
@@ -39,12 +41,14 @@ defmodule PhoenixMultivitaminWeb.PetropavlovskCapstoneRackLive do
         the sites. A hail lands on the parent.
       </p>
 
-      <p id="clerk-name">{@clerk}</p>
-      <p id="craft-name">{@craft}</p>
+      <.scenario_identity clerk={@clerk} craft={@craft} />
       <p id="last-hail">{@last_hail}</p>
 
+      <%!-- region: live-component-1 --%>
+      <%!-- focus: :for --%>
       <.live_component :for={pad <- @pads} module={PetropavlovskRackCell} id={pad} />
-    </Layouts.catalog>
+      <%!-- endregion: live-component-1 --%>
+    </Layouts.app>
     """
   end
 end

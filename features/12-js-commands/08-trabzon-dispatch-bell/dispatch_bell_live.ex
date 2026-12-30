@@ -1,7 +1,7 @@
 # JS commands · 08 · Trabzon dispatch bell
 #
 # Teaches:
-# - JS.dispatch/1 of a custom event
+# - JS.dispatch/2 and a colocated listener for the event detail
 
 defmodule PhoenixMultivitaminWeb.TrabzonDispatchBellLive do
   @moduledoc false
@@ -29,6 +29,8 @@ defmodule PhoenixMultivitaminWeb.TrabzonDispatchBellLive do
 
       <.scenario_identity clerk={@clerk} craft={@craft} />
 
+      <%!-- region: js-dispatch-2 --%>
+      <%!-- focus: detail: --%>
       <button
         id="strike-chime"
         type="button"
@@ -36,8 +38,27 @@ defmodule PhoenixMultivitaminWeb.TrabzonDispatchBellLive do
       >
         Strike chime
       </button>
+      <%!-- endregion: js-dispatch-2 --%>
 
-      <p id="chime-bell">Pontic chime.</p>
+      <%!-- region: phx-hook --%>
+      <%!-- focus: .FuelBell --%>
+      <p id="chime-bell" role="status" phx-hook=".FuelBell" phx-update="ignore">
+        Pontic chime ready.
+      </p>
+      <%!-- endregion: phx-hook --%>
+      <%!-- region: colocatedhook --%>
+      <%!-- focus: detail.stand --%>
+      <script :type={Phoenix.LiveView.ColocatedHook} name=".FuelBell">
+        export default {
+          mounted() {
+            let count = 0
+            this.el.addEventListener("fuel-chime", ({detail}) => {
+              this.el.textContent = `Chime ${++count} for the ${detail.stand} stand.`
+            })
+          }
+        }
+      </script>
+      <%!-- endregion: colocatedhook --%>
     </Layouts.app>
     """
   end

@@ -11,6 +11,8 @@ defmodule PhoenixMultivitaminWeb.SantoriniCalderaPresence do
   def init(_opts), do: {:ok, %{handovers: %{}}}
 
   @impl true
+  # region: enum-map-reduce-3
+  # focus: Enum.map_reduce
   def handle_metas(topic, %{joins: joins, leaves: leaves}, presences, state) do
     {joined, handovers} =
       Enum.map_reduce(joins, Map.get(state.handovers, topic, 0), fn {agent, %{metas: metas}},
@@ -23,6 +25,10 @@ defmodule PhoenixMultivitaminWeb.SantoriniCalderaPresence do
         end
       end)
 
+    # endregion: enum-map-reduce-3
+
+    # region: map-fetch-2
+    # focus: Map.fetch
     left =
       for {agent, _presence} <- leaves, not Map.has_key?(joins, agent) do
         case Map.fetch(presences, agent) do
@@ -31,6 +37,10 @@ defmodule PhoenixMultivitaminWeb.SantoriniCalderaPresence do
         end
       end
 
+    # endregion: map-fetch-2
+
+    # region: pubsub-local-broadcast-3
+    # focus: local_broadcast
     for event <- joined ++ left do
       Phoenix.PubSub.local_broadcast(
         PhoenixMultivitamin.PubSub,
@@ -41,4 +51,6 @@ defmodule PhoenixMultivitaminWeb.SantoriniCalderaPresence do
 
     {:ok, put_in(state, [:handovers, topic], handovers)}
   end
+
+  # endregion: pubsub-local-broadcast-3
 end

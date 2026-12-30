@@ -1,0 +1,72 @@
+{
+  "title": "Gyumri brief push",
+  "source": "brief_push_live.ex",
+  "steps": [
+    {
+      "label": "Begin with the Shirak brief concealed",
+      "api": "hidden",
+      "regions": [
+        {
+          "name": "hidden",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Reveal the brief and send the stand in one click",
+      "api": "JS.push/3",
+      "regions": [
+        {
+          "name": "js-push-3",
+          "role": "primary"
+        },
+        {
+          "name": "hidden",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the pushed stand before logging",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "js-push-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Display the server’s entry",
+      "api": "assign/3",
+      "regions": [
+        {
+          "name": "assign-3",
+          "role": "primary"
+        },
+        {
+          "name": "handle-event-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Reject a different stand",
+      "api": "put_flash/3",
+      "regions": [
+        {
+          "name": "put-flash-3",
+          "role": "primary"
+        },
+        {
+          "name": "js-push-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

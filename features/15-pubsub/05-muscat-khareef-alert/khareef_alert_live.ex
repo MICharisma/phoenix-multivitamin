@@ -26,6 +26,8 @@ defmodule PhoenixMultivitaminWeb.MuscatKhareefAlertLive do
   def handle_event("report_gust", %{"gust_kt" => gust}, socket) do
     gust_kt = String.to_integer(gust)
 
+    # region: cond
+    # focus: >= 45
     level =
       cond do
         gust_kt >= 45 -> :red
@@ -33,16 +35,24 @@ defmodule PhoenixMultivitaminWeb.MuscatKhareefAlertLive do
         true -> :advisory
       end
 
+    # endregion: cond
+
+    # region: pubsub-broadcast-3
+    # focus: :khareef
     Phoenix.PubSub.broadcast(
       PhoenixMultivitamin.PubSub,
       @topic,
       {:khareef, level, %{gust_kt: gust_kt}}
     )
 
+    # endregion: pubsub-broadcast-3
+
     {:noreply, socket}
   end
 
   @impl true
+  # region: process-send-after-3
+  # focus: Process.send_after
   def handle_info({:khareef, level, %{gust_kt: gust_kt}}, socket)
       when level in [:amber, :red] and is_integer(gust_kt) do
     serial = socket.assigns.serial + 1
@@ -50,10 +60,14 @@ defmodule PhoenixMultivitaminWeb.MuscatKhareefAlertLive do
     {:noreply, assign(socket, alert: {level, gust_kt}, serial: serial)}
   end
 
+  # endregion: process-send-after-3
+
   def handle_info({:khareef, :advisory, %{gust_kt: gust_kt}}, socket) do
     {:noreply, update(socket, :advisories, &Enum.take(["Gusting #{gust_kt} kt" | &1], 3))}
   end
 
+  # region: handle-info-2
+  # focus: serial: serial
   def handle_info({:clear_alert, serial}, %{assigns: %{serial: serial}} = socket) do
     {:noreply, assign(socket, :alert, nil)}
   end
@@ -61,6 +75,8 @@ defmodule PhoenixMultivitaminWeb.MuscatKhareefAlertLive do
   def handle_info(_stale_or_unknown, socket) do
     {:noreply, update(socket, :ignored, &(&1 + 1))}
   end
+
+  # endregion: handle-info-2
 
   @impl true
   def render(assigns) do

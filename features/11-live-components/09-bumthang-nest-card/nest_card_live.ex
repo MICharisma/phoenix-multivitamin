@@ -13,15 +13,13 @@ defmodule PhoenixMultivitaminWeb.BumthangNestCardLive do
   def mount(_params, _session, socket) do
     {:ok,
      socket
-     |> assign(:page_title, "Bumthang nest card")
-     |> assign(:clerk, "Dechen")
-     |> assign(:craft, "Xian MA60")}
+     |> assign_scenario("Bumthang nest card", "Dechen", "Xian MA60")}
   end
 
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · LiveComponents · 09 · Bumthang nest card
       </p>
@@ -31,16 +29,18 @@ defmodule PhoenixMultivitaminWeb.BumthangNestCardLive do
         Clerk {@clerk} nests a valley cell inside the {@craft} outer card.
       </p>
 
-      <p id="clerk-name">{@clerk}</p>
-      <p id="craft-name">{@craft}</p>
+      <.scenario_identity clerk={@clerk} craft={@craft} />
 
+      <%!-- region: live-component-1 --%>
+      <%!-- focus: "Chhume" --%>
       <.live_component
         module={BumthangOuterCell}
         id="outer-cell"
         clerk={@clerk}
         valley="Chhume"
       />
-    </Layouts.catalog>
+      <%!-- endregion: live-component-1 --%>
+    </Layouts.app>
     """
   end
 end

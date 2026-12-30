@@ -6,6 +6,7 @@ Clerk Pascual keeps wind and icing on a BAe 146 at Balmaceda. Wind lands. Icing 
 
 - Capstone: two boards, a failure, and a retry on one desk.
 - Wind can succeed while icing stays failed until retry.
+- Separate function heads return the dark and ready probe readings.
 
 **Files**
 

@@ -60,4 +60,22 @@ defmodule PhoenixMultivitaminWeb.IquiqueNitrateScopeLiveTest do
     assert render(view) =~ "Signed out"
     refute has_element?(view, "#nitrate-board")
   end
+
+  # region: send-2
+  # focus: Belated report
+
+  test "the desk drops other stations, clears its notes and ignores late mail", %{conn: conn} do
+    {:ok, view, _} = conn |> init_test_session(%{"nitrate_clerk" => "Valentina"}) |> live(@path)
+    send(view.pid, {:nitrate_note, "ARI", "Arica report"})
+    send(view.pid, {:nitrate_note, "IQQ", "Closed for fog"})
+    assert has_element?(view, "#nitrate-notes", "Closed for fog")
+    refute has_element?(view, "#nitrate-notes", "Arica report")
+
+    send(view.pid, {:nitrate_logout, "IQQ"})
+    assert has_element?(view, "#nitrate-locked", "Signed out")
+    send(view.pid, {:nitrate_note, "IQQ", "Belated report"})
+    refute has_element?(view, "#nitrate-notes li")
+  end
+
+  # endregion: send-2
 end

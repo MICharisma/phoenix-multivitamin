@@ -1,0 +1,86 @@
+{
+  "title": "Yerevan Ararat relay",
+  "source": "ararat_relay_live.ex",
+  "steps": [
+    {
+      "label": "Join a desk to the visibility wire",
+      "api": "PubSub.subscribe/2",
+      "regions": [
+        {
+          "name": "pubsub-subscribe-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Parse the observation in metres",
+      "api": "Integer.parse/1",
+      "regions": [
+        {
+          "name": "integer-parse-1",
+          "role": "primary"
+        },
+        {
+          "name": "pubsub-subscribe-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Skip the sender and log its report locally",
+      "api": "PubSub.broadcast_from/4",
+      "regions": [
+        {
+          "name": "pubsub-broadcast-from-4",
+          "role": "primary"
+        },
+        {
+          "name": "integer-parse-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Receive the same report at the other desk",
+      "api": "handle_info/2",
+      "regions": [
+        {
+          "name": "handle-info-2",
+          "role": "primary"
+        },
+        {
+          "name": "pubsub-broadcast-from-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Choose a label from the receiving desk’s perspective",
+      "api": "log_report/2",
+      "regions": [
+        {
+          "name": "log-report-2",
+          "role": "primary"
+        },
+        {
+          "name": "handle-info-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Find one entry at Zvartnots and a named relay at Gyumri",
+      "api": "assert_receive/2",
+      "regions": [
+        {
+          "name": "ararat_relay_live_test.exs#assert-receive-2",
+          "role": "primary"
+        },
+        {
+          "name": "log-report-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

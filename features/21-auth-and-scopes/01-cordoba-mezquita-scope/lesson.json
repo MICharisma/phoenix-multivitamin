@@ -1,0 +1,72 @@
+{
+  "title": "Córdoba Mezquita scope",
+  "source": "mezquita_scope.ex",
+  "steps": [
+    {
+      "label": "Require both a controller and a station",
+      "api": "@enforce_keys",
+      "regions": [
+        {
+          "name": "enforce-keys",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Recognize Lucía’s badge or return nil",
+      "api": "for_controller/2",
+      "regions": [
+        {
+          "name": "for-controller-2",
+          "role": "primary"
+        },
+        {
+          "name": "enforce-keys",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Put the resolved scope on the socket",
+      "api": "assign/3",
+      "regions": [
+        {
+          "name": "mezquita_scope_live.ex#assign-3",
+          "role": "primary"
+        },
+        {
+          "name": "for-controller-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Choose the hangar view by matching the scope",
+      "api": "assign_board/2",
+      "regions": [
+        {
+          "name": "mezquita_scope_live.ex#assign-board-2",
+          "role": "primary"
+        },
+        {
+          "name": "mezquita_scope_live.ex#assign-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Bring Lucía through the guest entrance",
+      "api": "put_session/3",
+      "regions": [
+        {
+          "name": "mezquita_scope_live_test.exs#put-session-3",
+          "role": "primary"
+        },
+        {
+          "name": "mezquita_scope_live.ex#assign-board-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

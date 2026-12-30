@@ -11,6 +11,7 @@ Clerk Wanjiku groups Boeing 747-400F shipments at Nairobi by airline and keeps t
 
 | File | Role |
 | --- | --- |
+| [`schedule.exs`](schedule.exs) | Records shared by `mix setup` and the test |
 | [`shipment.ex`](shipment.ex) | Shipment schema |
 | [`cargo_totals.ex`](cargo_totals.ex) | Group/having context |
 | [`cargo_totals_live.ex`](cargo_totals_live.ex) | Totals board |

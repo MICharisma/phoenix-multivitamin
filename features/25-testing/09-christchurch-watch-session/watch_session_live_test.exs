@@ -5,6 +5,8 @@ defmodule PhoenixMultivitaminWeb.ChristchurchWatchSessionLiveTest do
 
   @path "/features/25-testing/09-christchurch-watch-session"
 
+  # region: live-2
+  # focus: live(
   test "without a session the board opens on relief", %{conn: conn} do
     {:ok, view, _html} = live(conn, @path)
     assert has_element?(view, "#clerk-name", "relief")
@@ -12,6 +14,10 @@ defmodule PhoenixMultivitaminWeb.ChristchurchWatchSessionLiveTest do
     assert has_element?(view, "#session-seeded", "false")
   end
 
+  # endregion: live-2
+
+  # region: init-test-session-2
+  # focus: init_test_session
   test "init_test_session seeds Aroha onto the evening watch", %{conn: conn} do
     conn = init_test_session(conn, %{"plains_controller" => "Aroha"})
     {:ok, view, _html} = live(conn, @path)
@@ -22,6 +28,10 @@ defmodule PhoenixMultivitaminWeb.ChristchurchWatchSessionLiveTest do
     assert has_element?(view, "#craft-name", "ATR 72")
   end
 
+  # endregion: init-test-session-2
+
+  # region: has-element-3
+  # focus: #watch-name
   test "init_test_session seeds Tane onto midwatch", %{conn: conn} do
     {:ok, view, _html} =
       conn
@@ -31,4 +41,6 @@ defmodule PhoenixMultivitaminWeb.ChristchurchWatchSessionLiveTest do
     assert has_element?(view, "#clerk-name", "Tane")
     assert has_element?(view, "#watch-name", "midwatch")
   end
+
+  # endregion: has-element-3
 end

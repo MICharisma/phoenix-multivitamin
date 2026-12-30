@@ -10,7 +10,7 @@ defmodule PhoenixMultivitaminWeb.MombasaMoiDurationLive do
 
   alias PhoenixMultivitaminWeb.MombasaMoiTurnaround
 
-  @handler_id {__MODULE__, :moi_span}
+  defp handler_id, do: {__MODULE__, self()}
 
   @impl true
   def mount(_params, _session, socket) do
@@ -21,17 +21,20 @@ defmodule PhoenixMultivitaminWeb.MombasaMoiDurationLive do
       |> assign(:spans, [])
       |> assign(:listening?, false)
 
+    # region: telemetry-attach-many-4
+    # focus: :telemetry.attach_many
     socket =
       if connected?(socket) do
         :ok =
           :telemetry.attach_many(
-            @handler_id,
+            handler_id(),
             [MombasaMoiTurnaround.start_event(), MombasaMoiTurnaround.stop_event()],
             &__MODULE__.forward_span/4,
             self()
           )
 
         assign(socket, :listening?, true)
+        # endregion: telemetry-attach-many-4
       else
         socket
       end
@@ -41,21 +44,18 @@ defmodule PhoenixMultivitaminWeb.MombasaMoiDurationLive do
 
   @impl true
   def terminate(_reason, _socket) do
-    _ = :telemetry.detach(@handler_id)
+    _ = :telemetry.detach(handler_id())
     :ok
   end
 
   @impl true
   def handle_event("clear_stand", %{"stand" => stand, "minutes" => minutes}, socket) do
-    minutes = String.to_integer(minutes)
-
     socket =
-      case MombasaMoiTurnaround.run(stand, minutes) do
-        %{status: :cleared} = result ->
-          assign(socket, :last_clearance, result)
-
-        {:error, :non_positive_turnaround} ->
-          put_flash(socket, :error, "Turnaround minutes must be positive.")
+      with {minutes, ""} <- Integer.parse(minutes),
+           %{status: :cleared} = result <- MombasaMoiTurnaround.run(stand, minutes) do
+        socket |> clear_flash(:error) |> assign(:last_clearance, result)
+      else
+        _ -> put_flash(socket, :error, "Turnaround minutes must be positive.")
       end
 
     {:noreply, socket}
@@ -63,16 +63,21 @@ defmodule PhoenixMultivitaminWeb.MombasaMoiDurationLive do
 
   @impl true
   def handle_info({:moi_span, kind, measurements, metadata}, socket) do
+    # region: access-get-2
+    # focus: turnaround_minutes
     entry = %{
       kind: kind,
       stand: metadata[:stand],
-      duration_ms: duration_ms(measurements),
+      turnaround_minutes: measurements[:turnaround_minutes],
+      duration_us: duration_us(measurements),
       system_time?: Map.has_key?(measurements, :system_time),
       context?: Map.has_key?(metadata, :telemetry_span_context)
     }
 
     {:noreply, update(socket, :spans, fn spans -> Enum.take([entry | spans], 8) end)}
   end
+
+  # endregion: access-get-2
 
   def forward_span([_, _, _, :start], measurements, metadata, pid) do
     send(pid, {:moi_span, :start, measurements, metadata})
@@ -82,16 +87,19 @@ defmodule PhoenixMultivitaminWeb.MombasaMoiDurationLive do
     send(pid, {:moi_span, :stop, measurements, metadata})
   end
 
-  defp duration_ms(%{duration: duration}) do
-    System.convert_time_unit(duration, :native, :millisecond)
+  # region: system-convert-time-unit-3
+  # focus: :microsecond
+  defp duration_us(%{duration: duration}) do
+    System.convert_time_unit(duration, :native, :microsecond)
   end
 
-  defp duration_ms(_), do: nil
+  defp duration_us(_), do: nil
+  # endregion: system-convert-time-unit-3
 
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link>
         · Telemetry and LiveDashboard · 02 · Mombasa Moi duration
@@ -136,16 +144,16 @@ defmodule PhoenixMultivitaminWeb.MombasaMoiDurationLive do
         <ul>
           <li :for={{span, index} <- Enum.with_index(@spans)} id={"span-#{index}"}>
             {span.kind} · {span.stand}
-            <%= if span.duration_ms do %>
-              · {span.duration_ms} ms
-            <% end %>
+            <span :if={span.duration_us}>
+              · {span.turnaround_minutes} min turnaround · {span.duration_us} µs in the span
+            </span>
             <%= if span.context? do %>
               · context present
             <% end %>
           </li>
         </ul>
       </div>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 end

@@ -9,6 +9,8 @@ defmodule PhoenixMultivitaminWeb.MaleAtollSlotListController do
   use PhoenixMultivitaminWeb, :controller
 
   @slots %{
+    # region: map
+    # focus: hulhule-14
     "hulhule-14" => %{
       id: "hulhule-14",
       clerk: "Mariyam",
@@ -17,17 +19,26 @@ defmodule PhoenixMultivitaminWeb.MaleAtollSlotListController do
       island: "Hulhulé",
       minutes: 45
     }
+    # endregion: map
   }
 
+  # region: map-fetch
+  # focus: Map.fetch
   def show(conn, %{"id" => id}) do
     case Map.fetch(@slots, id) do
       {:ok, slot} ->
         json(conn, %{slot: slot})
 
+      # endregion: map-fetch
+
+      # region: put-status-2
+      # focus: :not_found
       :error ->
         conn
         |> put_status(:not_found)
         |> json(%{error: "slot_missing", id: id, station: "VRMM"})
     end
+
+    # endregion: put-status-2
   end
 end

@@ -6,6 +6,8 @@
 defmodule PhoenixMultivitamin.SantiagoSqliteConstraintProbe do
   @moduledoc false
 
+  # region: execute-ddl-1
+  # focus: execute_ddl
   def try_add_check_constraint do
     constraint = %Ecto.Migration.Constraint{
       table: :santiago_vault_tickets,
@@ -19,4 +21,6 @@ defmodule PhoenixMultivitamin.SantiagoSqliteConstraintProbe do
     e in ArgumentError ->
       {:refused, Exception.message(e)}
   end
+
+  # endregion: execute-ddl-1
 end

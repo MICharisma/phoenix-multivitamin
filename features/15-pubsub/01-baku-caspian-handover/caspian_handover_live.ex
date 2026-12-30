@@ -9,12 +9,18 @@ defmodule PhoenixMultivitaminWeb.BakuCaspianHandoverLive do
   @moduledoc false
   use PhoenixMultivitaminWeb, :live_view
 
+  # region: module-attribute
+  # focus: @topic
   @topic "baku:caspian-handovers"
+  # endregion: module-attribute
   @sectors ~w(Caspian-North Caspian-South Absheron)
 
   @impl true
+  # region: pubsub-subscribe-2
+  # focus: connected?
   def mount(_params, _session, socket) do
     if connected?(socket), do: Phoenix.PubSub.subscribe(PhoenixMultivitamin.PubSub, @topic)
+    # endregion: pubsub-subscribe-2
 
     {:ok,
      socket
@@ -28,6 +34,8 @@ defmodule PhoenixMultivitaminWeb.BakuCaspianHandoverLive do
   end
 
   @impl true
+  # region: pubsub-broadcast-3
+  # focus: PubSub.broadcast
   def handle_event("post_handover", %{"handover" => %{"sector" => sector} = handover}, socket)
       when sector in @sectors do
     controller = handover |> Map.get("controller", "") |> String.trim()
@@ -41,14 +49,20 @@ defmodule PhoenixMultivitaminWeb.BakuCaspianHandoverLive do
     {:noreply, socket}
   end
 
+  # endregion: pubsub-broadcast-3
+
   def handle_event("post_handover", _params, socket) do
     {:noreply, put_flash(socket, :error, "Pick one of the Caspian sectors on this board")}
   end
 
   @impl true
+  # region: handle-info-2
+  # focus: Enum.take
   def handle_info({:handover_posted, sector, controller}, socket) do
     {:noreply, update(socket, :handovers, &Enum.take([{sector, controller} | &1], 5))}
   end
+
+  # endregion: handle-info-2
 
   @impl true
   def render(assigns) do

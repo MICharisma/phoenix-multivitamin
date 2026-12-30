@@ -24,8 +24,8 @@ defmodule PhoenixMultivitaminWeb.PamplonaSanFerminMultiLive do
   def handle_event("stamp_plate", %{"plate" => params}, socket) do
     litres =
       case Integer.parse(Map.get(params, "litres", "")) do
-        {value, _} -> value
-        :error -> 0
+        {value, ""} -> value
+        _ -> 0
       end
 
     socket =

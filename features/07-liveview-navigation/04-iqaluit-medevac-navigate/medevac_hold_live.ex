@@ -8,18 +8,20 @@ defmodule PhoenixMultivitaminWeb.IqaluitMedevacHoldLive do
   use PhoenixMultivitaminWeb, :live_view
 
   @impl true
+  # region: mount-3
+  # focus: assign_scenario
   def mount(_params, _session, socket) do
     {:ok,
      socket
-     |> assign(:page_title, "Iqaluit medevac navigate")
-     |> assign(:clerk, "Aput")
-     |> assign(:craft, "Dash 8-300")}
+     |> assign_scenario("Iqaluit medevac navigate", "Aput", "Dash 8-300")}
   end
+
+  # endregion: mount-3
 
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · LiveView navigation · 04 · Iqaluit medevac navigate
       </p>
@@ -29,10 +31,9 @@ defmodule PhoenixMultivitaminWeb.IqaluitMedevacHoldLive do
         Clerk {@clerk} holds the {@craft} on the medevac hold board.
       </p>
 
-      <p id="clerk-name">{@clerk}</p>
-      <p id="craft-name">{@craft}</p>
+      <.scenario_identity clerk={@clerk} craft={@craft} />
       <p id="surface-name">hold</p>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 end

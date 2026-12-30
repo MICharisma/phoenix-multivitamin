@@ -27,17 +27,20 @@ defmodule PhoenixMultivitaminWeb.ZanzibarSpiceRunTicketLive do
 
       <h1>Zanzibar spice-run ticket</h1>
       <p class="lede">
-        Clerk {@person} lists Let L-410 clove and cinnamon tickets at {@station}. <code>index/2</code>
-        is a JSON array. There is no HTML view module for the list.
+        Clerk {@person} lists clove, cinnamon and nutmeg cargo for the Let L-410 at {@station}.
+        Look for the three tickets inside the <code>tickets</code> array.
       </p>
 
       <div class="watch-switcher">
+        <%!-- region: link-1 --%>
+        <%!-- focus: href= --%>
         <.link
           id="open-tickets"
           href={~p"/features/03-controllers-and-json/08-zanzibar-spice-run-ticket/tickets"}
         >
           List the spice-run tickets
         </.link>
+        <%!-- endregion: link-1 --%>
       </div>
     </Layouts.catalog>
     """

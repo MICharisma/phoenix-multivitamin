@@ -25,6 +25,8 @@ defmodule PhoenixMultivitaminWeb.DohaPearlFloorBellLiveTest do
     {:ok, floor, _html} = live(conn, @path)
     @endpoint.subscribe(@topic)
 
+    # region: assert-receive-2
+    # focus: %Broadcast
     floor |> element("#ring-C12") |> render_click()
 
     assert_receive %Broadcast{
@@ -32,6 +34,8 @@ defmodule PhoenixMultivitaminWeb.DohaPearlFloorBellLiveTest do
       event: "ring",
       payload: %{gate: "C12", rung_by: "Maryam"}
     }
+
+    # endregion: assert-receive-2
   end
 
   test "an atom event is refused before anything is broadcast" do

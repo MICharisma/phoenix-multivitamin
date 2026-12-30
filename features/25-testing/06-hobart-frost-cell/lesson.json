@@ -1,0 +1,96 @@
+{
+  "title": "Hobart frost cell",
+  "source": "frost_cell.ex",
+  "steps": [
+    {
+      "label": "Give Elspeth’s frost cell its own counter",
+      "api": "mount/1",
+      "regions": [
+        {
+          "name": "mount-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Tell the parent about a tap while updating the cell",
+      "api": "send/2",
+      "regions": [
+        {
+          "name": "send-2",
+          "role": "primary"
+        },
+        {
+          "name": "mount-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Record the tap on the parent board",
+      "api": "handle_info/2",
+      "regions": [
+        {
+          "name": "frost_cell_live.ex#handle-info-2",
+          "role": "primary"
+        },
+        {
+          "name": "send-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check both counters after a click",
+      "api": "render_click/1",
+      "regions": [
+        {
+          "name": "frost_cell_live_test.exs#render-click-1",
+          "role": "primary"
+        },
+        {
+          "name": "frost_cell_live.ex#handle-info-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Address a Derwent note to a specific component",
+      "api": "send_update/2",
+      "regions": [
+        {
+          "name": "frost_cell_live.ex#send-update-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep a note update distinct from ordinary assigns",
+      "api": "update/2",
+      "regions": [
+        {
+          "name": "update-2",
+          "role": "primary"
+        },
+        {
+          "name": "frost_cell_live.ex#send-update-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Find the note inside the cell",
+      "api": "has_element?/3",
+      "regions": [
+        {
+          "name": "frost_cell_live_test.exs#has-element-3",
+          "role": "primary"
+        },
+        {
+          "name": "update-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

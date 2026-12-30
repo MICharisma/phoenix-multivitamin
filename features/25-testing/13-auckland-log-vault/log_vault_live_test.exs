@@ -3,35 +3,32 @@ defmodule PhoenixMultivitaminWeb.AucklandLogVaultLiveTest do
 
   import Phoenix.LiveViewTest
 
-  alias PhoenixMultivitamin.AucklandMetarClient
-
   @path "/features/25-testing/13-auckland-log-vault"
 
-  setup do
-    previous = Application.get_env(:phoenix_multivitamin, :auckland_metar_client)
-
-    Application.put_env(
-      :phoenix_multivitamin,
-      :auckland_metar_client,
-      AucklandMetarClient.Fake
-    )
+  # region: on-exit-1
+  # focus: on_exit
+  @tag :tmp_dir
+  test "archiving NZAA paints the vault path", %{conn: conn, tmp_dir: directory} do
+    previous = Application.fetch_env(:phoenix_multivitamin, :auckland_vault_dir)
+    Application.put_env(:phoenix_multivitamin, :auckland_vault_dir, directory)
 
     on_exit(fn ->
-      if previous do
-        Application.put_env(:phoenix_multivitamin, :auckland_metar_client, previous)
-      else
-        Application.delete_env(:phoenix_multivitamin, :auckland_metar_client)
+      case previous do
+        {:ok, value} -> Application.put_env(:phoenix_multivitamin, :auckland_vault_dir, value)
+        :error -> Application.delete_env(:phoenix_multivitamin, :auckland_vault_dir)
       end
     end)
 
-    :ok
-  end
-
-  test "archiving NZAA paints the vault path", %{conn: conn} do
+    # endregion: on-exit-1
+    # region: file-regular-1
+    # focus: File.regular?
     {:ok, view, _html} = live(conn, @path)
     assert has_element?(view, "#clerk-name", "Mere")
 
     view |> element("#archive-nzaa") |> render_click()
-    assert has_element?(view, "#archive-path", "NZAA.json")
+    assert has_element?(view, "#archive-path", Path.join(directory, "NZAA.json"))
+    assert File.regular?(Path.join(directory, "NZAA.json"))
   end
+
+  # endregion: file-regular-1
 end

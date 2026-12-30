@@ -4,7 +4,7 @@ Clerk Kagiso stamps a GippsAero GA8 Airvan safari weight at Maun only when the c
 
 **What it teaches**
 
-- `phx-submit` persists the card only when the changeset is valid.
+- `phx-submit` posts a valid card to the current LiveView. Magadan adds the database write in example 13.
 
 **Files**
 

@@ -5,7 +5,7 @@ Clerk Priya uplifts an Air Mauritius Airbus A330-200 at Sir Seewoosagur Ramgoola
 **What it teaches**
 
 - `prepare_changes/2` runs inside the Repo write path.
-- US gallons become litres only when the changeset is valid and inserted.
+- US gallons become litres when a valid quantity is written. `get_change/2` reads only a new quantity, so correcting a clerk’s name leaves the stored litres alone.
 
 **Files**
 

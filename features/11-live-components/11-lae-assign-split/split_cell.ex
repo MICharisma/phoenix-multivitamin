@@ -8,19 +8,31 @@ defmodule PhoenixMultivitaminWeb.LaeSplitCell do
   use PhoenixMultivitaminWeb, :live_component
 
   @impl true
+  # region: mount-1
+  # focus: :taps
   def mount(socket) do
     {:ok, assign(socket, :taps, 0)}
   end
 
-  @impl true
-  def update(assigns, socket) do
-    {:ok, assign(socket, assigns)}
-  end
+  # endregion: mount-1
 
   @impl true
-  def handle_event("tap_cell", _params, socket) do
-    {:noreply, assign(socket, :taps, socket.assigns.taps + 1)}
+  # region: update-2
+  # focus: pad: pad
+  def update(%{id: id, pad: pad}, socket) do
+    {:ok, assign(socket, id: id, pad: pad)}
   end
+
+  # endregion: update-2
+
+  @impl true
+  # region: update-3
+  # focus: update(
+  def handle_event("tap_cell", _params, socket) do
+    {:noreply, update(socket, :taps, &(&1 + 1))}
+  end
+
+  # endregion: update-3
 
   @impl true
   def render(assigns) do

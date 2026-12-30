@@ -1,0 +1,58 @@
+{
+  "title": "Oymyakon frost form",
+  "source": "frost_slot.ex",
+  "steps": [
+    {
+      "label": "Define the fields on Tuyara’s frost slip",
+      "api": "cast/3",
+      "regions": [
+        {
+          "name": "cast-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Start with an empty slip",
+      "api": "changeset/2",
+      "regions": [
+        {
+          "name": "frost_form_live.ex#changeset-2",
+          "role": "primary"
+        },
+        {
+          "name": "cast-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Give its fields a common name",
+      "api": "to_form/2",
+      "regions": [
+        {
+          "name": "frost_form_live.ex#to-form-2",
+          "role": "primary"
+        },
+        {
+          "name": "frost_form_live.ex#changeset-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Bind the delay box to that field",
+      "api": "form/1",
+      "regions": [
+        {
+          "name": "frost_form_live.ex#form-1",
+          "role": "primary"
+        },
+        {
+          "name": "frost_form_live.ex#to-form-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

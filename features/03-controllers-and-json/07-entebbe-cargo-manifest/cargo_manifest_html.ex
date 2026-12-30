@@ -15,15 +15,18 @@ defmodule PhoenixMultivitaminWeb.EntebbeCargoManifestHTML do
         to the show path.
       </p>
 
-      <form
+      <%!-- region: form-1 --%>
+      <%!-- focus: @form[:id] --%>
+      <.form
+        for={@form}
         id="manifest-form"
         method="post"
         action={~p"/features/03-controllers-and-json/07-entebbe-cargo-manifest/manifests"}
       >
-        <input type="hidden" name="_csrf_token" value={get_csrf_token()} />
-        <input type="hidden" name="manifest[id]" value="brussels-il76" />
+        <input type="hidden" name={@form[:id].name} value={@form[:id].value} />
         <button id="file-manifest" type="submit">File the Brussels pallet</button>
-      </form>
+      </.form>
+      <%!-- endregion: form-1 --%>
     </Layouts.catalog>
     """
   end

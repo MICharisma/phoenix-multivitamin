@@ -21,6 +21,8 @@ defmodule PhoenixMultivitaminWeb.SalamancaPlazaMayorMultiLiveTest do
     assert Repo.aggregate(SalamancaPlazaLine, :count) == 1
   end
 
+  # region: repo-aggregate-2
+  # focus: order-in-changes
   test "zero qty fails on :line; changes_so_far keeps the order; DB does not", %{conn: conn} do
     {:ok, view, _html} = live(conn, @path)
 
@@ -35,4 +37,6 @@ defmodule PhoenixMultivitaminWeb.SalamancaPlazaMayorMultiLiveTest do
     assert Repo.aggregate(SalamancaPlazaOrder, :count) == 0
     assert Repo.aggregate(SalamancaPlazaLine, :count) == 0
   end
+
+  # endregion: repo-aggregate-2
 end

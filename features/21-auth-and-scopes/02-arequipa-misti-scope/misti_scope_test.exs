@@ -13,6 +13,8 @@ defmodule PhoenixMultivitaminWeb.ArequipaMistiScopeTest do
     assert opts == %{session_key: "misti_token", desk: "Misti ash desk"}
   end
 
+  # region: init-test-session-2
+  # focus: conn.assigns.current_scope
   test "plug assigns current_scope from misti_token", %{conn: conn} do
     opts = MistiAssignScope.init([])
 
@@ -29,6 +31,8 @@ defmodule PhoenixMultivitaminWeb.ArequipaMistiScopeTest do
 
     assert conn.assigns.desk == "Misti ash desk"
   end
+
+  # endregion: init-test-session-2
 
   test "plug assigns nil scope when the token is missing", %{conn: conn} do
     opts = MistiAssignScope.init([])

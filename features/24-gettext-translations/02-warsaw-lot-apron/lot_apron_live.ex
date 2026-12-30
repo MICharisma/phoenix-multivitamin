@@ -3,16 +3,21 @@
 # Teaches:
 # - ngettext/3 picks a plural form from the count
 # - Polish has three plural forms; 1, 2–4, and 5+ diverge
-# - Enum.map over apron counts builds the board without concatenating English
+# - A comprehension prepares one translated line per apron count
 
 defmodule PhoenixMultivitaminWeb.WarsawLotApronLive do
   @moduledoc false
   use PhoenixMultivitaminWeb, :live_view
   use Gettext, backend: PhoenixMultivitaminWeb.WarsawGettext
 
+  # region: apron-counts
+  # focus: @apron_counts
   @apron_counts [1, 2, 5, 22]
+  # endregion: apron-counts
 
   @impl true
+  # region: ngettext-3
+  # focus: ngettext(
   def mount(_params, _session, socket) do
     Gettext.put_locale(PhoenixMultivitaminWeb.WarsawGettext, "pl")
 
@@ -20,6 +25,8 @@ defmodule PhoenixMultivitaminWeb.WarsawLotApronLive do
       for count <- @apron_counts do
         {count, ngettext("1 aircraft on the apron", "%{count} aircraft on the apron", count)}
       end
+
+    # endregion: ngettext-3
 
     {:ok,
      socket
@@ -33,17 +40,20 @@ defmodule PhoenixMultivitaminWeb.WarsawLotApronLive do
   end
 
   @impl true
-  def handle_event("tally", %{"count" => count_str}, socket) do
-    count = String.to_integer(count_str)
+  # region: integer-parse-1
+  # focus: Integer.parse
+  def handle_event("tally", %{"count" => raw}, socket) when is_binary(raw) do
+    case Integer.parse(raw) do
+      {count, ""} when count in @apron_counts ->
+        line = ngettext("1 aircraft on the apron", "%{count} aircraft on the apron", count)
+        {:noreply, assign(socket, selected_count: count, selected_line: line)}
 
-    {:noreply,
-     socket
-     |> assign(:selected_count, count)
-     |> assign(
-       :selected_line,
-       ngettext("1 aircraft on the apron", "%{count} aircraft on the apron", count)
-     )}
+      _ ->
+        {:noreply, put_flash(socket, :error, "Choose a tally from the apron board.")}
+    end
   end
+
+  # endregion: integer-parse-1
 
   @impl true
   def render(assigns) do
@@ -61,7 +71,7 @@ defmodule PhoenixMultivitaminWeb.WarsawLotApronLive do
 
       <.scenario_identity clerk={@clerk} craft={@craft} />
 
-      <ul id="apron-board">
+      <ul id="apron-board" lang="pl">
         <li :for={{count, line} <- @apron_lines} id={"apron-#{count}"}>
           <button
             id={"tally-#{count}"}
@@ -74,7 +84,7 @@ defmodule PhoenixMultivitaminWeb.WarsawLotApronLive do
         </li>
       </ul>
 
-      <p :if={@selected_line} id="selected-line" data-count={@selected_count}>
+      <p :if={@selected_line} id="selected-line" lang="pl" data-count={@selected_count}>
         {@selected_line}
       </p>
     </Layouts.app>

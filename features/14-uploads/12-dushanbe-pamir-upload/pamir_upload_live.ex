@@ -23,6 +23,8 @@ defmodule PhoenixMultivitaminWeb.DushanbePamirUploadLive do
   def handle_event("check_report", _params, socket), do: {:noreply, socket}
 
   def handle_event("file_report", _params, socket) do
+    # region: consume-uploaded-entries-3
+    # focus: &inspect_report
     case readiness(socket, :report) do
       :ready ->
         case consume_uploaded_entries(socket, :report, &inspect_report/2) do
@@ -33,10 +35,15 @@ defmodule PhoenixMultivitaminWeb.DushanbePamirUploadLive do
             {:noreply, assign(socket, :report_errors, %{ref => reason})}
         end
 
-      status -> {:noreply, put_flash(socket, :error, readiness_message(status))}
+      # endregion: consume-uploaded-entries-3
+
+      status ->
+        {:noreply, put_flash(socket, :error, readiness_message(status))}
     end
   end
 
+  # region: cancel-upload-3
+  # focus: Map.delete
   def handle_event("withdraw_report", %{"ref" => ref}, socket) do
     {:noreply,
      socket
@@ -44,15 +51,24 @@ defmodule PhoenixMultivitaminWeb.DushanbePamirUploadLive do
      |> update(:report_errors, &Map.delete(&1, ref))}
   end
 
+  # endregion: cancel-upload-3
+
+  # region: postpone
+  # focus: PAMIR
   defp inspect_report(%{path: path}, entry) do
     with {:ok, contents} <- File.read(path),
          <<"PAMIR\n", _observations::binary>> <- contents do
       {:ok, {:accepted, entry.client_name}}
     else
-      {:error, _reason} -> {:postpone, {:rejected, entry.ref, "The strip report could not be read."}}
-      _contents -> {:postpone, {:rejected, entry.ref, "The first line must be PAMIR."}}
+      {:error, _reason} ->
+        {:postpone, {:rejected, entry.ref, "The strip report could not be read."}}
+
+      _contents ->
+        {:postpone, {:rejected, entry.ref, "The first line must be PAMIR."}}
     end
   end
+
+  # endregion: postpone
 
   @impl true
   def render(assigns) do
@@ -69,18 +85,39 @@ defmodule PhoenixMultivitaminWeb.DushanbePamirUploadLive do
         </p>
       </header>
       <.scenario_identity clerk={@clerk} craft={@craft} />
-      <.form for={@form} id="report-form" phx-change="check_report" phx-submit="file_report"
-        class="scenario my-6 space-y-4">
+      <.form
+        for={@form}
+        id="report-form"
+        phx-change="check_report"
+        phx-submit="file_report"
+        class="scenario my-6 space-y-4"
+      >
         <label for={@uploads.report.ref} class="block font-semibold">Strip report</label>
-        <.live_file_input upload={@uploads.report} class="block w-full rounded-lg border border-stone-300 p-3" />
+        <.live_file_input
+          upload={@uploads.report}
+          class="block w-full rounded-lg border border-stone-300 p-3"
+        />
+        <%!-- region: let --%>
+        <%!-- focus: entry.ref --%>
         <.upload_queue id="report-queue" upload={@uploads.report} cancel_event="withdraw_report">
           <:detail :let={entry}>
-            <p :if={Map.has_key?(@report_errors, entry.ref)} id={"report-error-#{entry.ref}"}
-              role="alert" class="text-red-800">{Map.get(@report_errors, entry.ref)}</p>
+            <p
+              :if={Map.has_key?(@report_errors, entry.ref)}
+              id={"report-error-#{entry.ref}"}
+              role="alert"
+              class="text-red-800"
+            >
+              {Map.get(@report_errors, entry.ref)}
+            </p>
           </:detail>
         </.upload_queue>
-        <button id="file-report" type="submit" phx-disable-with="Filing…"
-          class="rounded-lg bg-green-900 px-5 py-2 text-white transition hover:bg-green-800 disabled:opacity-50">
+        <%!-- endregion: let --%>
+        <button
+          id="file-report"
+          type="submit"
+          phx-disable-with="Filing…"
+          class="rounded-lg bg-green-900 px-5 py-2 text-white transition hover:bg-green-800 disabled:opacity-50"
+        >
           File strip report
         </button>
       </.form>

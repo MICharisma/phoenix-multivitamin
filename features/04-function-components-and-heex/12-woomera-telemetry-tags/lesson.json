@@ -1,0 +1,72 @@
+{
+  "title": "Woomera telemetry tags",
+  "source": "telemetry_tag_live.ex",
+  "steps": [
+    {
+      "label": "Separate Darcy’s fixed glyph from the plain note",
+      "api": "Phoenix.HTML.Safe",
+      "regions": [
+        {
+          "name": "phoenix-html-safe",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Choose escaping or raw output for the fixed sample",
+      "api": "raw/1",
+      "regions": [
+        {
+          "name": "raw-1",
+          "role": "primary"
+        },
+        {
+          "name": "phoenix-html-safe",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Place the note beside the trusted glyph",
+      "api": "printable_note/2",
+      "regions": [
+        {
+          "name": "printable-note-2",
+          "role": "primary"
+        },
+        {
+          "name": "raw-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Yield the code to each range stamp",
+      "api": "render_slot/2",
+      "regions": [
+        {
+          "name": "render-slot-2",
+          "role": "primary"
+        },
+        {
+          "name": "printable-note-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Print that code inside the caller’s stamp",
+      "api": ":let",
+      "regions": [
+        {
+          "name": "let",
+          "role": "primary"
+        },
+        {
+          "name": "render-slot-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

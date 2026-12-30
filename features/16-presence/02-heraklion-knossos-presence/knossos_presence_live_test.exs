@@ -30,6 +30,8 @@ defmodule PhoenixMultivitaminWeb.HeraklionKnossosPresenceLiveTest do
     assert has_element?(view, "#position-ground [data-controller='Giorgos']")
     assert has_element?(view, "#supervisor-watch", "has not plugged in")
 
+    # region: presencesync-drop-3
+    # focus: PresenceSync.drop
     supervisor =
       PresenceSync.track_peer(Presence, @topic, "Eleni", %{position: "supervisor"}, view)
 
@@ -37,6 +39,7 @@ defmodule PhoenixMultivitaminWeb.HeraklionKnossosPresenceLiveTest do
 
     PresenceSync.drop(Presence, supervisor, view)
     assert has_element?(view, "#supervisor-watch", "has not plugged in")
+    # endregion: presencesync-drop-3
   end
 
   test "get_by_key/2 returns a metas map for a present key and an empty list for an absent one" do

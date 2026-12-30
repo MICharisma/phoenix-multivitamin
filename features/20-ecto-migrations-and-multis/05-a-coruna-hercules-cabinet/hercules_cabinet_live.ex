@@ -14,7 +14,7 @@ defmodule PhoenixMultivitaminWeb.ACorunaHerculesCabinetLive do
 
   @impl true
   def mount(_params, _session, socket) do
-    columns = ACorunaColumnProbe.columns("coruna_hercules_cabinets")
+    columns = ACorunaColumnProbe.columns()
     lamp = Enum.find(columns, &(&1.name == "lamp_hours"))
 
     {:ok,
@@ -58,10 +58,7 @@ defmodule PhoenixMultivitaminWeb.ACorunaHerculesCabinetLive do
 
   def handle_event("probe_sqlite_limit", _params, socket) do
     refusal =
-      case ACorunaColumnProbe.try_add_not_null_without_default(
-             "coruna_hercules_cabinets",
-             "forbidden_mark"
-           ) do
+      case ACorunaColumnProbe.try_add_not_null_without_default() do
         :added -> "unexpectedly_added"
         {:refused, message} -> message
       end

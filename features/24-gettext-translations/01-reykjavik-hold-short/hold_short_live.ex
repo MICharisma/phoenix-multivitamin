@@ -7,12 +7,18 @@
 
 defmodule PhoenixMultivitaminWeb.ReykjavikHoldShortLive do
   @moduledoc false
+  # region: use
+  # focus: use Gettext
   use PhoenixMultivitaminWeb, :live_view
   use Gettext, backend: PhoenixMultivitaminWeb.ReykjavikGettext
+  # endregion: use
 
+  # region: gettext-put-locale-2
+  # focus: Gettext.put_locale
   @impl true
   def mount(_params, _session, socket) do
     Gettext.put_locale(PhoenixMultivitaminWeb.ReykjavikGettext, "is")
+    # endregion: gettext-put-locale-2
 
     {:ok,
      socket
@@ -25,9 +31,13 @@ defmodule PhoenixMultivitaminWeb.ReykjavikHoldShortLive do
   end
 
   @impl true
+  # region: gettext-1
+  # focus: gettext(
   def handle_event("paint_hold", _params, socket) do
     {:noreply, assign(socket, :hold_line, gettext("Hold short of runway 13"))}
   end
+
+  # endregion: gettext-1
 
   @impl true
   def render(assigns) do
@@ -47,11 +57,11 @@ defmodule PhoenixMultivitaminWeb.ReykjavikHoldShortLive do
       <.scenario_identity clerk={@clerk} craft={@craft} />
       <p id="locale">Locale {@locale}</p>
 
-      <button id="paint-hold" type="button" phx-click="paint_hold">
+      <button id="paint-hold" lang="is" type="button" phx-click="paint_hold">
         {gettext("Paint hold-short")}
       </button>
 
-      <p :if={@hold_line} id="hold-line">{@hold_line}</p>
+      <p :if={@hold_line} id="hold-line" lang="is">{@hold_line}</p>
     </Layouts.app>
     """
   end

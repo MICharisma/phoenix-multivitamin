@@ -16,6 +16,8 @@ defmodule PhoenixMultivitaminWeb.MayotteLagoonMetrics do
   def depth_event, do: @depth
   def clearance_event, do: @clearance
 
+  # region: last-value-2
+  # focus: last_value
   def dashboard_metrics do
     [
       counter("mayotte.lagoon.ferry_crossing.count",
@@ -32,6 +34,9 @@ defmodule PhoenixMultivitaminWeb.MayotteLagoonMetrics do
         measurement: :depth,
         description: "Latest lagoon depth reading in metres"
       ),
+      # endregion: last-value-2
+      # region: distribution-2
+      # focus: buckets:
       summary("mayotte.lagoon.slot_clearance.duration",
         event_name: @clearance,
         measurement: :duration,
@@ -51,6 +56,8 @@ defmodule PhoenixMultivitaminWeb.MayotteLagoonMetrics do
       )
     ]
   end
+
+  # endregion: distribution-2
 
   def cross_ferry(ferry, passengers)
       when is_binary(ferry) and is_integer(passengers) and passengers > 0 do
@@ -72,6 +79,8 @@ defmodule PhoenixMultivitaminWeb.MayotteLagoonMetrics do
 
   def sound_depth(_), do: {:error, :invalid_depth}
 
+  # region: system-convert-time-unit-3
+  # focus: :native
   def clear_slot(quay, duration_ms)
       when is_binary(quay) and is_integer(duration_ms) and duration_ms > 0 do
     duration = System.convert_time_unit(duration_ms, :millisecond, :native)
@@ -84,6 +93,8 @@ defmodule PhoenixMultivitaminWeb.MayotteLagoonMetrics do
 
     {:ok, %{quay: quay, duration_ms: duration_ms}}
   end
+
+  # endregion: system-convert-time-unit-3
 
   def clear_slot(_quay, _), do: {:error, :bad_slot}
 

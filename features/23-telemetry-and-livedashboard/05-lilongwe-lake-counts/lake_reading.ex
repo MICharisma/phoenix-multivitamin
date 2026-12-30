@@ -10,13 +10,18 @@ defmodule PhoenixMultivitaminWeb.LilongweLakeReading do
   @enforce_keys [:metres, :waterbody]
   defstruct [:metres, :waterbody, station: "Lilongwe International"]
 
+  # region: def
+  # focus: is_number
   def new(metres, waterbody)
       when is_number(metres) and metres >= 0 and is_binary(waterbody) do
     {:ok, %__MODULE__{metres: metres, waterbody: waterbody}}
   end
 
   def new(_metres, _waterbody), do: {:error, :invalid_reading}
+  # endregion: def
 
+  # region: case
+  # focus: :fog
   def band(%__MODULE__{metres: metres}) do
     case metres do
       m when m >= 10_000 -> :clear
@@ -25,4 +30,6 @@ defmodule PhoenixMultivitaminWeb.LilongweLakeReading do
       _ -> :fog
     end
   end
+
+  # endregion: case
 end

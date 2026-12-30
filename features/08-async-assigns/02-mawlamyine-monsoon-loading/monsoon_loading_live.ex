@@ -13,7 +13,11 @@ defmodule PhoenixMultivitaminWeb.MawlamyineMonsoonLoadingLive do
     {:ok,
      socket
      |> assign_scenario("Mawlamyine monsoon loading", "Su", "Fokker 70")
+     # region: assign-async-3
+     # focus: :sounding
      |> assign_async(:sounding, fn -> {:ok, %{sounding: "broken 012, rain"}} end)}
+
+    # endregion: assign-async-3
   end
 
   @impl true
@@ -32,15 +36,21 @@ defmodule PhoenixMultivitaminWeb.MawlamyineMonsoonLoadingLive do
 
       <.scenario_identity clerk={@clerk} craft={@craft} />
 
+      <%!-- region: async-result-1 --%>
+      <%!-- focus: :let --%>
       <.async_result :let={sounding} assign={@sounding}>
         <:loading>
           <p id="sounding-loading">Sounding still out over the Salween.</p>
         </:loading>
+        <%!-- endregion: async-result-1 --%>
+        <%!-- region: failed --%>
+        <%!-- focus: :failed --%>
         <:failed :let={_reason}>
           <p id="sounding-failed">Sounding failed.</p>
         </:failed>
         <p id="sounding-value">{sounding}</p>
       </.async_result>
+      <%!-- endregion: failed --%>
     </Layouts.app>
     """
   end

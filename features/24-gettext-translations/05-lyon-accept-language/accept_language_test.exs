@@ -50,4 +50,18 @@ defmodule PhoenixMultivitaminWeb.LyonAcceptLanguageTest do
     assert html =~ "Camille"
     assert html =~ ~s|href="#{@atis}"|
   end
+
+  # region: put-req-header-3
+  # focus: DE-AT
+  test "rank supported languages and skip malformed or zero weights", %{conn: conn} do
+    conn =
+      conn
+      |> put_req_header("accept-language", "fr;q=0, de;q=0.9x, en; q=0.4, DE-AT; q=0.8")
+      |> get(@atis)
+
+    assert conn.assigns.locale == "de"
+    assert html_response(conn, 200) =~ "ATIS-Information Alpha verfügbar"
+  end
+
+  # endregion: put-req-header-3
 end

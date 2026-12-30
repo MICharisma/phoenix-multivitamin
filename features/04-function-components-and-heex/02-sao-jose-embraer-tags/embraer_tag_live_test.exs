@@ -38,6 +38,6 @@ defmodule PhoenixMultivitaminWeb.SaoJoseEmbraerTagsLiveTest do
     assert has_element?(view, "#e175-wing-grade", "18 fasteners per frame")
 
     view |> element("#add-three-mill-ply") |> render_click()
-    assert has_element?(view, "#e175-wing-plies [data-ply='3 mm']", "week 9")
+    assert has_element?(view, "#e175-wing-plies [data-ply='3 mm']", "week 9. Close-out ply.")
   end
 end

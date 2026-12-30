@@ -19,7 +19,7 @@ defmodule PhoenixMultivitaminWeb.LeonCaminoMultiLive do
      |> assign(:stamp, nil)
      |> assign(
        :form,
-       to_form(%{"from_icao" => "LEN", "to_icao" => "SCQ", "stamp" => "hospitales"}, as: :walk)
+       to_form(%{"from_icao" => "LELN", "to_icao" => "LEST", "stamp" => "hospitales"}, as: :walk)
      )}
   end
 
@@ -35,9 +35,10 @@ defmodule PhoenixMultivitaminWeb.LeonCaminoMultiLive do
           socket
           |> assign(:from_icao, leg.from_icao)
           |> assign(:stamp, stamp.stamp)
+          |> assign(:form, to_form(params, as: :walk))
 
-        {:error, _step, _value, _changes} ->
-          put_flash(socket, :error, "Could not walk the Camino leg")
+        {:error, _step, failed, _changes} ->
+          assign(socket, :form, to_form(params, as: :walk, errors: failed.errors))
       end
 
     {:noreply, socket}

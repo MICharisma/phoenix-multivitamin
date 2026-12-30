@@ -5,11 +5,15 @@ defmodule PhoenixMultivitamin.SamarkandArchive do
 
   @salt "samarkand-inventory"
 
-  def sign(key, bytes) when is_binary(key) and is_integer(bytes) and bytes >= 0 and bytes <= 20_000 do
+  # region: phoenix-token-verify-4
+  # focus: max_age:
+  def sign(key, bytes)
+      when is_binary(key) and is_integer(bytes) and bytes >= 0 and bytes <= 20_000 do
     Phoenix.Token.sign(Endpoint, @salt, %{key: key, bytes: bytes})
   end
 
   def verify(token), do: Phoenix.Token.verify(Endpoint, @salt, token, max_age: 60)
+  # endregion: phoenix-token-verify-4
 
   def path(key) do
     Path.join([System.tmp_dir!(), "phoenix_multivitamin_samarkand", key])

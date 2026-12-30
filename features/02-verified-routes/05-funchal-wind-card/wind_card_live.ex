@@ -21,9 +21,12 @@ defmodule PhoenixMultivitaminWeb.FunchalWindCardLive do
   end
 
   @impl true
+  # region: handle-params-3
+  # focus: Map.get
   def handle_params(params, _uri, socket) do
     set = Map.get(params, "set", "head")
     knots = Map.get(params, "knots", "12")
+    # endregion: handle-params-3
 
     {:noreply,
      socket
@@ -65,7 +68,10 @@ defmodule PhoenixMultivitaminWeb.FunchalWindCardLive do
       </dl>
 
       <div class="watch-actions">
+        <%!-- region: link-1 --%>
+        <%!-- focus: href= --%>
         <.link id="run-drift" href={@drift_path}>Run drift calculator</.link>
+        <%!-- endregion: link-1 --%>
       </div>
 
       <div class="scenario">

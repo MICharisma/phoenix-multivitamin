@@ -9,24 +9,43 @@ defmodule PhoenixMultivitamin.ACorunaColumnProbe do
 
   defstruct [:name, :notnull, :dflt_value]
 
+  alias Ecto.Adapters.SQL
   alias PhoenixMultivitamin.Repo
 
-  def columns(table) when is_binary(table) do
-    %{rows: rows} = Ecto.Adapters.SQL.query!(Repo, "PRAGMA table_info(#{table})")
+  # region: sql-query-2
+  # focus: PRAGMA
+  def columns do
+    %{rows: rows} = SQL.query!(Repo, "PRAGMA table_info(coruna_hercules_cabinets)")
 
     for [_cid, name, _type, notnull, dflt, _pk] <- rows do
       %__MODULE__{name: name, notnull: notnull == 1, dflt_value: dflt}
     end
   end
 
-  def try_add_not_null_without_default(table, column)
-      when is_binary(table) and is_binary(column) do
-    sql = "ALTER TABLE #{table} ADD COLUMN #{column} TEXT NOT NULL"
+  # endregion: sql-query-2
 
-    case Ecto.Adapters.SQL.query(Repo, sql) do
-      {:ok, _} -> :added
-      {:error, %{message: message}} -> {:refused, message}
-      {:error, reason} -> {:refused, inspect(reason)}
-    end
+  # region: repo-checkout-1
+  # focus: CREATE TEMP TABLE
+  def try_add_not_null_without_default do
+    Repo.checkout(fn ->
+      SQL.query!(Repo, "CREATE TEMP TABLE cabinet_probe (beacon TEXT)")
+      # endregion: repo-checkout-1
+
+      # region: after
+      # focus: DROP TABLE
+      try do
+        SQL.query!(Repo, "INSERT INTO temp.cabinet_probe VALUES (?)", ["Tower of Hercules"])
+        sql = "ALTER TABLE temp.cabinet_probe ADD COLUMN forbidden_mark TEXT NOT NULL"
+
+        case SQL.query(Repo, sql) do
+          {:ok, _} -> :added
+          {:error, %{message: message}} -> {:refused, message}
+        end
+      after
+        SQL.query!(Repo, "DROP TABLE temp.cabinet_probe")
+      end
+    end)
   end
+
+  # endregion: after
 end

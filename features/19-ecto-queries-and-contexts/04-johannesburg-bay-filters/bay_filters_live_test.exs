@@ -3,31 +3,10 @@ defmodule PhoenixMultivitaminWeb.JohannesburgBayFiltersLiveTest do
 
   import Phoenix.LiveViewTest
 
-  alias PhoenixMultivitamin.JohannesburgBayCard
-  alias PhoenixMultivitamin.Repo
-
   @path "/features/19-ecto-queries-and-contexts/04-johannesburg-bay-filters"
 
   test "dynamic filters narrow bay cards and empty filters show all", %{conn: conn} do
-    now = DateTime.utc_now() |> DateTime.truncate(:second)
-
-    for {bay, status, defects} <- [
-          {"Bay 3", "open", 2},
-          {"Bay 3", "closed", 0},
-          {"Bay 7", "open", 1}
-        ] do
-      {:ok, _} =
-        Repo.insert(%JohannesburgBayCard{
-          clerk: "Thabo",
-          craft: "Airbus A320neo",
-          bay: bay,
-          status: status,
-          open_defects: defects,
-          inserted_at: now,
-          updated_at: now
-        })
-    end
-
+    insert_schedule!(__DIR__)
     {:ok, view, _html} = live(conn, @path)
     assert has_element?(view, "#card-count", "3")
 
@@ -46,4 +25,18 @@ defmodule PhoenixMultivitaminWeb.JohannesburgBayFiltersLiveTest do
 
     assert has_element?(view, "#card-count", "3")
   end
+
+  # region: render-change-1
+  # focus: min_defects
+  test "combine a numeric threshold with a status, then clear it", %{conn: conn} do
+    insert_schedule!(__DIR__)
+    {:ok, view, _} = live(conn, @path)
+    view |> form("#bay-filter-form", status: "open", min_defects: "2") |> render_change()
+    assert has_element?(view, "#card-count", "1")
+    assert has_element?(view, "#bay-cards", "Bay 3")
+    view |> form("#bay-filter-form", status: "open", min_defects: "") |> render_change()
+    assert has_element?(view, "#card-count", "2")
+  end
+
+  # endregion: render-change-1
 end

@@ -6,7 +6,7 @@ Aino coordinates the Cessna 208 Caravan on floats shuttling between Turku and th
 
 - Presence leaves no ghost: a crashed or killed tab produces a leave diff because the tracker links the tracked process.
 - The board keeps its own short-lived ghost, "radio silence", with `Process.send_after/3` and cancels it on a rejoin.
-- `Map.drop/2` finds who went quiet between two lists; `Map.pop/2` moves them out of radio silence on a rejoin or a fade.
+- `Map.drop/2` finds who went quiet. Each timer carries the last console’s `phx_ref` so an old timeout in the mailbox cannot clear a newer silence.
 
 **Files**
 

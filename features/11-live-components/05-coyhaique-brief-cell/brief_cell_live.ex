@@ -13,27 +13,33 @@ defmodule PhoenixMultivitaminWeb.CoyhaiqueBriefCellLive do
   def mount(_params, _session, socket) do
     {:ok,
      socket
-     |> assign(:page_title, "Coyhaique brief cell")
-     |> assign(:clerk, "Ximena")
-     |> assign(:craft, "Cessna 337 Skymaster")
+     |> assign_scenario("Coyhaique brief cell", "Ximena", "Cessna 337 Skymaster")
      |> assign(:brief, "pending")}
   end
 
   @impl true
+  # region: send-2
+  # focus: :andes_brief
   def handle_event("fetch_brief", _params, socket) do
     send(self(), :andes_brief)
     {:noreply, socket}
   end
 
+  # endregion: send-2
+
   @impl true
+  # region: handle-info-2
+  # focus: :brief
   def handle_info(:andes_brief, socket) do
     {:noreply, assign(socket, :brief, "wave over the Simpson")}
   end
 
+  # endregion: handle-info-2
+
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · LiveComponents · 05 · Coyhaique brief cell
       </p>
@@ -44,15 +50,17 @@ defmodule PhoenixMultivitaminWeb.CoyhaiqueBriefCellLive do
         sends itself a message, then update/2 fills the cell.
       </p>
 
-      <p id="clerk-name">{@clerk}</p>
-      <p id="craft-name">{@craft}</p>
+      <.scenario_identity clerk={@clerk} craft={@craft} />
 
       <button id="fetch-brief" type="button" phx-click="fetch_brief">
         Fetch brief
       </button>
 
+      <%!-- region: live-component-1 --%>
+      <%!-- focus: brief= --%>
       <.live_component module={CoyhaiqueBriefCell} id="brief-cell" brief={@brief} />
-    </Layouts.catalog>
+      <%!-- endregion: live-component-1 --%>
+    </Layouts.app>
     """
   end
 end

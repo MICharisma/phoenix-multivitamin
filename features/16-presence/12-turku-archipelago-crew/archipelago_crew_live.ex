@@ -3,7 +3,7 @@
 # Teaches:
 # - Presence leaves no ghost: a crashed or killed tab produces a leave diff because the tracker links the tracked process.
 # - The board keeps its own short-lived ghost, "radio silence", with Process.send_after/3 and cancels it on a rejoin.
-# - Map.drop/2 finds who went quiet between two lists; Map.pop/2 moves them out of radio silence on a rejoin or a fade.
+# - Map.drop/2 finds who went quiet between two lists; phx_ref keeps a stale timeout from clearing a later absence.
 
 defmodule PhoenixMultivitaminWeb.TurkuArchipelagoCrewLive do
   @moduledoc false
@@ -33,6 +33,8 @@ defmodule PhoenixMultivitaminWeb.TurkuArchipelagoCrewLive do
   end
 
   @impl true
+  # region: map-drop-2
+  # focus: Map.drop
   def handle_info(%Broadcast{event: "presence_diff", payload: %{joins: joins}}, socket) do
     on_air = Presence.list(@topic)
     gone_quiet = Map.drop(socket.assigns.on_air, Map.keys(on_air))
@@ -45,18 +47,35 @@ defmodule PhoenixMultivitaminWeb.TurkuArchipelagoCrewLive do
     {:noreply, assign(socket, on_air: on_air, silent: silent)}
   end
 
-  def handle_info({:fade, crew_member}, socket) do
-    {_silence, silent} = Map.pop(socket.assigns.silent, crew_member)
-    {:noreply, assign(socket, :silent, silent)}
+  # endregion: map-drop-2
+
+  # region: handle-info-2
+  # focus: ^ref
+  def handle_info({:fade, crew_member, ref}, socket) do
+    case socket.assigns.silent do
+      %{^crew_member => %{ref: ^ref}} ->
+        {:noreply, update(socket, :silent, &Map.delete(&1, crew_member))}
+
+      _ ->
+        {:noreply, socket}
+    end
   end
 
+  # endregion: handle-info-2
+
+  # region: process-send-after-3
+  # focus: last.phx_ref
   defp start_silence(silent, gone_quiet) do
     Enum.reduce(gone_quiet, silent, fn {crew_member, %{metas: [last | _]}}, acc ->
-      timer = Process.send_after(self(), {:fade, crew_member}, @fade_after)
-      Map.put(acc, crew_member, %{post: last.post, timer: timer})
+      timer = Process.send_after(self(), {:fade, crew_member, last.phx_ref}, @fade_after)
+      Map.put(acc, crew_member, %{post: last.post, timer: timer, ref: last.phx_ref})
     end)
   end
 
+  # endregion: process-send-after-3
+
+  # region: process-cancel-timer-1
+  # focus: cancel_timer
   defp cancel_silence(silent, returning) do
     Enum.reduce(returning, silent, fn crew_member, acc ->
       case Map.pop(acc, crew_member) do
@@ -69,6 +88,8 @@ defmodule PhoenixMultivitaminWeb.TurkuArchipelagoCrewLive do
       end
     end)
   end
+
+  # endregion: process-cancel-timer-1
 
   @impl true
   def render(assigns) do

@@ -22,11 +22,14 @@ defmodule PhoenixMultivitaminWeb.ReunionCredentialCardLiveTest do
     |> form("#credential-card-form", credential_card: %{access_token: "run-hangar-88"})
     |> render_submit()
 
+    # region: refute
+    # focus: refute
     assert has_element?(view, "#written-hangar", "RUN1")
     assert has_element?(view, "#inspect-redacted", "redacted")
 
     card = Repo.get_by!(ReunionCredentialCard, hangar_code: "RUN1")
     assert card.access_token == "run-hangar-88"
     refute String.contains?(inspect(card), "run-hangar-88")
+    # endregion: refute
   end
 end

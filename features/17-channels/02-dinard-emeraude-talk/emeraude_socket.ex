@@ -10,6 +10,8 @@ defmodule PhoenixMultivitaminWeb.DinardEmeraudeSocket do
   }
 
   @impl true
+  # region: map-fetch-2
+  # focus: Map.fetch
   def connect(params, socket, _connect_info) do
     with %{"badge" => badge} <- params,
          {:ok, crew} <- Map.fetch(@ramp_roster, badge) do
@@ -18,6 +20,8 @@ defmodule PhoenixMultivitaminWeb.DinardEmeraudeSocket do
       _no_badge_or_unknown -> :error
     end
   end
+
+  # endregion: map-fetch-2
 
   @impl true
   def id(_socket), do: nil

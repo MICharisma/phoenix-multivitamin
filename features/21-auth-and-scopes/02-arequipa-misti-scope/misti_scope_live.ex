@@ -24,7 +24,7 @@ defmodule PhoenixMultivitaminWeb.ArequipaMistiScopeLive do
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · Auth and scopes · 02 · Arequipa Misti scope
       </p>
@@ -51,7 +51,7 @@ defmodule PhoenixMultivitaminWeb.ArequipaMistiScopeLive do
           Ash desk locked. Present a Misti token to open the board.
         </p>
       <% end %>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 end

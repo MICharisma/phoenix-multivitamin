@@ -62,6 +62,8 @@ defmodule PhoenixMultivitaminWeb.OhridLakeTalkLive do
         <ol class="watch-log" data-lake-log></ol>
       </section>
 
+      <%!-- region: channel-join --%>
+      <%!-- focus: this.sectors --%>
       <script :type={Phoenix.LiveView.ColocatedHook} name=".OhridLakeTalk">
         import {Socket} from "phoenix"
 
@@ -113,6 +115,7 @@ defmodule PhoenixMultivitaminWeb.OhridLakeTalkLive do
           }
         }
       </script>
+      <%!-- endregion: channel-join --%>
     </Layouts.app>
     """
   end

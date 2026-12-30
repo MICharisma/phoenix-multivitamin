@@ -22,18 +22,25 @@ defmodule PhoenixMultivitaminWeb.LinkopingGripenTraysLive do
   end
 
   @impl true
+  # region: handle-event-3
+  # focus: :naval
   def handle_event("load_naval", _params, socket) do
     {:noreply, assign(socket, :mark, :naval)}
   end
+
+  # endregion: handle-event-3
 
   def handle_event("load_d", _params, socket) do
     {:noreply, assign(socket, :mark, :d)}
   end
 
+  # region: attr-3
+  # focus: values:
   attr :mark, :atom, required: true, values: [:c, :d, :e]
   attr :bay, :string, required: true
   attr :id, :string, required: true
   attr :rivets, :integer, default: 4_800
+  # endregion: attr-3
 
   def mark_tray(assigns) do
     ~H"""
@@ -72,13 +79,19 @@ defmodule PhoenixMultivitaminWeb.LinkopingGripenTraysLive do
         <button id="load-d" type="button" phx-click="load_d">Load mark D</button>
       </div>
 
+      <%!-- region: mark-tray-1 --%>
+      <%!-- focus: mark={@mark} --%>
       <.mark_tray id="gripen-tray" mark={@mark} bay={@bay} />
+      <%!-- endregion: mark-tray-1 --%>
     </Layouts.catalog>
     """
   end
 
+  # region: mark-line-1
+  # focus: mark_line(other)
   defp mark_line(:c), do: "Gripen mark C"
   defp mark_line(:d), do: "Gripen mark D"
   defp mark_line(:e), do: "Gripen mark E"
   defp mark_line(other), do: "unlisted #{other}"
+  # endregion: mark-line-1
 end

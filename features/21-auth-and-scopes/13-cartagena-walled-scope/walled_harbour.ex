@@ -16,6 +16,8 @@ defmodule PhoenixMultivitaminWeb.WalledHarbour do
     %{id: "slip-baq", name: "Barranquilla river buoy", station: "BAQ"}
   ]
 
+  # region: enum-filter-2
+  # focus: :forbidden
   def list_harbour_slips(%WalledScope{station: "CTG"}) do
     {:ok, Enum.filter(@slips, &(&1.station == "CTG"))}
   end
@@ -25,4 +27,5 @@ defmodule PhoenixMultivitaminWeb.WalledHarbour do
   end
 
   def list_harbour_slips(nil), do: {:error, :forbidden}
+  # endregion: enum-filter-2
 end

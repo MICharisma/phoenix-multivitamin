@@ -9,6 +9,8 @@ defmodule PhoenixMultivitaminWeb.LuxorNileFailingAdapter do
   use Swoosh.Adapter
 
   @impl true
+  # region: deliver-2
+  # focus: :runway_closed
   def deliver(%Swoosh.Email{subject: subject} = email, _config) do
     if String.contains?(subject, "runway-closed") do
       {:error, {:runway_closed, email.to}}
@@ -16,4 +18,6 @@ defmodule PhoenixMultivitaminWeb.LuxorNileFailingAdapter do
       {:ok, %{id: "nile-ok"}}
     end
   end
+
+  # endregion: deliver-2
 end

@@ -10,8 +10,12 @@ defmodule PhoenixMultivitaminWeb.AlderneyCasquetsChannel do
   }
 
   @impl true
+  # region: join-3
+  # focus: join(
   def join("casquets:wire", _payload, socket) do
     %{dispatcher: dispatcher, desk: desk} = socket.assigns
     {:ok, %{dispatcher: dispatcher, desk: desk, reading: @casquets_reading}, socket}
   end
+
+  # endregion: join-3
 end

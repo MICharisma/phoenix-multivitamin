@@ -11,14 +11,22 @@ defmodule PhoenixMultivitamin.SingaporeHubDesk do
   alias PhoenixMultivitamin.Repo
   alias PhoenixMultivitamin.SingaporeFlight
 
+  # region: assoc-2
+  # focus: assoc(flight
   def list_flights_for_iata(iata) do
     Repo.all(
       from flight in SingaporeFlight,
         as: :flight,
         join: airline in assoc(flight, :singapore_airline),
         as: :airline,
+        # endregion: assoc-2
+        # region: as-1
+        # focus: as(:airline)
         where: as(:airline).iata == ^iata,
         order_by: [asc: as(:flight).flight_number],
+        # endregion: as-1
+        # region: select-3
+        # focus: as(:airline).name
         select: %{
           flight_number: as(:flight).flight_number,
           destination: as(:flight).destination,
@@ -27,4 +35,6 @@ defmodule PhoenixMultivitamin.SingaporeHubDesk do
         }
     )
   end
+
+  # endregion: select-3
 end

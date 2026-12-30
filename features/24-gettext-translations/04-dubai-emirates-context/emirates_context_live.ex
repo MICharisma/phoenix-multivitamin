@@ -11,8 +11,11 @@ defmodule PhoenixMultivitaminWeb.DubaiEmiratesContextLive do
   use Gettext, backend: PhoenixMultivitaminWeb.DubaiGettext
 
   @impl true
+  # region: gettext-put-locale-2
+  # focus: Gettext.put_locale
   def mount(_params, _session, socket) do
     Gettext.put_locale(PhoenixMultivitaminWeb.DubaiGettext, "ar")
+    # endregion: gettext-put-locale-2
 
     {:ok,
      socket
@@ -25,20 +28,17 @@ defmodule PhoenixMultivitaminWeb.DubaiEmiratesContextLive do
   end
 
   @impl true
+  # region: pgettext-2
+  # focus: "gate state"
   def handle_event("paint", %{"surface" => surface}, socket) do
-    word =
+    socket =
       cond do
-        surface == "gate" -> pgettext("gate state", "open")
-        surface == "stand" -> pgettext("stand state", "open")
-        true -> pgettext("unknown surface", "open")
+        surface == "gate" -> assign(socket, :gate_word, pgettext("gate state", "open"))
+        surface == "stand" -> assign(socket, :stand_word, pgettext("stand state", "open"))
+        true -> put_flash(socket, :error, "Choose a gate or a stand.")
       end
 
-    socket =
-      case surface do
-        "gate" -> assign(socket, :gate_word, word)
-        "stand" -> assign(socket, :stand_word, word)
-        _ -> socket
-      end
+    # endregion: pgettext-2
 
     {:noreply, socket}
   end
@@ -67,8 +67,8 @@ defmodule PhoenixMultivitaminWeb.DubaiEmiratesContextLive do
         Stand
       </button>
 
-      <p :if={@gate_word} id="gate-word">{@gate_word}</p>
-      <p :if={@stand_word} id="stand-word">{@stand_word}</p>
+      <p :if={@gate_word} id="gate-word" lang="ar" dir="rtl">{@gate_word}</p>
+      <p :if={@stand_word} id="stand-word" lang="ar" dir="rtl">{@stand_word}</p>
     </Layouts.app>
     """
   end

@@ -74,4 +74,19 @@ defmodule PhoenixMultivitaminWeb.GaboroneKalahariThroughputLiveTest do
     view |> element("#refuse-ghost") |> render_click()
     assert render(view) =~ "ghost CRJ-900"
   end
+
+  # region: genserver-stop-2
+  # focus: GenServer.stop
+  test "closing the first board leaves the shared apron poller running", %{conn: conn} do
+    {:ok, first, _} = live(conn, @path)
+    {:ok, second, _} = live(conn, @path)
+    assert has_element?(second, "#poller-status[data-status=already_running]")
+    pid = Process.whereis(:gaborone_kalahari_apron_poller)
+    GenServer.stop(first.pid, :normal)
+    assert Process.alive?(pid)
+    second |> element("#park-crj") |> render_click()
+    assert has_element?(second, "#apron-count", "Aircraft on apron: 1")
+  end
+
+  # endregion: genserver-stop-2
 end

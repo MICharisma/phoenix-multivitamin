@@ -14,10 +14,14 @@ defmodule PhoenixMultivitamin.MaunWeightCard do
     field :souls, :integer
   end
 
+  # region: validate-number-3
+  # focus: :souls
   def changeset(card, attrs) do
     card
     |> cast(attrs, [:clerk, :craft, :souls])
     |> validate_required([:clerk, :craft, :souls])
     |> validate_number(:souls, greater_than: 0, less_than_or_equal_to: 8)
   end
+
+  # endregion: validate-number-3
 end

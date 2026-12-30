@@ -1,0 +1,72 @@
+{
+  "title": "Leh density-altitude card",
+  "source": "density_altitude_card_controller.ex",
+  "steps": [
+    {
+      "label": "Require two complete readings under the card key",
+      "api": "with",
+      "regions": [
+        {
+          "name": "with",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Accept strings and reject other shapes",
+      "api": "Integer.parse",
+      "regions": [
+        {
+          "name": "integer-parse",
+          "role": "primary"
+        },
+        {
+          "name": "with",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Return Tenzin’s calculated field with the supplied readings",
+      "api": "put_status/2",
+      "regions": [
+        {
+          "name": "put-status-2",
+          "role": "primary"
+        },
+        {
+          "name": "with",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Report a malformed reading inside a card",
+      "api": "json/2",
+      "regions": [
+        {
+          "name": "json-2",
+          "role": "primary"
+        },
+        {
+          "name": "with",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Distinguish a missing card from an invalid number",
+      "api": "create/2",
+      "regions": [
+        {
+          "name": "create-2",
+          "role": "primary"
+        },
+        {
+          "name": "with",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

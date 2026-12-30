@@ -13,16 +13,14 @@ defmodule PhoenixMultivitaminWeb.BerberaEventCellLive do
   def mount(_params, _session, socket) do
     {:ok,
      socket
-     |> assign(:page_title, "Berbera event cell")
-     |> assign(:clerk, "Hodan")
-     |> assign(:craft, "Shorts 330")
+     |> assign_scenario("Berbera event cell", "Hodan", "Shorts 330")
      |> assign(:parent_stand, "quiet")}
   end
 
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · LiveComponents · 03 · Berbera event cell
       </p>
@@ -33,12 +31,11 @@ defmodule PhoenixMultivitaminWeb.BerberaEventCellLive do
         hears the click.
       </p>
 
-      <p id="clerk-name">{@clerk}</p>
-      <p id="craft-name">{@craft}</p>
+      <.scenario_identity clerk={@clerk} craft={@craft} />
       <p id="parent-stand">{@parent_stand}</p>
 
       <.live_component module={BerberaEventCell} id="event-cell" />
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 end

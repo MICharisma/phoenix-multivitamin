@@ -19,7 +19,10 @@ defmodule PhoenixMultivitaminWeb.EntebbeStationWatchesLiveTest do
 
     assert has_element?(view, "#watch-Kato", "Kato")
 
+    # region: repo-preload-2
+    # focus: Repo.preload
     station = Repo.get_by!(EntebbeStation, icao: "HUEN") |> Repo.preload(:watches)
     assert Enum.any?(station.watches, &(&1.controller == "Kato"))
+    # endregion: repo-preload-2
   end
 end

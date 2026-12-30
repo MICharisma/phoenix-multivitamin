@@ -31,6 +31,8 @@ defmodule PhoenixMultivitaminWeb.ReunionCredentialCardLive do
     {:noreply, assign(socket, :form, to_form(changeset, as: :credential_card))}
   end
 
+  # region: repo-insert-1
+  # focus: inspect(card)
   def handle_event("issue_credential", %{"credential_card" => params}, socket) do
     changeset =
       %ReunionCredentialCard{}
@@ -44,6 +46,7 @@ defmodule PhoenixMultivitaminWeb.ReunionCredentialCardLive do
           redacted? = not String.contains?(printed, card.access_token)
 
           socket
+          # endregion: repo-insert-1
           |> assign(:written_hangar, card.hangar_code)
           |> assign(:inspect_redacted?, redacted?)
           |> assign(:form, blank_form())

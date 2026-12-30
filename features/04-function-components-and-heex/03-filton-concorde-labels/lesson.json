@@ -1,0 +1,72 @@
+{
+  "title": "Filton Concorde labels",
+  "source": "concorde_label_live.ex",
+  "steps": [
+    {
+      "label": "Import Filton’s labels from HEEx files",
+      "api": "embed_templates/1",
+      "regions": [
+        {
+          "name": "embed-templates-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Set the stance for the British Airways frame",
+      "api": "attr/3",
+      "regions": [
+        {
+          "name": "attr-3",
+          "role": "primary"
+        },
+        {
+          "name": "embed-templates-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the stance in its own template",
+      "api": "g_boac/1",
+      "regions": [
+        {
+          "name": "g_boac.html.heex#g-boac-1",
+          "role": "primary"
+        },
+        {
+          "name": "attr-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Give the Air France plate a caption instead",
+      "api": "f_btsd/1",
+      "regions": [
+        {
+          "name": "f_btsd.html.heex#f-btsd-1",
+          "role": "primary"
+        },
+        {
+          "name": "embed-templates-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Mount just the selected sheet",
+      "api": ":if",
+      "regions": [
+        {
+          "name": "if",
+          "role": "primary"
+        },
+        {
+          "name": "f_btsd.html.heex#f-btsd-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

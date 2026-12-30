@@ -1,0 +1,58 @@
+{
+  "title": "Queenstown METAR desk",
+  "source": "metar_desk_controller.ex",
+  "steps": [
+    {
+      "label": "Store Kahu’s wind and visibility report once",
+      "api": "@metar",
+      "regions": [
+        {
+          "name": "metar",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Send the report to the HTML view",
+      "api": "render/2",
+      "regions": [
+        {
+          "name": "render-2",
+          "role": "primary"
+        },
+        {
+          "name": "metar",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Place the wind beside its station and observer",
+      "api": "show/1",
+      "regions": [
+        {
+          "name": "metar_desk_html.ex#show-1",
+          "role": "primary"
+        },
+        {
+          "name": "render-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Export the same report as JSON",
+      "api": "json/2",
+      "regions": [
+        {
+          "name": "json-2",
+          "role": "primary"
+        },
+        {
+          "name": "metar",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

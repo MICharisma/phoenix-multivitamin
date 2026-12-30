@@ -1,0 +1,44 @@
+{
+  "title": "Funchal wind card",
+  "source": "wind_card_live.ex",
+  "steps": [
+    {
+      "label": "Leave the LiveView for the wind controller",
+      "api": "link/1",
+      "regions": [
+        {
+          "name": "link-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Send the set and wind speed back in a verified URL",
+      "api": "redirect/2",
+      "regions": [
+        {
+          "name": "wind_card_controller.ex#redirect-2",
+          "role": "primary"
+        },
+        {
+          "name": "link-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pick up both values when the card opens",
+      "api": "handle_params/3",
+      "regions": [
+        {
+          "name": "handle-params-3",
+          "role": "primary"
+        },
+        {
+          "name": "wind_card_controller.ex#redirect-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

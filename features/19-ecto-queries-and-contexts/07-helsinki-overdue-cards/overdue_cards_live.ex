@@ -40,12 +40,15 @@ defmodule PhoenixMultivitaminWeb.HelsinkiOverdueCardsLive do
       <p id="aircraft-count">{@aircraft_count}</p>
 
       <ul id="overdue-aircraft">
+        <%!-- region: enum-map-join-3 --%>
+        <%!-- focus: Enum.map_join --%>
         <li :for={tail <- @aircraft} id={"aircraft-#{tail.id}"}>
           {tail.registration} · {tail.craft}
           <span class="overdue-titles">
-            {Enum.map_join(Enum.filter(tail.work_cards, & &1.overdue), ", ", & &1.title)}
+            {Enum.map_join(tail.work_cards, ", ", & &1.title)}
           </span>
         </li>
+        <%!-- endregion: enum-map-join-3 --%>
       </ul>
     </Layouts.app>
     """

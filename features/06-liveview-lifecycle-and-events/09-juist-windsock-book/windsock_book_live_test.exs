@@ -12,6 +12,8 @@ defmodule PhoenixMultivitaminWeb.JuistWindsockBookLiveTest do
     assert has_element?(view, "#marshal-name", "Hilde")
     assert has_element?(view, "#strike-count", "0")
 
+    # region: sys-get-state
+    # focus: :sys.get_state
     click_html = view |> element("#start-socks") |> render_click()
 
     assert click_html =~ "Sock strikes started on the Juist strip"
@@ -24,6 +26,7 @@ defmodule PhoenixMultivitaminWeb.JuistWindsockBookLiveTest do
     assert has_element?(view, "#sock-state", "running")
     assert has_element?(view, "#strike-count", "1")
     assert has_element?(view, "#book-lines", "Sock struck, tally 1")
+    # endregion: sys-get-state
   end
 
   test "a later strike sent to the LiveView increments the tally", %{conn: conn} do
@@ -52,5 +55,21 @@ defmodule PhoenixMultivitaminWeb.JuistWindsockBookLiveTest do
     assert has_element?(view, "#sock-state", "quiet")
     assert has_element?(view, "#strike-count", "1")
     assert has_element?(view, "#book-lines", "Late strike ignored, socks already quiet")
+  end
+
+  test "a second start and a message from an earlier watch cannot double the tally", %{conn: conn} do
+    {:ok, view, _} = live(conn, @path)
+
+    for _ <- 1..2 do
+      view |> element("#start-socks") |> render_click()
+      _ = :sys.get_state(view.pid)
+    end
+
+    assert has_element?(view, "#strike-count", "1")
+    view |> element("#stop-socks") |> render_click()
+    view |> element("#start-socks") |> render_click()
+    send(view.pid, {:strike_sock, make_ref()})
+    _ = :sys.get_state(view.pid)
+    assert has_element?(view, "#strike-count", "2")
   end
 end

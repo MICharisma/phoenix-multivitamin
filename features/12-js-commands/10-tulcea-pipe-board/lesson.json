@@ -1,0 +1,58 @@
+{
+  "title": "Tulcea pipe board",
+  "source": "pipe_board_live.ex",
+  "steps": [
+    {
+      "label": "Wire Doina’s switch to one command",
+      "api": "phx-click",
+      "regions": [
+        {
+          "name": "phx-click",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Reveal and light the delta card",
+      "api": "JS.show/1",
+      "regions": [
+        {
+          "name": "js-show-1",
+          "role": "primary"
+        },
+        {
+          "name": "phx-click",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send the last step to the server",
+      "api": "JS.push/2",
+      "regions": [
+        {
+          "name": "js-push-2",
+          "role": "primary"
+        },
+        {
+          "name": "js-show-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Record the new state on the desk",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "js-push-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

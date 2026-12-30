@@ -38,6 +38,8 @@ defmodule PhoenixMultivitaminWeb.LjubljanaTripleBridgeReliefLive do
   end
 
   @impl true
+  # region: presence-update-4
+  # focus: Presence.update
   def handle_event("set_status", %{"status" => status}, socket)
       when is_map_key(@statuses, status) do
     {:ok, _ref} =
@@ -48,6 +50,8 @@ defmodule PhoenixMultivitaminWeb.LjubljanaTripleBridgeReliefLive do
     {:noreply, socket}
   end
 
+  # endregion: presence-update-4
+
   def handle_event("set_status", %{"status" => status}, socket) do
     {:noreply, put_flash(socket, :error, "#{status} is not a relief status.")}
   end
@@ -57,6 +61,8 @@ defmodule PhoenixMultivitaminWeb.LjubljanaTripleBridgeReliefLive do
     do: {:noreply, assign_board(socket)}
 
   defp assign_board(socket) do
+    # region: map-has-key-2
+    # focus: phx_ref_prev
     board =
       @topic
       |> Presence.list()
@@ -68,6 +74,8 @@ defmodule PhoenixMultivitaminWeb.LjubljanaTripleBridgeReliefLive do
         }
       end)
       |> Enum.sort_by(& &1.controller)
+
+    # endregion: map-has-key-2
 
     assign(socket, :board, board)
   end

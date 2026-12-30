@@ -26,6 +26,8 @@ defmodule PhoenixMultivitaminWeb.MuscatKhareefAlertLiveTest do
       {:khareef, :amber, %{gust_kt: 34}}
     )
 
+    # region: send-2
+    # focus: :clear_alert
     Phoenix.PubSub.broadcast(PhoenixMultivitamin.PubSub, @topic, {:khareef, :red, %{gust_kt: 46}})
     assert has_element?(ops, "#khareef-alert", "Alert 2: RED")
 
@@ -35,6 +37,7 @@ defmodule PhoenixMultivitaminWeb.MuscatKhareefAlertLiveTest do
 
     send(ops.pid, {:clear_alert, 2})
     assert has_element?(ops, "#khareef-clear")
+    # endregion: send-2
   end
 
   test "malformed broadcasts fall to the catch-all instead of crashing", %{conn: conn} do

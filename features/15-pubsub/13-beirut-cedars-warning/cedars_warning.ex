@@ -9,6 +9,8 @@ defmodule PhoenixMultivitaminWeb.CedarsWarning do
   def hazards, do: @hazards
   def runways, do: @runways
 
+  # region: is-map-key-2
+  # focus: origin: self()
   def issue(%{"hazard" => hazard, "runway" => runway}, desk)
       when is_map_key(@hazards, hazard) and runway in @runways do
     {:ok,
@@ -21,9 +23,15 @@ defmodule PhoenixMultivitaminWeb.CedarsWarning do
      }}
   end
 
+  # endregion: is-map-key-2
+
   def issue(_params, _desk), do: {:error, :unknown_hazard_or_runway}
 
+  # region: acknowledge-2
+  # focus: desk in acks
   def acknowledge(%__MODULE__{acks: acks} = warning, desk) do
     if desk in acks, do: warning, else: %{warning | acks: Enum.sort([desk | acks])}
   end
+
+  # endregion: acknowledge-2
 end

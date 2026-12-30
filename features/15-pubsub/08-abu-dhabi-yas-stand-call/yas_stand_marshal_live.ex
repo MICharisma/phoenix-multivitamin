@@ -5,8 +5,11 @@ defmodule PhoenixMultivitaminWeb.YasStandMarshalLive do
   @marshals %{"31" => "Rashid", "32" => "Joseph"}
 
   @impl true
+  # region: pubsub-subscribe-2
+  # focus: subscribe
   def mount(:not_mounted_at_router, %{"stand" => stand, "topic" => topic}, socket) do
     if connected?(socket), do: Phoenix.PubSub.subscribe(PhoenixMultivitamin.PubSub, topic)
+    # endregion: pubsub-subscribe-2
 
     {:ok,
      assign(socket,
@@ -18,6 +21,8 @@ defmodule PhoenixMultivitaminWeb.YasStandMarshalLive do
   end
 
   @impl true
+  # region: pubsub-broadcast-3-5
+  # focus: :marshal_ready
   def handle_event("marshal_ready", _params, %{assigns: %{inbound: flight}} = socket)
       when is_binary(flight) do
     %{stand: stand, marshal: marshal, topic: topic} = socket.assigns
@@ -25,9 +30,13 @@ defmodule PhoenixMultivitaminWeb.YasStandMarshalLive do
     {:noreply, socket}
   end
 
+  # endregion: pubsub-broadcast-3-5
+
   def handle_event("marshal_ready", _params, socket), do: {:noreply, socket}
 
   @impl true
+  # region: case
+  # focus: ^stand
   def handle_info(message, socket) do
     stand = socket.assigns.stand
 
@@ -36,6 +45,8 @@ defmodule PhoenixMultivitaminWeb.YasStandMarshalLive do
       _other_stand_or_reply -> {:noreply, socket}
     end
   end
+
+  # endregion: case
 
   @impl true
   def render(assigns) do

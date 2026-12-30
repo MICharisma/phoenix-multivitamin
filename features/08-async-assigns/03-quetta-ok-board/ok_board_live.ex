@@ -13,7 +13,11 @@ defmodule PhoenixMultivitaminWeb.QuettaOkBoardLive do
     {:ok,
      socket
      |> assign_scenario("Quetta ok board", "Zarmina", "Ilyushin Il-18")
+     # region: assign-async-3
+     # focus: :qnh
      |> assign_async(:qnh, fn -> {:ok, %{qnh: 1019}} end)}
+
+    # endregion: assign-async-3
   end
 
   @impl true
@@ -31,8 +35,11 @@ defmodule PhoenixMultivitaminWeb.QuettaOkBoardLive do
       </p>
 
       <.scenario_identity clerk={@clerk} craft={@craft} />
+      <%!-- region: asyncresult --%>
+      <%!-- focus: @qnh.ok? --%>
       <p id="qnh-ok">{if @qnh.ok?, do: "ok", else: "pending"}</p>
       <p :if={@qnh.ok?} id="qnh-value">{@qnh.result}</p>
+      <%!-- endregion: asyncresult --%>
     </Layouts.app>
     """
   end

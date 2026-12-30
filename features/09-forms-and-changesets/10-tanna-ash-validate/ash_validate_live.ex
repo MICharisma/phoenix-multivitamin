@@ -19,37 +19,35 @@ defmodule PhoenixMultivitaminWeb.TannaAshValidateLive do
 
     {:ok,
      socket
-     |> assign(:page_title, "Tanna ash validate")
-     |> assign(:clerk, "Leipakoa")
-     |> assign(:craft, "Britten-Norman BN-2 Islander")
-     |> assign(:form_action, nil)
+     |> assign_scenario("Tanna ash validate", "Leipakoa", "Britten-Norman BN-2 Islander")
      |> assign(:posted_ash, nil)
      |> assign(:form, to_form(changeset, as: :ash_card))}
   end
 
   @impl true
+  # region: handle-event-3
+  # focus: :validate
   def handle_event("validate_ash", %{"ash_card" => params}, socket) do
-    {:noreply, put_form(socket, params, :validate, posted_ash: socket.assigns.posted_ash)}
+    changeset = built(params, :validate)
+    {:noreply, assign(socket, :form, to_form(changeset, as: :ash_card))}
   end
 
+  # endregion: handle-event-3
+
+  # region: handle-event-3-3
+  # focus: :insert
   def handle_event("save_ash", %{"ash_card" => params}, socket) do
     changeset = built(params, :insert)
-
-    socket =
-      if changeset.valid? do
-        card = Ecto.Changeset.apply_changes(changeset)
-        put_form(socket, params, :insert, posted_ash: card.ash_ft)
-      else
-        put_form(socket, params, :insert, posted_ash: nil)
-      end
-
-    {:noreply, socket}
+    feet = if changeset.valid?, do: Ecto.Changeset.get_field(changeset, :ash_ft)
+    {:noreply, assign(socket, posted_ash: feet, form: to_form(changeset, as: :ash_card))}
   end
+
+  # endregion: handle-event-3-3
 
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · Forms and changesets · 10 · Tanna ash validate
       </p>
@@ -60,36 +58,38 @@ defmodule PhoenixMultivitaminWeb.TannaAshValidateLive do
         Submit is :insert.
       </p>
 
-      <p id="clerk-name">{@clerk}</p>
-      <p id="craft-name">{@craft}</p>
-      <p id="form-action">{@form_action || "none"}</p>
+      <.scenario_identity clerk={@clerk} craft={@craft} />
+      <%!-- region: form-action --%>
+      <%!-- focus: @form.action --%>
+      <p id="form-action">{@form.action || "none"}</p>
       <p :if={@posted_ash} id="posted-ash">{@posted_ash}</p>
+      <%!-- endregion: form-action --%>
 
+      <%!-- region: phx-change --%>
+      <%!-- focus: phx-submit --%>
       <.form
         for={@form}
         id="ash-card-form"
         phx-change="validate_ash"
         phx-submit="save_ash"
       >
+        <%!-- endregion: phx-change --%>
         <.input field={@form[:clerk]} label="Clerk" />
         <.input field={@form[:craft]} label="Craft" />
         <.input field={@form[:ash_ft]} type="number" label="Ash feet" />
         <.button id="file-ash" type="submit">File the ash</.button>
       </.form>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 
-  defp put_form(socket, params, action, posted_ash: posted_ash) do
-    socket
-    |> assign(:form_action, action)
-    |> assign(:posted_ash, posted_ash)
-    |> assign(:form, to_form(built(params, action), as: :ash_card))
-  end
-
+  # region: map-put-3
+  # focus: :action
   defp built(params, action) do
     %TannaAshCard{}
     |> TannaAshCard.changeset(params)
     |> Map.put(:action, action)
   end
+
+  # endregion: map-put-3
 end

@@ -29,14 +29,23 @@ defmodule PhoenixMultivitaminWeb.SaintPierreTicketHideLive do
 
       <.scenario_identity clerk={@clerk} craft={@craft} />
 
+      <%!-- region: js-show-1 --%>
+      <%!-- focus: JS.show --%>
       <button id="show-ticket" type="button" phx-click={JS.show(to: "#drift-ticket")}>
         Show ticket
       </button>
+      <%!-- endregion: js-show-1 --%>
+      <%!-- region: js-hide-1 --%>
+      <%!-- focus: JS.hide --%>
       <button id="hide-ticket" type="button" phx-click={JS.hide(to: "#drift-ticket")}>
         Hide ticket
       </button>
+      <%!-- endregion: js-hide-1 --%>
 
+      <%!-- region: id --%>
+      <%!-- focus: drift-ticket --%>
       <p id="drift-ticket">Crosswind 18 on the Miquelon lane.</p>
+      <%!-- endregion: id --%>
     </Layouts.app>
     """
   end

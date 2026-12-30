@@ -24,6 +24,8 @@ defmodule PhoenixMultivitaminWeb.TbilisiMtatsmindaReliefLive do
   end
 
   @impl true
+  # region: pubsub-broadcast-3
+  # focus: PubSub.broadcast
   def handle_event("send_relief", %{"relief" => relief_params}, socket) do
     with {:ok, %MtatsmindaRelief{} = relief} <- MtatsmindaRelief.build(relief_params),
          :ok <- PubSub.broadcast(PhoenixMultivitamin.PubSub, @tower_topic, relief) do
@@ -31,6 +33,10 @@ defmodule PhoenixMultivitaminWeb.TbilisiMtatsmindaReliefLive do
        socket
        |> update(:sent_reliefs, &[relief | &1])
        |> assign_relief_form(%{relief_params | "incoming" => ""})}
+
+      # endregion: pubsub-broadcast-3
+      # region: put-flash-3
+      # focus: assign_relief_form
     else
       {:error, reason} ->
         {:noreply,
@@ -42,6 +48,8 @@ defmodule PhoenixMultivitaminWeb.TbilisiMtatsmindaReliefLive do
          |> assign_relief_form(relief_params)}
     end
   end
+
+  # endregion: put-flash-3
 
   defp assign_relief_form(socket, params),
     do: assign(socket, :relief_form, to_form(params, as: :relief))

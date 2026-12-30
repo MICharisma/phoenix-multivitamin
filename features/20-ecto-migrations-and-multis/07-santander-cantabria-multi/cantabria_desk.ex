@@ -2,7 +2,7 @@
 #
 # Teaches:
 # - Ecto.Multi.insert/3 then insert/3 sharing the first result
-# - Repo.transaction/1 runs the whole multi
+# - Repo.transact/1 runs the whole multi
 
 defmodule PhoenixMultivitamin.SantanderCantabriaDesk do
   @moduledoc false
@@ -12,7 +12,9 @@ defmodule PhoenixMultivitamin.SantanderCantabriaDesk do
   alias PhoenixMultivitamin.SantanderFuelSlip
   alias PhoenixMultivitamin.SantanderManifest
 
-  def file_pair(destination, litres) when is_binary(destination) and is_integer(litres) do
+  # region: multi-insert-3
+  # focus: :manifest
+  def file_pair(destination, litres) when is_binary(destination) do
     Multi.new()
     |> Multi.insert(
       :manifest,
@@ -22,12 +24,20 @@ defmodule PhoenixMultivitamin.SantanderCantabriaDesk do
         destination: destination
       })
     )
+    # endregion: multi-insert-3
+    # region: multi-insert-3-2
+    # focus: manifest.id
     |> Multi.insert(:fuel_slip, fn %{manifest: manifest} ->
       SantanderFuelSlip.changeset(%SantanderFuelSlip{}, %{
         litres: litres,
         santander_manifest_id: manifest.id
       })
     end)
-    |> Repo.transaction()
+    # endregion: multi-insert-3-2
+    # region: repo-transact-1
+    # focus: Repo.transact
+    |> Repo.transact()
   end
+
+  # endregion: repo-transact-1
 end

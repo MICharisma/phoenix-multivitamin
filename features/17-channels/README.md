@@ -45,7 +45,7 @@ endpoint only names the thirteen `/features/17-channels/.../socket` mounts.
 Catalog LiveViews host a colocated JS client that imports `{Socket}` from
 `phoenix`; no `user_socket.js` entry is required in `assets/js/app.js`.
 
-Run the feature scaffolding with:
+Run the channel and LiveView tests with
 
 ```sh
 mix test features/17-channels

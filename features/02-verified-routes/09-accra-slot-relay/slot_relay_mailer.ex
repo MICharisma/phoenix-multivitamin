@@ -14,10 +14,16 @@ defmodule PhoenixMultivitaminWeb.AccraSlotRelayMailer do
 
   use PhoenixMultivitaminWeb, :verified_routes
 
+  # region: url-1
+  # focus: url(
   def board_url do
     url(~p"/features/02-verified-routes/09-accra-slot-relay")
   end
 
+  # endregion: url-1
+
+  # region: phoenix-html-safe-to-iodata
+  # focus: Phoenix.HTML.Safe.to_iodata
   def deliver_slot_watch(clerk_name, clerk_email) do
     board_url = board_url()
 
@@ -26,6 +32,8 @@ defmodule PhoenixMultivitaminWeb.AccraSlotRelayMailer do
       |> AccraSlotRelayHTML.watch_notice()
       |> Phoenix.HTML.Safe.to_iodata()
       |> IO.iodata_to_binary()
+
+    # endregion: phoenix-html-safe-to-iodata
 
     email =
       new()

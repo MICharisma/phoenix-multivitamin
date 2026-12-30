@@ -13,6 +13,8 @@ defmodule PhoenixMultivitamin.DarCargoBay do
     field :aft_kg, :integer
   end
 
+  # region: validate-number-3
+  # focus: :forward_kg
   def changeset(bay, attrs) do
     bay
     |> cast(attrs, [:forward_kg, :aft_kg])
@@ -22,6 +24,10 @@ defmodule PhoenixMultivitamin.DarCargoBay do
     |> validate_balance()
   end
 
+  # endregion: validate-number-3
+
+  # region: add-error-3
+  # focus: abs(forward
   defp validate_balance(changeset) do
     forward = get_field(changeset, :forward_kg)
     aft = get_field(changeset, :aft_kg)
@@ -38,3 +44,5 @@ defmodule PhoenixMultivitamin.DarCargoBay do
     end
   end
 end
+
+# endregion: add-error-3

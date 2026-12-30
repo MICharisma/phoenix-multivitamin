@@ -10,11 +10,6 @@ defmodule PhoenixMultivitaminWeb.LalibelaRockMailerLiveTest do
 
   @path "/features/22-mailers-with-swoosh/13-lalibela-rock-mailer"
 
-  setup do
-    Memory.delete_all()
-    :ok
-  end
-
   test "mailer adapter follows the test environment config" do
     assert LalibelaRockMailer.mailer_adapter() == Swoosh.Adapters.Test
   end
@@ -47,11 +42,26 @@ defmodule PhoenixMultivitaminWeb.LalibelaRockMailerLiveTest do
                "Bete Giyorgis"
              )
 
+    # region: refute
+    # focus: next_id
     assert is_binary(message_id)
     assert stored.subject == email.subject
-    assert length(Memory.all()) == 1
+    assert stored.headers["Message-ID"] == message_id
+
+    assert {:ok, _, next, next_id} =
+             LalibelaRockMailer.deliver_via_local_preview(
+               "Kidist",
+               "DHC-6 Twin Otter",
+               "Bete Giyorgis"
+             )
+
+    refute next_id == message_id
+    assert Memory.get(message_id) == stored
+    assert next.headers["Message-ID"] == next_id
     refute_email_sent()
   end
+
+  # endregion: refute
 
   test "the board can send via Test and preview via Local", %{conn: conn} do
     {:ok, view, html} = live(conn, @path)

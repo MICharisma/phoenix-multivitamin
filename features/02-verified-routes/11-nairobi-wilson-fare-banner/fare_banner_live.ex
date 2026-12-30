@@ -28,18 +28,29 @@ defmodule PhoenixMultivitaminWeb.NairobiWilsonFareBannerLive do
      socket
      |> assign(:lane, lane)
      |> assign(:surface, surface)
+     # region: assign-3
+     # focus: vehicle_lane_path(2)
      |> assign(:banner_path, fare_board_path())
      |> assign(:lane_two_path, vehicle_lane_path(2))
      |> assign(:lane_three_path, vehicle_lane_path("3"))}
+
+    # endregion: assign-3
   end
 
+  # region: sigil-p-2
+  # focus: ~p
   @doc "Replacement for a retired fare_board_path helper."
   def fare_board_path, do: ~p"/features/02-verified-routes/11-nairobi-wilson-fare-banner"
+  # endregion: sigil-p-2
 
+  # region: vehicle-lane-path-1
+  # focus: #{lane}
   @doc "Replacement for a retired vehicle_lane_path/1 helper."
   def vehicle_lane_path(lane) do
     ~p"/features/02-verified-routes/11-nairobi-wilson-fare-banner/lanes/#{lane}"
   end
+
+  # endregion: vehicle-lane-path-1
 
   @impl true
   def render(assigns) do
@@ -68,9 +79,12 @@ defmodule PhoenixMultivitaminWeb.NairobiWilsonFareBannerLive do
       </p>
 
       <div class="watch-switcher">
+        <%!-- region: link-1 --%>
+        <%!-- focus: navigate= --%>
         <.link id="banner-link" navigate={fare_board_path()}>Walk-on banner</.link>
         <.link id="lane-two-link" navigate={vehicle_lane_path(2)}>Lane 2</.link>
         <.link id="lane-three-link" navigate={vehicle_lane_path(3)}>Lane 3</.link>
+        <%!-- endregion: link-1 --%>
       </div>
 
       <dl class="station-meta">

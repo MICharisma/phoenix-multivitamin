@@ -1,10 +1,10 @@
 # JS commands · 11 · Ittoqqortoormiit ignore
 
-Clerk Aputsiaq keeps the icing dialog open on a Bell 412 through a patch by ignoring the open attribute.
+Clerk Aputsiaq closes a Bell 412 icing report and ticks the desk. The closed dialog receives the new tick without reopening.
 
 **What it teaches**
 
-- `JS.ignore_attributes/1` keeps `open` off the next patch.
+- `JS.ignore_attributes/2` keeps `open` off the next patch.
 
 **Files**
 

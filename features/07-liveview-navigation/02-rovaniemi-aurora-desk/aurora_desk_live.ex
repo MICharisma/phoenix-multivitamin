@@ -12,17 +12,21 @@ defmodule PhoenixMultivitaminWeb.RovaniemiAuroraDeskLive do
   def mount(_params, _session, socket) do
     {:ok,
      socket
-     |> assign(:page_title, "Rovaniemi aurora desk")
-     |> assign(:clerk, "Aino")
-     |> assign(:craft, "ATR 72")
+     |> assign_scenario("Rovaniemi aurora desk", "Aino", "ATR 72")
      |> assign(:clicks, 0)}
   end
 
   @impl true
+  # region: update-3
+  # focus: update(
   def handle_event("tick_desk", _params, socket) do
-    {:noreply, assign(socket, :clicks, socket.assigns.clicks + 1)}
+    {:noreply, update(socket, :clicks, &(&1 + 1))}
   end
 
+  # endregion: update-3
+
+  # region: push-navigate-2
+  # focus: push_navigate
   def handle_event("open_cabin", _params, socket) do
     {:noreply,
      push_navigate(socket,
@@ -30,10 +34,12 @@ defmodule PhoenixMultivitaminWeb.RovaniemiAuroraDeskLive do
      )}
   end
 
+  # endregion: push-navigate-2
+
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · LiveView navigation · 02 · Rovaniemi aurora desk
       </p>
@@ -44,14 +50,13 @@ defmodule PhoenixMultivitaminWeb.RovaniemiAuroraDeskLive do
         a different LiveView. Desk clicks do not travel.
       </p>
 
-      <p id="clerk-name">{@clerk}</p>
-      <p id="craft-name">{@craft}</p>
+      <.scenario_identity clerk={@clerk} craft={@craft} />
       <p id="desk-clicks">{@clicks}</p>
       <p id="surface-name">desk</p>
 
       <button id="tick-desk" type="button" phx-click="tick_desk">Tick desk</button>
       <button id="open-cabin" type="button" phx-click="open_cabin">Open cabin</button>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 end

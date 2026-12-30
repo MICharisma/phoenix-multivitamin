@@ -38,16 +38,26 @@ defmodule PhoenixMultivitaminWeb.TallinnToompeaRoundLive do
      socket
      |> assign_scenario("Tallinn Toompea round", inspector, "Finnair ATR 72-500")
      |> assign(:on_round, MapSet.new(inspectors, & &1.id))
+     # region: stream-configure-3
+     # focus: stream_configure
      |> stream_configure(:inspectors, dom_id: &dom_id(&1.id))
      |> stream(:inspectors, inspectors)}
+
+    # endregion: stream-configure-3
   end
 
   @impl true
+  # region: enum-uniq-1
+  # focus: Enum.uniq
   def handle_info(%Broadcast{event: "presence_diff", payload: diff}, socket) do
     changed = Map.keys(diff.joins) ++ Map.keys(diff.leaves)
     {:noreply, changed |> Enum.uniq() |> Enum.reduce(socket, &refresh_inspector/2)}
   end
 
+  # endregion: enum-uniq-1
+
+  # region: presence-get-by-key-2
+  # focus: stream_delete_by_dom_id
   defp refresh_inspector(inspector, socket) do
     case Presence.get_by_key(@topic, inspector) do
       [] ->
@@ -55,6 +65,9 @@ defmodule PhoenixMultivitaminWeb.TallinnToompeaRoundLive do
         |> stream_delete_by_dom_id(:inspectors, dom_id(inspector))
         |> update(:on_round, &MapSet.delete(&1, inspector))
 
+      # endregion: presence-get-by-key-2
+      # region: stream-insert-3
+      # focus: MapSet.put
       %{metas: _metas} = presence ->
         socket
         |> stream_insert(:inspectors, to_row({inspector, presence}))
@@ -62,9 +75,15 @@ defmodule PhoenixMultivitaminWeb.TallinnToompeaRoundLive do
     end
   end
 
+  # endregion: stream-insert-3
+
+  # region: to-row-1
+  # focus: primary
   defp to_row({inspector, %{metas: [primary | _] = metas}}) do
     %{id: inspector, vehicle: primary.vehicle, segment: primary.segment, screens: length(metas)}
   end
+
+  # endregion: to-row-1
 
   defp headcount(on_round) do
     case MapSet.size(on_round) do

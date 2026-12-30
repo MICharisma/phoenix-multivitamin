@@ -1,0 +1,58 @@
+{
+  "title": "Accra slot relay",
+  "source": "slot_relay_mailer.ex",
+  "steps": [
+    {
+      "label": "Give the slot board an absolute address",
+      "api": "url/1",
+      "regions": [
+        {
+          "name": "url-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Render a notice with that address",
+      "api": "Phoenix.HTML.Safe.to_iodata",
+      "regions": [
+        {
+          "name": "phoenix-html-safe-to-iodata",
+          "role": "primary"
+        },
+        {
+          "name": "url-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Give the recipient a link back to Kotoka",
+      "api": "watch_notice/1",
+      "regions": [
+        {
+          "name": "slot_relay_html.ex#watch-notice-1",
+          "role": "primary"
+        },
+        {
+          "name": "phoenix-html-safe-to-iodata",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Record the subject of the relayed notice",
+      "api": "deliver_slot_watch/2",
+      "regions": [
+        {
+          "name": "slot_relay_live.ex#deliver-slot-watch-2",
+          "role": "primary"
+        },
+        {
+          "name": "phoenix-html-safe-to-iodata",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

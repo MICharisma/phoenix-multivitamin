@@ -35,6 +35,8 @@ defmodule PhoenixMultivitaminWeb.PerpignanTramontaneQueueLive do
   end
 
   @impl true
+  # region: endpoint-broadcast-3
+  # focus: Endpoint.broadcast!
   def handle_event(
         "post_wind",
         %{"wind" => %{"direction" => direction, "speed_kt" => speed}},
@@ -50,6 +52,8 @@ defmodule PhoenixMultivitaminWeb.PerpignanTramontaneQueueLive do
         {:noreply, put_flash(socket, :error, "Wind must be ddd/ss in degrees and knots.")}
     end
   end
+
+  # endregion: endpoint-broadcast-3
 
   @impl true
   def render(assigns) do
@@ -88,6 +92,8 @@ defmodule PhoenixMultivitaminWeb.PerpignanTramontaneQueueLive do
         </li>
       </ul>
 
+      <%!-- region: channel-on --%>
+      <%!-- focus: .map( --%>
       <script :type={Phoenix.LiveView.ColocatedHook} name=".TramontaneQueue">
         import {Socket} from "phoenix"
 
@@ -133,6 +139,7 @@ defmodule PhoenixMultivitaminWeb.PerpignanTramontaneQueueLive do
           }
         }
       </script>
+      <%!-- endregion: channel-on --%>
     </Layouts.app>
     """
   end

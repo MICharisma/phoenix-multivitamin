@@ -12,8 +12,10 @@ defmodule PhoenixMultivitamin.SalamancaPlazaDesk do
   alias PhoenixMultivitamin.SalamancaPlazaLine
   alias PhoenixMultivitamin.SalamancaPlazaOrder
 
+  # region: multi-insert-3
+  # focus: :order
   def place_order(stand, part, qty)
-      when is_binary(stand) and is_binary(part) and is_integer(qty) do
+      when is_binary(stand) and is_binary(part) do
     Multi.new()
     |> Multi.insert(
       :order,
@@ -23,6 +25,9 @@ defmodule PhoenixMultivitamin.SalamancaPlazaDesk do
         stand: stand
       })
     )
+    # endregion: multi-insert-3
+    # region: multi-insert-3-2
+    # focus: :line
     |> Multi.insert(:line, fn %{order: order} ->
       SalamancaPlazaLine.changeset(%SalamancaPlazaLine{}, %{
         part: part,
@@ -30,14 +35,18 @@ defmodule PhoenixMultivitamin.SalamancaPlazaDesk do
         salamanca_plaza_order_id: order.id
       })
     end)
-    |> Repo.transaction()
+    |> Repo.transact()
     |> summarise()
   end
+
+  # endregion: multi-insert-3-2
 
   defp summarise({:ok, changes}) do
     {:ok, changes}
   end
 
+  # region: repo-get-2
+  # focus: Repo.get(
   defp summarise({:error, failed_operation, failed_value, changes_so_far}) do
     {:error,
      %{
@@ -50,5 +59,7 @@ defmodule PhoenixMultivitamin.SalamancaPlazaDesk do
            _ -> false
          end
      }}
+
+    # endregion: repo-get-2
   end
 end

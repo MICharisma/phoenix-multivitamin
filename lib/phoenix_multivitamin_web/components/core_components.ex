@@ -399,20 +399,21 @@ defmodule PhoenixMultivitaminWeb.CoreComponents do
   end
 
   @doc """
-  Renders a modal dialog.
+  Renders a modal dialog. When the parent sets `show`, pass a cancel event that
+  closes the dialog on the server. A persistent client hide would mask the next open.
 
   ## Examples
 
       <.modal id="confirm-hold" show={@show_hold} on_cancel={JS.push("close_hold")}>
         <:title>Confirm the hold</:title>
         Hold short of the threshold?
-        <:confirm phx-click="confirm_hold">Hold</:confirm>
+        <:confirm><button type="button" phx-click="confirm_hold">Hold</button></:confirm>
         <:cancel>Keep taxiing</:cancel>
       </.modal>
   """
   attr :id, :string, required: true
   attr :show, :boolean, default: false
-  attr :on_cancel, JS, default: %JS{}
+  attr :on_cancel, JS, default: nil
   slot :inner_block, required: true
   slot :title
   slot :subtitle
@@ -431,7 +432,9 @@ defmodule PhoenixMultivitaminWeb.CoreComponents do
       id={@id}
       phx-mounted={@show && show_modal(@id)}
       phx-remove={hide_modal(@id)}
-      data-cancel={JS.exec(@on_cancel, "phx-remove")}
+      data-cancel={@on_cancel || hide_modal(@id)}
+      phx-window-keydown={@show && JS.exec("data-cancel", to: "##{@id}")}
+      phx-key="escape"
       class={["relative z-50", !@show && "hidden"]}
     >
       <div
@@ -439,10 +442,11 @@ defmodule PhoenixMultivitaminWeb.CoreComponents do
         class="fixed inset-0 bg-zinc-900/40 transition-opacity"
         aria-hidden="true"
       />
-      <div
+      <.focus_wrap
+        id={"#{@id}-dialog"}
         class="fixed inset-0 overflow-y-auto"
-        aria-labelledby={"#{@id}-title"}
-        aria-describedby={"#{@id}-description"}
+        aria-labelledby={@title != [] && "#{@id}-title"}
+        aria-describedby={if @subtitle == [], do: "#{@id}-content", else: "#{@id}-description"}
         role="dialog"
         aria-modal="true"
         tabindex="0"
@@ -470,7 +474,7 @@ defmodule PhoenixMultivitaminWeb.CoreComponents do
             </footer>
           </div>
         </div>
-      </div>
+      </.focus_wrap>
     </div>
     """
   end

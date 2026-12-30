@@ -16,12 +16,18 @@ defmodule PhoenixMultivitaminWeb.HarbinIceCityUploadLive do
       assign_scenario(socket, "Harbin ice-city upload", "Yun", "Airbus A320neo")
       |> assign(form: upload_form(), photo_receipt: "No photographs filed")
 
-    {:ok,
-     Phoenix.LiveView.allow_upload(socket, :photos,
-       accept: ["image/jpeg", "image/png"],
-       max_entries: 4,
-       max_file_size: 100_000
-     )}
+    {
+      :ok,
+      # region: allow-upload-3
+      # focus: "image/jpeg"
+      Phoenix.LiveView.allow_upload(socket, :photos,
+        accept: ["image/jpeg", "image/png"],
+        max_entries: 4,
+        max_file_size: 100_000
+      )
+    }
+
+    # endregion: allow-upload-3
   end
 
   @impl true
@@ -31,12 +37,19 @@ defmodule PhoenixMultivitaminWeb.HarbinIceCityUploadLive do
     {:noreply, cancel_upload(socket, :photos, ref)}
   end
 
+  # region: path-extname-1
+  # focus: Path.extname
   def handle_event("file_photos", _params, socket) do
     with :ready <- readiness(socket, :photos) do
-      formats = consume_uploaded_entries(socket, :photos, fn _metadata, entry ->
-        {:ok, String.downcase(Path.extname(entry.client_name))}
-      end)
+      formats =
+        consume_uploaded_entries(socket, :photos, fn _metadata, entry ->
+          {:ok, String.downcase(Path.extname(entry.client_name))}
+        end)
 
+      # endregion: path-extname-1
+
+      # region: enum-frequencies-by-2
+      # focus: Enum.frequencies_by
       receipt =
         formats
         |> Enum.frequencies_by(& &1)
@@ -44,6 +57,7 @@ defmodule PhoenixMultivitaminWeb.HarbinIceCityUploadLive do
         |> Enum.map_join(", ", fn {format, count} -> "#{format}: #{count}" end)
 
       {:noreply, assign(socket, :photo_receipt, receipt)}
+      # endregion: enum-frequencies-by-2
     else
       status -> {:noreply, put_flash(socket, :error, readiness_message(status))}
     end
@@ -63,13 +77,25 @@ defmodule PhoenixMultivitaminWeb.HarbinIceCityUploadLive do
         </p>
       </header>
       <.scenario_identity clerk={@clerk} craft={@craft} />
-      <.form for={@form} id="photos-form" phx-change="check_photos" phx-submit="file_photos"
-        class="scenario my-6 space-y-4">
+      <.form
+        for={@form}
+        id="photos-form"
+        phx-change="check_photos"
+        phx-submit="file_photos"
+        class="scenario my-6 space-y-4"
+      >
         <label for={@uploads.photos.ref} class="block font-semibold">Wing photographs</label>
-        <.live_file_input upload={@uploads.photos} class="block w-full rounded-lg border border-stone-300 p-3" />
+        <.live_file_input
+          upload={@uploads.photos}
+          class="block w-full rounded-lg border border-stone-300 p-3"
+        />
         <.upload_queue id="photos-queue" upload={@uploads.photos} cancel_event="withdraw_photo" />
-        <button id="file-photos" type="submit" phx-disable-with="Filing…"
-          class="rounded-lg bg-green-900 px-5 py-2 text-white transition hover:bg-green-800 disabled:opacity-50">
+        <button
+          id="file-photos"
+          type="submit"
+          phx-disable-with="Filing…"
+          class="rounded-lg bg-green-900 px-5 py-2 text-white transition hover:bg-green-800 disabled:opacity-50"
+        >
           File wing photographs
         </button>
       </.form>

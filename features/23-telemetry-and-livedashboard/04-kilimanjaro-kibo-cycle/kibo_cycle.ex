@@ -15,12 +15,18 @@ defmodule PhoenixMultivitaminWeb.KilimanjaroKiboCycle do
   def descent_event, do: @descent
   def summit_event, do: @summit
 
+  # region: for
+  # focus: for phase
   def event_names do
     for phase <- [:ascent, :descent, :summit] do
       [:kilimanjaro, :kibo, phase]
     end
   end
 
+  # endregion: for
+
+  # region: telemetry-execute-3
+  # focus: :telemetry.execute
   def fly(phase, altitude_ft)
       when phase in [:ascent, :descent, :summit] and is_integer(altitude_ft) and altitude_ft > 0 do
     event =
@@ -38,6 +44,8 @@ defmodule PhoenixMultivitaminWeb.KilimanjaroKiboCycle do
 
     {:ok, %{phase: phase, altitude_ft: altitude_ft}}
   end
+
+  # endregion: telemetry-execute-3
 
   def fly(_phase, altitude_ft) when altitude_ft <= 0 do
     {:error, :grounded}

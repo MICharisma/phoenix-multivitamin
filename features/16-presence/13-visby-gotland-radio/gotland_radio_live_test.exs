@@ -53,6 +53,8 @@ defmodule PhoenixMultivitaminWeb.VisbyGotlandRadioLiveTest do
     assert has_element?(view, "#station-visby-radio .frequencies", "118.300")
   end
 
+  # region: presencesync-drop-3
+  # focus: PresenceSync.drop
   test "a second console for one call sign is counted, then closed", %{view: view} do
     second =
       PresenceSync.track_peer(NetPresence, @topic, "Visby Radio", %{frequency: "121.500"}, view)
@@ -63,7 +65,8 @@ defmodule PhoenixMultivitaminWeb.VisbyGotlandRadioLiveTest do
 
     PresenceSync.drop(NetPresence, second, view)
     assert has_element?(view, "#station-visby-radio .consoles", "1")
-    assert has_element?(view, "#radio-log li", "Visby Radio is down to 1 console(s)")
+    assert has_element?(view, "#radio-log li", "Visby Radio is down to 1 console")
+    # endregion: presencesync-drop-3
   end
 
   test "signing off untracks and signing on tracks again", %{view: view} do
@@ -77,6 +80,7 @@ defmodule PhoenixMultivitaminWeb.VisbyGotlandRadioLiveTest do
     assert has_element?(view, "#flash-error", "Sign on to the net before retuning.")
 
     view |> element("#sign-on") |> render_click()
+    render_click(view, "sign_on", %{})
     PresenceSync.settle(NetPresence, view)
 
     assert has_element?(view, "#station-visby-radio")

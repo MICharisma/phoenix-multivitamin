@@ -33,6 +33,8 @@ defmodule PhoenixMultivitaminWeb.LusakaHoldRemainingLive do
   def handle_event("write_hold", %{"hold_card" => params}, socket) do
     changeset = LusakaHoldCard.changeset(%LusakaHoldCard{}, params)
 
+    # region: repo-get-2
+    # focus: Repo.get!
     socket =
       case Repo.insert(changeset) do
         {:ok, card} ->
@@ -42,6 +44,8 @@ defmodule PhoenixMultivitaminWeb.LusakaHoldRemainingLive do
           |> assign(:inserted_remaining, card.remaining_min)
           |> assign(:reloaded_remaining, reloaded.remaining_min)
           |> assign(:form, blank_form())
+
+        # endregion: repo-get-2
 
         {:error, failed} ->
           assign(socket, :form, to_form(failed, as: :hold_card))

@@ -33,10 +33,14 @@ defmodule PhoenixMultivitaminWeb.SantoriniCalderaDeskLive do
   end
 
   @impl true
+  # region: stream-insert-4
+  # focus: at: 0
   def handle_info({:caldera_desk, event}, socket) do
     entry = {System.unique_integer([:positive, :monotonic]), describe(event)}
     {:noreply, stream_insert(socket, :desk_log, entry, at: 0, limit: 12)}
   end
+
+  # endregion: stream-insert-4
 
   defp describe({:took_desk, agent, counter, handover}),
     do: "#{agent} took the caldera desk at #{counter} (handover #{handover} this shift)"

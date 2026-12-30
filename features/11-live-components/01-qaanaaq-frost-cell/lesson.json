@@ -1,0 +1,58 @@
+{
+  "title": "Qaanaaq frost cell",
+  "source": "frost_cell_live.ex",
+  "steps": [
+    {
+      "label": "Give the frost counter a stable identity",
+      "api": "live_component/1",
+      "regions": [
+        {
+          "name": "live-component-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Start the cell’s own count",
+      "api": "mount/1",
+      "regions": [
+        {
+          "name": "frost_cell.ex#mount-1",
+          "role": "primary"
+        },
+        {
+          "name": "live-component-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Route a tap to this instance",
+      "api": "phx-target",
+      "regions": [
+        {
+          "name": "frost_cell.ex#phx-target",
+          "role": "primary"
+        },
+        {
+          "name": "frost_cell.ex#mount-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Increment its count in place",
+      "api": "update/3",
+      "regions": [
+        {
+          "name": "frost_cell.ex#update-3",
+          "role": "primary"
+        },
+        {
+          "name": "frost_cell.ex#phx-target",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

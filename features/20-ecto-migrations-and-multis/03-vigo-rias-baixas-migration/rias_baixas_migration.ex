@@ -9,6 +9,8 @@ defmodule PhoenixMultivitamin.VigoRiasBaixasMigration do
   use Ecto.Migration
 
   def change do
+    # region: create-2
+    # focus: :vigo_stands
     create table(:vigo_stands) do
       add :label, :string, null: false
       add :harbour, :string, null: false
@@ -16,6 +18,10 @@ defmodule PhoenixMultivitamin.VigoRiasBaixasMigration do
       timestamps(type: :utc_datetime)
     end
 
+    # endregion: create-2
+
+    # region: references-2
+    # focus: references(
     create table(:vigo_bay_cards) do
       add :clerk, :string, null: false
       add :craft, :string, null: false
@@ -26,5 +32,6 @@ defmodule PhoenixMultivitamin.VigoRiasBaixasMigration do
     end
 
     create index(:vigo_bay_cards, [:vigo_stand_id])
+    # endregion: references-2
   end
 end

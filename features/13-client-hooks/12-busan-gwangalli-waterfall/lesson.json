@@ -1,0 +1,72 @@
+{
+  "title": "Busan Gwangalli waterfall",
+  "source": "gwangalli_waterfall_live.ex",
+  "steps": [
+    {
+      "label": "Give the two bands distinct legends",
+      "api": ":let",
+      "regions": [
+        {
+          "name": "let",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Share one scope template",
+      "api": "phx-hook",
+      "regions": [
+        {
+          "name": "phx-hook",
+          "role": "primary"
+        },
+        {
+          "name": "let",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Filter weak carriers and find the peak",
+      "api": "Enum.max_by/2",
+      "regions": [
+        {
+          "name": "enum-max-by-2",
+          "role": "primary"
+        },
+        {
+          "name": "phx-hook",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Address the spectrum by waterfall id",
+      "api": "push_event/3",
+      "regions": [
+        {
+          "name": "push-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "enum-max-by-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Paint only the matching band",
+      "api": "handleEvent",
+      "regions": [
+        {
+          "name": "handleevent",
+          "role": "primary"
+        },
+        {
+          "name": "push-event-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

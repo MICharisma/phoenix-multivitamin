@@ -1,0 +1,58 @@
+{
+  "title": "Salalah monsoon call",
+  "source": "monsoon_call_live.ex",
+  "steps": [
+    {
+      "label": "Begin following runway calls",
+      "api": "PubSub.subscribe/2",
+      "regions": [
+        {
+          "name": "pubsub-subscribe-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep runway calls and pass other messages onward",
+      "api": "attach_hook/4",
+      "regions": [
+        {
+          "name": "attach-hook-4",
+          "role": "primary"
+        },
+        {
+          "name": "pubsub-subscribe-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ignore a second follow request",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "attach-hook-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Leave the topic and remove the hook",
+      "api": "PubSub.unsubscribe/2",
+      "regions": [
+        {
+          "name": "pubsub-unsubscribe-2",
+          "role": "primary"
+        },
+        {
+          "name": "handle-event-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

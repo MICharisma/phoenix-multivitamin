@@ -27,6 +27,8 @@ defmodule PhoenixMultivitaminWeb.AccraSlotRelayLive do
   def board_path, do: ~p"/features/02-verified-routes/09-accra-slot-relay"
 
   @impl true
+  # region: deliver-slot-watch-2
+  # focus: deliver_slot_watch
   def handle_event("relay_watch", _params, socket) do
     {:ok, email} =
       AccraSlotRelayMailer.deliver_slot_watch(
@@ -35,6 +37,7 @@ defmodule PhoenixMultivitaminWeb.AccraSlotRelayLive do
       )
 
     {:noreply, assign(socket, :last_relay, email.subject)}
+    # endregion: deliver-slot-watch-2
   end
 
   @impl true

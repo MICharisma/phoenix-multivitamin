@@ -24,10 +24,10 @@ Official reference: [LiveView navigation](https://hexdocs.pm/phoenix_live_view/l
 
 | Slot | What it adds |
 | --- | --- |
-| 01 | patch/2 that reuses the process and calls handle_params/3 |
-| 02 | navigate/2 that mounts a different LiveView |
-| 03 | A live_patch link in HEEx |
-| 04 | A live_redirect link across boards |
+| 01 | `push_patch/2` that reuses the process and calls handle_params/3 |
+| 02 | `push_navigate/2` that mounts a different LiveView |
+| 03 | A stand link with `<.link patch>` in HEEx |
+| 04 | A `<.link navigate>` between boards |
 | 05 | replace: true so the watch does not stack history |
 | 06 | handle_params/3 after a patch versus after mount |
 | 07 | push_patch from an event, not a link |

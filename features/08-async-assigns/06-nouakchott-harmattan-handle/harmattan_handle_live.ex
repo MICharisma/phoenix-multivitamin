@@ -15,19 +15,31 @@ defmodule PhoenixMultivitaminWeb.NouakchottHarmattanHandleLive do
     {:ok,
      socket
      |> assign_scenario("Nouakchott harmattan handle", "Mariem", "Boeing 737-500")
+     # region: asyncresult-loading-0
+     # focus: AsyncResult.loading
      |> assign(:visibility, AsyncResult.loading())
      |> start_async(:harmattan, fn -> "800 metres in dust" end)}
+
+    # endregion: asyncresult-loading-0
   end
 
   @impl true
+  # region: asyncresult-ok-2
+  # focus: AsyncResult.ok
   def handle_async(:harmattan, {:ok, metres}, socket) do
     {:noreply, assign(socket, :visibility, AsyncResult.ok(socket.assigns.visibility, metres))}
   end
 
+  # endregion: asyncresult-ok-2
+
+  # region: asyncresult-failed-2
+  # focus: AsyncResult.failed
   def handle_async(:harmattan, {:exit, reason}, socket) do
     {:noreply,
      assign(socket, :visibility, AsyncResult.failed(socket.assigns.visibility, {:exit, reason}))}
   end
+
+  # endregion: asyncresult-failed-2
 
   @impl true
   def render(assigns) do
@@ -44,8 +56,12 @@ defmodule PhoenixMultivitaminWeb.NouakchottHarmattanHandleLive do
       </p>
 
       <.scenario_identity clerk={@clerk} craft={@craft} />
+      <%!-- region: if --%>
+      <%!-- focus: @visibility.failed --%>
       <p :if={@visibility.loading} id="visibility-loading">Harmattan still blowing.</p>
+      <p :if={@visibility.failed} id="visibility-failed">Dust report unavailable.</p>
       <p :if={@visibility.ok?} id="visibility-value">{@visibility.result}</p>
+      <%!-- endregion: if --%>
     </Layouts.app>
     """
   end

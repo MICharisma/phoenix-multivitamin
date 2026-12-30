@@ -9,6 +9,8 @@ defmodule PhoenixMultivitaminWeb.ChristchurchWatchSessionLive do
   use PhoenixMultivitaminWeb, :live_view
 
   @impl true
+  # region: map-get-3
+  # focus: Map.get
   def mount(_params, session, socket) do
     controller = Map.get(session, "plains_controller", "relief")
 
@@ -19,9 +21,14 @@ defmodule PhoenixMultivitaminWeb.ChristchurchWatchSessionLive do
      |> assign(:session_seeded?, Map.has_key?(session, "plains_controller"))}
   end
 
+  # endregion: map-get-3
+
+  # region: defp
+  # focus: watch_for
   defp watch_for("Aroha"), do: "evening"
   defp watch_for("Tane"), do: "midwatch"
   defp watch_for(_), do: "relief"
+  # endregion: defp
 
   @impl true
   def render(assigns) do

@@ -13,6 +13,8 @@ defmodule PhoenixMultivitaminWeb.BejaAlentejoMigrationLive do
   alias PhoenixMultivitamin.Repo
 
   @impl true
+  # region: function-exported-3
+  # focus: :down
   def mount(_params, _session, socket) do
     {:module, _} = Code.ensure_loaded(BejaApronSlipsMigration)
 
@@ -29,6 +31,8 @@ defmodule PhoenixMultivitaminWeb.BejaAlentejoMigrationLive do
           "missing"
       end
 
+    # endregion: function-exported-3
+
     {:ok,
      socket
      |> assign_scenario("Beja Alentejo migration", "Rui", "Lockheed C-130H")
@@ -38,6 +42,8 @@ defmodule PhoenixMultivitaminWeb.BejaAlentejoMigrationLive do
   end
 
   @impl true
+  # region: repo-insert-1
+  # focus: Repo.insert
   def handle_event("post_slip", %{"apron_slip" => params}, socket) do
     chocks? = Map.get(params, "chocks_on") in ["true", "on", true]
 
@@ -54,6 +60,7 @@ defmodule PhoenixMultivitaminWeb.BejaAlentejoMigrationLive do
           |> assign(:written_stand, slip.stand)
           |> assign(:form, blank_form())
 
+        # endregion: repo-insert-1
         {:error, changeset} ->
           assign(socket, :form, to_form(changeset, as: :apron_slip))
       end

@@ -12,7 +12,10 @@ defmodule PhoenixMultivitaminWeb.MataveriMetarDrumLive do
 
   alias PhoenixMultivitaminWeb.MataveriMetarDrumController
 
+  # region: uri
+  # focus: %URI
   @island_uri %URI{scheme: "https", host: "metar.mataveri.cl", port: 443}
+  # endregion: uri
 
   @impl true
   def mount(_params, _session, socket) do
@@ -21,12 +24,18 @@ defmodule PhoenixMultivitaminWeb.MataveriMetarDrumLive do
      |> assign(:page_title, "Mataveri METAR drum")
      |> assign(:station, "Mataveri METAR drum")
      |> assign(:observer, "Hina")
+     # region: url-1
+     # focus: url(
      |> assign(:drum_path, drum_path())
      |> assign(:endpoint_url, url(~p"/features/02-verified-routes/08-mataveri-metar-drum"))
+     # endregion: url-1
+     # region: url-2
+     # focus: url(@island_uri
      |> assign(
        :island_url,
        url(@island_uri, ~p"/features/02-verified-routes/08-mataveri-metar-drum")
      )
+     # endregion: url-2
      |> assign(:island_host_path, MataveriMetarDrumController.island_host_path())}
   end
 

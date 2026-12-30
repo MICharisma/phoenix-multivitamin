@@ -20,6 +20,8 @@ defmodule PhoenixMultivitaminWeb.SalalahMonsoonCallLive do
   end
 
   @impl true
+  # region: pubsub-subscribe-2
+  # focus: subscribe
   def handle_event("follow_calls", _params, %{assigns: %{following?: false}} = socket) do
     :ok = Phoenix.PubSub.subscribe(PhoenixMultivitamin.PubSub, @topic)
 
@@ -29,8 +31,15 @@ defmodule PhoenixMultivitaminWeb.SalalahMonsoonCallLive do
      |> assign(:following?, true)}
   end
 
-  def handle_event("follow_calls", _params, socket), do: {:noreply, socket}
+  # endregion: pubsub-subscribe-2
 
+  # region: handle-event-3
+  # focus: follow_calls
+  def handle_event("follow_calls", _params, socket), do: {:noreply, socket}
+  # endregion: handle-event-3
+
+  # region: pubsub-unsubscribe-2
+  # focus: detach_hook
   def handle_event("stop_following", _params, %{assigns: %{following?: true}} = socket) do
     :ok = Phoenix.PubSub.unsubscribe(PhoenixMultivitamin.PubSub, @topic)
 
@@ -40,13 +49,18 @@ defmodule PhoenixMultivitaminWeb.SalalahMonsoonCallLive do
      |> assign(:following?, false)}
   end
 
+  # endregion: pubsub-unsubscribe-2
+
   def handle_event("stop_following", _params, socket), do: {:noreply, socket}
 
+  # region: attach-hook-4
+  # focus: :halt
   defp take_runway_call({:runway_call, runway, condition}, socket) do
     {:halt, update(socket, :calls, &["#{runway}: #{condition}" | &1])}
   end
 
   defp take_runway_call(_other, socket), do: {:cont, socket}
+  # endregion: attach-hook-4
 
   @impl true
   def render(assigns) do

@@ -1,0 +1,25 @@
+{
+  "feature": "live-components",
+  "title": "LiveComponents",
+  "covers": [
+    "live_component/1",
+    "mount/1",
+    "phx-target",
+    "update/3",
+    "update/2",
+    "handle_event/3",
+    "render_click/1",
+    "has_element?/3",
+    "send/2",
+    "handle_info/2",
+    "assign/3",
+    "render/1",
+    "update_many/1",
+    "Enum.map/2",
+    "has_element?/2",
+    "send_update/3",
+    "self/0",
+    "Regex.run/2",
+    "render_click/2"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Nicosia Green Line floor",
+  "source": "green_line_floor_live_test.exs",
+  "steps": [
+    {
+      "label": "Check an HTTP visit leaves the floor empty",
+      "api": "Presence.list/1",
+      "regions": [
+        {
+          "name": "presence-list-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Register the console only after it connects",
+      "api": "Presence.track/4",
+      "regions": [
+        {
+          "name": "green_line_floor_live.ex#presence-track-4",
+          "role": "primary"
+        },
+        {
+          "name": "presence-list-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Refresh the floor when a colleague moves",
+      "api": "handle_info/2",
+      "regions": [
+        {
+          "name": "green_line_floor_live.ex#handle-info-2",
+          "role": "primary"
+        },
+        {
+          "name": "green_line_floor_live.ex#presence-track-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Show one sector per controller",
+      "api": "for",
+      "regions": [
+        {
+          "name": "green_line_floor_live.ex#for",
+          "role": "primary"
+        },
+        {
+          "name": "green_line_floor_live.ex#handle-info-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Watch a second console leave",
+      "api": "PresenceSync.drop/3",
+      "regions": [
+        {
+          "name": "presencesync-drop-3",
+          "role": "primary"
+        },
+        {
+          "name": "green_line_floor_live.ex#for",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -9,6 +9,7 @@ Sir Seretse Khama. An Agent holds the apron count; `telemetry_poller` calls
 - `telemetry_poller` invokes an MFA on a period; that MFA must call
   `:telemetry.execute/3`.
 - `Telemetry.Metrics.last_value/2` keeps the latest apron aircraft count.
+- The telemetry supervisor owns the shared counter and poller. Closing one board removes its listener and leaves the other boards running.
 - Tests start a short-period poller with `start_supervised!/1` and
   `assert_receive` the measurement.
 

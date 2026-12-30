@@ -7,6 +7,8 @@ defmodule PhoenixMultivitaminWeb.OhridTowerChannel do
   def join("ohrid:tower", _payload, socket), do: {:ok, %{sectors: @sectors}, socket}
 
   @impl true
+  # region: endpoint-broadcast-3
+  # focus: Endpoint.broadcast!
   def handle_in("close_sector", %{"sector" => sector}, socket) when sector in @sectors do
     PhoenixMultivitaminWeb.Endpoint.broadcast!(sector, "sector_closed", %{
       sector: sector,
@@ -15,6 +17,8 @@ defmodule PhoenixMultivitaminWeb.OhridTowerChannel do
 
     {:reply, :ok, socket}
   end
+
+  # endregion: endpoint-broadcast-3
 
   def handle_in("close_sector", %{"sector" => sector}, socket) do
     {:reply, {:error, %{reason: "#{sector} is not a sector the tower can close"}}, socket}

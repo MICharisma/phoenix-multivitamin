@@ -13,8 +13,11 @@ defmodule PhoenixMultivitaminWeb.RiyadhWithLocaleLive do
   @backend PhoenixMultivitaminWeb.RiyadhGettext
 
   @impl true
+  # region: gettext-put-locale-2
+  # focus: Gettext.put_locale
   def mount(_params, _session, socket) do
     Gettext.put_locale(@backend, "ar")
+    # endregion: gettext-put-locale-2
 
     {:ok,
      socket
@@ -30,6 +33,8 @@ defmodule PhoenixMultivitaminWeb.RiyadhWithLocaleLive do
   end
 
   @impl true
+  # region: gettext-with-locale-3
+  # focus: Gettext.with_locale
   def handle_event("paint_desk", _params, socket) do
     arabic = gettext("Hold short of taxiway Bravo")
 
@@ -38,6 +43,10 @@ defmodule PhoenixMultivitaminWeb.RiyadhWithLocaleLive do
         gettext("Hold short of taxiway Bravo")
       end)
 
+    # endregion: gettext-with-locale-3
+
+    # region: gettext-get-locale-1
+    # focus: Gettext.get_locale
     restored = Gettext.get_locale(@backend)
 
     {:noreply,
@@ -47,6 +56,10 @@ defmodule PhoenixMultivitaminWeb.RiyadhWithLocaleLive do
      |> assign(:restored_locale, restored)}
   end
 
+  # endregion: gettext-get-locale-1
+
+  # region: gettext-with-locale-3-4
+  # focus: "en"
   def handle_event("nested_brief", _params, socket) do
     pair =
       Gettext.with_locale(@backend, "ar", fn ->
@@ -59,6 +72,8 @@ defmodule PhoenixMultivitaminWeb.RiyadhWithLocaleLive do
 
         {arabic, english, Gettext.get_locale(@backend)}
       end)
+
+    # endregion: gettext-with-locale-3-4
 
     {:noreply, assign(socket, :nested_pair, pair)}
   end
@@ -88,14 +103,14 @@ defmodule PhoenixMultivitaminWeb.RiyadhWithLocaleLive do
         Nested brief
       </button>
 
-      <p :if={@arabic_line} id="arabic-line">{@arabic_line}</p>
-      <p :if={@english_brief} id="english-brief">{@english_brief}</p>
+      <p :if={@arabic_line} id="arabic-line" lang="ar" dir="rtl">{@arabic_line}</p>
+      <p :if={@english_brief} id="english-brief" lang="en">{@english_brief}</p>
       <p :if={@restored_locale} id="restored-locale">{@restored_locale}</p>
 
       <%= if @nested_pair do %>
         <% {arabic, english, locale_after} = @nested_pair %>
-        <p id="nested-arabic">{arabic}</p>
-        <p id="nested-english">{english}</p>
+        <p id="nested-arabic" lang="ar" dir="rtl">{arabic}</p>
+        <p id="nested-english" lang="en">{english}</p>
         <p id="nested-locale">{locale_after}</p>
       <% end %>
     </Layouts.app>

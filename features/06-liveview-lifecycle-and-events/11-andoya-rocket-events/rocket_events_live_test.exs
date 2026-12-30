@@ -40,4 +40,12 @@ defmodule PhoenixMultivitaminWeb.AndoyaRocketEventsLiveTest do
 
     assert has_element?(view, "#stack-log", "Status asked from the stack console")
   end
+
+  test "the status control is on the console and invalid pulses leave it quiet", %{conn: conn} do
+    {:ok, view, _} = live(conn, @path)
+    assert has_element?(view, "#stack-console #ask-stack", "Check stack status")
+    assert has_element?(view, "#stack-reply")
+    render_click(view, "fire_stack", %{"blasts" => "2x"})
+    assert has_element?(view, "#empty-log")
+  end
 end

@@ -28,9 +28,9 @@ Official reference: [LiveComponents](https://hexdocs.pm/phoenix_live_view/Phoeni
 | 02 | update/2 instead of mount for later assigns |
 | 03 | handle_event/3 in the component, not the parent |
 | 04 | send/2 from child to parent |
-| 05 | send(self(), ...) from parent to a component via update |
+| 05 | The parent receives its own message and passes the result to update/2 |
 | 06 | update_many/1 for a batch of components |
-| 07 | A stateless component that still requires an id |
+| 07 | A render-only LiveComponent still has an id |
 | 08 | send_update/3 from the parent |
 | 09 | A component nested inside another component |
 | 10 | The difference between myself and the parent pid |

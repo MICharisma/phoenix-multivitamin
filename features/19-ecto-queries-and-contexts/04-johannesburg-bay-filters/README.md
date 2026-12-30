@@ -4,13 +4,14 @@ Clerk Thabo builds optional Airbus A320neo bay filters at Johannesburg with `dyn
 
 **What it teaches**
 
-- `dynamic/2` folded with `Enum.reduce/3` for optional bay and status filters.
+- `dynamic/2` folded with `Enum.reduce/3` for optional bay, status and minimum defect filters.
 - Empty params leave `dynamic(true)` so every card still lists.
 
 **Files**
 
 | File | Role |
 | --- | --- |
+| [`schedule.exs`](schedule.exs) | Records shared by `mix setup` and the test |
 | [`bay_card.ex`](bay_card.ex) | Maintenance card schema |
 | [`bay_desk.ex`](bay_desk.ex) | Dynamic filter context |
 | [`bay_filters_live.ex`](bay_filters_live.ex) | Filter form board |

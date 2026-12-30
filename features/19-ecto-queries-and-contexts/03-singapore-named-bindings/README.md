@@ -11,6 +11,7 @@ Clerk Mei Ling filters Airbus A350-900 legs at Singapore by a named airline bind
 
 | File | Role |
 | --- | --- |
+| [`schedule.exs`](schedule.exs) | Records shared by `mix setup` and the test |
 | [`airline.ex`](airline.ex) | Carrier schema |
 | [`flight.ex`](flight.ex) | Leg schema |
 | [`hub_desk.ex`](hub_desk.ex) | Named-binding query |

@@ -1,0 +1,72 @@
+{
+  "title": "Rankin Inlet myself",
+  "source": "myself_cell.ex",
+  "steps": [
+    {
+      "label": "Target both buttons at the cell",
+      "api": "phx-target",
+      "regions": [
+        {
+          "name": "phx-target",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Leave a local stamp",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "phx-target",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send the ping to the LiveView process",
+      "api": "self/0",
+      "regions": [
+        {
+          "name": "self-0",
+          "role": "primary"
+        },
+        {
+          "name": "phx-target",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Acknowledge the ping on the parent",
+      "api": "handle_info/2",
+      "regions": [
+        {
+          "name": "myself_live.ex#handle-info-2",
+          "role": "primary"
+        },
+        {
+          "name": "self-0",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check which click reached the parent",
+      "api": "render_click/1",
+      "regions": [
+        {
+          "name": "myself_live_test.exs#render-click-1",
+          "role": "primary"
+        },
+        {
+          "name": "myself_live.ex#handle-info-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

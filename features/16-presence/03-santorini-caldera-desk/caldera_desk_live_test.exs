@@ -32,12 +32,15 @@ defmodule PhoenixMultivitaminWeb.SantoriniCalderaDeskLiveTest do
       PresenceSync.track_peer(DeskPresence, @topic, "Maria", %{counter: "Transfer desk"}, view)
 
     assert_received {:caldera_desk, {:second_console, "Maria", 2}}
+    # region: presencesync-drop-3
+    # focus: refute
     assert has_element?(view, "#desk-log li", "Maria opened another console (2 open)")
 
     PresenceSync.drop(DeskPresence, tablet, view)
     assert_received {:caldera_desk, {:closed_console, "Maria", 1}}
     assert has_element?(view, "#desk-log li", "Maria closed a console and is still at the desk")
     refute has_element?(view, "#desk-log li", "Maria left the caldera desk")
+    # endregion: presencesync-drop-3
   end
 
   test "the last console closing is a departure", %{conn: conn} do

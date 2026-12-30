@@ -10,16 +10,24 @@ defmodule PhoenixMultivitamin.HivaOaTowCard do
 
   alias PhoenixMultivitamin.HivaOaTow
 
+  # region: embeds-one-3
+  # focus: embeds_one
   embedded_schema do
     field :clerk, :string
     field :craft, :string
     embeds_one :tow, HivaOaTow, on_replace: :update
   end
 
+  # endregion: embeds-one-3
+
+  # region: cast-embed-3
+  # focus: cast_embed
   def changeset(card, attrs) do
     card
     |> cast(attrs, [:clerk, :craft])
     |> validate_required([:clerk, :craft])
     |> cast_embed(:tow, required: true)
   end
+
+  # endregion: cast-embed-3
 end

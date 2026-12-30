@@ -1,0 +1,100 @@
+{
+  "title": "Wellington tag range",
+  "source": "tag_range_test.exs",
+  "steps": [
+    {
+      "label": "Select every range test with one module tag",
+      "api": "@moduletag",
+      "regions": [
+        {
+          "name": "moduletag",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Share Wellington and its Dash across the module",
+      "api": "setup_all",
+      "regions": [
+        {
+          "name": "setup-all",
+          "role": "primary"
+        },
+        {
+          "name": "moduletag",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Assign Cook Strait to the first group",
+      "api": "@describetag",
+      "regions": [
+        {
+          "name": "describetag",
+          "role": "primary"
+        },
+        {
+          "name": "setup-all",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Open a fresh log from each test’s sector",
+      "api": "setup",
+      "regions": [
+        {
+          "name": "setup",
+          "role": "primary"
+        },
+        {
+          "name": "describetag",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Board the Dash and read back the station",
+      "api": "assert",
+      "regions": [
+        {
+          "name": "assert",
+          "role": "primary"
+        },
+        {
+          "name": "setup",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Change the number of people aboard for just one run",
+      "api": "@tag",
+      "regions": [
+        {
+          "name": "tag",
+          "role": "primary"
+        },
+        {
+          "name": "assert",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Move the same craft to the Harbour group",
+      "api": "@describetag",
+      "regions": [
+        {
+          "name": "describetag-7",
+          "role": "primary"
+        },
+        {
+          "name": "setup",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

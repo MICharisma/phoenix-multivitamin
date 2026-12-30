@@ -1,7 +1,7 @@
 # JS commands · 06 · Bukhara fog flag
 #
 # Teaches:
-# - JS.set_attribute/1 on a fog flag
+# - JS.set_attribute/2 on a fog flag
 
 defmodule PhoenixMultivitaminWeb.BukharaFogFlagLive do
   @moduledoc false
@@ -29,6 +29,8 @@ defmodule PhoenixMultivitaminWeb.BukharaFogFlagLive do
 
       <.scenario_identity clerk={@clerk} craft={@craft} />
 
+      <%!-- region: js-set-attribute-2 --%>
+      <%!-- focus: JS.set_attribute --%>
       <button
         id="set-fog"
         type="button"
@@ -36,8 +38,17 @@ defmodule PhoenixMultivitaminWeb.BukharaFogFlagLive do
       >
         Set thick fog
       </button>
+      <%!-- endregion: js-set-attribute-2 --%>
 
-      <p id="fog-flag" data-fog="clear">Kalyan fog flag.</p>
+      <%!-- region: data-fog --%>
+      <%!-- focus: data-fog="clear" --%>
+      <p id="fog-flag" class="group" data-fog="clear" role="status">
+        <%!-- endregion: data-fog --%>
+        <%!-- region: class --%>
+        <%!-- focus: group-data- --%> Kalyan <span class="group-data-[fog=thick]:hidden">clear</span>
+        <span class="hidden group-data-[fog=thick]:inline">thick fog</span>
+      </p>
+      <%!-- endregion: class --%>
     </Layouts.app>
     """
   end

@@ -19,6 +19,8 @@ defmodule PhoenixMultivitamin.MagadanFuelCard do
     timestamps(type: :utc_datetime)
   end
 
+  # region: cast-embed-3
+  # focus: cast_embed
   def changeset(card, attrs) do
     card
     |> cast(attrs, [:clerk, :craft, :litres])
@@ -26,4 +28,6 @@ defmodule PhoenixMultivitamin.MagadanFuelCard do
     |> validate_number(:litres, greater_than: 0)
     |> cast_embed(:payload, required: true)
   end
+
+  # endregion: cast-embed-3
 end

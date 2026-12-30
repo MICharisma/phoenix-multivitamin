@@ -11,6 +11,8 @@ defmodule PhoenixMultivitaminWeb.DohaHamadCapstoneTest do
 
   test "params locale beats session and paints Arabic plurals", %{conn: conn} do
     Gettext.put_locale(DohaGettext, "ar")
+    # region: gettext-ngettext-4
+    # focus: 100)
     msgid = "1 bag on the belt"
     plural = "%{count} bags on the belt"
 
@@ -20,6 +22,7 @@ defmodule PhoenixMultivitaminWeb.DohaHamadCapstoneTest do
     assert Gettext.ngettext(DohaGettext, msgid, plural, 3) == "3 حقائب على الحزام"
     assert Gettext.ngettext(DohaGettext, msgid, plural, 11) == "11 حقيبة على الحزام"
     assert Gettext.ngettext(DohaGettext, msgid, plural, 100) == "100 حقيبة على الحزام"
+    # endregion: gettext-ngettext-4
 
     conn =
       conn
@@ -44,6 +47,8 @@ defmodule PhoenixMultivitaminWeb.DohaHamadCapstoneTest do
     assert html_response(conn, 200) =~ "حقيبة واحدة على الحزام"
   end
 
+  # region: assert
+  # focus: :bags
   test "changeset errors translate through the errors domain", %{conn: conn} do
     Gettext.put_locale(DohaGettext, "ar")
 
@@ -60,9 +65,25 @@ defmodule PhoenixMultivitaminWeb.DohaHamadCapstoneTest do
     assert html =~ "لا يمكن أن يكون فارغًا"
   end
 
+  # endregion: assert
+
   test "the catalog map links onto the desk", %{conn: conn} do
     {:ok, _view, html} = live(conn, @map)
     assert html =~ "Noor"
     assert html =~ "open-desk"
+  end
+
+  test "rank the header when both overrides are absent and reject a partial bag count", %{
+    conn: conn
+  } do
+    conn =
+      conn
+      |> put_req_header("accept-language", "en;q=0.2, ar-QA; q=0.8")
+      |> get(@desk <> "?bags=3x")
+
+    assert conn.assigns.locale == "ar"
+    assert conn.assigns.locale_source == :accept_language
+    assert conn.assigns.bags == 0
+    assert html_response(conn, 200) =~ "لا حقائب على الحزام"
   end
 end

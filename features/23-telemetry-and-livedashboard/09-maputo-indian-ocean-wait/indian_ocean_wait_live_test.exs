@@ -29,6 +29,8 @@ defmodule PhoenixMultivitaminWeb.MaputoIndianOceanWaitLiveTest do
     :ok
   end
 
+  # region: assert-receive
+  # focus: assert_receive
   test "HTTP get fires endpoint start/stop and router_dispatch start/stop", %{conn: conn} do
     conn = get(conn, @path)
     assert html_response(conn, 200) =~ "Maputo"
@@ -45,6 +47,8 @@ defmodule PhoenixMultivitaminWeb.MaputoIndianOceanWaitLiveTest do
     assert_receive {:http_probe, [:phoenix, :endpoint, :stop], endpoint_stop_m, _}
     assert endpoint_stop_m.duration > 0
   end
+
+  # endregion: assert-receive
 
   test "the LiveView catalogues built-in events and accepts a stand mark", %{conn: conn} do
     {:ok, view, html} = live(conn, @path)

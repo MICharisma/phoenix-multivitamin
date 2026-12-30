@@ -21,11 +21,14 @@ defmodule PhoenixMultivitaminWeb.CourchevelAltimeterDeskLive do
   end
 
   @impl true
+  # region: handle-params-3
+  # focus: midwatch
   def handle_params(params, _uri, socket) do
     watch = Map.get(params, "watch", "evening")
     clerk = if watch == "midwatch", do: "Odile", else: "Yves"
 
     surface = if socket.assigns.live_action == :cabinet, do: :cabinet, else: :desk
+    # endregion: handle-params-3
 
     {:noreply,
      socket
@@ -38,26 +41,42 @@ defmodule PhoenixMultivitaminWeb.CourchevelAltimeterDeskLive do
   end
 
   @impl true
+  # region: push-patch-2
+  # focus: push_patch
   def handle_event("patch_midwatch", _params, socket) do
     {:noreply, push_patch(socket, to: midwatch_path())}
   end
 
+  # endregion: push-patch-2
+
+  # region: push-navigate-2
+  # focus: push_navigate
   def handle_event("navigate_cabinet", _params, socket) do
     {:noreply, push_navigate(socket, to: altimeter_cabinet_path())}
   end
 
+  # endregion: push-navigate-2
+
+  # region: update-3
+  # focus: update(
   def handle_event("log_click", _params, socket) do
-    {:noreply, assign(socket, :cabinet_clicks, socket.assigns.cabinet_clicks + 1)}
+    {:noreply, update(socket, :cabinet_clicks, &(&1 + 1))}
   end
+
+  # endregion: update-3
 
   def desk_path, do: ~p"/features/02-verified-routes/06-courchevel-altimeter-desk"
 
+  # region: sigil-p-2
+  # focus: ~p
   def midwatch_path do
     ~p"/features/02-verified-routes/06-courchevel-altimeter-desk?#{[watch: "midwatch"]}"
   end
 
   def altimeter_cabinet_path,
     do: ~p"/features/02-verified-routes/06-courchevel-altimeter-desk/altimeter-cabinet"
+
+  # endregion: sigil-p-2
 
   @impl true
   def render(assigns) do

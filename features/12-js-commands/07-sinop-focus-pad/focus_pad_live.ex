@@ -29,17 +29,28 @@ defmodule PhoenixMultivitaminWeb.SinopFocusPadLive do
 
       <.scenario_identity clerk={@clerk} craft={@craft} />
 
+      <%!-- region: js-focus-1 --%>
+      <%!-- focus: JS.focus( --%>
       <button id="focus-slot" type="button" phx-click={JS.focus(to: "#slot-input")}>
         Focus slot
       </button>
+      <%!-- endregion: js-focus-1 --%>
+      <%!-- region: js-focus-first-1 --%>
+      <%!-- focus: JS.focus_first --%>
       <button id="focus-first-pad" type="button" phx-click={JS.focus_first(to: "#pad-fields")}>
         Focus first pad
       </button>
+      <%!-- endregion: js-focus-first-1 --%>
 
+      <%!-- region: id --%>
+      <%!-- focus: pad-fields --%>
       <div id="pad-fields">
-        <input id="slot-input" type="text" name="slot" value="east" />
+        <label for="qnh-input">QNH</label>
         <input id="qnh-input" type="text" name="qnh" value="1013" />
+        <label for="slot-input">Slot</label>
+        <input id="slot-input" type="text" name="slot" value="east" />
       </div>
+      <%!-- endregion: id --%>
     </Layouts.app>
     """
   end

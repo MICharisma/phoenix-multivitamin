@@ -1,7 +1,7 @@
 # JS commands · 12 · Grytviken exec brief
 #
 # Teaches:
-# - JS.exec/1 runs a command the server rendered into an attribute
+# - JS.exec/2 runs a command the server rendered into an attribute
 
 defmodule PhoenixMultivitaminWeb.GrytvikenExecBriefLive do
   @moduledoc false
@@ -29,7 +29,12 @@ defmodule PhoenixMultivitaminWeb.GrytvikenExecBriefLive do
 
       <.scenario_identity clerk={@clerk} craft={@craft} />
 
+      <%!-- region: js-show-1 --%>
+      <%!-- focus: data-open-brief --%>
       <div id="brief-card" data-open-brief={JS.show(to: "#whale-brief")}>
+        <%!-- endregion: js-show-1 --%>
+        <%!-- region: js-exec-2 --%>
+        <%!-- focus: JS.exec --%>
         <button
           id="exec-brief"
           type="button"
@@ -37,9 +42,13 @@ defmodule PhoenixMultivitaminWeb.GrytvikenExecBriefLive do
         >
           Exec brief
         </button>
+        <%!-- endregion: js-exec-2 --%>
       </div>
 
-      <p id="whale-brief" hidden>Whale-bird brief.</p>
+      <%!-- region: class --%>
+      <%!-- focus: hidden --%>
+      <p id="whale-brief" class="hidden">Whale-bird brief.</p>
+      <%!-- endregion: class --%>
     </Layouts.app>
     """
   end

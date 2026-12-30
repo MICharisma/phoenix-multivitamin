@@ -1,0 +1,86 @@
+{
+  "title": "Samarkand silk upload",
+  "source": "silk_upload_live.ex",
+  "steps": [
+    {
+      "label": "Choose an external transfer for Madina",
+      "api": "allow_upload/3",
+      "regions": [
+        {
+          "name": "allow-upload-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give the browser a destination and uploader name",
+      "api": "presign_inventory/2",
+      "regions": [
+        {
+          "name": "presign-inventory-2",
+          "role": "primary"
+        },
+        {
+          "name": "allow-upload-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Limit the lifetime of the inventory link",
+      "api": "Phoenix.Token.verify/4",
+      "regions": [
+        {
+          "name": "archive.ex#phoenix-token-verify-4",
+          "role": "primary"
+        },
+        {
+          "name": "presign-inventory-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the link at the local PUT endpoint",
+      "api": "verify/1",
+      "regions": [
+        {
+          "name": "archive_controller.ex#verify-1",
+          "role": "primary"
+        },
+        {
+          "name": "archive.ex#phoenix-token-verify-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify the size before accepting the inventory",
+      "api": "read_body/2",
+      "regions": [
+        {
+          "name": "archive_controller.ex#read-body-2",
+          "role": "primary"
+        },
+        {
+          "name": "archive_controller.ex#verify-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Issue a receipt only for a stored object",
+      "api": "consume_uploaded_entries/3",
+      "regions": [
+        {
+          "name": "consume-uploaded-entries-3",
+          "role": "primary"
+        },
+        {
+          "name": "archive_controller.ex#read-body-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

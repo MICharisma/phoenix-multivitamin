@@ -12,33 +12,39 @@ defmodule PhoenixMultivitaminWeb.PhuQuocStandReplaceLive do
   def mount(_params, _session, socket) do
     {:ok,
      socket
-     |> assign(:page_title, "Phu Quoc stand replace")
-     |> assign(:clerk, "Linh")
-     |> assign(:craft, "ATR 42")
+     |> assign_scenario("Phu Quoc stand replace", "Linh", "ATR 42")
      |> assign(:replacements, 0)}
   end
 
   @impl true
+  # region: map-get
+  # focus: Map.get
   def handle_params(params, _uri, socket) do
     stand = Map.get(params, "stand", "a3")
     {:noreply, assign(socket, :stand, stand)}
   end
 
+  # endregion: map-get
+
   @impl true
+  # region: push-patch-2
+  # focus: replace: true
   def handle_event("replace_b7", _params, socket) do
     {:noreply,
      socket
-     |> assign(:replacements, socket.assigns.replacements + 1)
+     |> update(:replacements, &(&1 + 1))
      |> push_patch(
        to: ~p"/features/07-liveview-navigation/05-phu-quoc-stand-replace?#{[stand: "b7"]}",
        replace: true
      )}
   end
 
+  # endregion: push-patch-2
+
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · LiveView navigation · 05 · Phu Quoc stand replace
       </p>
@@ -49,14 +55,13 @@ defmodule PhoenixMultivitaminWeb.PhuQuocStandReplaceLive do
         The watch does not stack a second history entry.
       </p>
 
-      <p id="clerk-name">{@clerk}</p>
-      <p id="craft-name">{@craft}</p>
+      <.scenario_identity clerk={@clerk} craft={@craft} />
       <p id="stand-name">{@stand}</p>
       <p id="replace-count">{@replacements}</p>
       <p id="replace-flag">replace</p>
 
       <button id="replace-b7" type="button" phx-click="replace_b7">Replace onto B7</button>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 end

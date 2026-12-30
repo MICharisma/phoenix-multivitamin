@@ -2,7 +2,7 @@
 
 Clerk Marlee posts reef hazards for a Twin Otter out of Cairns. LiveViewTest
 connects with `live/2`, finds buttons with `element/3`, and posts clicks with
-`render_click/1`. `has_element?/3` locks clerk, craft, and hazard lines.
+`render_click/1`. `has_element?/3` checks the clerk, craft, and hazards. Try the turtle first. A later caution leaves the hold in place until Marlee clears the reef.
 
 **What it teaches**
 

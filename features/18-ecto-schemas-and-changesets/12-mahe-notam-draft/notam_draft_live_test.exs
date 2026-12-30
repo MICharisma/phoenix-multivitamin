@@ -25,7 +25,10 @@ defmodule PhoenixMultivitaminWeb.MaheNotamDraftLiveTest do
     })
     |> render_submit()
 
+    # region: has-element-3
+    # focus: draft-is-map
     assert has_element?(view, "#draft-icao", "FSIA")
     assert has_element?(view, "#draft-is-map", "map")
+    # endregion: has-element-3
   end
 end

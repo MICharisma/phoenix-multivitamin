@@ -1,0 +1,72 @@
+{
+  "title": "Ivalo recover desk",
+  "source": "recover_desk_live.ex",
+  "steps": [
+    {
+      "label": "Name a separate event for a dropped connection",
+      "api": "phx-auto-recover",
+      "regions": [
+        {
+          "name": "phx-auto-recover",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Validate a normal edit",
+      "api": "phx-change",
+      "regions": [
+        {
+          "name": "phx-change",
+          "role": "primary"
+        },
+        {
+          "name": "phx-auto-recover",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Mark the refill as recovered",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "phx-auto-recover",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Rebuild Sisko’s card from the replay",
+      "api": "to_form/2",
+      "regions": [
+        {
+          "name": "to-form-2",
+          "role": "primary"
+        },
+        {
+          "name": "handle-event-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify the fluid survived",
+      "api": "has_element?/3",
+      "regions": [
+        {
+          "name": "recover_desk_live_test.exs#has-element-3",
+          "role": "primary"
+        },
+        {
+          "name": "to-form-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

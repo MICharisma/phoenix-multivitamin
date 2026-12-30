@@ -1,0 +1,58 @@
+{
+  "title": "Socotra dead connect",
+  "source": "dead_connect_live.ex",
+  "steps": [
+    {
+      "label": "Remember which mount opened Nadir’s threshold",
+      "api": "connected?/1",
+      "regions": [
+        {
+          "name": "connected-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Pick the matching banner",
+      "api": ":if",
+      "regions": [
+        {
+          "name": "if",
+          "role": "primary"
+        },
+        {
+          "name": "connected-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the first HTTP document",
+      "api": "html_response/2",
+      "regions": [
+        {
+          "name": "dead_connect_live_test.exs#html-response-2",
+          "role": "primary"
+        },
+        {
+          "name": "if",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check what the socket replaces",
+      "api": "live/2",
+      "regions": [
+        {
+          "name": "dead_connect_live_test.exs#live-2",
+          "role": "primary"
+        },
+        {
+          "name": "dead_connect_live_test.exs#html-response-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

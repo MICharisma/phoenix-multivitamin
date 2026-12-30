@@ -1,0 +1,86 @@
+{
+  "title": "Iquique nitrate scope",
+  "source": "nitrate_boards.ex",
+  "steps": [
+    {
+      "label": "Give each station its own topic",
+      "api": "Phoenix.PubSub.subscribe/2",
+      "regions": [
+        {
+          "name": "phoenix-pubsub-subscribe-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Subscribe only after a scoped socket connects",
+      "api": "connected?/1",
+      "regions": [
+        {
+          "name": "nitrate_scope_live.ex#connected-1",
+          "role": "primary"
+        },
+        {
+          "name": "phoenix-pubsub-subscribe-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Route notes and sign-outs through the same topic",
+      "api": "Phoenix.PubSub.broadcast/3",
+      "regions": [
+        {
+          "name": "phoenix-pubsub-broadcast-3",
+          "role": "primary"
+        },
+        {
+          "name": "nitrate_scope_live.ex#connected-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Match each delivery to the active station",
+      "api": "handle_info/2",
+      "regions": [
+        {
+          "name": "nitrate_scope_live.ex#handle-info-2",
+          "role": "primary"
+        },
+        {
+          "name": "phoenix-pubsub-broadcast-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Clear the notes and leave the topic on sign-out",
+      "api": "unsubscribe/1",
+      "regions": [
+        {
+          "name": "nitrate_scope_live.ex#unsubscribe-1",
+          "role": "primary"
+        },
+        {
+          "name": "nitrate_scope_live.ex#handle-info-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ignore another station and late deliveries",
+      "api": "send/2",
+      "regions": [
+        {
+          "name": "nitrate_scope_live_test.exs#send-2",
+          "role": "primary"
+        },
+        {
+          "name": "nitrate_scope_live.ex#unsubscribe-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

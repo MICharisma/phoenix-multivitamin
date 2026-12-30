@@ -15,4 +15,13 @@ defmodule PhoenixMultivitaminWeb.PetropavlovskCapstoneRackLiveTest do
     view |> element("#hail-avacha") |> render_click()
     assert has_element?(view, "#last-hail", "Avacha")
   end
+
+  # region: render-click-2
+  # focus: #hail-bezymianny
+  test "the tapped cell identifies the site", %{conn: conn} do
+    {:ok, view, _} = live(conn, @path)
+    view |> element("#hail-bezymianny") |> render_click(%{"site" => "Avacha"})
+    assert has_element?(view, "#last-hail", "Bezymianny")
+    # endregion: render-click-2
+  end
 end

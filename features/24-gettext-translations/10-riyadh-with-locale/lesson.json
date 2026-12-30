@@ -1,0 +1,72 @@
+{
+  "title": "Riyadh with_locale",
+  "source": "with_locale_live.ex",
+  "steps": [
+    {
+      "label": "Give Fahad an Arabic desk",
+      "api": "Gettext.put_locale/2",
+      "regions": [
+        {
+          "name": "gettext-put-locale-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Borrow English for one taxiway brief",
+      "api": "Gettext.with_locale/3",
+      "regions": [
+        {
+          "name": "gettext-with-locale-3",
+          "role": "primary"
+        },
+        {
+          "name": "gettext-put-locale-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the restored locale after the callback",
+      "api": "Gettext.get_locale/1",
+      "regions": [
+        {
+          "name": "gettext-get-locale-1",
+          "role": "primary"
+        },
+        {
+          "name": "gettext-with-locale-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Nest the English landing brief inside an Arabic one",
+      "api": "Gettext.with_locale/3",
+      "regions": [
+        {
+          "name": "gettext-with-locale-3-4",
+          "role": "primary"
+        },
+        {
+          "name": "gettext-with-locale-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Confirm both lines and the outer language survive",
+      "api": "assert",
+      "regions": [
+        {
+          "name": "with_locale_live_test.exs#assert",
+          "role": "primary"
+        },
+        {
+          "name": "gettext-with-locale-3-4",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

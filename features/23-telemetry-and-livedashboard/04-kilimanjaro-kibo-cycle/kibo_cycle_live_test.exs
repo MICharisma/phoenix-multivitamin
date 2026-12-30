@@ -40,6 +40,8 @@ defmodule PhoenixMultivitaminWeb.KilimanjaroKiboCycleLiveTest do
     refute_receive {:kibo_heard, _, _}, 50
   end
 
+  # region: raise
+  # focus: raise "Kibo
   test "a raising handler is detached and later Kibo events stay silent" do
     assert :ok =
              :telemetry.attach_many(
@@ -52,6 +54,10 @@ defmodule PhoenixMultivitaminWeb.KilimanjaroKiboCycleLiveTest do
                self()
              )
 
+    # endregion: raise
+
+    # region: refute-receive
+    # focus: refute_receive
     ExUnit.CaptureLog.capture_log(fn ->
       assert {:ok, _} = KilimanjaroKiboCycle.fly(:ascent, 9_000)
     end)
@@ -62,6 +68,7 @@ defmodule PhoenixMultivitaminWeb.KilimanjaroKiboCycleLiveTest do
 
     assert {:ok, _} = KilimanjaroKiboCycle.fly(:descent, 7_000)
     refute_receive :fragile_fired, 50
+    # endregion: refute-receive
   end
 
   test "the LiveView board lists legs after attach_many", %{conn: conn} do

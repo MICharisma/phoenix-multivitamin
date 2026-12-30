@@ -21,5 +21,7 @@ defmodule PhoenixMultivitaminWeb.JohannesburgQraTableLiveTest do
     {:ok, view, _html} = live(conn, @path)
     render_click(element(view, "#scramble-north"))
     assert has_element?(view, "#scrambled-pad", "north")
+    assert has_element?(view, "#oryx-1", "scrambled")
+    assert has_element?(view, "#oryx-2", "spare")
   end
 end

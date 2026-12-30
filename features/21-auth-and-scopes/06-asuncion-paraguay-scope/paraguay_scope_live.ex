@@ -8,9 +8,14 @@ defmodule PhoenixMultivitaminWeb.AsuncionParaguayScopeLive do
   @moduledoc false
   use PhoenixMultivitaminWeb, :live_view
 
+  # region: on-mount-1
+  # focus: on_mount
   on_mount {PhoenixMultivitaminWeb.ParaguayAuth, :require}
+  # endregion: on-mount-1
 
   @impl true
+  # region: mount-3
+  # focus: scope.watch
   def mount(_params, _session, socket) do
     scope = socket.assigns.current_scope
 
@@ -20,10 +25,12 @@ defmodule PhoenixMultivitaminWeb.AsuncionParaguayScopeLive do
      |> assign(:watch_label, scope.watch)}
   end
 
+  # endregion: mount-3
+
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · Auth and scopes · 06 · Asunción Paraguay scope
       </p>
@@ -44,7 +51,7 @@ defmodule PhoenixMultivitaminWeb.AsuncionParaguayScopeLive do
         <dt>Watch</dt>
         <dd id="scope-watch">{@watch_label}</dd>
       </dl>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 end

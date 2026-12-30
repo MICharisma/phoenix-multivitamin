@@ -25,8 +25,6 @@ defmodule PhoenixMultivitaminWeb.SalvadorPelourinhoMailerLive do
 
   @impl true
   def handle_event("post_plaza_brief", _params, socket) do
-    SalvadorPelourinhoMailer.flush_local_mailbox()
-
     {:ok, _email, stored, message_id} =
       SalvadorPelourinhoMailer.deliver_to_local_mailbox("Caetano", "Terreiro de Jesus")
 

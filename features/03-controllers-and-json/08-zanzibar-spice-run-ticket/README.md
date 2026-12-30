@@ -6,7 +6,7 @@ no HTML view for the list.
 
 **What it teaches**
 
-- A JSON index is a list of domain maps.
+- The index nests a list of ticket maps under `tickets` beside the station and clerk.
 - `json/2` does not need a view module.
 - The catalog page stays HTML; the working list is JSON.
 

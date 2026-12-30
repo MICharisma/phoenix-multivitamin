@@ -4,7 +4,7 @@ Clerk Aylin dispatches a chime event toward an Airbus A310 bell.
 
 **What it teaches**
 
-- `JS.dispatch/1` fires a custom `fuel-chime` event.
+- `JS.dispatch/2` fires a custom `fuel-chime` event. A colocated hook on the bell counts the rings and reads the stand from `detail`.
 
 **Files**
 

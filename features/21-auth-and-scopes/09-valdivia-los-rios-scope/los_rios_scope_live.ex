@@ -3,7 +3,7 @@
 # Teaches:
 # - Magic-link / token flow — token becomes a Scope, not :current_user
 # - Session key "los_rios_token" redeemed on mount
-# - Base.encode64 / decode via LosRiosTokens; with for redeem steps
+# - Phoenix.Token verifies the link before the scope reaches the board
 
 defmodule PhoenixMultivitaminWeb.ValdiviaLosRiosScopeLive do
   @moduledoc false
@@ -25,15 +25,19 @@ defmodule PhoenixMultivitaminWeb.ValdiviaLosRiosScopeLive do
 
   @impl true
   def handle_event("mint_fog_link", _params, socket) do
-    token = LosRiosTokens.mint_login_token("Pascual")
-    {:noreply, assign(socket, :minted_token, token)}
+    token = LosRiosTokens.mint_login_token(socket.assigns.clerk)
+    {:noreply, socket |> clear_flash(:error) |> assign(:minted_token, token)}
   end
 
+  # region: handle-event-3
+  # focus: :minted_token
   def handle_event("redeem_fog_link", %{"token" => token}, socket) do
     socket =
       case LosRiosTokens.redeem_login_token(token) do
         {:ok, %LosRiosScope{} = scope} ->
           socket
+          |> clear_flash(:error)
+          |> assign(:minted_token, nil)
           |> assign(:current_scope, scope)
           |> assign(:redeem_status, :ok)
 
@@ -46,6 +50,8 @@ defmodule PhoenixMultivitaminWeb.ValdiviaLosRiosScopeLive do
 
     {:noreply, socket}
   end
+
+  # endregion: handle-event-3
 
   @impl true
   def render(assigns) do
@@ -69,11 +75,13 @@ defmodule PhoenixMultivitaminWeb.ValdiviaLosRiosScopeLive do
         </button>
 
         <form id="redeem-fog-form" phx-submit="redeem_fog_link">
-          <input
+          <.input
             id="fog-token-input"
             type="text"
+            label="Fog link token"
             name="token"
             value={@minted_token || ""}
+            autocomplete="off"
             placeholder="Paste fog link token"
           />
           <button id="redeem-fog-link" type="submit">Redeem fog link</button>
@@ -120,13 +128,9 @@ defmodule PhoenixMultivitaminWeb.ValdiviaLosRiosScopeLive do
   defp redeem_label(:idle), do: "idle"
 
   defp assign_keys_label(assigns) do
-    keys =
-      assigns
-      |> Map.keys()
-      |> Enum.map(&to_string/1)
-      |> Enum.sort()
-      |> Enum.join(",")
-
-    keys
+    assigns
+    |> Map.take([:current_scope, :current_user])
+    |> Map.keys()
+    |> Enum.join(",")
   end
 end

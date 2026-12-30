@@ -40,9 +40,12 @@ defmodule PhoenixMultivitaminWeb.SantiagoLatePreloadLive do
       <p id="manifest-count">{@manifest_count}</p>
 
       <ul id="santiago-manifests">
+        <%!-- region: for --%>
+        <%!-- focus: manifest.santiago_airline --%>
         <li :for={manifest <- @manifests} id={"manifest-#{manifest.id}"}>
           {manifest.awb} · {manifest.kilograms} kg · {manifest.santiago_airline.name}
         </li>
+        <%!-- endregion: for --%>
       </ul>
     </Layouts.app>
     """

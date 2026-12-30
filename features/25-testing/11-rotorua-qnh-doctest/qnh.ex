@@ -11,6 +11,8 @@ defmodule PhoenixMultivitamin.RotoruaQnh do
 
   @type hectopascal :: pos_integer()
 
+  # region: doc
+  # focus: @doc
   @doc """
   Parses a QNH string from the steam ATIS.
 
@@ -23,15 +25,20 @@ defmodule PhoenixMultivitamin.RotoruaQnh do
       iex> PhoenixMultivitamin.RotoruaQnh.parse("steam")
       {:error, :not_numeric}
   """
+  # endregion: doc
+  # region: integer-parse-1
+  # focus: Integer.parse
   @spec parse(String.t()) :: {:ok, hectopascal()} | {:error, atom()}
   def parse(raw) when is_binary(raw) do
     case Integer.parse(raw) do
       {qnh, ""} when qnh in 900..1080 -> {:ok, qnh}
-      {_qnh, ""} -> {:error, :below_floor}
-      :error -> {:error, :not_numeric}
-      {_qnh, _rest} -> {:error, :not_numeric}
+      {qnh, ""} when qnh < 900 -> {:error, :below_floor}
+      {_qnh, ""} -> {:error, :above_ceiling}
+      _ -> {:error, :not_numeric}
     end
   end
+
+  # endregion: integer-parse-1
 
   @doc """
   Labels a QNH for the steam board.

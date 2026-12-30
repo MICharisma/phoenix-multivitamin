@@ -1,0 +1,50 @@
+{
+  "title": "Baltra biosecurity pass",
+  "source": "biosecurity_pass_controller.ex",
+  "steps": [
+    {
+      "label": "Match arrivals to the island inspection rules",
+      "api": "show/2",
+      "regions": [
+        {
+          "name": "show-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep sealed fruit aboard on a transit pass",
+      "api": "show/2",
+      "regions": [
+        {
+          "name": "show-2-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Render either accepted pass through one view",
+      "api": "render/2",
+      "regions": [
+        {
+          "name": "render-2",
+          "role": "primary"
+        },
+        {
+          "name": "show-2-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Name the unknown pass kind in the rejection",
+      "api": "put_status/2",
+      "regions": [
+        {
+          "name": "put-status-2",
+          "role": "primary"
+        }
+      ]
+    }
+  ]
+}

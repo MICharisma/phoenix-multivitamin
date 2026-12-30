@@ -19,6 +19,8 @@ defmodule PhoenixMultivitaminWeb.RotoruaQnhDoctestLive do
   end
 
   @impl true
+  # region: case
+  # focus: RotoruaQnh.parse
   def handle_event("parse_qnh", %{"qnh" => raw}, socket) do
     socket =
       case RotoruaQnh.parse(raw) do
@@ -35,6 +37,8 @@ defmodule PhoenixMultivitaminWeb.RotoruaQnhDoctestLive do
 
     {:noreply, socket}
   end
+
+  # endregion: case
 
   @impl true
   def render(assigns) do

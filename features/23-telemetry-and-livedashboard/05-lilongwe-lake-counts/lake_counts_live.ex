@@ -52,7 +52,7 @@ defmodule PhoenixMultivitaminWeb.LilongweLakeCountsLive do
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link>
         · Telemetry and LiveDashboard · 05 · Lilongwe lake counts
@@ -94,7 +94,7 @@ defmodule PhoenixMultivitaminWeb.LilongweLakeCountsLive do
             <p id="reading-band">Band: {band}</p>
         <% end %>
       </div>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 end

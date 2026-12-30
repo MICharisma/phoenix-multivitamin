@@ -1,0 +1,72 @@
+{
+  "title": "Ohrid lake talk",
+  "source": "ohrid_socket.ex",
+  "steps": [
+    {
+      "label": "Give the tower its own route ahead of the wildcard",
+      "api": "channel/2",
+      "regions": [
+        {
+          "name": "channel-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Break a sector topic into its parts",
+      "api": "String.split/2",
+      "regions": [
+        {
+          "name": "ohrid_lake_channel.ex#string-split-2",
+          "role": "primary"
+        },
+        {
+          "name": "channel-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Match named runways and numbered apron stands",
+      "api": "Integer.parse/1",
+      "regions": [
+        {
+          "name": "ohrid_lake_channel.ex#integer-parse-1",
+          "role": "primary"
+        },
+        {
+          "name": "ohrid_lake_channel.ex#string-split-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Tune one radio to multiple sectors",
+      "api": "Channel.join",
+      "regions": [
+        {
+          "name": "lake_talk_live.ex#channel-join",
+          "role": "primary"
+        },
+        {
+          "name": "ohrid_lake_channel.ex#integer-parse-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send a closure from the tower to one sector",
+      "api": "Endpoint.broadcast!/3",
+      "regions": [
+        {
+          "name": "ohrid_tower_channel.ex#endpoint-broadcast-3",
+          "role": "primary"
+        },
+        {
+          "name": "channel-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

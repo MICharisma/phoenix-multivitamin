@@ -21,14 +21,8 @@ defmodule PhoenixMultivitaminWeb.VitoriaBasqueMultiLive do
 
   @impl true
   def handle_event("hand_over", %{"handover" => params}, socket) do
-    souls =
-      case Integer.parse(Map.get(params, "souls", "")) do
-        {value, _} -> value
-        :error -> 0
-      end
-
     socket =
-      case VitoriaBasqueDesk.hand_over(Map.get(params, "bay", ""), souls) do
+      case VitoriaBasqueDesk.hand_over(Map.get(params, "bay", ""), params["souls"]) do
         {:ok, result} ->
           assign(socket, :result_line, to_string(result))
 

@@ -29,10 +29,14 @@ defmodule PhoenixMultivitaminWeb.AmmanNabateanHailLive do
   end
 
   @impl true
+  # region: handle-params-3
+  # focus: follow_watch
   def handle_params(params, _uri, socket) do
     watch = if Map.has_key?(@watches, params["watch"]), do: params["watch"], else: "petra"
     {:noreply, socket |> follow_watch(watch) |> assign(watch: watch)}
   end
+
+  # endregion: handle-params-3
 
   @impl true
   def handle_event("hail", %{"target" => "station", "text" => text}, socket) do
@@ -53,6 +57,8 @@ defmodule PhoenixMultivitaminWeb.AmmanNabateanHailLive do
     {:noreply, update(socket, :hails, &[{scope, text} | &1])}
   end
 
+  # region: pubsub-unsubscribe-sender-3
+  # focus: unsubscribe_sender
   defp follow_watch(%{assigns: %{watch: watch}} = socket, watch), do: socket
 
   defp follow_watch(socket, next_watch) do
@@ -67,10 +73,16 @@ defmodule PhoenixMultivitaminWeb.AmmanNabateanHailLive do
     assign(socket, :hails, [])
   end
 
+  # endregion: pubsub-unsubscribe-sender-3
+
+  # region: pubsub-broadcast-3
+  # focus: broadcast
   defp send_hail(socket, target, text) do
     PubSub.broadcast(@pubsub, @station_topic, {:nabatean_hail, target, String.trim(text)})
     socket
   end
+
+  # endregion: pubsub-broadcast-3
 
   @impl true
   def render(assigns) do

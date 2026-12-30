@@ -14,6 +14,8 @@ defmodule PhoenixMultivitaminWeb.StanleySectorHopLive do
   }
 
   @impl true
+  # region: mount-3
+  # focus: :hops
   def mount(_params, _session, socket) do
     {:ok,
      socket
@@ -23,31 +25,36 @@ defmodule PhoenixMultivitaminWeb.StanleySectorHopLive do
      |> assign(:hops, 0)}
   end
 
-  @impl true
-  def handle_params(params, _uri, socket) do
-    key = Map.get(params, "sector", "east")
-    sector = Map.get(@sectors, key, @sectors["east"])
+  # endregion: mount-3
 
-    {:noreply,
-     socket
-     |> assign(:sector_key, key)
-     |> assign(:sector, sector)}
+  @impl true
+  # region: handle-params-3
+  # focus: @sectors
+  def handle_params(params, _uri, socket) do
+    sector = Map.get(@sectors, params["sector"], @sectors["east"])
+    {:noreply, assign(socket, :sector, sector)}
   end
 
+  # endregion: handle-params-3
+
   @impl true
+  # region: push-patch-2
+  # focus: push_patch
   def handle_event("hop_west", _params, socket) do
     {:noreply,
      socket
-     |> assign(:hops, socket.assigns.hops + 1)
+     |> update(:hops, &(&1 + 1))
      |> push_patch(
        to: ~p"/features/07-liveview-navigation/01-stanley-sector-hop?#{[sector: "west"]}"
      )}
   end
 
+  # endregion: push-patch-2
+
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · LiveView navigation · 01 · Stanley sector hop
       </p>
@@ -63,6 +70,8 @@ defmodule PhoenixMultivitaminWeb.StanleySectorHopLive do
         <dd id="clerk-name">{@sector.clerk}</dd>
         <dt>Craft</dt>
         <dd id="craft-name">{@craft}</dd>
+        <%!-- region: assign-3 --%>
+        <%!-- focus: @sector.wind --%>
         <dt>Sector</dt>
         <dd id="sector-name">{@sector.name}</dd>
         <dt>Wind</dt>
@@ -71,10 +80,11 @@ defmodule PhoenixMultivitaminWeb.StanleySectorHopLive do
         <dd id="mount-count">{@mounts}</dd>
         <dt>Hops</dt>
         <dd id="hop-count">{@hops}</dd>
+        <%!-- endregion: assign-3 --%>
       </dl>
 
       <button id="hop-west" type="button" phx-click="hop_west">Hop west</button>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 end

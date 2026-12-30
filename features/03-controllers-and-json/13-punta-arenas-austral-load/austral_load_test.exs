@@ -50,5 +50,11 @@ defmodule PhoenixMultivitaminWeb.PuntaArenasAustralLoadTest do
     body = json_response(conn, 422)
     assert body["via"] == "fallback"
     assert body["error"] == "invalid_load"
+    assert body["errors"]["destination"] == ["should be at least 6 character(s)"]
+  end
+
+  test "a missing payload reports both cargo and destination", %{conn: conn} do
+    assert %{"errors" => %{"cargo" => [_], "destination" => [_]}} =
+             conn |> post(@index, %{}) |> json_response(422)
   end
 end

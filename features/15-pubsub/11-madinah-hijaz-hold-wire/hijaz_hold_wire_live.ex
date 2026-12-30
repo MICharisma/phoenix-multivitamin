@@ -32,14 +32,22 @@ defmodule PhoenixMultivitaminWeb.MadinahHijazHoldWireLive do
   end
 
   @impl true
+  # region: with
+  # focus: deliver.(
   def handle_event("issue_hold", %{"reach" => reach, "fix" => fix, "minutes" => minutes}, socket)
       when fix in @fixes do
-    hold = {:hijaz_hold, fix: fix, minutes: String.to_integer(minutes), reach: reach}
-
-    with {:ok, deliver} <- Map.fetch(reaches(), reach),
+    with {:ok, duration} <- parse_duration(minutes),
+         {:ok, deliver} <- Map.fetch(reaches(), reach),
+         hold = {:hijaz_hold, fix: fix, minutes: duration, reach: reach},
          :ok <- deliver.(@pubsub, @topic, hold) do
       {:noreply, assign(socket, :last_reach, reach)}
+      # endregion: with
+      # region: put-flash-3
+      # focus: :duration
     else
+      {:error, :duration} ->
+        {:noreply, put_flash(socket, :error, "Enter positive whole minutes")}
+
       :error ->
         {:noreply, put_flash(socket, :error, "No such reach on the Hijaz wire")}
 
@@ -47,6 +55,8 @@ defmodule PhoenixMultivitaminWeb.MadinahHijazHoldWireLive do
         {:noreply, put_flash(socket, :error, "Hold not sent: #{inspect(reason)}")}
     end
   end
+
+  # endregion: put-flash-3
 
   def handle_event("issue_hold", %{"fix" => fix}, socket) do
     {:noreply, put_flash(socket, :error, "#{fix} is not a Hijaz holding fix")}
@@ -60,6 +70,19 @@ defmodule PhoenixMultivitaminWeb.MadinahHijazHoldWireLive do
     {:noreply, update(socket, :holds, &[line | &1])}
   end
 
+  # region: integer-parse-1
+  # focus: duration >
+  defp parse_duration(minutes) do
+    case Integer.parse(minutes) do
+      {duration, ""} when duration > 0 -> {:ok, duration}
+      _ -> {:error, :duration}
+    end
+  end
+
+  # endregion: integer-parse-1
+
+  # region: pubsub-direct-broadcast-4
+  # focus: PubSub.direct_broadcast
   defp reaches do
     %{
       "cluster" => &PubSub.broadcast/3,
@@ -68,6 +91,8 @@ defmodule PhoenixMultivitaminWeb.MadinahHijazHoldWireLive do
       "riyadh" => &PubSub.direct_broadcast(:"riyadh-acc@hijaz", &1, &2, &3)
     }
   end
+
+  # endregion: pubsub-direct-broadcast-4
 
   @impl true
   def render(assigns) do
@@ -100,6 +125,8 @@ defmodule PhoenixMultivitaminWeb.MadinahHijazHoldWireLive do
           id="hold-minutes"
           name="minutes"
           type="number"
+          min="1"
+          required
           value="12"
           class="w-24 rounded-lg border border-stone-400 px-3 py-2"
         />

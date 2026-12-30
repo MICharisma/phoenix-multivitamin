@@ -9,7 +9,10 @@ defmodule PhoenixMultivitaminWeb.LangkawiCableBellsLive do
   @moduledoc false
   use PhoenixMultivitaminWeb, :live_view
 
+  # region: map
+  # focus: @bell_programs
   @bell_programs %{"ridge" => {1200, "Ridge rescue"}, "shore" => {2400, "Shore standby"}}
+  # endregion: map
 
   @impl true
   def mount(_params, _session, socket) do
@@ -20,11 +23,17 @@ defmodule PhoenixMultivitaminWeb.LangkawiCableBellsLive do
   end
 
   @impl true
+  # region: is-map-key-2
+  # focus: is_map_key
   def handle_event("set_bell_program", %{"program" => program}, socket)
       when is_map_key(@bell_programs, program) do
     {cadence, label} = Map.fetch!(@bell_programs, program)
-    {:noreply, assign(socket, cadence_ms: cadence, bell_label: label, bell_status: "Program loaded")}
+
+    {:noreply,
+     assign(socket, cadence_ms: cadence, bell_label: label, bell_status: "Program loaded")}
   end
+
+  # endregion: is-map-key-2
 
   def handle_event("set_bell_program", _params, socket) do
     {:noreply, assign(socket, :bell_status, "Choose ridge or shore")}
@@ -40,25 +49,45 @@ defmodule PhoenixMultivitaminWeb.LangkawiCableBellsLive do
 
       <h1>Langkawi cable bells</h1>
       <p class="lede">
-        Helicopter coordinator {@clerk} sets the cable-car rescue bell cadence before the
-        {@craft} lifts toward the ridge.
+        Helicopter coordinator {@clerk} sets the cable-car rescue bell cadence before the {@craft} lifts toward the ridge.
       </p>
       <.scenario_identity clerk={@clerk} craft={@craft} />
 
-      <div id="cable-bell" phx-hook=".CableBell" phx-update="ignore" data-cadence-ms={@cadence_ms}
-        data-bell-label={@bell_label} class="scenario mt-6">
+      <%!-- region: data-bell-label --%>
+      <%!-- focus: data-bell-label --%>
+      <div
+        id="cable-bell"
+        phx-hook=".CableBell"
+        phx-update="ignore"
+        data-cadence-ms={@cadence_ms}
+        data-bell-label={@bell_label}
+        class="scenario mt-6"
+      >
         <p data-bell-pulse aria-live="off">Shore standby</p>
       </div>
+      <%!-- endregion: data-bell-label --%>
       <p id="bell-program-status" role="status">{@bell_status}</p>
       <div class="watch-actions">
-        <button id="ridge-program" type="button" phx-click="set_bell_program" phx-value-program="ridge">
+        <button
+          id="ridge-program"
+          type="button"
+          phx-click="set_bell_program"
+          phx-value-program="ridge"
+        >
           Ridge rescue cadence
         </button>
-        <button id="shore-program" type="button" phx-click="set_bell_program" phx-value-program="shore">
+        <button
+          id="shore-program"
+          type="button"
+          phx-click="set_bell_program"
+          phx-value-program="shore"
+        >
           Shore standby cadence
         </button>
       </div>
 
+      <%!-- region: updated --%>
+      <%!-- focus: clearInterval --%>
       <script :type={Phoenix.LiveView.ColocatedHook} name=".CableBell">
         export default {
           mounted() { this.loadCadence() },
@@ -75,6 +104,7 @@ defmodule PhoenixMultivitaminWeb.LangkawiCableBellsLive do
           destroyed() { window.clearInterval(this.bellInterval) }
         }
       </script>
+      <%!-- endregion: updated --%>
     </Layouts.app>
     """
   end

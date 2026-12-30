@@ -7,7 +7,7 @@ stands. The migration's `references/2` owns the foreign key and its index.
 
 - `references/2` with `on_delete: :delete_all`.
 - `create index/2` on the foreign key column.
-- Nested `then/2` inserts and a filtered `for` of heavy bays.
+- `Repo.transact/1` with `with` rolls the stand back if the cargo card fails. A filtered `for` lists heavy bays.
 
 **Files**
 

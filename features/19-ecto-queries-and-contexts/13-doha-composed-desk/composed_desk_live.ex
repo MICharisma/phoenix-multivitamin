@@ -20,11 +20,13 @@ defmodule PhoenixMultivitaminWeb.DohaComposedDeskLive do
   end
 
   @impl true
+  # region: integer-parse-1
+  # focus: Integer.parse
   def handle_event("compose_filters", params, socket) do
     min_cargo =
       case Integer.parse(Map.get(params, "min_cargo_kg", "")) do
-        {value, _} -> value
-        :error -> nil
+        {value, ""} when value >= 0 -> value
+        _ -> nil
       end
 
     filters = %{
@@ -37,6 +39,8 @@ defmodule PhoenixMultivitaminWeb.DohaComposedDeskLive do
      socket
      |> assign(:filters, filters)
      |> load_legs()}
+
+    # endregion: integer-parse-1
   end
 
   @impl true
@@ -57,33 +61,16 @@ defmodule PhoenixMultivitaminWeb.DohaComposedDeskLive do
       <p id="leg-count">{@leg_count}</p>
 
       <form id="compose-form" phx-change="compose_filters">
-        <label>
-          Airline
-          <input
-            id="airline-input"
-            type="text"
-            name="airline"
-            value={Map.get(@filters, :airline, "")}
-          />
-        </label>
-        <label>
-          Status
-          <input
-            id="status-input"
-            type="text"
-            name="status"
-            value={Map.get(@filters, :status, "")}
-          />
-        </label>
-        <label>
-          Min cargo kg
-          <input
-            id="min-cargo-input"
-            type="number"
-            name="min_cargo_kg"
-            value={Map.get(@filters, :min_cargo_kg) || ""}
-          />
-        </label>
+        <.input id="airline-input" name="airline" label="Airline" value={@filters.airline} />
+        <.input id="status-input" name="status" label="Status" value={@filters.status} />
+        <.input
+          id="min-cargo-input"
+          type="number"
+          name="min_cargo_kg"
+          label="Min cargo kg"
+          min="0"
+          value={@filters.min_cargo_kg}
+        />
       </form>
 
       <ul id="composed-legs">

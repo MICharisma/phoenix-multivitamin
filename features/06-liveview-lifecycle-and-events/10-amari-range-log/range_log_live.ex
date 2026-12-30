@@ -17,6 +17,8 @@ defmodule PhoenixMultivitaminWeb.AmariRangeLogLive do
      |> assign(:page_title, "Ämari range log")
      |> assign(:station, "Ämari Air Base")
      |> assign(:controller, "Katrin")
+     # region: temporary-assigns
+     # focus: temporary_assigns
      |> assign(:pass, "Ämari approach")
      |> assign(:posted_bearings, [])
      |> assign(:last_sighting, nil)
@@ -24,7 +26,11 @@ defmodule PhoenixMultivitaminWeb.AmariRangeLogLive do
      |> assign(:readback, "none"), temporary_assigns: [last_sighting: nil]}
   end
 
+  # endregion: temporary-assigns
+
   @impl true
+  # region: assign-3
+  # focus: :last_sighting
   def handle_event("log_front_range", _params, socket) do
     sighting = "Front range on the Ämari scaffold, red over red"
 
@@ -34,6 +40,8 @@ defmodule PhoenixMultivitaminWeb.AmariRangeLogLive do
      |> assign(:last_event, "front_range")
      |> append_bearing(sighting)}
   end
+
+  # endregion: assign-3
 
   def handle_event("log_rear_range", _params, socket) do
     sighting = "Rear range on the bluff, white over the front"
@@ -52,12 +60,16 @@ defmodule PhoenixMultivitaminWeb.AmariRangeLogLive do
      |> append_bearing("C-17 go-around over the threshold")}
   end
 
+  # region: handle-event-3
+  # focus: :readback
   def handle_event("confirm_last_sighting", _params, socket) do
     {:noreply,
      socket
      |> assign(:last_event, "confirm")
      |> assign(:readback, socket.assigns.last_sighting || "cleared")}
   end
+
+  # endregion: handle-event-3
 
   @impl true
   def render(assigns) do

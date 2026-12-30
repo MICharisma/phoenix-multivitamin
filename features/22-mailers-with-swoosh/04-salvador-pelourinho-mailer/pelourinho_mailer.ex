@@ -14,6 +14,8 @@ defmodule PhoenixMultivitaminWeb.SalvadorPelourinhoMailer do
 
   @mailbox_preview_path "/dev/mailbox"
 
+  # region: application-fetch-env-2
+  # focus: Application.fetch_env!
   def mailbox_preview_path, do: @mailbox_preview_path
 
   def configured_adapter do
@@ -22,6 +24,10 @@ defmodule PhoenixMultivitaminWeb.SalvadorPelourinhoMailer do
     |> Keyword.fetch!(:adapter)
   end
 
+  # endregion: application-fetch-env-2
+
+  # region: header-3
+  # focus: "X-Pelourinho-Plaza"
   def deliver_to_local_mailbox(guide, plaza) do
     email =
       new()
@@ -31,19 +37,16 @@ defmodule PhoenixMultivitaminWeb.SalvadorPelourinhoMailer do
       |> text_body("#{guide} walks the #{plaza} plaza before the Embraer 190 turns in.")
       |> header("X-Pelourinho-Plaza", plaza)
 
+    # endregion: header-3
+
+    # region: memory-get-1
+    # focus: Memory.get
     {:ok, %{id: message_id}} = Mailer.deliver(email, adapter: Swoosh.Adapters.Local)
 
-    stored =
-      Memory.all()
-      |> Enum.find(fn stored_email ->
-        stored_email.headers["Message-ID"] == message_id or
-          stored_email.subject == email.subject
-      end)
-
-    {:ok, email, stored, message_id}
+    {:ok, email, Memory.get(message_id), message_id}
   end
 
-  def flush_local_mailbox, do: Memory.delete_all()
+  # endregion: memory-get-1
 
   defp slug(name), do: name |> String.downcase() |> String.replace(" ", "-")
 end

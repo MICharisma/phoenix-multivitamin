@@ -33,6 +33,8 @@ defmodule PhoenixMultivitaminWeb.GranadaSierraNevadaMigrationLiveTest do
     assert Repo.get_by!(GranadaMetarCard, runway: "27").visibility_m == 600
   end
 
+  # region: repo-aggregate-2
+  # focus: Repo.aggregate
   test "zero visibility is rejected and leaves no row", %{conn: conn} do
     {:ok, view, _html} = live(conn, @path)
 
@@ -50,4 +52,6 @@ defmodule PhoenixMultivitaminWeb.GranadaSierraNevadaMigrationLiveTest do
     refute has_element?(view, "#written-runway")
     assert Repo.aggregate(GranadaMetarCard, :count) == 0
   end
+
+  # endregion: repo-aggregate-2
 end

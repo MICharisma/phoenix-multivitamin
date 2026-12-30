@@ -11,6 +11,7 @@ Clerk Sigríður opens the posted Boeing 757-200 crew board at Reykjavik through
 
 | File | Role |
 | --- | --- |
+| [`schedule.exs`](schedule.exs) | Records shared by `mix setup` and the test |
 | [`crew_assignment.ex`](crew_assignment.ex) | Posted crew schema |
 | [`crew_board.ex`](crew_board.ex) | Keyword query context |
 | [`crew_board_live.ex`](crew_board_live.ex) | Board that lists posted roles |

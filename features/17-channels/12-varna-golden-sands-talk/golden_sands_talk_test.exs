@@ -56,6 +56,8 @@ defmodule PhoenixMultivitaminWeb.VarnaGoldenSandsTalkTest do
     assert_reply ref, :error, %{reason: "EOBT must be HH:MM"}
   end
 
+  # region: assert-reply-3
+  # focus: assert_reply second
   test "a second request for the same flight while one is pending is refused" do
     slots = open_desk(80)
 
@@ -77,6 +79,8 @@ defmodule PhoenixMultivitaminWeb.VarnaGoldenSandsTalkTest do
     assert_reply first, :ok, %{ctot: "11:42", regulation: "ESSAW26"}, 300
   end
 
+  # endregion: assert-reply-3
+
   test "the slot board hands latency and push timeout to the JS client" do
     {:ok, view, _html} = live(build_conn(), @path)
 
@@ -84,6 +88,8 @@ defmodule PhoenixMultivitaminWeb.VarnaGoldenSandsTalkTest do
              view,
              "#golden-sands-talk[data-network-latency-ms='1200'][data-push-timeout-ms='500']"
            )
+
+    assert has_element?(view, "#golden-sands-talk [data-timeout] option[value='3000']")
 
     assert has_element?(
              view,

@@ -20,9 +20,7 @@ defmodule PhoenixMultivitaminWeb.HivaOaTowEmbedLive do
 
     {:ok,
      socket
-     |> assign(:page_title, "Hiva Oa tow embed")
-     |> assign(:clerk, "Heiata")
-     |> assign(:craft, "Cessna 185 Skywagon")
+     |> assign_scenario("Hiva Oa tow embed", "Heiata", "Cessna 185 Skywagon")
      |> assign(:form, to_form(changeset, as: :tow_card))}
   end
 
@@ -39,7 +37,7 @@ defmodule PhoenixMultivitaminWeb.HivaOaTowEmbedLive do
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · Forms and changesets · 05 · Hiva Oa tow embed
       </p>
@@ -49,18 +47,20 @@ defmodule PhoenixMultivitaminWeb.HivaOaTowEmbedLive do
         Clerk {@clerk} nests a lagoon tow inside the {@craft} card at Hiva Oa.
       </p>
 
-      <p id="clerk-name">{@clerk}</p>
-      <p id="craft-name">{@craft}</p>
+      <.scenario_identity clerk={@clerk} craft={@craft} />
 
       <.form for={@form} id="tow-card-form" phx-change="validate_tow">
         <.input field={@form[:clerk]} label="Clerk" />
         <.input field={@form[:craft]} label="Craft" />
+        <%!-- region: inputs-for-1 --%>
+        <%!-- focus: :let={tow} --%>
         <.inputs_for :let={tow} field={@form[:tow]}>
           <.input field={tow[:pilot]} label="Tow pilot" />
           <.input field={tow[:rope_m]} type="number" label="Rope metres" />
         </.inputs_for>
+        <%!-- endregion: inputs-for-1 --%>
       </.form>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 end

@@ -7,7 +7,7 @@ Clerk Valentina posts on the nitrate-era hangar board at Iquique (IQQ) for a Bas
 - Scoped PubSub topics + logout broadcast
 - Subscribe on the connected mount
 - Event `"post_nitrate_note"` broadcasts a note on the station topic
-- Event `"sign_out_station"` broadcasts `{:nitrate_logout, station_id}`; `handle_info` clears the scope
+- Event `"sign_out_station"` broadcasts `{:nitrate_logout, station_id}`; `handle_info` unsubscribes, drops the notes and clears the scope. A queued note must still match the active station.
 
 **Files**
 

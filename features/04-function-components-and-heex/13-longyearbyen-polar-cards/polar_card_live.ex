@@ -46,6 +46,8 @@ defmodule PhoenixMultivitaminWeb.LongyearbyenPolarCardsLive do
 
   slot :inner_block, required: true
 
+  # region: slot-3
+  # focus: :pass
   slot :pass do
     attr :species, :string, required: true
     attr :count, :integer, required: true
@@ -56,9 +58,12 @@ defmodule PhoenixMultivitaminWeb.LongyearbyenPolarCardsLive do
   attr :panel, :map, required: true
   attr :ice_stage, :atom, required: true, values: [:bare, :packed]
   attr :rest, :global, default: %{class: "polar-card"}
+  # endregion: slot-3
 
   def polar_card(assigns) do
     ~H"""
+    <%!-- region: global --%>
+    <%!-- focus: @ice_stage --%>
     <article
       id={@panel.id}
       class={[
@@ -68,7 +73,10 @@ defmodule PhoenixMultivitaminWeb.LongyearbyenPolarCardsLive do
       ]}
       {@rest}
     >
+      <%!-- endregion: global --%>
       <h2>Stand {@panel.name}</h2>
+      <%!-- region: for --%>
+      <%!-- focus: pass.count --%>
       <p id={"#{@panel.id}-note"}>{render_slot(@inner_block, @panel)}</p>
       <p id={"#{@panel.id}-passes"}>
         <.turn_chip
@@ -78,8 +86,12 @@ defmodule PhoenixMultivitaminWeb.LongyearbyenPolarCardsLive do
           label={pass.species}
           count={pass.count}
         />
+        <%!-- endregion: for --%>
       </p>
+      <%!-- region: render-slot-1 --%>
+      <%!-- focus: @watch --%>
       <p id={"#{@panel.id}-watch"}>{render_slot(@watch) || "No night ops posted."}</p>
+      <%!-- endregion: render-slot-1 --%>
     </article>
     """
   end
@@ -108,6 +120,8 @@ defmodule PhoenixMultivitaminWeb.LongyearbyenPolarCardsLive do
         <button id="lift-stand-b" type="button" phx-click="lift_stand_b">Lift stand B</button>
       </div>
 
+      <%!-- region: key --%>
+      <%!-- focus: :key= --%>
       <.polar_card
         :let={posted}
         :for={panel <- @panels}
@@ -117,6 +131,9 @@ defmodule PhoenixMultivitaminWeb.LongyearbyenPolarCardsLive do
         ice_stage={@ice_stage}
         data-crest={panel.crest}
       >
+        <%!-- endregion: key --%>
+        <%!-- region: pass --%>
+        <%!-- focus: species= --%>
         {posted.name} at {posted.crest}, chocks on {posted.spacing}.
         <:pass species="inbound" count={panel.inbound} />
         <:pass species="outbound" count={panel.outbound} />
@@ -124,6 +141,7 @@ defmodule PhoenixMultivitaminWeb.LongyearbyenPolarCardsLive do
         <:watch :if={panel.night_ops}>
           {panel.night_ops} on the apron until first light.
         </:watch>
+        <%!-- endregion: pass --%>
       </.polar_card>
     </Layouts.catalog>
     """

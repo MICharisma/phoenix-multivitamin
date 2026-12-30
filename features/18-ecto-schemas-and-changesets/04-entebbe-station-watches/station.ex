@@ -10,6 +10,8 @@ defmodule PhoenixMultivitamin.EntebbeStation do
 
   alias PhoenixMultivitamin.EntebbeWatch
 
+  # region: has-many-3
+  # focus: has_many
   schema "entebbe_stations" do
     field :name, :string
     field :icao, :string
@@ -17,6 +19,8 @@ defmodule PhoenixMultivitamin.EntebbeStation do
 
     timestamps(type: :utc_datetime)
   end
+
+  # endregion: has-many-3
 
   def changeset(station, attrs) do
     station

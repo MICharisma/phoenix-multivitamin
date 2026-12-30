@@ -9,6 +9,8 @@ defmodule PhoenixMultivitaminWeb.BaltraBiosecurityPassController do
   @moduledoc false
   use PhoenixMultivitaminWeb, :controller
 
+  # region: show-2
+  # focus: "galapagos"
   def show(conn, %{"kind" => "galapagos"}) do
     render_pass(conn, %{
       kind: "galapagos",
@@ -19,6 +21,10 @@ defmodule PhoenixMultivitaminWeb.BaltraBiosecurityPassController do
     })
   end
 
+  # endregion: show-2
+
+  # region: show-2-2
+  # focus: "transit"
   def show(conn, %{"kind" => "transit"}) do
     render_pass(conn, %{
       kind: "transit",
@@ -29,12 +35,20 @@ defmodule PhoenixMultivitaminWeb.BaltraBiosecurityPassController do
     })
   end
 
+  # endregion: show-2-2
+
+  # region: put-status-2
+  # focus: :not_found
   def show(conn, %{"kind" => kind}) do
     conn
     |> put_status(:not_found)
     |> json(%{error: "unknown_pass", kind: kind, inspector: "Paz"})
   end
 
+  # endregion: put-status-2
+
+  # region: render-2
+  # focus: render(:show)
   defp render_pass(conn, pass) do
     conn
     |> assign(:page_title, "Baltra biosecurity pass")
@@ -42,4 +56,6 @@ defmodule PhoenixMultivitaminWeb.BaltraBiosecurityPassController do
     |> assign(:pass, pass)
     |> render(:show)
   end
+
+  # endregion: render-2
 end

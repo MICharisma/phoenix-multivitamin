@@ -2,13 +2,16 @@
 #
 # Teaches:
 # - action_fallback/1 receives {:error, changeset} from the action
-# - A valid create still returns the conn itself; only the error tuple is delegated
+# - apply_action/2 returns the validated fields or a changeset for the fallback
 
 defmodule PhoenixMultivitaminWeb.MarrakechAtisFeedController do
   @moduledoc false
   use PhoenixMultivitaminWeb, :controller
 
+  # region: action-fallback
+  # focus: action_fallback
   action_fallback PhoenixMultivitaminWeb.MarrakechAtisFallback
+  # endregion: action-fallback
 
   @current %{
     station: "GMMX",
@@ -26,34 +29,32 @@ defmodule PhoenixMultivitaminWeb.MarrakechAtisFeedController do
     |> render(:show)
   end
 
-  def create(conn, %{"atis" => params}) do
-    case post_atis(params) do
-      {:ok, atis} ->
-        conn
-        |> put_status(:created)
-        |> json(%{atis: atis})
-
-      {:error, changeset} ->
-        {:error, changeset}
+  # region: with
+  # focus: with {:ok
+  def create(conn, %{"atis" => params}) when is_map(params) do
+    with {:ok, atis} <- post_atis(params) do
+      conn
+      |> put_status(:created)
+      |> json(%{atis: atis})
     end
   end
 
+  # endregion: with
+
+  def create(_conn, _params), do: post_atis(%{})
+
+  # region: ecto-changeset-apply-action
+  # focus: Ecto.Changeset.apply_action
   defp post_atis(params) do
+    header = Map.take(@current, [:station, :clerk])
     types = %{info: :string, wind: :string}
 
-    {%{}, types}
+    {header, types}
     |> Ecto.Changeset.cast(params, [:info, :wind])
     |> Ecto.Changeset.validate_required([:info, :wind])
     |> Ecto.Changeset.validate_length(:info, min: 8)
-    |> unwrap_atis()
+    |> Ecto.Changeset.apply_action(:insert)
   end
 
-  defp unwrap_atis(%Ecto.Changeset{valid?: true} = changeset) do
-    {:ok,
-     changeset.changes
-     |> Map.put(:station, "GMMX")
-     |> Map.put(:clerk, "Youssef")}
-  end
-
-  defp unwrap_atis(changeset), do: {:error, changeset}
+  # endregion: ecto-changeset-apply-action
 end

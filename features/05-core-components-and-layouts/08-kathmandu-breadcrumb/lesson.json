@@ -1,0 +1,44 @@
+{
+  "title": "Kathmandu breadcrumb",
+  "source": "breadcrumb_layout.ex",
+  "steps": [
+    {
+      "label": "Require both a breadcrumb and a body",
+      "api": "slot/3",
+      "regions": [
+        {
+          "name": "slot-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give Bina’s desk its own trail",
+      "api": ":crumb",
+      "regions": [
+        {
+          "name": "breadcrumb_live.ex#crumb",
+          "role": "primary"
+        },
+        {
+          "name": "slot-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Place the trail before the desk in the shared shell",
+      "api": "render_slot/1",
+      "regions": [
+        {
+          "name": "render-slot-1",
+          "role": "primary"
+        },
+        {
+          "name": "breadcrumb_live.ex#crumb",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

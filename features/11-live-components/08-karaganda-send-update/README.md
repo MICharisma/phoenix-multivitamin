@@ -4,7 +4,7 @@ Clerk Ayan lifts QNH on a Yakovlev Yak-42 cell with send_update/3. The parent as
 
 **What it teaches**
 
-- `send_update/3` is the LiveView 1.2 name. `update_component/3` is gone.
+- `send_update/3` targets a module and id. `update/2` matches the incoming correction separately from the initial pressure.
 
 **Files**
 

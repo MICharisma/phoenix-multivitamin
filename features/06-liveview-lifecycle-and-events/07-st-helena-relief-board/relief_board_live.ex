@@ -24,6 +24,8 @@ defmodule PhoenixMultivitaminWeb.StHelenaReliefBoardLive do
   end
 
   @impl true
+  # region: handle-event-3
+  # focus: draft_radio_copy
   def handle_event("draft_radio_copy", %{"relief" => %{"copy" => copy}}, socket) do
     {:noreply,
      socket
@@ -32,6 +34,10 @@ defmodule PhoenixMultivitaminWeb.StHelenaReliefBoardLive do
      |> prepend_line("Radio: #{copy}")}
   end
 
+  # endregion: handle-event-3
+
+  # region: handle-event-3-4
+  # focus: draft_landing
   def handle_event("draft_landing", %{"relief" => %{"landing" => landing}}, socket) do
     {:noreply,
      socket
@@ -39,6 +45,8 @@ defmodule PhoenixMultivitaminWeb.StHelenaReliefBoardLive do
      |> assign(:last_posted_from, "landing")
      |> prepend_line("Landing: #{landing}")}
   end
+
+  # endregion: handle-event-3-4
 
   @impl true
   def render(assigns) do
@@ -71,6 +79,8 @@ defmodule PhoenixMultivitaminWeb.StHelenaReliefBoardLive do
 
       <form id="radio-copy-form" phx-change="draft_radio_copy" class="scenario">
         <h2>Radio copy</h2>
+        <%!-- region: phx-debounce --%>
+        <%!-- focus: "500" --%>
         <label>
           Incoming relief
           <input
@@ -82,10 +92,13 @@ defmodule PhoenixMultivitaminWeb.StHelenaReliefBoardLive do
             placeholder="SAH 330 departing Johannesburg with stores"
           />
         </label>
+        <%!-- endregion: phx-debounce --%>
       </form>
 
       <form id="landing-form" phx-change="draft_landing" class="scenario">
         <h2>Landing note</h2>
+        <%!-- region: phx-debounce-3 --%>
+        <%!-- focus: "blur" --%>
         <label>
           Runway note
           <input
@@ -97,6 +110,7 @@ defmodule PhoenixMultivitaminWeb.StHelenaReliefBoardLive do
             placeholder="Crosswind too high on 20"
           />
         </label>
+        <%!-- endregion: phx-debounce-3 --%>
       </form>
 
       <div class="scenario">

@@ -1,0 +1,58 @@
+{
+  "title": "Ürümqi silk-road scan",
+  "source": "silk_road_scan_live.ex",
+  "steps": [
+    {
+      "label": "Override the release count for this desk",
+      "api": "Keyword.merge/2",
+      "regions": [
+        {
+          "name": "keyword-merge-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Apply the packet limits",
+      "api": "allow_upload/3",
+      "regions": [
+        {
+          "name": "allow-upload-3",
+          "role": "primary"
+        },
+        {
+          "name": "keyword-merge-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Reject a third release and remove it",
+      "api": "render_upload/2",
+      "regions": [
+        {
+          "name": "silk_road_scan_live_test.exs#render-upload-2",
+          "role": "primary"
+        },
+        {
+          "name": "allow-upload-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "List accepted filenames in a stable order",
+      "api": "Enum.sort/1",
+      "regions": [
+        {
+          "name": "enum-sort-1",
+          "role": "primary"
+        },
+        {
+          "name": "silk_road_scan_live_test.exs#render-upload-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -16,6 +16,8 @@ defmodule PhoenixMultivitaminWeb.CordobaSierrasScopeLiveTest do
     refute has_element?(view, "#sierras-charter-panel")
   end
 
+  # region: render-click-1
+  # focus: render_click
   test "open_charter_desk is rejected without a scope", %{conn: conn} do
     {:ok, view, _html} = live(conn, @path)
 
@@ -24,6 +26,8 @@ defmodule PhoenixMultivitaminWeb.CordobaSierrasScopeLiveTest do
     assert has_element?(view, "#desk-message", "Sign in before the charter desk unlocks")
     assert render(view) =~ "Authenticated scope required"
   end
+
+  # endregion: render-click-1
 
   test "authenticated Emilia sees the charter panel and can open the desk", %{conn: conn} do
     {:ok, view, _html} =

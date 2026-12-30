@@ -12,12 +12,15 @@ defmodule PhoenixMultivitaminWeb.CuritibaWireMailerLiveTest do
   test "cook cards arrive as regular attachments with CSV content types" do
     assert {:ok, email} = CuritibaWireMailer.deliver_cook_cards("Otávio")
 
+    # region: enum-map-2
+    # focus: nose-gear.csv
     summary = CuritibaWireMailer.attachment_summary(email)
     assert length(summary) == 2
     assert Enum.all?(summary, &(&1.type == :attachment))
 
     # Swoosh prepends each attachment, so the last pipe step lands first.
     assert Enum.map(summary, & &1.filename) == ["nose-gear.csv", "aft-spar.csv"]
+    # endregion: enum-map-2
 
     assert_email_sent(fn sent ->
       assert Enum.all?(sent.attachments, fn

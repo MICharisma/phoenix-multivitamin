@@ -4,6 +4,9 @@ Tower controller Nadezhda Ivanova orders water drops for Mi-17 CU-17 over Strand
 
 **What it teaches**
 
+- Switching roles clears the previous log and any unaccepted order. The helicopter can accept only after a new order arrives.
+- The role picker is for a local demonstration. It offers all three sample watches to a reader.
+
 - `auth_token: true` belongs on `socket/3` itself; `connect/3` then reads `auth_token` and `user_agent` from `connect_info`.
 - `id/1` names only the tower sockets so a desk broadcast can drop every tower browser.
 - `intercept ["drop_order"]` lets `handle_out/3` redact the discrete frequency for the lookout.

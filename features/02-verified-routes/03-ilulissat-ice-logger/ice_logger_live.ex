@@ -42,25 +42,41 @@ defmodule PhoenixMultivitaminWeb.IlulissatIceLoggerLive do
 
     {:noreply,
      socket
+     # region: assign-3
+     # focus: dawn_path
      |> assign(:watch, watch)
      |> assign(:dawn_path, watch_path(@watches["dawn"]))
      |> assign(:dusk_path, watch_path(@watches["dusk"]))
      |> assign(:encoded_path, watch_path("ice fjord"))}
+
+    # endregion: assign-3
   end
 
   def logger_path, do: ~p"/features/02-verified-routes/03-ilulissat-ice-logger"
 
+  # region: watch-path-1
+  # focus: %IlulissatIceWatch
   def watch_path(%IlulissatIceWatch{} = watch) do
     ~p"/features/02-verified-routes/03-ilulissat-ice-logger/watches/#{watch}"
   end
 
+  # endregion: watch-path-1
+
+  # region: is-binary
+  # focus: is_binary
   def watch_path(slug) when is_binary(slug) do
     ~p"/features/02-verified-routes/03-ilulissat-ice-logger/watches/#{slug}"
   end
 
+  # endregion: is-binary
+
+  # region: is-list
+  # focus: is_list
   def watch_path(slugs) when is_list(slugs) do
     ~p"/features/02-verified-routes/03-ilulissat-ice-logger/watches/#{slugs}"
   end
+
+  # endregion: is-list
 
   def watch_path(other) do
     ~p"/features/02-verified-routes/03-ilulissat-ice-logger/watches/#{other}"

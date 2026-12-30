@@ -42,6 +42,8 @@ defmodule PhoenixMultivitaminWeb.ConcepcionBiobioScopeLiveTest do
       |> signed_in_conn(stale_at)
       |> live(@path)
 
+    # region: render-click-1
+    # focus: #renew-session
     assert has_element?(view, "#sudo-state", "stale")
 
     view |> element("#unlock-master-plates") |> render_click()
@@ -54,10 +56,12 @@ defmodule PhoenixMultivitaminWeb.ConcepcionBiobioScopeLiveTest do
 
     assert has_element?(view, "#sudo-state", "valid")
     assert has_element?(view, "#drawer-message", "Session renewed")
+    refute render(view) =~ "Sudo required"
 
     view |> element("#unlock-master-plates") |> render_click()
 
     assert has_element?(view, "#drawer-state", "open")
+    # endregion: render-click-1
   end
 
   defp signed_in_conn(conn, %DateTime{} = at) do

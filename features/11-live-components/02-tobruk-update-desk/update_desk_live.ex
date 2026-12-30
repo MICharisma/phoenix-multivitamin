@@ -13,21 +13,23 @@ defmodule PhoenixMultivitaminWeb.TobrukUpdateDeskLive do
   def mount(_params, _session, socket) do
     {:ok,
      socket
-     |> assign(:page_title, "Tobruk update desk")
-     |> assign(:clerk, "Iman")
-     |> assign(:craft, "Antonov An-8")
+     |> assign_scenario("Tobruk update desk", "Iman", "Antonov An-8")
      |> assign(:stand, "east")}
   end
 
   @impl true
+  # region: handle-event-3
+  # focus: "west"
   def handle_event("swing_west", _params, socket) do
     {:noreply, assign(socket, :stand, "west")}
   end
 
+  # endregion: handle-event-3
+
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · LiveComponents · 02 · Tobruk update desk
       </p>
@@ -38,15 +40,17 @@ defmodule PhoenixMultivitaminWeb.TobrukUpdateDeskLive do
         through update/2.
       </p>
 
-      <p id="clerk-name">{@clerk}</p>
-      <p id="craft-name">{@craft}</p>
+      <.scenario_identity clerk={@clerk} craft={@craft} />
 
       <button id="swing-west" type="button" phx-click="swing_west">
         Swing west
       </button>
 
+      <%!-- region: live-component-1 --%>
+      <%!-- focus: stand= --%>
       <.live_component module={TobrukUpdateCell} id="update-cell" stand={@stand} />
-    </Layouts.catalog>
+      <%!-- endregion: live-component-1 --%>
+    </Layouts.app>
     """
   end
 end

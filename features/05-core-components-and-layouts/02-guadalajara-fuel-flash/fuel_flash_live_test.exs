@@ -13,10 +13,13 @@ defmodule PhoenixMultivitaminWeb.GuadalajaraFuelFlashLiveTest do
     refute html =~ "Jet A-1 spill"
   end
 
+  # region: has-element-2
+  # focus: #flash-error
   test "a spill paints an error flash through the same flash_group", %{conn: conn} do
     {:ok, view, _html} = live(conn, @path)
     html = render_click(element(view, "#spill-bowser"))
     assert html =~ "Jet A-1 spill on the hydrant pit"
     assert has_element?(view, "#flash-error")
+    # endregion: has-element-2
   end
 end

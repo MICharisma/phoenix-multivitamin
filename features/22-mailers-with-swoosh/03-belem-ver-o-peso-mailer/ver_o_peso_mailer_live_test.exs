@@ -16,12 +16,16 @@ defmodule PhoenixMultivitaminWeb.BelemVerOPesoMailerLiveTest do
     assert_email_sent(subject: "Ver-o-Peso slot for Rafaela")
   end
 
+  # region: refute-email-sent-0
+  # focus: refute_email_sent
   test "non-market craft never reach the adapter" do
     assert {:error, :craft_not_market_ready} =
              BelemVerOPesoMailer.deliver_market_slot("Rafaela", "C-130 Hercules")
 
     refute_email_sent()
   end
+
+  # endregion: refute-email-sent-0
 
   test "dispatching the Caravan updates the board", %{conn: conn} do
     {:ok, view, _html} = live(conn, @path)

@@ -13,41 +13,45 @@ defmodule PhoenixMultivitaminWeb.BodoSurviveCellLive do
   def mount(_params, _session, socket) do
     {:ok,
      socket
-     |> assign(:page_title, "Bodø survive cell")
-     |> assign(:clerk, "Sigrid")
-     |> assign(:craft, "Lockheed P-3 Orion")
+     |> assign_scenario("Bodø survive cell", "Sigrid", "Lockheed P-3 Orion")
      |> assign(:ticks, 0)}
   end
 
   @impl true
+  # region: update-3
+  # focus: :ticks
   def handle_event("tick_parent", _params, socket) do
-    {:noreply, assign(socket, :ticks, socket.assigns.ticks + 1)}
+    {:noreply, update(socket, :ticks, &(&1 + 1))}
   end
+
+  # endregion: update-3
 
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · LiveComponents · 12 · Bodø survive cell
       </p>
 
       <h1>Bodø survive cell</h1>
       <p class="lede">
-        Clerk {@clerk} ticks the {@craft} parent. The cell keeps the same id
-        and does not remount.
+        Clerk {@clerk} ticks the {@craft} parent. Watch the tick change inside
+        the cell while its mount number stays put.
       </p>
 
-      <p id="clerk-name">{@clerk}</p>
-      <p id="craft-name">{@craft}</p>
+      <.scenario_identity clerk={@clerk} craft={@craft} />
       <p id="parent-ticks">{@ticks}</p>
 
       <button id="tick-parent" type="button" phx-click="tick_parent">
         Tick parent
       </button>
 
-      <.live_component module={BodoSurviveCell} id="survive-cell" />
-    </Layouts.catalog>
+      <%!-- region: live-component-1 --%>
+      <%!-- focus: tick= --%>
+      <.live_component module={BodoSurviveCell} id="survive-cell" tick={@ticks} />
+      <%!-- endregion: live-component-1 --%>
+    </Layouts.app>
     """
   end
 end

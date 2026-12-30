@@ -1,30 +1,36 @@
 # Auth and scopes · 09 · Valdivia Los Ríos scope
 #
 # Teaches:
-# - mint_login_token/1 encodes a clerk name with Base.encode64
-# - redeem_login_token/1 decodes and builds a %LosRiosScope{}
-# - with for the redeem pipeline steps
+# - A signed, time-limited link for the estuary desk
+# - Verify the link before building a scope and discard the token
 
 defmodule PhoenixMultivitaminWeb.LosRiosTokens do
   @moduledoc false
 
-  alias PhoenixMultivitaminWeb.LosRiosScope
+  alias PhoenixMultivitaminWeb.{Endpoint, LosRiosScope}
 
-  @prefix "los-rios-v1:"
+  @salt "los-rios-fog-link"
+  # region: phoenix-token-sign-4
+  # focus: Phoenix.Token.sign
+  @lifetime 15 * 60
 
-  def mint_login_token(clerk) when is_binary(clerk) do
-    (@prefix <> clerk) |> Base.encode64(padding: false)
+  def mint_login_token(clerk, opts \\ []) when is_binary(clerk) do
+    Phoenix.Token.sign(Endpoint, @salt, clerk, opts)
   end
 
+  # endregion: phoenix-token-sign-4
+
+  # region: phoenix-token-verify-4
+  # focus: max_age
   def redeem_login_token(token) when is_binary(token) do
-    with {:ok, raw} <- Base.decode64(token, padding: false),
-         @prefix <> clerk <- raw,
-         true <- clerk != "" do
-      {:ok, LosRiosScope.for_clerk(clerk, token)}
+    with {:ok, clerk} when is_binary(clerk) and clerk != "" <-
+           Phoenix.Token.verify(Endpoint, @salt, token, max_age: @lifetime) do
+      {:ok, LosRiosScope.for_clerk(clerk)}
     else
       _ -> {:error, :invalid_token}
     end
   end
 
   def redeem_login_token(_), do: {:error, :invalid_token}
+  # endregion: phoenix-token-verify-4
 end

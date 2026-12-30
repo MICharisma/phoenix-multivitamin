@@ -1,0 +1,44 @@
+{
+  "title": "Resolute departure stream",
+  "source": "departure_stream_live.ex",
+  "steps": [
+    {
+      "label": "Give the Polaris departure a stable key",
+      "api": "Map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Put Aaluk’s departures on the board",
+      "api": "stream/3",
+      "regions": [
+        {
+          "name": "stream-3",
+          "role": "primary"
+        },
+        {
+          "name": "map",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pair each row with its generated DOM id",
+      "api": "phx-update",
+      "regions": [
+        {
+          "name": "phx-update",
+          "role": "primary"
+        },
+        {
+          "name": "stream-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -7,7 +7,7 @@ the markup.
 **What it teaches**
 
 - Core table and button work without extra classes.
-- `row_id` stamps each pair.
+- `row_id` keeps each pair identifiable as the north pad changes from armed to scrambled.
 - The scramble button is the same `<.button>` the generator ships.
 
 **Files**

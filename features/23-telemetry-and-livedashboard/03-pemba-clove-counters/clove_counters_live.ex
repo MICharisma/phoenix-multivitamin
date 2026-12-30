@@ -30,11 +30,13 @@ defmodule PhoenixMultivitaminWeb.PembaCloveCountersLive do
         _ -> 0.0
       end
 
+    # region: update-3
+    # focus: :kilogram_total
     socket =
       case PembaCloveCounters.weigh(lot, kilograms) do
         {:ok, sack} ->
           socket
-          |> update(:sacks, &[sack | &1])
+          |> update(:sacks, &Enum.take([sack | &1], 12))
           |> update(:sack_count, &(&1 + 1))
           |> update(:kilogram_total, &(&1 + sack.kilograms))
 
@@ -42,13 +44,15 @@ defmodule PhoenixMultivitaminWeb.PembaCloveCountersLive do
           put_flash(socket, :error, "A clove sack needs a positive weight.")
       end
 
+    # endregion: update-3
+
     {:noreply, socket}
   end
 
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link>
         · Telemetry and LiveDashboard · 03 · Pemba clove counters
@@ -90,7 +94,7 @@ defmodule PhoenixMultivitaminWeb.PembaCloveCountersLive do
           <li :for={sack <- @sacks}>{sack.lot} — {sack.kilograms} kg</li>
         </ul>
       </div>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 end

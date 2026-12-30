@@ -15,8 +15,11 @@ defmodule PhoenixMultivitaminWeb.KrakowWawelNightStaffLive do
   @topic "presence:krakow-night-ramp"
 
   @impl true
+  # region: pubsub-subscribe-2
+  # focus: subscribe
   def mount(params, _session, socket) do
     if connected?(socket), do: Phoenix.PubSub.subscribe(PhoenixMultivitamin.PubSub, @topic)
+    # endregion: pubsub-subscribe-2
 
     {:ok,
      socket
@@ -30,6 +33,8 @@ defmodule PhoenixMultivitaminWeb.KrakowWawelNightStaffLive do
   end
 
   @impl true
+  # region: presence-track-4
+  # focus: Presence.track
   def handle_event("sign_on", %{"post" => post}, %{assigns: %{clerk: agent}} = socket) do
     since = Time.utc_now() |> Time.truncate(:second)
 
@@ -37,11 +42,19 @@ defmodule PhoenixMultivitaminWeb.KrakowWawelNightStaffLive do
       {:ok, _ref} ->
         {:noreply, assign(socket, :duty, {:on_duty, since})}
 
+      # endregion: presence-track-4
+
+      # region: already-tracked
+      # focus: :already_tracked
       {:error, {:already_tracked, _pid, @topic, ^agent}} ->
         {:noreply, put_flash(socket, :error, "#{agent} is already signed on for the night.")}
     end
   end
 
+  # endregion: already-tracked
+
+  # region: presence-untrack-3
+  # focus: Presence.untrack
   def handle_event(
         "sign_off",
         _params,
@@ -50,6 +63,8 @@ defmodule PhoenixMultivitaminWeb.KrakowWawelNightStaffLive do
     :ok = Presence.untrack(self(), @topic, agent)
     {:noreply, assign(socket, :duty, :off_duty)}
   end
+
+  # endregion: presence-untrack-3
 
   def handle_event("sign_off", _params, %{assigns: %{duty: :off_duty}} = socket) do
     {:noreply, put_flash(socket, :error, "Nobody to sign off: this console is not on duty.")}

@@ -23,6 +23,8 @@ defmodule PhoenixMultivitaminWeb.MaputoCallsignValidateLive do
     {:noreply, assign(socket, :form, form_from(params, :validate))}
   end
 
+  # region: ecto-changeset-apply-action-2
+  # focus: :accepted_callsign
   def handle_event("accept_ramp", %{"ramp_card" => params}, socket) do
     changeset = built(params) |> Map.put(:action, :insert)
 
@@ -38,6 +40,7 @@ defmodule PhoenixMultivitaminWeb.MaputoCallsignValidateLive do
       end
 
     {:noreply, socket}
+    # endregion: ecto-changeset-apply-action-2
   end
 
   @impl true

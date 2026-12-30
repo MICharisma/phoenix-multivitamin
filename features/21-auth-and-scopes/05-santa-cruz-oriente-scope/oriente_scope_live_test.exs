@@ -26,6 +26,8 @@ defmodule PhoenixMultivitaminWeb.SantaCruzOrienteScopeLiveTest do
     refute has_element?(view, "#shipment-sugar-sre")
   end
 
+  # region: enum-all-2
+  # focus: Enum.all?
   test "ledger queries never leak other stations" do
     scope = OrienteScope.for_renata()
     shipments = OrienteLedger.list_shipments(scope)
@@ -35,4 +37,6 @@ defmodule PhoenixMultivitaminWeb.SantaCruzOrienteScopeLiveTest do
     refute Enum.any?(shipments, &(&1.station_id in ["LPB", "SRE"]))
     assert OrienteLedger.total_kg(scope) == 12_400 + 3_200 + 7_750
   end
+
+  # endregion: enum-all-2
 end

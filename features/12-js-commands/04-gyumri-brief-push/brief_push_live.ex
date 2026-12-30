@@ -17,14 +17,22 @@ defmodule PhoenixMultivitaminWeb.GyumriBriefPushLive do
   end
 
   @impl true
+  # region: handle-event-3
+  # focus: when is_binary
   def handle_event("log_brief", %{"stand" => stand}, socket)
       when is_binary(stand) and stand == "Shirak" do
     {:noreply, assign(socket, :logged, "Shirak wave")}
   end
 
+  # endregion: handle-event-3
+
+  # region: put-flash-3
+  # focus: put_flash
   def handle_event("log_brief", _params, socket) do
     {:noreply, put_flash(socket, :error, "Choose the Shirak stand for this brief.")}
   end
+
+  # endregion: put-flash-3
 
   @impl true
   def render(assigns) do
@@ -41,8 +49,13 @@ defmodule PhoenixMultivitaminWeb.GyumriBriefPushLive do
       </p>
 
       <.scenario_identity clerk={@clerk} craft={@craft} />
+      <%!-- region: assign-3 --%>
+      <%!-- focus: @logged --%>
       <p id="logged-brief">{@logged}</p>
+      <%!-- endregion: assign-3 --%>
 
+      <%!-- region: js-push-3 --%>
+      <%!-- focus: JS.push --%>
       <button
         id="open-brief"
         type="button"
@@ -59,8 +72,12 @@ defmodule PhoenixMultivitaminWeb.GyumriBriefPushLive do
       >
         Open brief
       </button>
+      <%!-- endregion: js-push-3 --%>
 
+      <%!-- region: hidden --%>
+      <%!-- focus: hidden --%>
       <p id="shirak-brief" hidden>Shirak wave on the climb.</p>
+      <%!-- endregion: hidden --%>
     </Layouts.app>
     """
   end

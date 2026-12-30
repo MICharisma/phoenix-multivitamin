@@ -1,0 +1,82 @@
+{
+  "title": "Rotorua QNH doctest",
+  "source": "qnh.ex",
+  "steps": [
+    {
+      "label": "Give Aroha runnable examples for a reading, a low value and text",
+      "api": "@doc",
+      "regions": [
+        {
+          "name": "doc",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Turn those prompts into ExUnit tests",
+      "api": "doctest",
+      "regions": [
+        {
+          "name": "qnh_test.exs#doctest",
+          "role": "primary"
+        },
+        {
+          "name": "doc",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Distinguish both ends of the permitted range from malformed input",
+      "api": "Integer.parse/1",
+      "regions": [
+        {
+          "name": "integer-parse-1",
+          "role": "primary"
+        },
+        {
+          "name": "doc",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Put either a label or a reason on the board",
+      "api": "case",
+      "regions": [
+        {
+          "name": "qnh_doctest_live.ex#case",
+          "role": "primary"
+        },
+        {
+          "name": "integer-parse-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Try both limits and a trailing letter",
+      "api": "render_submit/1",
+      "regions": [
+        {
+          "name": "qnh_doctest_live_test.exs#render-submit-1",
+          "role": "primary"
+        },
+        {
+          "name": "qnh_doctest_live.ex#case",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check that the numeric difference rejects a string",
+      "api": "assert_raise",
+      "regions": [
+        {
+          "name": "qnh_test.exs#assert-raise",
+          "role": "primary"
+        }
+      ]
+    }
+  ]
+}

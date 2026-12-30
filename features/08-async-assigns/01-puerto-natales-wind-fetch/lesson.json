@@ -1,0 +1,44 @@
+{
+  "title": "Puerto Natales wind fetch",
+  "source": "wind_fetch_live.ex",
+  "steps": [
+    {
+      "label": "Send for Esperanza’s wind reading",
+      "api": "assign_async/3",
+      "regions": [
+        {
+          "name": "assign-async-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Leave a message while the wind is out",
+      "api": "async_result/1",
+      "regions": [
+        {
+          "name": "async-result-1",
+          "role": "primary"
+        },
+        {
+          "name": "assign-async-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Show either the failure or the gust speed",
+      "api": ":failed",
+      "regions": [
+        {
+          "name": "failed",
+          "role": "primary"
+        },
+        {
+          "name": "async-result-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

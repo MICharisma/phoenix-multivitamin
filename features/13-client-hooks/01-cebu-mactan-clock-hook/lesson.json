@@ -1,0 +1,58 @@
+{
+  "title": "Cebu Mactan clock hook",
+  "source": "clock_hook_live.ex",
+  "steps": [
+    {
+      "label": "Choose Luningning’s home time zone",
+      "api": "assign/3",
+      "regions": [
+        {
+          "name": "assign-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Attach a clock to the Mactan desk",
+      "api": "phx-hook",
+      "regions": [
+        {
+          "name": "phx-hook",
+          "role": "primary"
+        },
+        {
+          "name": "assign-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Give the same hook a UTC reference",
+      "api": "data-zone",
+      "regions": [
+        {
+          "name": "data-zone",
+          "role": "primary"
+        },
+        {
+          "name": "phx-hook",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Format both clocks and retire each timer on removal",
+      "api": "Intl.DateTimeFormat",
+      "regions": [
+        {
+          "name": "intl-datetimeformat",
+          "role": "primary"
+        },
+        {
+          "name": "data-zone",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

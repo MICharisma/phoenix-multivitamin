@@ -1,0 +1,44 @@
+{
+  "title": "Mary class desk",
+  "source": "class_desk_live.ex",
+  "steps": [
+    {
+      "label": "Let one class determine the reading",
+      "api": "class",
+      "regions": [
+        {
+          "name": "class",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Heat the Merv vane",
+      "api": "JS.add_class/2",
+      "regions": [
+        {
+          "name": "js-add-class-2",
+          "role": "primary"
+        },
+        {
+          "name": "class",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Clear the heat with the second switch",
+      "api": "JS.remove_class/2",
+      "regions": [
+        {
+          "name": "js-remove-class-2",
+          "role": "primary"
+        },
+        {
+          "name": "js-add-class-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

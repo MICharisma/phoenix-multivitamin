@@ -40,13 +40,20 @@ defmodule PhoenixMultivitaminWeb.TianjinAssemblyTicketsLive do
   attr :dolly, :string, required: true
   attr :id, :string, required: true
 
+  # region: attr-3
+  # focus: :global
   attr :rest, :global,
     default: %{class: "join-ticket"},
     include: ~w(disabled form)
 
+  # endregion: attr-3
+
   def join_ticket(assigns) do
     ~H"""
+    <%!-- region: global --%>
+    <%!-- focus: {@rest} --%>
     <article id={@id} {@rest}>
+      <%!-- endregion: global --%>
       <h2>{@variant}</h2>
       <dl class="station-meta">
         <dt>Frame hours</dt>
@@ -66,7 +73,10 @@ defmodule PhoenixMultivitaminWeb.TianjinAssemblyTicketsLive do
 
   def competing_class_ticket(assigns) do
     ~H"""
+    <%!-- region: global-5 --%>
+    <%!-- focus: bay-slip --%>
     <article id={@id} class="bay-slip" {@rest}>
+      <%!-- endregion: global-5 --%>
       <h2>{@variant}</h2>
       <p>Dolly {@dolly} · {@frame_hours} h</p>
     </article>
@@ -101,6 +111,8 @@ defmodule PhoenixMultivitaminWeb.TianjinAssemblyTicketsLive do
         </button>
       </div>
 
+      <%!-- region: join-ticket-1 --%>
+      <%!-- focus: rush-load --%>
       <.join_ticket
         :if={@wing_rush?}
         id="wing-ticket"
@@ -110,6 +122,7 @@ defmodule PhoenixMultivitaminWeb.TianjinAssemblyTicketsLive do
         data-bunk="three"
         class="rush-load"
       />
+      <%!-- endregion: join-ticket-1 --%>
       <.join_ticket
         :if={not @wing_rush?}
         id="wing-ticket"
@@ -119,6 +132,8 @@ defmodule PhoenixMultivitaminWeb.TianjinAssemblyTicketsLive do
         data-bunk="three"
       />
 
+      <%!-- region: global-4 --%>
+      <%!-- focus: disabled= --%>
       <.join_ticket
         id="fuselage-ticket"
         variant="A320neo fuselage join"
@@ -126,6 +141,7 @@ defmodule PhoenixMultivitaminWeb.TianjinAssemblyTicketsLive do
         dolly="TJ-18"
         disabled={@fuselage_disabled?}
       />
+      <%!-- endregion: global-4 --%>
 
       <.competing_class_ticket
         id="empennage-ticket"

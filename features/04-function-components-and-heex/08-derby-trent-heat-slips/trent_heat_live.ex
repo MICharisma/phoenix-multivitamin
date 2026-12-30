@@ -3,7 +3,7 @@
 # Teaches:
 # - A function component that renders another function component
 # - Assigns do not leak: a child only sees what the parent passed
-# - Nested composition of heat_slip → stage_row → alloy_chip
+# - A keyed row and its chip survive a repeated click without duplicate IDs
 
 defmodule PhoenixMultivitaminWeb.DerbyTrentHeatSlipsLive do
   @moduledoc false
@@ -31,15 +31,17 @@ defmodule PhoenixMultivitaminWeb.DerbyTrentHeatSlipsLive do
 
   @impl true
   def handle_event("add_fan_stage", _params, socket) do
-    heats =
-      Enum.map(socket.assigns.heats, fn
-        %{id: "heat-14"} = heat ->
-          stages = heat.stages ++ [%{stage: "fan case", alloy: "fan billet", lbs: 640}]
-          %{heat | stages: stages}
+    # region: access-filter
+    # focus: Access.filter
+    fan = %{stage: "fan case", alloy: "fan billet", lbs: 640}
+    target = [Access.filter(&(&1.id == "heat-14")), :stages]
 
-        heat ->
-          heat
+    heats =
+      update_in(socket.assigns.heats, target, fn stages ->
+        Enum.uniq_by(stages ++ [fan], & &1.stage)
       end)
+
+    # endregion: access-filter
 
     {:noreply, assign(socket, :heats, heats)}
   end
@@ -49,7 +51,10 @@ defmodule PhoenixMultivitaminWeb.DerbyTrentHeatSlipsLive do
 
   def alloy_chip(assigns) do
     ~H"""
+    <%!-- region: alloy-chip-1-4 --%>
+    <%!-- focus: @label --%>
     <span id={@id} class="dose-count">{@label}</span>
+    <%!-- endregion: alloy-chip-1-4 --%>
     """
   end
 
@@ -60,9 +65,12 @@ defmodule PhoenixMultivitaminWeb.DerbyTrentHeatSlipsLive do
 
   def stage_row(assigns) do
     ~H"""
+    <%!-- region: alloy-chip-1 --%>
+    <%!-- focus: label={@alloy} --%>
     <li id={@id}>
       {@stage} · {@lbs} lb <.alloy_chip id={"#{@id}-alloy"} label={@alloy} />
     </li>
+    <%!-- endregion: alloy-chip-1 --%>
     """
   end
 
@@ -77,13 +85,17 @@ defmodule PhoenixMultivitaminWeb.DerbyTrentHeatSlipsLive do
       <p>{@heat.cell} · {@heat.metal}</p>
       <p :if={@inner_block != []} id={"#{@id}-note"}>{render_slot(@inner_block)}</p>
       <ol id={"#{@id}-stages"} class="watch-log">
+        <%!-- region: key --%>
+        <%!-- focus: :key= --%>
         <.stage_row
           :for={row <- @heat.stages}
+          :key={row.stage}
           id={"#{@id}-#{row.stage |> String.replace(" ", "-")}"}
           stage={row.stage}
           alloy={row.alloy}
           lbs={row.lbs}
         />
+        <%!-- endregion: key --%>
       </ol>
     </article>
     """

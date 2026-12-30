@@ -1,0 +1,58 @@
+{
+  "title": "Guadalajara fuel flash",
+  "source": "fuel_flash_live.ex",
+  "steps": [
+    {
+      "label": "Choose a routine delivery or a spill",
+      "api": "phx-click",
+      "regions": [
+        {
+          "name": "phx-click",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Post Luz’s stand number through the layout",
+      "api": "put_flash/3",
+      "regions": [
+        {
+          "name": "put-flash-3",
+          "role": "primary"
+        },
+        {
+          "name": "phx-click",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Escalate a spill at the hydrant pit",
+      "api": "put_flash/3",
+      "regions": [
+        {
+          "name": "put-flash-3-3",
+          "role": "primary"
+        },
+        {
+          "name": "phx-click",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the error slot on the shared layout",
+      "api": "has_element?/2",
+      "regions": [
+        {
+          "name": "fuel_flash_live_test.exs#has-element-2",
+          "role": "primary"
+        },
+        {
+          "name": "put-flash-3-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

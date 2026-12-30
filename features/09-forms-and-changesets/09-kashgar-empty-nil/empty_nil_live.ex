@@ -19,32 +19,36 @@ defmodule PhoenixMultivitaminWeb.KashgarEmptyNilLive do
 
     {:ok,
      socket
-     |> assign(:page_title, "Kashgar empty nil")
-     |> assign(:clerk, "Dilbar")
-     |> assign(:craft, "Harbin Y-12")
+     |> assign_scenario("Kashgar empty nil", "Dilbar", "Harbin Y-12")
      |> assign(:filed_endurance, :blank)
      |> assign(:form, to_form(changeset, as: :endurance_card))}
   end
 
   @impl true
+  # region: to-form-2
+  # focus: :insert
   def handle_event("file_endurance", %{"endurance_card" => params}, socket) do
-    changeset =
-      %KashgarEnduranceCard{}
-      |> KashgarEnduranceCard.changeset(params)
-      |> Map.put(:action, :insert)
+    changeset = KashgarEnduranceCard.changeset(%KashgarEnduranceCard{}, params)
+    form = to_form(changeset, as: :endurance_card, action: :insert)
+    socket = assign(socket, :form, form)
+    # endregion: to-form-2
 
-    card = Ecto.Changeset.apply_changes(changeset)
+    # region: get-field-2
+    # focus: get_field
+    if changeset.valid? do
+      minutes = Ecto.Changeset.get_field(changeset, :endurance_min)
+      {:noreply, assign(socket, :filed_endurance, minutes)}
+    else
+      {:noreply, socket}
+    end
 
-    {:noreply,
-     socket
-     |> assign(:filed_endurance, card.endurance_min)
-     |> assign(:form, to_form(changeset, as: :endurance_card))}
+    # endregion: get-field-2
   end
 
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · Forms and changesets · 09 · Kashgar empty nil
       </p>
@@ -55,13 +59,8 @@ defmodule PhoenixMultivitaminWeb.KashgarEmptyNilLive do
         An empty box casts to nil, not an empty string.
       </p>
 
-      <p id="clerk-name">{@clerk}</p>
-      <p id="craft-name">{@craft}</p>
-      <p id="filed-endurance">
-        {if @filed_endurance == :blank,
-          do: "not filed",
-          else: if(@filed_endurance, do: @filed_endurance, else: "nil")}
-      </p>
+      <.scenario_identity clerk={@clerk} craft={@craft} />
+      <p id="filed-endurance">{display_minutes(@filed_endurance)}</p>
 
       <.form for={@form} id="endurance-card-form" phx-submit="file_endurance">
         <.input field={@form[:clerk]} label="Clerk" />
@@ -69,7 +68,15 @@ defmodule PhoenixMultivitaminWeb.KashgarEmptyNilLive do
         <.input field={@form[:endurance_min]} type="number" label="Endurance minutes" />
         <.button id="file-endurance" type="submit">File endurance</.button>
       </.form>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
+
+  # region: display-minutes-1
+  # focus: display_minutes(nil)
+
+  defp display_minutes(:blank), do: "not filed"
+  defp display_minutes(nil), do: "nil"
+  # endregion: display-minutes-1
+  defp display_minutes(minutes), do: minutes
 end

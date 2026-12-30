@@ -16,6 +16,8 @@ defmodule PhoenixMultivitamin.AntananarivoDesignator do
     timestamps(type: :utc_datetime)
   end
 
+  # region: unique-constraint-3
+  # focus: unique_constraint
   def changeset(designator, attrs) do
     designator
     |> cast(attrs, [:clerk, :craft, :callsign])
@@ -23,4 +25,6 @@ defmodule PhoenixMultivitamin.AntananarivoDesignator do
     |> validate_length(:callsign, min: 4, max: 8)
     |> unique_constraint(:callsign)
   end
+
+  # endregion: unique-constraint-3
 end

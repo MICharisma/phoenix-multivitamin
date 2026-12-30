@@ -20,11 +20,14 @@ defmodule PhoenixMultivitaminWeb.KathmanduBreadcrumbLive do
   @impl true
   def render(assigns) do
     ~H"""
+    <%!-- region: crumb --%>
+    <%!-- focus: <:crumb --%>
     <PhoenixMultivitaminWeb.KathmanduBreadcrumbLayout.desk flash={@flash}>
       <:crumb>
         <.link navigate={~p"/"}>Catalog</.link>
         · Core components and layouts · 08 · Kathmandu breadcrumb
       </:crumb>
+      <%!-- endregion: crumb --%>
 
       <h1>Kathmandu breadcrumb</h1>
       <p class="lede">

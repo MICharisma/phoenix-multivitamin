@@ -5,6 +5,8 @@ defmodule PhoenixMultivitamin.AshgabatArchive do
     Application.app_dir(:phoenix_multivitamin, "priv/uploads/karakum")
   end
 
+  # region: file-cp-2
+  # focus: File.cp
   def store(batch, uuid, source) do
     directory = Path.join(root(), batch)
     destination = Path.join(directory, uuid)
@@ -14,4 +16,6 @@ defmodule PhoenixMultivitamin.AshgabatArchive do
       {:ok, destination}
     end
   end
+
+  # endregion: file-cp-2
 end

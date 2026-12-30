@@ -1,0 +1,86 @@
+{
+  "title": "Gibraltar staff gate",
+  "source": "staff_gate_live.ex",
+  "steps": [
+    {
+      "label": "Encode the staff gate’s optional fields",
+      "api": "sigil_p/2",
+      "regions": [
+        {
+          "name": "sigil-p-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Compare empty crew, no query and a false flag",
+      "api": "gate_path/1",
+      "regions": [
+        {
+          "name": "gate-path-1",
+          "role": "primary"
+        },
+        {
+          "name": "sigil-p-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Log 1013 with an empty crew field",
+      "api": "push_patch/2",
+      "regions": [
+        {
+          "name": "push-patch-2",
+          "role": "primary"
+        },
+        {
+          "name": "gate-path-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Omit the key and retain the pressure",
+      "api": "link/1",
+      "regions": [
+        {
+          "name": "link-1",
+          "role": "primary"
+        },
+        {
+          "name": "push-patch-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep an explicit false in the address",
+      "api": "push_patch/2",
+      "regions": [
+        {
+          "name": "push-patch-2-5",
+          "role": "primary"
+        },
+        {
+          "name": "gate-path-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify which keys survive all three patches",
+      "api": "assert_patch/2",
+      "regions": [
+        {
+          "name": "staff_gate_live_test.exs#assert-patch-2",
+          "role": "primary"
+        },
+        {
+          "name": "push-patch-2-5",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

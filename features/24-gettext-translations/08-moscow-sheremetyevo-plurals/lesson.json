@@ -1,0 +1,72 @@
+{
+  "title": "Moscow Sheremetyevo plurals",
+  "source": "sheremetyevo_plurals_live.ex",
+  "steps": [
+    {
+      "label": "Choose Russian at Sheremetyevo",
+      "api": "Gettext.put_locale/2",
+      "regions": [
+        {
+          "name": "gettext-put-locale-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Build a ledger of translated counts in display order",
+      "api": "Enum.reduce/3",
+      "regions": [
+        {
+          "name": "enum-reduce-3",
+          "role": "primary"
+        },
+        {
+          "name": "gettext-put-locale-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "See the singular return at twenty-one",
+      "api": "Gettext.ngettext/4",
+      "regions": [
+        {
+          "name": "sheremetyevo_plurals_live_test.exs#gettext-ngettext-4",
+          "role": "primary"
+        },
+        {
+          "name": "enum-reduce-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Select a ledger tuple by its displayed count",
+      "api": "Enum.find/2",
+      "regions": [
+        {
+          "name": "enum-find-2",
+          "role": "primary"
+        },
+        {
+          "name": "enum-reduce-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep eleven selected when the next count has no row",
+      "api": "render_click/3",
+      "regions": [
+        {
+          "name": "sheremetyevo_plurals_live_test.exs#render-click-3",
+          "role": "primary"
+        },
+        {
+          "name": "enum-find-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

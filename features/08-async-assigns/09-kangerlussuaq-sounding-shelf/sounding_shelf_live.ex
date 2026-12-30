@@ -19,6 +19,8 @@ defmodule PhoenixMultivitaminWeb.KangerlussuaqSoundingShelfLive do
     {:ok,
      socket
      |> assign_scenario("Kangerlussuaq sounding shelf", "Malik", "Airbus A330-200")
+     # region: stream-async-4
+     # focus: Repo.one
      |> stream_async(
        :soundings,
        fn ->
@@ -28,6 +30,10 @@ defmodule PhoenixMultivitaminWeb.KangerlussuaqSoundingShelfLive do
            |> limit(1)
            |> Repo.one()
 
+         # endregion: stream-async-4
+
+         # region: reset
+         # focus: reset: true
          case sounding do
            nil -> {:ok, [], reset: true}
            %KangerlussuaqSounding{} = sounding -> {:ok, [sounding], reset: true}
@@ -35,6 +41,8 @@ defmodule PhoenixMultivitaminWeb.KangerlussuaqSoundingShelfLive do
        end,
        reset: true
      )}
+
+    # endregion: reset
   end
 
   @impl true
@@ -52,12 +60,21 @@ defmodule PhoenixMultivitaminWeb.KangerlussuaqSoundingShelfLive do
       </p>
 
       <.scenario_identity clerk={@clerk} craft={@craft} />
+      <%!-- region: async-result-1 --%>
+      <%!-- focus: assign={@soundings} --%>
       <.async_result assign={@soundings}>
-        <:loading><p id="sounding-loading">Shelf still opening.</p></:loading>
-        <:failed><p id="sounding-failed">The sounding shelf could not be read.</p></:failed>
+        <:loading>
+          <p id="sounding-loading">Shelf still opening.</p>
+        </:loading>
+        <:failed>
+          <p id="sounding-failed">The sounding shelf could not be read.</p>
+        </:failed>
         <p id="sounding-ready">Sounding shelf opened.</p>
       </.async_result>
+      <%!-- endregion: async-result-1 --%>
 
+      <%!-- region: phx-update --%>
+      <%!-- focus: @streams.soundings --%>
       <div id="soundings" phx-update="stream">
         <p id="sounding-empty" class={if(@soundings.ok?, do: "hidden only:block", else: "hidden")}>
           No sounding on the shelf.
@@ -66,6 +83,7 @@ defmodule PhoenixMultivitaminWeb.KangerlussuaqSoundingShelfLive do
           <p id="sounding-oat">{sounding.oat_c}</p>
         </article>
       </div>
+      <%!-- endregion: phx-update --%>
     </Layouts.app>
     """
   end

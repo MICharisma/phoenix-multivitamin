@@ -34,18 +34,22 @@ defmodule PhoenixMultivitaminWeb.HarareHighveldGaugesLive do
         _ -> 0
       end
 
+    # region: enum-take-2
+    # focus: Enum.take
     socket =
       case HarareHighveldGauges.depart(%{flight: flight, runway: runway, roll_ms: roll_ms}) do
         {:ok, departure} ->
-          departures = [departure | socket.assigns.departures]
+          departures = Enum.take([departure | socket.assigns.departures], 12)
 
           socket
-          |> assign(:departures, Enum.take(departures, 12))
+          |> assign(:departures, departures)
           |> assign(:by_runway, HarareHighveldGauges.group_by_runway(departures))
 
         {:error, :no_roll} ->
           put_flash(socket, :error, "Takeoff roll must be a positive millisecond count.")
       end
+
+    # endregion: enum-take-2
 
     {:noreply, socket}
   end
@@ -53,7 +57,7 @@ defmodule PhoenixMultivitaminWeb.HarareHighveldGaugesLive do
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link>
         · Telemetry and LiveDashboard · 07 · Harare Highveld gauges
@@ -124,7 +128,7 @@ defmodule PhoenixMultivitaminWeb.HarareHighveldGaugesLive do
           </section>
         <% end %>
       </div>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 end

@@ -32,6 +32,8 @@ defmodule PhoenixMultivitaminWeb.LalibelaRockMailer do
     |> Keyword.fetch!(:adapter)
   end
 
+  # region: render-notice-1
+  # focus: @crest_cid
   def build_pilgrimage_email(guide, craft, church) do
     board_url = board_url()
 
@@ -44,6 +46,10 @@ defmodule PhoenixMultivitaminWeb.LalibelaRockMailer do
         board_url: board_url
       })
 
+    # endregion: render-notice-1
+
+    # region: text-body-2
+    # focus: text_body
     new()
     |> to({guide, "#{slug(guide)}@hall.gov.et"})
     |> from({"Lalibela rock desk", "rock@hall.gov.et"})
@@ -52,6 +58,9 @@ defmodule PhoenixMultivitaminWeb.LalibelaRockMailer do
     |> header("X-Rock-Church", church)
     |> html_body(html)
     |> text_body("#{guide}: #{church} brief for the #{craft}. Board: #{board_url}")
+    # endregion: text-body-2
+    # region: attachment-2
+    # focus: :inline
     |> attachment(
       Attachment.new({:data, @crest_png},
         filename: @crest_cid,
@@ -60,6 +69,9 @@ defmodule PhoenixMultivitaminWeb.LalibelaRockMailer do
         cid: @crest_cid
       )
     )
+    # endregion: attachment-2
+    # region: attachment-2-5
+    # focus: :attachment
     |> attachment(
       Attachment.new({:data, @itinerary},
         filename: "itinerary.csv",
@@ -69,19 +81,24 @@ defmodule PhoenixMultivitaminWeb.LalibelaRockMailer do
     )
   end
 
+  # endregion: attachment-2-5
+
+  # region: memory-get-1
+  # focus: Memory.get
   def deliver_via_test(guide, craft, church) do
     email = build_pilgrimage_email(guide, craft, church)
-    {:ok, meta} = Mailer.deliver(email)
+    {:ok, meta} = Mailer.deliver(email, adapter: Swoosh.Adapters.Test)
     {:ok, email, meta}
   end
 
   def deliver_via_local_preview(guide, craft, church) do
     email = build_pilgrimage_email(guide, craft, church)
-    Memory.delete_all()
     {:ok, %{id: message_id}} = Mailer.deliver(email, adapter: Swoosh.Adapters.Local)
-    stored = Enum.find(Memory.all(), &(&1.subject == email.subject))
+    stored = Memory.get(message_id)
     {:ok, email, stored, message_id}
   end
+
+  # endregion: memory-get-1
 
   defp slug(name), do: name |> String.downcase() |> String.replace(" ", "-")
 end

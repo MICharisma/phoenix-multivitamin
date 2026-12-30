@@ -49,6 +49,8 @@ defmodule PhoenixMultivitaminWeb.CartagenaWalledScopeTest do
     assert has_element?(view, "#authenticated-at")
   end
 
+  # region: has-element-3
+  # focus: wrong-station
   test "Barranquilla session is refused for the CTG board", %{conn: conn} do
     {:ok, view, _html} =
       conn
@@ -62,6 +64,8 @@ defmodule PhoenixMultivitaminWeb.CartagenaWalledScopeTest do
     refute has_element?(view, "#harbour-slips")
     assert render(view) =~ "Barranquilla scope cannot open the CTG harbour"
   end
+
+  # endregion: has-element-3
 
   test "sign_out_harbour broadcast clears the CTG desk", %{conn: conn} do
     {:ok, view, _html} =

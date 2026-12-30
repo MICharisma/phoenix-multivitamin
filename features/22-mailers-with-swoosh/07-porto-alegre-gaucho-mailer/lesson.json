@@ -1,0 +1,86 @@
+{
+  "title": "Porto Alegre gaúcho mailer",
+  "source": "gaucho_html.ex",
+  "steps": [
+    {
+      "label": "Define what the station layout expects",
+      "api": "slot/2",
+      "regions": [
+        {
+          "name": "slot-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Place the message between header and footer",
+      "api": "render_slot/1",
+      "regions": [
+        {
+          "name": "render-slot-1",
+          "role": "primary"
+        },
+        {
+          "name": "slot-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Supply the wind reading and release threshold",
+      "api": "mail_layout/1",
+      "regions": [
+        {
+          "name": "mail-layout-1",
+          "role": "primary"
+        },
+        {
+          "name": "render-slot-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Turn the rendered component into email HTML",
+      "api": "Phoenix.HTML.Safe.to_iodata/1",
+      "regions": [
+        {
+          "name": "phoenix-html-safe-to-iodata-1",
+          "role": "primary"
+        },
+        {
+          "name": "mail-layout-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pair it with a plain-text hold instruction",
+      "api": "html_body/2",
+      "regions": [
+        {
+          "name": "gaucho_mailer.ex#html-body-2",
+          "role": "primary"
+        },
+        {
+          "name": "phoenix-html-safe-to-iodata-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check both the gust and the threshold",
+      "api": "assert",
+      "regions": [
+        {
+          "name": "gaucho_mailer_live_test.exs#assert",
+          "role": "primary"
+        },
+        {
+          "name": "gaucho_mailer.ex#html-body-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

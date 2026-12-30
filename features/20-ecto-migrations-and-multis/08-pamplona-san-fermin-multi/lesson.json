@@ -1,0 +1,82 @@
+{
+  "title": "Pamplona San Fermín multi",
+  "source": "fermin_desk.ex",
+  "steps": [
+    {
+      "label": "Reject a nonpositive volume before starting",
+      "api": "stamp_plate/2",
+      "regions": [
+        {
+          "name": "stamp-plate-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Insert a plate for the stand",
+      "api": "Multi.insert/3",
+      "regions": [
+        {
+          "name": "multi-insert-3",
+          "role": "primary"
+        },
+        {
+          "name": "stamp-plate-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Define the three fee bands",
+      "api": "gate_fee_for/1",
+      "regions": [
+        {
+          "name": "gate-fee-for-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Return the price as a named result",
+      "api": "Multi.run/3",
+      "regions": [
+        {
+          "name": "multi-run-3",
+          "role": "primary"
+        },
+        {
+          "name": "gate-fee-for-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Write the computed price back to the plate",
+      "api": "Multi.update/3",
+      "regions": [
+        {
+          "name": "multi-update-3",
+          "role": "primary"
+        },
+        {
+          "name": "multi-run-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the middle band on screen and in storage",
+      "api": "Repo.get_by!/2",
+      "regions": [
+        {
+          "name": "san_fermin_multi_live_test.exs#repo-get-by-2",
+          "role": "primary"
+        },
+        {
+          "name": "multi-update-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

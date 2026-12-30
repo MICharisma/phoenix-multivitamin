@@ -17,6 +17,8 @@ defmodule PhoenixMultivitaminWeb.HarareHighveldGaugesLiveTest do
     [summary, distribution] = HarareHighveldGauges.metrics()
 
     assert %Telemetry.Metrics.Summary{} = summary
+    # region: assert
+    # focus: tag_values
     assert %Telemetry.Metrics.Distribution{} = distribution
     assert summary.event_name == [:harare, :highveld, :departure]
     assert distribution.event_name == summary.event_name
@@ -26,6 +28,8 @@ defmodule PhoenixMultivitaminWeb.HarareHighveldGaugesLiveTest do
     assert is_function(summary.tag_values, 1)
     assert summary.tag_values.(%{runway: "05", flight: "FN 814"}) == %{runway: "05"}
   end
+
+  # endregion: assert
 
   test "depart emits roll_ms and group_by clusters flights by runway" do
     :ok =

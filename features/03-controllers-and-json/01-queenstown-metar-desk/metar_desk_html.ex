@@ -17,12 +17,15 @@ defmodule PhoenixMultivitaminWeb.QueenstownMetarDeskHTML do
       </p>
 
       <dl class="station-meta">
+        <%!-- region: show-1 --%>
+        <%!-- focus: @metar.wind --%>
         <dt>Station</dt>
         <dd id="metar-station">{@metar.station}</dd>
         <dt>Wind</dt>
         <dd id="metar-wind">{@metar.wind}</dd>
         <dt>Observer</dt>
         <dd id="metar-observer">{@metar.observer}</dd>
+        <%!-- endregion: show-1 --%>
       </dl>
 
       <p class="breadcrumbs">

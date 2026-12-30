@@ -17,12 +17,15 @@ defmodule PhoenixMultivitaminWeb.LinkopingGripenTraysLiveTest do
     assert has_element?(view, "#gripen-tray [data-field=mark]", ":c")
     assert has_element?(view, "#gripen-tray [data-field=rivets]", "4800")
 
+    # region: has-element-3
+    # focus: :naval
     html = view |> element("#load-naval") |> render_click()
     assert html =~ "unlisted naval"
     assert has_element?(view, "#gripen-tray [data-field=mark]", ":naval")
 
     view |> element("#load-d") |> render_click()
     assert has_element?(view, "#gripen-tray", "Gripen mark D")
+    # endregion: has-element-3
   end
 
   test "a missing required attr on a direct call is a KeyError, not an attr/3 raise" do

@@ -17,21 +17,30 @@ defmodule PhoenixMultivitamin.MauritiusFuelTicket do
     timestamps(type: :utc_datetime)
   end
 
+  # region: prepare-changes-2
+  # focus: prepare_changes
   def changeset(ticket, attrs) do
     ticket
     |> cast(attrs, [:clerk, :craft, :litres, :unit_hint])
     |> validate_required([:clerk, :craft, :litres])
     |> validate_number(:litres, greater_than: 0)
+    |> validate_inclusion(:unit_hint, ~w(litre us_gallon))
     |> prepare_changes(&normalize_unit/1)
   end
 
+  # endregion: prepare-changes-2
+
+  # region: get-change-2
+  # focus: get_change
   defp normalize_unit(changeset) do
-    case {get_field(changeset, :unit_hint), get_field(changeset, :litres)} do
-      {"us_gallon", litres} when is_integer(litres) ->
-        put_change(changeset, :litres, round(litres * 3.785))
+    case {get_field(changeset, :unit_hint), get_change(changeset, :litres)} do
+      {"us_gallon", gallons} when is_integer(gallons) ->
+        put_change(changeset, :litres, round(gallons * 3.785411784))
 
       {_other, _litres} ->
         changeset
     end
   end
+
+  # endregion: get-change-2
 end

@@ -12,6 +12,8 @@ defmodule PhoenixMultivitaminWeb.MorroScope do
   @type role :: :marshaller | :clerk
   @type t :: %__MODULE__{name: String.t(), role: role(), station: String.t()}
 
+  # region: for-badge-1
+  # focus: "diego-ari"
   def for_badge("diego-ari") do
     %__MODULE__{name: "Diego", role: :marshaller, station: "ARI"}
   end
@@ -25,4 +27,5 @@ defmodule PhoenixMultivitaminWeb.MorroScope do
   end
 
   def for_badge(_), do: nil
+  # endregion: for-badge-1
 end

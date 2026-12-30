@@ -10,7 +10,7 @@ defmodule PhoenixMultivitaminWeb.LusakaCopperbeltSpanLive do
 
   alias PhoenixMultivitaminWeb.LusakaCopperbeltSpan
 
-  @handler_id {__MODULE__, :copperbelt_board}
+  defp handler_id, do: {__MODULE__, self()}
 
   @impl true
   def mount(_params, _session, socket) do
@@ -27,7 +27,7 @@ defmodule PhoenixMultivitaminWeb.LusakaCopperbeltSpanLive do
       if connected?(socket) do
         :ok =
           :telemetry.attach_many(
-            @handler_id,
+            handler_id(),
             [
               LusakaCopperbeltSpan.start_event(),
               LusakaCopperbeltSpan.stop_event(),
@@ -47,7 +47,7 @@ defmodule PhoenixMultivitaminWeb.LusakaCopperbeltSpanLive do
 
   @impl true
   def terminate(_reason, _socket) do
-    _ = :telemetry.detach(@handler_id)
+    _ = :telemetry.detach(handler_id())
     :ok
   end
 
@@ -77,6 +77,8 @@ defmodule PhoenixMultivitaminWeb.LusakaCopperbeltSpanLive do
   end
 
   @impl true
+  # region: telemetry-attach-many-4
+  # focus: :events
   def handle_info({:copperbelt_span, kind, measurements, metadata}, socket) do
     entry = %{
       kind: kind,
@@ -90,6 +92,8 @@ defmodule PhoenixMultivitaminWeb.LusakaCopperbeltSpanLive do
 
     {:noreply, update(socket, :events, fn events -> Enum.take([entry | events], 8) end)}
   end
+
+  # endregion: telemetry-attach-many-4
 
   def forward_span([_, _, _, :start], measurements, metadata, pid) do
     send(pid, {:copperbelt_span, :start, measurements, metadata})
@@ -106,7 +110,7 @@ defmodule PhoenixMultivitaminWeb.LusakaCopperbeltSpanLive do
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link>
         · Telemetry and LiveDashboard · 06 · Lusaka Copperbelt span
@@ -184,7 +188,7 @@ defmodule PhoenixMultivitaminWeb.LusakaCopperbeltSpanLive do
           </li>
         </ul>
       </div>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 end

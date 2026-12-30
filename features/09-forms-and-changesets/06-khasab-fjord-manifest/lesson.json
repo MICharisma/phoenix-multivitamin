@@ -1,0 +1,58 @@
+{
+  "title": "Khasab fjord manifest",
+  "source": "fjord_manifest.ex",
+  "steps": [
+    {
+      "label": "Restrict the crossing to a known fjord",
+      "api": "validate_inclusion/3",
+      "regions": [
+        {
+          "name": "validate-inclusion-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Offer the same three routes",
+      "api": "input/1",
+      "regions": [
+        {
+          "name": "fjord_manifest_live.ex#input-1",
+          "role": "primary"
+        },
+        {
+          "name": "validate-inclusion-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Record night vision as a flag",
+      "api": "input/1",
+      "regions": [
+        {
+          "name": "fjord_manifest_live.ex#input-1-3",
+          "role": "primary"
+        },
+        {
+          "name": "fjord_manifest_live.ex#input-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Leave room for a longer remark",
+      "api": "input/1",
+      "regions": [
+        {
+          "name": "fjord_manifest_live.ex#input-1-4",
+          "role": "primary"
+        },
+        {
+          "name": "fjord_manifest_live.ex#input-1-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

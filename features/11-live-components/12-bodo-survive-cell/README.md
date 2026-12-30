@@ -4,15 +4,15 @@ Clerk Sigrid ticks a Lockheed P-3 Orion parent. The cell keeps the same id and d
 
 **What it teaches**
 
-- The same `id` keeps `mount/1` from running again on a parent re-render.
+- LiveView identifies the cell by module and `id`. A fresh number in `mount/1` distinguishes a surviving cell from a replacement even when both would have the same DOM id.
 
 **Files**
 
 | File | Role |
 | --- | --- |
-| [`survive_cell.ex`](survive_cell.ex) | mounts stays 1 |
+| [`survive_cell.ex`](survive_cell.ex) | A new number on each mount |
 | [`survive_cell_live.ex`](survive_cell_live.ex) | Parent ticks |
-| [`survive_cell_live_test.exs`](survive_cell_live_test.exs) | Ticks rise; mounts stay 1 |
+| [`survive_cell_live_test.exs`](survive_cell_live_test.exs) | Ticks rise and the mount number stays fixed |
 
 **Try it**
 

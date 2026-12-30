@@ -1,0 +1,58 @@
+{
+  "title": "Santiago late preload",
+  "source": "manifest_desk.ex",
+  "steps": [
+    {
+      "label": "Fetch the Santiago manifests in order",
+      "api": "Repo.all/1",
+      "regions": [
+        {
+          "name": "repo-all-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Load the carriers for the whole list",
+      "api": "Repo.preload/2",
+      "regions": [
+        {
+          "name": "repo-preload-2",
+          "role": "primary"
+        },
+        {
+          "name": "repo-all-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Print airline and weight beside the waybill",
+      "api": ":for",
+      "regions": [
+        {
+          "name": "late_preload_live.ex#for",
+          "role": "primary"
+        },
+        {
+          "name": "repo-preload-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Find the carrier on the manifest board",
+      "api": "has_element?/3",
+      "regions": [
+        {
+          "name": "late_preload_live_test.exs#has-element-3",
+          "role": "primary"
+        },
+        {
+          "name": "late_preload_live.ex#for",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

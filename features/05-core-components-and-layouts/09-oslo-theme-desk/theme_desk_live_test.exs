@@ -10,17 +10,17 @@ defmodule PhoenixMultivitaminWeb.OsloThemeDeskLiveTest do
     assert has_element?(view, "#controller-name", "Ingrid")
     assert has_element?(view, "#desk-surface", "night desk")
     assert html =~ "Boeing 737 MAX 8"
-    assert html =~ ~s(data-phx-theme="system")
-    assert html =~ ~s(data-phx-theme="light")
-    assert html =~ ~s(data-phx-theme="dark")
-    refute has_element?(view, "#desk-surface[data-phx-theme]")
+    # region: has-element-2
+    # focus: .catalog-nav
+    for theme <- ~w(system light dark) do
+      assert has_element?(view, ".catalog-nav [data-phx-theme='#{theme}']")
+    end
 
-    desk_html =
-      html
-      |> LazyHTML.from_document()
-      |> LazyHTML.filter("#desk-surface")
-      |> LazyHTML.to_html()
+    # endregion: has-element-2
 
-    refute desk_html =~ "data-phx-theme"
+    # region: refute-1
+    # focus: #desk-surface
+    refute has_element?(view, "#desk-surface[data-phx-theme], #desk-surface [data-phx-theme]")
+    # endregion: refute-1
   end
 end

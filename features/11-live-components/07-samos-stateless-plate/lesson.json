@@ -1,0 +1,44 @@
+{
+  "title": "Samos stateless plate",
+  "source": "stateless_plate_live.ex",
+  "steps": [
+    {
+      "label": "Pass Eleni’s details and a plate id",
+      "api": "live_component/1",
+      "regions": [
+        {
+          "name": "live-component-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Render the supplied fields without local callbacks",
+      "api": "render/1",
+      "regions": [
+        {
+          "name": "stateless_plate.ex#render-1",
+          "role": "primary"
+        },
+        {
+          "name": "live-component-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Locate the plate and its pressure",
+      "api": "has_element?/2",
+      "regions": [
+        {
+          "name": "stateless_plate_live_test.exs#has-element-2",
+          "role": "primary"
+        },
+        {
+          "name": "stateless_plate.ex#render-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

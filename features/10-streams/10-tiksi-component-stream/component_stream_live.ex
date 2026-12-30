@@ -14,13 +14,21 @@ defmodule PhoenixMultivitaminWeb.TiksiComponentStreamLive do
     {:ok,
      socket
      |> assign_scenario("Tiksi component stream", "Aytal", "Kamov Ka-32")
+     # region: stream-3
+     # focus: :hoists
      |> stream(:hoists, [%{id: "lena", site: "Lena mouth"}])}
+
+    # endregion: stream-3
   end
 
   @impl true
+  # region: stream-insert-3
+  # focus: stream_insert
   def handle_event("add_laptev", _params, socket) do
     {:noreply, stream_insert(socket, :hoists, %{id: "laptev", site: "Laptev pack"})}
   end
+
+  # endregion: stream-insert-3
 
   @impl true
   def render(assigns) do
@@ -41,6 +49,8 @@ defmodule PhoenixMultivitaminWeb.TiksiComponentStreamLive do
         Add Laptev
       </button>
 
+      <%!-- region: live-component-1 --%>
+      <%!-- focus: module= --%>
       <div id="hoists" phx-update="stream">
         <.live_component
           :for={{id, hoist} <- @streams.hoists}
@@ -49,6 +59,7 @@ defmodule PhoenixMultivitaminWeb.TiksiComponentStreamLive do
           hoist={hoist}
         />
       </div>
+      <%!-- endregion: live-component-1 --%>
     </Layouts.app>
     """
   end

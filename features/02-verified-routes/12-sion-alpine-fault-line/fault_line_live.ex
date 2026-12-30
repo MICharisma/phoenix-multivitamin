@@ -21,7 +21,10 @@ defmodule PhoenixMultivitaminWeb.SionAlpineFaultLineLive do
      |> assign(:warning_copy, warning_example())}
   end
 
+  # region: sigil-p-2
+  # focus: ~p
   def current_span_path, do: ~p"/features/02-verified-routes/12-sion-alpine-fault-line"
+  # endregion: sigil-p-2
 
   def warning_example do
     ~s|warning: no route path for PhoenixMultivitaminWeb.Router matches "/features/02-verified-routes/12-sion-alpine-fault-line/collapsed-ridge"|

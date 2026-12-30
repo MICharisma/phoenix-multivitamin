@@ -17,8 +17,13 @@ defmodule PhoenixMultivitaminWeb.KhartoumConfluenceMailer do
 
   def board_path, do: @board_path
 
+  # region: url-1
+  # focus: url(~p
   def board_url, do: url(~p"/features/22-mailers-with-swoosh/11-khartoum-confluence-mailer")
+  # endregion: url-1
 
+  # region: render-notice-1
+  # focus: board_url
   def deliver_leg_notice(controller, craft, leg_id) do
     board_url = board_url()
 
@@ -30,6 +35,10 @@ defmodule PhoenixMultivitaminWeb.KhartoumConfluenceMailer do
         board_url: board_url
       })
 
+    # endregion: render-notice-1
+
+    # region: header-3
+    # focus: X-Flight-Leg
     email =
       new()
       |> to({controller, "#{String.downcase(controller)}@hsss.gov.sd"})
@@ -42,5 +51,6 @@ defmodule PhoenixMultivitaminWeb.KhartoumConfluenceMailer do
 
     {:ok, _} = Mailer.deliver(email)
     {:ok, email}
+    # endregion: header-3
   end
 end

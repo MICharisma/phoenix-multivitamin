@@ -18,6 +18,8 @@ defmodule PhoenixMultivitaminWeb.AndoyaRocketEventsLive do
       |> assign(:station, "Andøya Space")
       |> assign(:tech, "Eirik")
       |> assign(:apparatus, "ALV stack")
+      # region: push-event-3
+      # focus: push_event
       |> assign(:connected_mount?, connected?(socket))
       |> assign(:stack_log, [])
       |> push_event("arm_stack", %{
@@ -25,12 +27,16 @@ defmodule PhoenixMultivitaminWeb.AndoyaRocketEventsLive do
         apparatus: "ALV stack"
       })
 
+    # endregion: push-event-3
+
     {:ok, socket}
   end
 
   @impl true
-  def handle_event("fire_stack", %{"blasts" => blasts}, socket) do
-    {blasts, _} = Integer.parse(to_string(blasts))
+  # region: push-event-3-3
+  # focus: sound_stack
+  def handle_event("fire_stack", %{"blasts" => pulses}, socket) when pulses in ["1", "2"] do
+    blasts = String.to_integer(pulses)
 
     {:noreply,
      socket
@@ -38,6 +44,12 @@ defmodule PhoenixMultivitaminWeb.AndoyaRocketEventsLive do
      |> prepend_line("Stack fired, #{blasts} pulses")}
   end
 
+  # endregion: push-event-3-3
+
+  def handle_event("fire_stack", _params, socket), do: {:noreply, socket}
+
+  # region: reply
+  # focus: :reply
   def handle_event("stack_status", _params, socket) do
     {:reply,
      %{
@@ -46,6 +58,8 @@ defmodule PhoenixMultivitaminWeb.AndoyaRocketEventsLive do
        ready?: true
      }, prepend_line(socket, "Status asked from the stack console")}
   end
+
+  # endregion: reply
 
   @impl true
   def render(assigns) do
@@ -82,6 +96,8 @@ defmodule PhoenixMultivitaminWeb.AndoyaRocketEventsLive do
         <dd id="apparatus-name">{@apparatus}</dd>
       </dl>
 
+      <%!-- region: phx-hook --%>
+      <%!-- focus: phx-hook --%>
       <div
         id="stack-console"
         phx-hook=".StackConsole"
@@ -89,7 +105,10 @@ defmodule PhoenixMultivitaminWeb.AndoyaRocketEventsLive do
         data-last-push="none"
       >
         Last push: <span id="last-push">none</span>
+        <button id="ask-stack" type="button">Check stack status</button>
+        <output id="stack-reply" for="ask-stack"></output>
       </div>
+      <%!-- endregion: phx-hook --%>
 
       <div class="watch-actions">
         <button
@@ -120,9 +139,17 @@ defmodule PhoenixMultivitaminWeb.AndoyaRocketEventsLive do
         </ol>
       </div>
 
+      <%!-- region: pushevent --%>
+      <%!-- focus: this.pushEvent --%>
       <script :type={Phoenix.LiveView.ColocatedHook} name=".StackConsole">
         export default {
           mounted() {
+            this.el.querySelector("#ask-stack").addEventListener("click", () => {
+              this.pushEvent("stack_status", {}, ({apparatus, tech, "ready?": ready}) => {
+                this.el.querySelector("#stack-reply").textContent =
+                  [apparatus, tech, ready ? "ready" : "stand by"].join(" · ")
+              })
+            })
             this.handleEvent("arm_stack", (payload) => {
               this.el.dataset.lastPush = "arm_stack"
               this.el.querySelector("#last-push").textContent =
@@ -136,6 +163,7 @@ defmodule PhoenixMultivitaminWeb.AndoyaRocketEventsLive do
           }
         }
       </script>
+      <%!-- endregion: pushevent --%>
     </Layouts.catalog>
     """
   end

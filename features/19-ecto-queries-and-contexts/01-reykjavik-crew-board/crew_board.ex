@@ -11,6 +11,8 @@ defmodule PhoenixMultivitamin.ReykjavikCrewBoard do
   alias PhoenixMultivitamin.ReykjavikCrewAssignment
   alias PhoenixMultivitamin.Repo
 
+  # region: from-2
+  # focus: assignment.posted
   def list_posted_assignments do
     Repo.all(
       from assignment in ReykjavikCrewAssignment,
@@ -19,4 +21,6 @@ defmodule PhoenixMultivitamin.ReykjavikCrewBoard do
         select: assignment
     )
   end
+
+  # endregion: from-2
 end

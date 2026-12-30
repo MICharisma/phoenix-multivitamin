@@ -1,7 +1,7 @@
 # LiveView navigation · 03 · Yakutsk frost patches
 #
 # Teaches:
-# - <.link patch={~p}> is the HEEx live_patch
+# - <.link patch={~p}> changes stands without a fresh mount
 # - The process stays; handle_params/3 reads the frost stand
 
 defmodule PhoenixMultivitaminWeb.YakutskFrostPatchesLive do
@@ -12,22 +12,24 @@ defmodule PhoenixMultivitaminWeb.YakutskFrostPatchesLive do
   def mount(_params, _session, socket) do
     {:ok,
      socket
-     |> assign(:page_title, "Yakutsk frost patches")
-     |> assign(:clerk, "Sardaana")
-     |> assign(:craft, "Sukhoi Superjet 100")
+     |> assign_scenario("Yakutsk frost patches", "Sardaana", "Sukhoi Superjet 100")
      |> assign(:mounts, 1)}
   end
 
   @impl true
+  # region: handle-params-3
+  # focus: Map.get
   def handle_params(params, _uri, socket) do
     stand = Map.get(params, "stand", "north")
     {:noreply, assign(socket, :stand, stand)}
   end
 
+  # endregion: handle-params-3
+
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · LiveView navigation · 03 · Yakutsk frost patches
       </p>
@@ -38,18 +40,23 @@ defmodule PhoenixMultivitaminWeb.YakutskFrostPatchesLive do
         link. The process stays.
       </p>
 
-      <p id="clerk-name">{@clerk}</p>
-      <p id="craft-name">{@craft}</p>
+      <%!-- region: assign-3 --%>
+      <%!-- focus: @mounts --%>
+      <.scenario_identity clerk={@clerk} craft={@craft} />
       <p id="stand-name">{@stand}</p>
       <p id="mount-count">{@mounts}</p>
+      <%!-- endregion: assign-3 --%>
 
+      <%!-- region: link-1 --%>
+      <%!-- focus: patch= --%>
       <.link
         id="patch-south"
         patch={~p"/features/07-liveview-navigation/03-yakutsk-frost-patches?#{[stand: "south"]}"}
       >
         South stand
       </.link>
-    </Layouts.catalog>
+      <%!-- endregion: link-1 --%>
+    </Layouts.app>
     """
   end
 end

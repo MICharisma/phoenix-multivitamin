@@ -1,0 +1,86 @@
+{
+  "title": "Kotor bay radio room",
+  "source": "kotor_channel.ex",
+  "steps": [
+    {
+      "label": "Take a position on the radio net",
+      "api": "join/3",
+      "regions": [
+        {
+          "name": "join-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Announce the operator to the other positions",
+      "api": "broadcast_from!/3",
+      "regions": [
+        {
+          "name": "broadcast-from-3",
+          "role": "primary"
+        },
+        {
+          "name": "join-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Let the speaker hear the transmission too",
+      "api": "broadcast!/3",
+      "regions": [
+        {
+          "name": "broadcast-3",
+          "role": "primary"
+        },
+        {
+          "name": "broadcast-from-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Name a relief operator before leaving",
+      "api": ":stop",
+      "regions": [
+        {
+          "name": "stop",
+          "role": "primary"
+        },
+        {
+          "name": "broadcast-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Broadcast a departure when the channel stops",
+      "api": "terminate/2",
+      "regions": [
+        {
+          "name": "terminate-2",
+          "role": "primary"
+        },
+        {
+          "name": "stop",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Distinguish a lost link from a planned handover",
+      "api": "sign_off/2",
+      "regions": [
+        {
+          "name": "sign-off-2",
+          "role": "primary"
+        },
+        {
+          "name": "terminate-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -7,6 +7,8 @@ defmodule PhoenixMultivitaminWeb.LalibelaRockHTML do
   @moduledoc false
   use PhoenixMultivitaminWeb, :html
 
+  # region: sigil-h-2
+  # focus: "cid:"
   def pilgrimage_notice(assigns) do
     ~H"""
     <article id="lalibela-mail">
@@ -21,6 +23,8 @@ defmodule PhoenixMultivitaminWeb.LalibelaRockHTML do
     </article>
     """
   end
+
+  # endregion: sigil-h-2
 
   def render_notice(assigns) do
     pilgrimage_notice(assigns)

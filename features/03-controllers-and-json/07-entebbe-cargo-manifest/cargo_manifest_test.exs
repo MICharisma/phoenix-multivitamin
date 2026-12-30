@@ -23,6 +23,13 @@ defmodule PhoenixMultivitaminWeb.EntebbeCargoManifestTest do
     assert html =~ "18400"
   end
 
+  test "an unfiled pallet has no destination for a redirect", %{conn: conn} do
+    assert conn |> get(@create <> "/unfiled") |> response(404) == "Manifest not found"
+    rejected = post(conn, @create, %{"manifest" => %{"id" => "unfiled"}})
+    assert response(rejected, 422) == "Unknown manifest"
+    assert get_resp_header(rejected, "location") == []
+  end
+
   test "create/2 redirects to the show path and does not render a created body", %{conn: conn} do
     conn = get(conn, @new)
     html = html_response(conn, 200)

@@ -1,0 +1,86 @@
+{
+  "title": "Alert capstone stream",
+  "source": "capstone_stream_live.ex",
+  "steps": [
+    {
+      "label": "Track the open apron ids",
+      "api": "MapSet.new/1",
+      "regions": [
+        {
+          "name": "mapset-new-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Open Lincoln Sea only once",
+      "api": "stream_insert/3",
+      "regions": [
+        {
+          "name": "stream-insert-3",
+          "role": "primary"
+        },
+        {
+          "name": "mapset-new-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Close the Alert pad by record",
+      "api": "stream_delete/3",
+      "regions": [
+        {
+          "name": "stream-delete-3",
+          "role": "primary"
+        },
+        {
+          "name": "stream-insert-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Clear the rows and the set together",
+      "api": "stream/4",
+      "regions": [
+        {
+          "name": "stream-4",
+          "role": "primary"
+        },
+        {
+          "name": "stream-delete-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Count the distinct aprons",
+      "api": "MapSet.size/1",
+      "regions": [
+        {
+          "name": "mapset-size-1",
+          "role": "primary"
+        },
+        {
+          "name": "stream-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the count after a repeated insert and a late close",
+      "api": "render_click/1",
+      "regions": [
+        {
+          "name": "capstone_stream_live_test.exs#render-click-1",
+          "role": "primary"
+        },
+        {
+          "name": "mapset-size-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

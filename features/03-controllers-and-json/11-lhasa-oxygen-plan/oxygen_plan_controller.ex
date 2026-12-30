@@ -9,6 +9,8 @@ defmodule PhoenixMultivitaminWeb.LhasaOxygenPlanController do
   @moduledoc false
   use PhoenixMultivitaminWeb, :controller
 
+  # region: heredoc
+  # focus: ticket
   def show(conn, _params) do
     ticket = """
     LHAS OXYGEN PLAN
@@ -18,8 +20,17 @@ defmodule PhoenixMultivitaminWeb.LhasaOxygenPlanController do
     masks=ready
     """
 
+    # endregion: heredoc
+
+    # region: put-resp-content-type-2
+    # focus: put_resp_content_type
     conn
     |> put_resp_content_type("text/plain")
+    # endregion: put-resp-content-type-2
+    # region: send-resp-3
+    # focus: send_resp
     |> send_resp(200, ticket)
+
+    # endregion: send-resp-3
   end
 end

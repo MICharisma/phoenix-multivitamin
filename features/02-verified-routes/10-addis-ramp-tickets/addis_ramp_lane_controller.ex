@@ -15,9 +15,12 @@ defmodule PhoenixMultivitaminWeb.AddisRampLaneController do
     endpoint: PhoenixMultivitaminWeb.Endpoint,
     router: PhoenixMultivitaminWeb.AddisRampKiosk
 
+  # region: path-2
+  # focus: path(conn
   def show(conn, %{"lane" => lane}) do
     local = ~p"/lane/#{lane}"
     prefixed = path(conn, ~p"/lane/#{lane}")
+    # endregion: path-2
 
     conn
     |> put_resp_content_type("text/html")

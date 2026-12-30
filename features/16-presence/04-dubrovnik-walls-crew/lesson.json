@@ -1,0 +1,72 @@
+{
+  "title": "Dubrovnik walls crew",
+  "source": "walls_crew_live.ex",
+  "steps": [
+    {
+      "label": "Check the job before tracking the stand",
+      "api": "Presence.track/4",
+      "regions": [
+        {
+          "name": "presence-track-4",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Build a crew from each stand’s metadata",
+      "api": "Presence.list/1",
+      "regions": [
+        {
+          "name": "presence-list-1",
+          "role": "primary"
+        },
+        {
+          "name": "presence-track-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Collapse duplicate agent and job pairs",
+      "api": "Enum.uniq/1",
+      "regions": [
+        {
+          "name": "stand_crew.ex#enum-uniq-1",
+          "role": "primary"
+        },
+        {
+          "name": "presence-list-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Find the jobs still unfilled",
+      "api": "MapSet.difference/2",
+      "regions": [
+        {
+          "name": "stand_crew.ex#mapset-difference-2",
+          "role": "primary"
+        },
+        {
+          "name": "stand_crew.ex#enum-uniq-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Print a roll call for the stand",
+      "api": "String.Chars",
+      "regions": [
+        {
+          "name": "stand_crew_chars.ex#string-chars",
+          "role": "primary"
+        },
+        {
+          "name": "stand_crew.ex#mapset-difference-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

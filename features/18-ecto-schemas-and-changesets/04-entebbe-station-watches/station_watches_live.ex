@@ -47,6 +47,8 @@ defmodule PhoenixMultivitaminWeb.EntebbeStationWatchesLive do
     {:noreply, assign(socket, :form, to_form(changeset, as: :watch))}
   end
 
+  # region: map-put-3
+  # focus: Map.put
   def handle_event("open_watch", %{"watch" => params}, socket) do
     station = socket.assigns.station
 
@@ -56,6 +58,7 @@ defmodule PhoenixMultivitaminWeb.EntebbeStationWatchesLive do
 
     socket =
       case Repo.insert(changeset) do
+        # endregion: map-put-3
         {:ok, _watch} ->
           socket
           |> assign(:watch_names, watch_names(station.id))

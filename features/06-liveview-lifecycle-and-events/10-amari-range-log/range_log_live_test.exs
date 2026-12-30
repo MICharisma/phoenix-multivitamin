@@ -20,11 +20,14 @@ defmodule PhoenixMultivitaminWeb.AmariRangeLogLiveTest do
     assert has_element?(view, "#posted-bearings", "Front range on the Ämari scaffold")
     assert has_element?(view, "#bearing-count", "1")
 
+    # region: render-click-1
+    # focus: #last-sighting
     view |> element("#confirm-last-sighting") |> render_click()
 
     assert has_element?(view, "#sighting-readback", "cleared")
     assert has_element?(view, "#last-sighting", "Front range on the Ämari scaffold")
     assert has_element?(view, "#posted-bearings", "Front range on the Ämari scaffold")
+    # endregion: render-click-1
   end
 
   test "a later event that skips last_sighting leaves the old DOM node in place", %{conn: conn} do

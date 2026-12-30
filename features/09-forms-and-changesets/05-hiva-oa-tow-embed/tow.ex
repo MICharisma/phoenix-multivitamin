@@ -13,10 +13,14 @@ defmodule PhoenixMultivitamin.HivaOaTow do
     field :pilot, :string
   end
 
+  # region: validate-number-3
+  # focus: :rope_m
   def changeset(tow, attrs) do
     tow
     |> cast(attrs, [:rope_m, :pilot])
     |> validate_required([:rope_m, :pilot])
     |> validate_number(:rope_m, greater_than: 0)
   end
+
+  # endregion: validate-number-3
 end

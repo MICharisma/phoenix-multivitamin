@@ -1,0 +1,72 @@
+{
+  "title": "Khorog parent ping",
+  "source": "parent_ping_live.ex",
+  "steps": [
+    {
+      "label": "Place a caller on the ridge desk",
+      "api": "live_component/1",
+      "regions": [
+        {
+          "name": "live-component-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Send the click to the cell",
+      "api": "phx-target",
+      "regions": [
+        {
+          "name": "ping_cell.ex#phx-target",
+          "role": "primary"
+        },
+        {
+          "name": "live-component-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pass the Gunt ridge report to the shared process",
+      "api": "send/2",
+      "regions": [
+        {
+          "name": "ping_cell.ex#send-2",
+          "role": "primary"
+        },
+        {
+          "name": "ping_cell.ex#phx-target",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Record the ridge in the parent",
+      "api": "handle_info/2",
+      "regions": [
+        {
+          "name": "handle-info-2",
+          "role": "primary"
+        },
+        {
+          "name": "ping_cell.ex#send-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Show the report above the button",
+      "api": "assign/3",
+      "regions": [
+        {
+          "name": "assign-3",
+          "role": "primary"
+        },
+        {
+          "name": "handle-info-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

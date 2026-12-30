@@ -1,7 +1,7 @@
 # Forms and changesets · 03 · Maun delta weight
 #
 # Teaches:
-# - phx-submit persisting only a valid card
+# - phx-submit posting only a valid card to the board
 
 defmodule PhoenixMultivitaminWeb.MaunDeltaWeightLive do
   @moduledoc false
@@ -19,38 +19,36 @@ defmodule PhoenixMultivitaminWeb.MaunDeltaWeightLive do
 
     {:ok,
      socket
-     |> assign(:page_title, "Maun delta weight")
-     |> assign(:clerk, "Kagiso")
-     |> assign(:craft, "GippsAero GA8 Airvan")
+     |> assign_scenario("Maun delta weight", "Kagiso", "GippsAero GA8 Airvan")
      |> assign(:posted_card, nil)
      |> assign(:form, to_form(changeset, as: :weight_card))}
   end
 
   @impl true
+  # region: apply-action-2
+  # focus: apply_action
   def handle_event("save_weight", %{"weight_card" => params}, socket) do
-    changeset =
-      %MaunWeightCard{}
-      |> MaunWeightCard.changeset(params)
-      |> Map.put(:action, :insert)
+    changeset = MaunWeightCard.changeset(%MaunWeightCard{}, params)
 
-    socket =
-      if changeset.valid? do
-        card = Ecto.Changeset.apply_changes(changeset)
+    case Ecto.Changeset.apply_action(changeset, :insert) do
+      {:ok, card} ->
+        {:noreply, assign(socket, posted_card: card, form: to_form(changeset, as: :weight_card))}
 
-        socket
-        |> assign(:posted_card, card)
-        |> assign(:form, to_form(changeset, as: :weight_card))
-      else
-        assign(socket, :form, to_form(changeset, as: :weight_card))
-      end
+      # endregion: apply-action-2
 
-    {:noreply, socket}
+      # region: to-form-2
+      # focus: invalid
+      {:error, invalid} ->
+        {:noreply, assign(socket, :form, to_form(invalid, as: :weight_card))}
+    end
+
+    # endregion: to-form-2
   end
 
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.catalog flash={@flash}>
+    <Layouts.app flash={@flash} variant={:catalog}>
       <p class="breadcrumbs">
         <.link navigate={~p"/"}>Catalog</.link> · Forms and changesets · 03 · Maun delta weight
       </p>
@@ -61,18 +59,20 @@ defmodule PhoenixMultivitaminWeb.MaunDeltaWeightLive do
         card is valid.
       </p>
 
-      <p id="clerk-name">{@clerk}</p>
-      <p id="craft-name">{@craft}</p>
+      <.scenario_identity clerk={@clerk} craft={@craft} />
 
+      <%!-- region: phx-submit --%>
+      <%!-- focus: phx-submit --%>
       <.form for={@form} id="weight-card-form" phx-submit="save_weight">
         <.input field={@form[:clerk]} label="Clerk" />
         <.input field={@form[:craft]} label="Craft" />
         <.input field={@form[:souls]} type="number" label="Souls on board" />
         <.button id="stamp-weight" type="submit">Stamp the weight</.button>
       </.form>
+      <%!-- endregion: phx-submit --%>
 
       <p :if={@posted_card} id="posted-souls">{@posted_card.souls}</p>
-    </Layouts.catalog>
+    </Layouts.app>
     """
   end
 end

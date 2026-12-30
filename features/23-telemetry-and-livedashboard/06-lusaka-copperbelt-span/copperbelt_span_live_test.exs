@@ -34,6 +34,8 @@ defmodule PhoenixMultivitaminWeb.LusakaCopperbeltSpanLiveTest do
     assert result.status == :stowed
     assert result.tonnes == 28
 
+    # region: assert-receive
+    # focus: :stop
     assert_receive {:span, :start, start_measurements, start_meta}
     assert start_measurements.system_time
     assert start_meta.apron == "Lusaka International"
@@ -45,6 +47,7 @@ defmodule PhoenixMultivitaminWeb.LusakaCopperbeltSpanLiveTest do
     assert stop_meta.telemetry_span_context == context
     assert stop_meta.cargo == "copper cathode"
     refute_receive {:span, :exception, _, _}
+    # endregion: assert-receive
   end
 
   test "an unstable load emits start then exception with kind, reason, and stacktrace" do
@@ -53,6 +56,8 @@ defmodule PhoenixMultivitaminWeb.LusakaCopperbeltSpanLiveTest do
 
     assert reason =~ "unstable Copperbelt cargo"
 
+    # region: refute-receive
+    # focus: refute_receive
     assert_receive {:span, :start, _start_measurements, start_meta}
     context = start_meta.telemetry_span_context
 
@@ -64,6 +69,8 @@ defmodule PhoenixMultivitaminWeb.LusakaCopperbeltSpanLiveTest do
     assert is_list(exception_meta.stacktrace)
     refute_receive {:span, :stop, _, _}
   end
+
+  # endregion: refute-receive
 
   test "the LiveView board shows exception metadata after a refused load", %{conn: conn} do
     {:ok, view, html} = live(conn, @path)

@@ -22,6 +22,8 @@ defmodule PhoenixMultivitaminWeb.DarwinFuelFormLive do
   end
 
   @impl true
+  # region: to-form-2
+  # focus: to_form
   def handle_event("validate", %{"fuel_slip" => params}, socket) do
     form =
       params
@@ -32,6 +34,10 @@ defmodule PhoenixMultivitaminWeb.DarwinFuelFormLive do
     {:noreply, assign(socket, :form, form)}
   end
 
+  # endregion: to-form-2
+
+  # region: ecto-changeset-apply-action-2
+  # focus: apply_action
   def handle_event("save", %{"fuel_slip" => params}, socket) do
     changeset = DarwinFuelSlip.changeset(params)
 
@@ -46,6 +52,8 @@ defmodule PhoenixMultivitaminWeb.DarwinFuelFormLive do
         {:noreply, assign(socket, :form, to_form(changeset, as: :fuel_slip))}
     end
   end
+
+  # endregion: ecto-changeset-apply-action-2
 
   @impl true
   def render(assigns) do

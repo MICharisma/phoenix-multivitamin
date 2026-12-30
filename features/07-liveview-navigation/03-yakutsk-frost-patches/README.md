@@ -4,7 +4,7 @@ Clerk Sardaana patches a Sukhoi Superjet 100 between Yakutsk frost stands with a
 
 **What it teaches**
 
-- `<.link patch={~p}>` is the HEEx live_patch.
+- `<.link patch={~p}>` changes the stand without remounting.
 - The process stays; `handle_params/3` reads the stand.
 
 **Files**

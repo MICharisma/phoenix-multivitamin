@@ -16,10 +16,14 @@ defmodule PhoenixMultivitamin.KhasabFjordManifest do
     field :remarks, :string
   end
 
+  # region: validate-inclusion-3
+  # focus: validate_inclusion
   def changeset(manifest, attrs) do
     manifest
     |> cast(attrs, [:clerk, :craft, :fjord, :night_vision, :remarks])
     |> validate_required([:clerk, :craft, :fjord, :remarks])
     |> validate_inclusion(:fjord, ["Khasab creek", "Kumzar", "Musandam tip"])
   end
+
+  # endregion: validate-inclusion-3
 end

@@ -17,6 +17,8 @@ defmodule PhoenixMultivitaminWeb.BroomeSectorHopLive do
   end
 
   @impl true
+  # region: handle-params-3
+  # focus: handle_params
   def handle_params(params, _uri, socket) do
     sector =
       case Map.get(params, "sector") do
@@ -27,14 +29,24 @@ defmodule PhoenixMultivitaminWeb.BroomeSectorHopLive do
     {:noreply, assign(socket, :sector, sector)}
   end
 
+  # endregion: handle-params-3
+
   @impl true
+  # region: push-patch-2
+  # focus: push_patch
   def handle_event("open_pearl", _params, socket) do
     {:noreply, push_patch(socket, to: ~p"/features/25-testing/04-broome-sector-hop?sector=pearl")}
   end
 
+  # endregion: push-patch-2
+
+  # region: push-navigate-2
+  # focus: push_navigate
   def handle_event("open_hold", _params, socket) do
     {:noreply, push_navigate(socket, to: ~p"/features/25-testing/04-broome-sector-hop/hold")}
   end
+
+  # endregion: push-navigate-2
 
   @impl true
   def render(assigns) do

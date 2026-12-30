@@ -13,6 +13,8 @@ defmodule PhoenixMultivitaminWeb.AsturiasPicosMigrationLiveTest do
     {:ok, view, _html} = live(conn, @path)
     assert has_element?(view, "#execute-documented", "true")
 
+    # region: render-click-2
+    # focus: tally-unknown
     render_click(view, "seed_legacy")
     assert has_element?(view, "#seeded", "true")
     assert has_element?(view, "#tally-unknown", "unknown: 3")
@@ -24,5 +26,6 @@ defmodule PhoenixMultivitaminWeb.AsturiasPicosMigrationLiveTest do
 
     assert AsturiasPicosDesk.phase_tallies() == %{"climb" => 2, "cruise" => 1}
     assert Repo.aggregate(AsturiasPicosCard, :count) == 3
+    # endregion: render-click-2
   end
 end

@@ -1,0 +1,72 @@
+{
+  "title": "Tashkent Registan scan",
+  "source": "registan_scan_live.ex",
+  "steps": [
+    {
+      "label": "Register the progress callback",
+      "api": "allow_upload/3",
+      "regions": [
+        {
+          "name": "allow-upload-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Refresh only the reporting file",
+      "api": "Map.put/3",
+      "regions": [
+        {
+          "name": "map-put-3",
+          "role": "primary"
+        },
+        {
+          "name": "allow-upload-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Weight progress by file size",
+      "api": "Enum.reduce/3",
+      "regions": [
+        {
+          "name": "enum-reduce-3",
+          "role": "primary"
+        },
+        {
+          "name": "map-put-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the smaller file’s share of the total",
+      "api": "render_upload/3",
+      "regions": [
+        {
+          "name": "registan_scan_live_test.exs#render-upload-3",
+          "role": "primary"
+        },
+        {
+          "name": "enum-reduce-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Finish only after every brief arrives",
+      "api": "consume_uploaded_entries/3",
+      "regions": [
+        {
+          "name": "consume-uploaded-entries-3",
+          "role": "primary"
+        },
+        {
+          "name": "registan_scan_live_test.exs#render-upload-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

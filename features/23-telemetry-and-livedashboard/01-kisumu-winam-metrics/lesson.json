@@ -1,0 +1,86 @@
+{
+  "title": "Kisumu Winam metrics",
+  "source": "winam_metrics_live.ex",
+  "steps": [
+    {
+      "label": "Give each Winam crossing board a listener of its own",
+      "api": "defp",
+      "regions": [
+        {
+          "name": "defp",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Register the board for one ferry event",
+      "api": ":telemetry.attach/4",
+      "regions": [
+        {
+          "name": "telemetry-attach-4",
+          "role": "primary"
+        },
+        {
+          "name": "defp",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send a passenger count and vessel name",
+      "api": ":telemetry.execute/3",
+      "regions": [
+        {
+          "name": "winam_emitter.ex#telemetry-execute-3",
+          "role": "primary"
+        },
+        {
+          "name": "telemetry-attach-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Try to register the same listener twice",
+      "api": "assert",
+      "regions": [
+        {
+          "name": "winam_metrics_live_test.exs#assert",
+          "role": "primary"
+        },
+        {
+          "name": "telemetry-attach-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Remove a listener when its board closes",
+      "api": ":telemetry.detach/1",
+      "regions": [
+        {
+          "name": "telemetry-detach-1",
+          "role": "primary"
+        },
+        {
+          "name": "telemetry-attach-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Close one of two boards and check which listener survives",
+      "api": ":telemetry.list_handlers/1",
+      "regions": [
+        {
+          "name": "winam_metrics_live_test.exs#telemetry-list-handlers-1",
+          "role": "primary"
+        },
+        {
+          "name": "telemetry-detach-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}
