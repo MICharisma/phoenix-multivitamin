@@ -67,10 +67,10 @@
           "startLine": 14,
           "endLine": 16,
           "focus": {
-            "startLine": 14,
-            "startColumn": 2,
-            "endLine": 16,
-            "endColumn": 5
+            "startLine": 15,
+            "startColumn": 72,
+            "endLine": 15,
+            "endColumn": 81
           }
         }
       ]

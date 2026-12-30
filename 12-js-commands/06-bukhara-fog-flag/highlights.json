@@ -17,7 +17,7 @@
         {
           "name": "data-fog",
           "startLine": 40,
-          "endLine": 40,
+          "endLine": 41,
           "focus": {
             "startLine": 40,
             "startColumn": 37,
@@ -27,13 +27,13 @@
         },
         {
           "name": "class",
-          "startLine": 41,
+          "startLine": 42,
           "endLine": 43,
           "focus": {
-            "startLine": 41,
-            "startColumn": 8,
-            "endLine": 43,
-            "endColumn": 10
+            "startLine": 42,
+            "startColumn": 28,
+            "endLine": 42,
+            "endColumn": 57
           }
         }
       ]

@@ -38,7 +38,7 @@ defmodule PhoenixMultivitaminWeb.BukharaFogFlagLive do
       </button>
 
       <p id="fog-flag" class="group" data-fog="clear" role="status">
-        <%!-- focus: group-data- --%> Kalyan <span class="group-data-[fog=thick]:hidden">clear</span>
+        Kalyan <span class="group-data-[fog=thick]:hidden">clear</span>
         <span class="hidden group-data-[fog=thick]:inline">thick fog</span>
       </p>
     </Layouts.app>

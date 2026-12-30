@@ -67,7 +67,7 @@ defmodule PhoenixMultivitaminWeb.CopenhagenCapstoneDeskLive do
 
       <.modal id="hold-modal" show={@show_hold} on_cancel={JS.push("close_hold")}>
         <:title>Hold A17</:title>
-        <%!-- focus: confirm_hold --%> Confirm the A220-300 stays on A17.
+        <p>Confirm the A220-300 stays on A17.</p>
         <:confirm id="confirm-hold">
           <button type="button" phx-click="confirm_hold">Hold</button>
         </:confirm>

@@ -28,7 +28,7 @@
         {
           "name": "modal-1",
           "startLine": 66,
-          "endLine": 69,
+          "endLine": 70,
           "focus": {
             "startLine": 68,
             "startColumn": 48,
@@ -38,13 +38,13 @@
         },
         {
           "name": "confirm",
-          "startLine": 70,
+          "startLine": 71,
           "endLine": 75,
           "focus": {
-            "startLine": 70,
-            "startColumn": 8,
-            "endLine": 75,
-            "endColumn": 15
+            "startLine": 72,
+            "startColumn": 32,
+            "endLine": 72,
+            "endColumn": 56
           }
         }
       ]

@@ -27,7 +27,7 @@
       ]
     },
     {
-      "label": "Return Tenzin’s calculated field with the supplied readings",
+      "label": "Return 201 with Tenzin’s readings and calculated density altitude",
       "api": "put_status/2",
       "regions": [
         {
