@@ -1,0 +1,58 @@
+{
+  "title": "Tiksi component stream",
+  "source": "component_stream_live.ex",
+  "steps": [
+    {
+      "label": "Open the Lena site",
+      "api": "stream/3",
+      "regions": [
+        {
+          "name": "stream-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give each hoist a component with its stream id",
+      "api": "live_component/1",
+      "regions": [
+        {
+          "name": "live-component-1",
+          "role": "primary"
+        },
+        {
+          "name": "stream-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Return that id on the root element",
+      "api": "LiveComponent",
+      "regions": [
+        {
+          "name": "hoist_cell.ex#livecomponent",
+          "role": "primary"
+        },
+        {
+          "name": "live-component-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Add Laptev to the same board",
+      "api": "stream_insert/3",
+      "regions": [
+        {
+          "name": "stream-insert-3",
+          "role": "primary"
+        },
+        {
+          "name": "stream-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

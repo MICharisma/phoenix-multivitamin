@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "departure_stream_live.ex": {
+      "regions": [
+        {
+          "name": "map",
+          "startLine": 12,
+          "endLine": 14,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 12,
+            "endLine": 13,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "stream-3",
+          "startLine": 16,
+          "endLine": 19,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 8,
+            "endLine": 19,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "phx-update",
+          "startLine": 38,
+          "endLine": 43,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 32,
+            "endLine": 39,
+            "endColumn": 51
+          }
+        }
+      ]
+    }
+  }
+}

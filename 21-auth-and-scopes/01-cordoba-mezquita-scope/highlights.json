@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "mezquita_scope.ex": {
+      "regions": [
+        {
+          "name": "enforce-keys",
+          "startLine": 11,
+          "endLine": 14,
+          "focus": {
+            "startLine": 11,
+            "startColumn": 2,
+            "endLine": 11,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "for-controller-2",
+          "startLine": 16,
+          "endLine": 23,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 6,
+            "endLine": 20,
+            "endColumn": 17
+          }
+        }
+      ]
+    },
+    "mezquita_scope_live.ex": {
+      "regions": [
+        {
+          "name": "assign-3",
+          "startLine": 15,
+          "endLine": 25,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 16,
+            "endLine": 21,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "assign-board-2",
+          "startLine": 62,
+          "endLine": 63,
+          "focus": {
+            "startLine": 63,
+            "startColumn": 61,
+            "endLine": 63,
+            "endColumn": 67
+          }
+        }
+      ]
+    },
+    "mezquita_scope_live_test.exs": {
+      "regions": [
+        {
+          "name": "put-session-3",
+          "startLine": 17,
+          "endLine": 28,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 9,
+            "endLine": 21,
+            "endColumn": 20
+          }
+        }
+      ]
+    }
+  }
+}

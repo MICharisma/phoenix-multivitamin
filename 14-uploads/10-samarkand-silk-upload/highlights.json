@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "files": {
+    "silk_upload_live.ex": {
+      "regions": [
+        {
+          "name": "allow-upload-3",
+          "startLine": 21,
+          "endLine": 26,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 7,
+            "endLine": 25,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "consume-uploaded-entries-3",
+          "startLine": 32,
+          "endLine": 47,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 27,
+            "endLine": 36,
+            "endColumn": 39
+          }
+        },
+        {
+          "name": "presign-inventory-2",
+          "startLine": 53,
+          "endLine": 64,
+          "focus": {
+            "startLine": 58,
+            "startColumn": 17,
+            "endLine": 58,
+            "endColumn": 30
+          }
+        }
+      ]
+    },
+    "archive.ex": {
+      "regions": [
+        {
+          "name": "phoenix-token-verify-4",
+          "startLine": 8,
+          "endLine": 13,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 70,
+            "endLine": 13,
+            "endColumn": 78
+          }
+        }
+      ]
+    },
+    "archive_controller.ex": {
+      "regions": [
+        {
+          "name": "verify-1",
+          "startLine": 13,
+          "endLine": 18,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 9,
+            "endLine": 14,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "read-body-2",
+          "startLine": 20,
+          "endLine": 39,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 21,
+            "endLine": 23,
+            "endColumn": 30
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Gdańsk Motława presence",
+  "source": "motlawa_presence_live.ex",
+  "steps": [
+    {
+      "label": "Take a single snapshot of the quay",
+      "api": "Presence.list/1",
+      "regions": [
+        {
+          "name": "presence-list-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "List the busiest dispatchers first",
+      "api": "Enum.sort_by/2",
+      "regions": [
+        {
+          "name": "enum-sort-by-2",
+          "role": "primary"
+        },
+        {
+          "name": "presence-list-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Build the reverse index by device",
+      "api": "for",
+      "regions": [
+        {
+          "name": "for",
+          "role": "primary"
+        },
+        {
+          "name": "enum-sort-by-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check Hanna counts once with two screens",
+      "api": "Presence",
+      "regions": [
+        {
+          "name": "motlawa_presence_live_test.exs#presence",
+          "role": "primary"
+        },
+        {
+          "name": "for",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Close her phone and keep the other screen",
+      "api": "PresenceSync.drop/3",
+      "regions": [
+        {
+          "name": "motlawa_presence_live_test.exs#presencesync-drop-3",
+          "role": "primary"
+        },
+        {
+          "name": "motlawa_presence_live_test.exs#presence",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

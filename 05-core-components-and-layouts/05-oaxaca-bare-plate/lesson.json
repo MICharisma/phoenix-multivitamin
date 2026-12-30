@@ -1,0 +1,44 @@
+{
+  "title": "Oaxaca bare plate",
+  "source": "bare_plate_live.ex",
+  "steps": [
+    {
+      "label": "Prepare Itzel’s print job",
+      "api": "assign/3",
+      "regions": [
+        {
+          "name": "assign-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Print straight into the page’s main element",
+      "api": "render/1",
+      "regions": [
+        {
+          "name": "render-1",
+          "role": "primary"
+        },
+        {
+          "name": "assign-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify the root document remains without either inner layout",
+      "api": "refute/1",
+      "regions": [
+        {
+          "name": "bare_plate_live_test.exs#refute-1",
+          "role": "primary"
+        },
+        {
+          "name": "render-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

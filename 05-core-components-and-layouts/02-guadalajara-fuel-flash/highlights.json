@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "fuel_flash_live.ex": {
+      "regions": [
+        {
+          "name": "put-flash-3",
+          "startLine": 21,
+          "endLine": 23,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 33,
+            "endLine": 22,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "put-flash-3-3",
+          "startLine": 25,
+          "endLine": 27,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 33,
+            "endLine": 26,
+            "endColumn": 39
+          }
+        },
+        {
+          "name": "phx-click",
+          "startLine": 44,
+          "endLine": 47,
+          "focus": {
+            "startLine": 45,
+            "startColumn": 47,
+            "endLine": 45,
+            "endColumn": 56
+          }
+        }
+      ]
+    },
+    "fuel_flash_live_test.exs": {
+      "regions": [
+        {
+          "name": "has-element-2",
+          "startLine": 16,
+          "endLine": 20,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 31,
+            "endLine": 20,
+            "endColumn": 43
+          }
+        }
+      ]
+    }
+  }
+}

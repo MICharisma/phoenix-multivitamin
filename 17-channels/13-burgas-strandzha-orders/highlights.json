@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "files": {
+    "strandzha_socket.ex": {
+      "regions": [
+        {
+          "name": "connect-3",
+          "startLine": 11,
+          "endLine": 27,
+          "focus": {
+            "startLine": 11,
+            "startColumn": 33,
+            "endLine": 11,
+            "endColumn": 43
+          }
+        }
+      ]
+    },
+    "strandzha_channel.ex": {
+      "regions": [
+        {
+          "name": "join-3",
+          "startLine": 13,
+          "endLine": 27,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 18,
+            "endLine": 17,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "broadcast-3",
+          "startLine": 45,
+          "endLine": 66,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 8,
+            "endLine": 60,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "handle-in-3",
+          "startLine": 72,
+          "endLine": 83,
+          "focus": {
+            "startLine": 77,
+            "startColumn": 23,
+            "endLine": 77,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "handle-out-3",
+          "startLine": 90,
+          "endLine": 98,
+          "focus": {
+            "startLine": 96,
+            "startColumn": 8,
+            "endLine": 96,
+            "endColumn": 16
+          }
+        }
+      ]
+    },
+    "strandzha_orders_test.exs": {
+      "regions": [
+        {
+          "name": "assert-push-2",
+          "startLine": 70,
+          "endLine": 85,
+          "focus": {
+            "startLine": 77,
+            "startColumn": 41,
+            "endLine": 77,
+            "endColumn": 55
+          }
+        }
+      ]
+    },
+    "strandzha_orders_live.ex": {
+      "regions": [
+        {
+          "name": "socket",
+          "startLine": 109,
+          "endLine": 181,
+          "focus": {
+            "startLine": 110,
+            "startColumn": 24,
+            "endLine": 110,
+            "endColumn": 32
+          }
+        }
+      ]
+    }
+  }
+}

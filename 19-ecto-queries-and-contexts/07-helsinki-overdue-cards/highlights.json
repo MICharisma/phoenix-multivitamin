@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "files": {
+    "overdue_desk.ex": {
+      "regions": [
+        {
+          "name": "from-2",
+          "startLine": 15,
+          "endLine": 16,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 52,
+            "endLine": 16,
+            "endColumn": 64
+          }
+        },
+        {
+          "name": "parent-as-1",
+          "startLine": 18,
+          "endLine": 21,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 15,
+            "endLine": 20,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "exists-1",
+          "startLine": 23,
+          "endLine": 27,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 15,
+            "endLine": 26,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "preload-3",
+          "startLine": 28,
+          "endLine": 30,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 30,
+            "endLine": 28,
+            "endColumn": 38
+          }
+        }
+      ]
+    },
+    "overdue_cards_live.ex": {
+      "regions": [
+        {
+          "name": "enum-map-join-3",
+          "startLine": 43,
+          "endLine": 48,
+          "focus": {
+            "startLine": 46,
+            "startColumn": 13,
+            "endLine": 46,
+            "endColumn": 26
+          }
+        }
+      ]
+    },
+    "overdue_cards_live_test.exs": {
+      "regions": [
+        {
+          "name": "refute",
+          "startLine": 12,
+          "endLine": 17,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 52,
+            "endLine": 16,
+            "endColumn": 63
+          }
+        }
+      ]
+    }
+  }
+}

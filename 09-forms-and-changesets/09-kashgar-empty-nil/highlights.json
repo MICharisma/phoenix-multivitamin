@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "files": {
+    "endurance_card.ex": {
+      "regions": [
+        {
+          "name": "cast-3",
+          "startLine": 17,
+          "endLine": 21,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 36,
+            "endLine": 19,
+            "endColumn": 50
+          }
+        }
+      ]
+    },
+    "empty_nil_live.ex": {
+      "regions": [
+        {
+          "name": "to-form-2",
+          "startLine": 28,
+          "endLine": 31,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 59,
+            "endLine": 30,
+            "endColumn": 66
+          }
+        },
+        {
+          "name": "get-field-2",
+          "startLine": 33,
+          "endLine": 38,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 31,
+            "endLine": 34,
+            "endColumn": 40
+          }
+        },
+        {
+          "name": "display-minutes-1",
+          "startLine": 68,
+          "endLine": 70,
+          "focus": {
+            "startLine": 70,
+            "startColumn": 7,
+            "endLine": 70,
+            "endColumn": 27
+          }
+        }
+      ]
+    },
+    "empty_nil_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-submit-1",
+          "startLine": 13,
+          "endLine": 17,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 50,
+            "endLine": 17,
+            "endColumn": 55
+          }
+        },
+        {
+          "name": "render-submit-1-6",
+          "startLine": 21,
+          "endLine": 29,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 72,
+            "endLine": 25,
+            "endColumn": 78
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "nabatean_hail_live.ex": {
+      "regions": [
+        {
+          "name": "handle-params-3",
+          "startLine": 32,
+          "endLine": 35,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 25,
+            "endLine": 34,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "pubsub-unsubscribe-sender-3",
+          "startLine": 56,
+          "endLine": 68,
+          "focus": {
+            "startLine": 61,
+            "startColumn": 15,
+            "endLine": 61,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "pubsub-broadcast-3",
+          "startLine": 70,
+          "endLine": 73,
+          "focus": {
+            "startLine": 71,
+            "startColumn": 11,
+            "endLine": 71,
+            "endColumn": 20
+          }
+        }
+      ]
+    },
+    "nabatean_watch_sender.ex": {
+      "regions": [
+        {
+          "name": "pubsub-sender",
+          "startLine": 3,
+          "endLine": 11,
+          "focus": {
+            "startLine": 6,
+            "startColumn": 67,
+            "endLine": 6,
+            "endColumn": 76
+          }
+        }
+      ]
+    },
+    "nabatean_hail_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-click-1",
+          "startLine": 34,
+          "endLine": 43,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 21,
+            "endLine": 34,
+            "endColumn": 37
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "apron_desk.ex": {
+      "regions": [
+        {
+          "name": "repo-aggregate-2",
+          "startLine": 14,
+          "endLine": 18,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 7,
+            "endLine": 17,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "repo-aggregate-3",
+          "startLine": 20,
+          "endLine": 24,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 22,
+            "endLine": 23,
+            "endColumn": 33
+          }
+        }
+      ]
+    },
+    "apron_count_live.ex": {
+      "regions": [
+        {
+          "name": "assign-3",
+          "startLine": 14,
+          "endLine": 20,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 15,
+            "endLine": 19,
+            "endColumn": 26
+          }
+        }
+      ]
+    },
+    "apron_count_live_test.exs": {
+      "regions": [
+        {
+          "name": "has-element-3",
+          "startLine": 12,
+          "endLine": 13,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 32,
+            "endLine": 12,
+            "endColumn": 46
+          }
+        },
+        {
+          "name": "assert",
+          "startLine": 16,
+          "endLine": 21,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 32,
+            "endLine": 20,
+            "endColumn": 42
+          }
+        }
+      ]
+    }
+  }
+}

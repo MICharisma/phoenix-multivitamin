@@ -1,0 +1,68 @@
+{
+  "title": "Belo Horizonte Pampulha mailer",
+  "source": "pampulha_mailer.ex",
+  "steps": [
+    {
+      "label": "Put three lanes on the release board",
+      "api": "@legs",
+      "regions": [
+        {
+          "name": "legs",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Compose a release only for the lagoon leg",
+      "api": "for",
+      "regions": [
+        {
+          "name": "for",
+          "role": "primary"
+        },
+        {
+          "name": "legs",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Deliver the selected notice to the Test adapter",
+      "api": "Mailer.deliver/2",
+      "regions": [
+        {
+          "name": "mailer-deliver-2",
+          "role": "primary"
+        },
+        {
+          "name": "for",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the delivered recipient and subject",
+      "api": "assert_email_sent/1",
+      "regions": [
+        {
+          "name": "pampulha_mailer_live_test.exs#assert-email-sent-1",
+          "role": "primary"
+        },
+        {
+          "name": "mailer-deliver-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Prove holding all legs leaves the inbox empty",
+      "api": "refute_email_sent/0",
+      "regions": [
+        {
+          "name": "pampulha_mailer_live_test.exs#refute-email-sent-0",
+          "role": "primary"
+        }
+      ]
+    }
+  ]
+}

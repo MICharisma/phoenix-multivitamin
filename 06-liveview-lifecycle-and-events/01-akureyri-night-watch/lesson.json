@@ -1,0 +1,72 @@
+{
+  "title": "Akureyri night watch",
+  "source": "night_watch_live.ex",
+  "steps": [
+    {
+      "label": "Distinguish the paper log from a connected watch",
+      "api": "connected?/1",
+      "regions": [
+        {
+          "name": "connected-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Arm the station clock only after connection",
+      "api": "Process.send_after",
+      "regions": [
+        {
+          "name": "process-send-after",
+          "role": "primary"
+        },
+        {
+          "name": "connected-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Select the controller and starting time from the URL",
+      "api": "handle_params/3",
+      "regions": [
+        {
+          "name": "handle-params-3",
+          "role": "primary"
+        },
+        {
+          "name": "process-send-after",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Add an apron report to Sólrún’s log",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "handle-params-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Advance the clock a minute and schedule the next tick",
+      "api": "handle_info/2",
+      "regions": [
+        {
+          "name": "handle-info-2",
+          "role": "primary"
+        },
+        {
+          "name": "process-send-after",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

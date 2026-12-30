@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "files": {
+    "staff_gate_live.ex": {
+      "regions": [
+        {
+          "name": "gate-path-1",
+          "startLine": 33,
+          "endLine": 37,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 43,
+            "endLine": 35,
+            "endColumn": 52
+          }
+        },
+        {
+          "name": "sigil-p-2",
+          "startLine": 42,
+          "endLine": 44,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 59,
+            "endLine": 43,
+            "endColumn": 68
+          }
+        },
+        {
+          "name": "push-patch-2",
+          "startLine": 55,
+          "endLine": 57,
+          "focus": {
+            "startLine": 56,
+            "startColumn": 48,
+            "endLine": 56,
+            "endColumn": 57
+          }
+        },
+        {
+          "name": "push-patch-2-5",
+          "startLine": 59,
+          "endLine": 61,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 48,
+            "endLine": 60,
+            "endColumn": 61
+          }
+        },
+        {
+          "name": "link-1",
+          "startLine": 109,
+          "endLine": 109,
+          "focus": {
+            "startLine": 109,
+            "startColumn": 29,
+            "endLine": 109,
+            "endColumn": 35
+          }
+        }
+      ]
+    },
+    "staff_gate_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert-patch-2",
+          "startLine": 44,
+          "endLine": 56,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 32,
+            "endLine": 50,
+            "endColumn": 41
+          }
+        }
+      ]
+    }
+  }
+}

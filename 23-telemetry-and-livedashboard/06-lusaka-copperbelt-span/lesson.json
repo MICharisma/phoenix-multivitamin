@@ -1,0 +1,86 @@
+{
+  "title": "Lusaka Copperbelt span",
+  "source": "copperbelt_span.ex",
+  "steps": [
+    {
+      "label": "Open a span around the cargo check",
+      "api": ":telemetry.span/3",
+      "regions": [
+        {
+          "name": "telemetry-span-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Refuse a load that cannot travel safely",
+      "api": "raise",
+      "regions": [
+        {
+          "name": "raise",
+          "role": "primary"
+        },
+        {
+          "name": "telemetry-span-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Turn the rejection into a result for the clerk",
+      "api": "rescue",
+      "regions": [
+        {
+          "name": "rescue",
+          "role": "primary"
+        },
+        {
+          "name": "raise",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Include exceptions alongside normal stops",
+      "api": ":telemetry.attach_many/4",
+      "regions": [
+        {
+          "name": "copperbelt_span_live.ex#telemetry-attach-many-4",
+          "role": "primary"
+        },
+        {
+          "name": "telemetry-span-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Follow a stable load to the end of its span",
+      "api": "assert_receive",
+      "regions": [
+        {
+          "name": "copperbelt_span_live_test.exs#assert-receive",
+          "role": "primary"
+        },
+        {
+          "name": "copperbelt_span_live.ex#telemetry-attach-many-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the failed span and rule out a second stop",
+      "api": "refute_receive",
+      "regions": [
+        {
+          "name": "copperbelt_span_live_test.exs#refute-receive",
+          "role": "primary"
+        },
+        {
+          "name": "raise",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

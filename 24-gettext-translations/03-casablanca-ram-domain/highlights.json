@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "files": {
+    "ram_domain_live.ex": {
+      "regions": [
+        {
+          "name": "gettext-put-locale-2",
+          "startLine": 20,
+          "endLine": 21,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 4,
+            "endLine": 21,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "gettext-1",
+          "startLine": 30,
+          "endLine": 30,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 27,
+            "endLine": 30,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "map-fetch-2",
+          "startLine": 35,
+          "endLine": 37,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 27,
+            "endLine": 37,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "dgettext-2",
+          "startLine": 38,
+          "endLine": 43,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 21,
+            "endLine": 40,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "with",
+          "startLine": 45,
+          "endLine": 51,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 52,
+            "endLine": 50,
+            "endColumn": 64
+          }
+        }
+      ]
+    },
+    "ram_domain_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-click-1",
+          "startLine": 19,
+          "endLine": 27,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 39,
+            "endLine": 25,
+            "endColumn": 48
+          }
+        }
+      ]
+    }
+  }
+}

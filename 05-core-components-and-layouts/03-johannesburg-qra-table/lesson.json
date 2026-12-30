@@ -1,0 +1,58 @@
+{
+  "title": "Johannesburg QRA table",
+  "source": "qra_table_live.ex",
+  "steps": [
+    {
+      "label": "Record a north pair and a south spare",
+      "api": "assign/3",
+      "regions": [
+        {
+          "name": "assign-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give each pair a row with three columns",
+      "api": "table/1",
+      "regions": [
+        {
+          "name": "table-1",
+          "role": "primary"
+        },
+        {
+          "name": "assign-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send Thandi’s north-pad event",
+      "api": "button/1",
+      "regions": [
+        {
+          "name": "button-1",
+          "role": "primary"
+        },
+        {
+          "name": "table-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Change the north status and leave the spare alone",
+      "api": "for",
+      "regions": [
+        {
+          "name": "for",
+          "role": "primary"
+        },
+        {
+          "name": "button-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

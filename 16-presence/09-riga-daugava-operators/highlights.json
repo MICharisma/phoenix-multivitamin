@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "riga_daugava_presence.ex": {
+      "regions": [
+        {
+          "name": "fetch-2",
+          "startLine": 13,
+          "endLine": 19,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 42,
+            "endLine": 14,
+            "endColumn": 69
+          }
+        }
+      ]
+    },
+    "daugava_operators_live.ex": {
+      "regions": [
+        {
+          "name": "handle-info-2",
+          "startLine": 36,
+          "endLine": 44,
+          "focus": {
+            "startLine": 41,
+            "startColumn": 44,
+            "endLine": 41,
+            "endColumn": 56
+          }
+        },
+        {
+          "name": "enum-take-2",
+          "startLine": 45,
+          "endLine": 49,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 25,
+            "endLine": 47,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "opspresence-list-1",
+          "startLine": 51,
+          "endLine": 56,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 16,
+            "endLine": 53,
+            "endColumn": 32
+          }
+        }
+      ]
+    },
+    "daugava_operators_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert-received-1",
+          "startLine": 35,
+          "endLine": 43,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 46,
+            "endLine": 39,
+            "endColumn": 54
+          }
+        }
+      ]
+    }
+  }
+}

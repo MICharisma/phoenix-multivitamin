@@ -1,0 +1,72 @@
+{
+  "title": "Penang George Town crank",
+  "source": "george_town_crank_live.ex",
+  "steps": [
+    {
+      "label": "Set up two independent tugs",
+      "api": "live_component/1",
+      "regions": [
+        {
+          "name": "live-component-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Point each crank at its own component",
+      "api": "data-target",
+      "regions": [
+        {
+          "name": "towbar_cell.ex#data-target",
+          "role": "primary"
+        },
+        {
+          "name": "live-component-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pass the lever direction to that component",
+      "api": "pushEventTo",
+      "regions": [
+        {
+          "name": "towbar_cell.ex#pusheventto",
+          "role": "primary"
+        },
+        {
+          "name": "towbar_cell.ex#data-target",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Stop a turn outside the permitted range",
+      "api": "Map.fetch/2",
+      "regions": [
+        {
+          "name": "towbar_cell.ex#map-fetch-2",
+          "role": "primary"
+        },
+        {
+          "name": "towbar_cell.ex#pusheventto",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Return the new position or reject an unknown direction",
+      "api": ":reply",
+      "regions": [
+        {
+          "name": "towbar_cell.ex#reply",
+          "role": "primary"
+        },
+        {
+          "name": "towbar_cell.ex#map-fetch-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

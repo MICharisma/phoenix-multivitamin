@@ -1,0 +1,86 @@
+{
+  "title": "Abu Dhabi Yas stand call",
+  "source": "yas_stand_call_live.ex",
+  "steps": [
+    {
+      "label": "Give each marshal a child LiveView",
+      "api": "live_render/3",
+      "regions": [
+        {
+          "name": "live-render-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Join the parent’s topic from the child",
+      "api": "PubSub.subscribe/2",
+      "regions": [
+        {
+          "name": "yas_stand_marshal_live.ex#pubsub-subscribe-2",
+          "role": "primary"
+        },
+        {
+          "name": "live-render-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Announce the inbound stand",
+      "api": "PubSub.broadcast!/3",
+      "regions": [
+        {
+          "name": "pubsub-broadcast-3",
+          "role": "primary"
+        },
+        {
+          "name": "yas_stand_marshal_live.ex#pubsub-subscribe-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Let the matching marshal take the call",
+      "api": "case",
+      "regions": [
+        {
+          "name": "yas_stand_marshal_live.ex#case",
+          "role": "primary"
+        },
+        {
+          "name": "pubsub-broadcast-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Return readiness over the same wire",
+      "api": "PubSub.broadcast!/3",
+      "regions": [
+        {
+          "name": "yas_stand_marshal_live.ex#pubsub-broadcast-3-5",
+          "role": "primary"
+        },
+        {
+          "name": "yas_stand_marshal_live.ex#case",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the reply from stand 32",
+      "api": "find_live_child/2",
+      "regions": [
+        {
+          "name": "yas_stand_call_live_test.exs#find-live-child-2",
+          "role": "primary"
+        },
+        {
+          "name": "yas_stand_marshal_live.ex#pubsub-broadcast-3-5",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

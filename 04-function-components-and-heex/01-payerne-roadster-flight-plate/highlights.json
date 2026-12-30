@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "flight_plate_live.ex": {
+      "regions": [
+        {
+          "name": "attr-3",
+          "startLine": 41,
+          "endLine": 46,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 21,
+            "endLine": 44,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "puffs-line-1",
+          "startLine": 55,
+          "endLine": 62,
+          "focus": {
+            "startLine": 56,
+            "startColumn": 32,
+            "endLine": 56,
+            "endColumn": 42
+          }
+        },
+        {
+          "name": "flight-plate-1",
+          "startLine": 99,
+          "endLine": 104,
+          "focus": {
+            "startLine": 100,
+            "startColumn": 12,
+            "endLine": 100,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "flight-plate-1-3",
+          "startLine": 106,
+          "endLine": 112,
+          "focus": {
+            "startLine": 110,
+            "startColumn": 8,
+            "endLine": 110,
+            "endColumn": 19
+          }
+        }
+      ]
+    }
+  }
+}

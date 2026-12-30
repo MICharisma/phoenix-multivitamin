@@ -1,0 +1,58 @@
+{
+  "title": "Inuvik map rows",
+  "source": "map_rows_live.ex",
+  "steps": [
+    {
+      "label": "Derive a key from the observation hour",
+      "api": "stream_configure/3",
+      "regions": [
+        {
+          "name": "stream-configure-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Post the first Inuvik wind",
+      "api": "stream/3",
+      "regions": [
+        {
+          "name": "stream-3",
+          "role": "primary"
+        },
+        {
+          "name": "stream-configure-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Insert a second map without an id field",
+      "api": "stream_insert/3",
+      "regions": [
+        {
+          "name": "stream-insert-3",
+          "role": "primary"
+        },
+        {
+          "name": "stream-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pass the computed id to each paragraph",
+      "api": ":for",
+      "regions": [
+        {
+          "name": "for",
+          "role": "primary"
+        },
+        {
+          "name": "stream-insert-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

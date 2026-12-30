@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "files": {
+    "winam_metrics_live.ex": {
+      "regions": [
+        {
+          "name": "defp",
+          "startLine": 14,
+          "endLine": 14,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 7,
+            "endLine": 14,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "telemetry-detach-1",
+          "startLine": 47,
+          "endLine": 50,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 8,
+            "endLine": 48,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "telemetry-attach-4",
+          "startLine": 77,
+          "endLine": 84,
+          "focus": {
+            "startLine": 78,
+            "startColumn": 4,
+            "endLine": 78,
+            "endColumn": 21
+          }
+        }
+      ]
+    },
+    "winam_emitter.ex": {
+      "regions": [
+        {
+          "name": "telemetry-execute-3",
+          "startLine": 16,
+          "endLine": 25,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 4,
+            "endLine": 18,
+            "endColumn": 22
+          }
+        }
+      ]
+    },
+    "winam_metrics_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert",
+          "startLine": 38,
+          "endLine": 44,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 21,
+            "endLine": 38,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "telemetry-list-handlers-1",
+          "startLine": 81,
+          "endLine": 91,
+          "focus": {
+            "startLine": 88,
+            "startColumn": 19,
+            "endLine": 88,
+            "endColumn": 43
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "files": {
+    "weight_receipt.ex": {
+      "regions": [
+        {
+          "name": "defstruct",
+          "startLine": 3,
+          "endLine": 4,
+          "focus": {
+            "startLine": 4,
+            "startColumn": 2,
+            "endLine": 4,
+            "endColumn": 11
+          }
+        }
+      ]
+    },
+    "weight_scan_live.ex": {
+      "regions": [
+        {
+          "name": "allow-upload-3",
+          "startLine": 22,
+          "endLine": 22,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 21,
+            "endLine": 22,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "for",
+          "startLine": 31,
+          "endLine": 44,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 18,
+            "endLine": 38,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "stream-3",
+          "startLine": 46,
+          "endLine": 47,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 36,
+            "endLine": 47,
+            "endColumn": 45
+          }
+        },
+        {
+          "name": "for-6",
+          "startLine": 91,
+          "endLine": 94,
+          "focus": {
+            "startLine": 93,
+            "startColumn": 39,
+            "endLine": 93,
+            "endColumn": 56
+          }
+        }
+      ]
+    },
+    "weight_receipt_label.ex": {
+      "regions": [
+        {
+          "name": "string-chars",
+          "startLine": 1,
+          "endLine": 3,
+          "focus": {
+            "startLine": 2,
+            "startColumn": 6,
+            "endLine": 2,
+            "endColumn": 15
+          }
+        }
+      ]
+    }
+  }
+}

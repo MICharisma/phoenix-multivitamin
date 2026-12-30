@@ -1,0 +1,58 @@
+{
+  "title": "Labuan Bajo Komodo cell",
+  "source": "komodo_cell.ex",
+  "steps": [
+    {
+      "label": "Send the Rinca click to the island component",
+      "api": "phx-target",
+      "regions": [
+        {
+          "name": "phx-target",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Forward a recognized stand to the parent",
+      "api": "send/2",
+      "regions": [
+        {
+          "name": "send-2",
+          "role": "primary"
+        },
+        {
+          "name": "phx-target",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Patch from the LiveView that owns the route",
+      "api": "handle_info/2",
+      "regions": [
+        {
+          "name": "komodo_cell_live.ex#handle-info-2",
+          "role": "primary"
+        },
+        {
+          "name": "send-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Restore the chosen stand when the address opens",
+      "api": "handle_params/3",
+      "regions": [
+        {
+          "name": "komodo_cell_live.ex#handle-params-3",
+          "role": "primary"
+        },
+        {
+          "name": "komodo_cell_live.ex#handle-info-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

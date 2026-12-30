@@ -1,0 +1,44 @@
+{
+  "title": "Bumthang nest card",
+  "source": "nest_card_live.ex",
+  "steps": [
+    {
+      "label": "Give the outer card a valley",
+      "api": "live_component/1",
+      "regions": [
+        {
+          "name": "live-component-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep the clerk outside and pass the valley inward",
+      "api": "live_component/1",
+      "regions": [
+        {
+          "name": "outer_cell.ex#live-component-1-2",
+          "role": "primary"
+        },
+        {
+          "name": "live-component-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Show Chhume under the inner id",
+      "api": "render/1",
+      "regions": [
+        {
+          "name": "inner_cell.ex#render-1",
+          "role": "primary"
+        },
+        {
+          "name": "outer_cell.ex#live-component-1-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "files": {
+    "picos_migration.ex": {
+      "regions": [
+        {
+          "name": "add-3",
+          "startLine": 11,
+          "endLine": 19,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 11,
+            "endLine": 15,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "execute-2",
+          "startLine": 21,
+          "endLine": 24,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 4,
+            "endLine": 21,
+            "endColumn": 12
+          }
+        }
+      ]
+    },
+    "picos_desk.ex": {
+      "regions": [
+        {
+          "name": "repo-insert-1",
+          "startLine": 13,
+          "endLine": 19,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 60,
+            "endLine": 16,
+            "endColumn": 69
+          }
+        },
+        {
+          "name": "sql-query-2",
+          "startLine": 21,
+          "endLine": 29,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 9,
+            "endLine": 25,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "enum-frequencies-by-2",
+          "startLine": 31,
+          "endLine": 35,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 7,
+            "endLine": 34,
+            "endColumn": 26
+          }
+        }
+      ]
+    },
+    "picos_migration_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-click-2",
+          "startLine": 16,
+          "endLine": 26,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 32,
+            "endLine": 18,
+            "endColumn": 45
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "garden_mailer.ex": {
+      "regions": [
+        {
+          "name": "enum-map-2",
+          "startLine": 22,
+          "endLine": 28,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 4,
+            "endLine": 25,
+            "endColumn": 12
+          }
+        },
+        {
+          "name": "reply-to-2",
+          "startLine": 29,
+          "endLine": 35,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 9,
+            "endLine": 30,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "mailer-deliver-many-1",
+          "startLine": 37,
+          "endLine": 44,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 16,
+            "endLine": 40,
+            "endColumn": 28
+          }
+        }
+      ]
+    },
+    "garden_mailer_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert-emails-sent-1",
+          "startLine": 22,
+          "endLine": 27,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 4,
+            "endLine": 22,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "assert-raise-2",
+          "startLine": 29,
+          "endLine": 37,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 38,
+            "endLine": 29,
+            "endColumn": 55
+          }
+        }
+      ]
+    }
+  }
+}

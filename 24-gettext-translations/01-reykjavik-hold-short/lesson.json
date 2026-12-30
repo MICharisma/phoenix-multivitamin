@@ -1,0 +1,72 @@
+{
+  "title": "Reykjavík hold-short",
+  "source": "reykjavik_gettext.ex",
+  "steps": [
+    {
+      "label": "Tell the Reykjavík backend where to find its translations",
+      "api": "Gettext.Backend",
+      "regions": [
+        {
+          "name": "gettext-backend",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Import translation macros for that backend",
+      "api": "use",
+      "regions": [
+        {
+          "name": "hold_short_live.ex#use",
+          "role": "primary"
+        },
+        {
+          "name": "gettext-backend",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Select Icelandic in the process mounting the board",
+      "api": "Gettext.put_locale/2",
+      "regions": [
+        {
+          "name": "hold_short_live.ex#gettext-put-locale-2",
+          "role": "primary"
+        },
+        {
+          "name": "hold_short_live.ex#use",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Translate a runway instruction when Sigríður presses the button",
+      "api": "gettext/1",
+      "regions": [
+        {
+          "name": "hold_short_live.ex#gettext-1",
+          "role": "primary"
+        },
+        {
+          "name": "hold_short_live.ex#gettext-put-locale-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the painted line with a direct lookup",
+      "api": "render_click/1",
+      "regions": [
+        {
+          "name": "hold_short_live_test.exs#render-click-1",
+          "role": "primary"
+        },
+        {
+          "name": "hold_short_live.ex#gettext-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

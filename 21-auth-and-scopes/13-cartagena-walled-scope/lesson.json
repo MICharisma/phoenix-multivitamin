@@ -1,0 +1,100 @@
+{
+  "title": "Cartagena walled scope",
+  "source": "walled_auth.ex",
+  "steps": [
+    {
+      "label": "Resolve the harbour scope on a connection",
+      "api": "call/2",
+      "regions": [
+        {
+          "name": "call-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Restore the scope for the LiveView",
+      "api": "on_mount/4",
+      "regions": [
+        {
+          "name": "on-mount-4",
+          "role": "primary"
+        },
+        {
+          "name": "call-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Admit only Cartagena to the slips context",
+      "api": "Enum.filter/2",
+      "regions": [
+        {
+          "name": "walled_harbour.ex#enum-filter-2",
+          "role": "primary"
+        },
+        {
+          "name": "on-mount-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep Barranquilla off the slip list",
+      "api": "has_element?/3",
+      "regions": [
+        {
+          "name": "walled_scope_test.exs#has-element-3",
+          "role": "primary"
+        },
+        {
+          "name": "walled_harbour.ex#enum-filter-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Refresh the clock on the Cartagena socket",
+      "api": "renew_scope/1",
+      "regions": [
+        {
+          "name": "walled_scope_live.ex#renew-scope-1",
+          "role": "primary"
+        },
+        {
+          "name": "on-mount-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Sign out every subscribed board",
+      "api": "broadcast_logout/1",
+      "regions": [
+        {
+          "name": "walled_scope_live.ex#broadcast-logout-1",
+          "role": "primary"
+        },
+        {
+          "name": "walled_scope_live.ex#renew-scope-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Leave the topic and clear slips and renewal details",
+      "api": "unsubscribe/1",
+      "regions": [
+        {
+          "name": "walled_scope_live.ex#unsubscribe-1",
+          "role": "primary"
+        },
+        {
+          "name": "walled_scope_live.ex#broadcast-logout-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

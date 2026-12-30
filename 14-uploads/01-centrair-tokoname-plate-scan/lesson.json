@@ -1,0 +1,72 @@
+{
+  "title": "Centrair Tokoname plate scan",
+  "source": "plate_scan_live.ex",
+  "steps": [
+    {
+      "label": "Limit the desk to one PNG or PDF",
+      "api": "Keyword",
+      "regions": [
+        {
+          "name": "keyword",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Register the engine plate",
+      "api": "allow_upload/3",
+      "regions": [
+        {
+          "name": "allow-upload-3",
+          "role": "primary"
+        },
+        {
+          "name": "keyword",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Connect the input to its queue",
+      "api": "live_file_input/1",
+      "regions": [
+        {
+          "name": "live-file-input-1",
+          "role": "primary"
+        },
+        {
+          "name": "allow-upload-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Measure the file while its temporary path exists",
+      "api": "consume_uploaded_entries/3",
+      "regions": [
+        {
+          "name": "consume-uploaded-entries-3",
+          "role": "primary"
+        },
+        {
+          "name": "live-file-input-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check that only the receipt survives",
+      "api": "render_upload/2",
+      "regions": [
+        {
+          "name": "plate_scan_live_test.exs#render-upload-2",
+          "role": "primary"
+        },
+        {
+          "name": "consume-uploaded-entries-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

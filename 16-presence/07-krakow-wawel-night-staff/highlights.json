@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "wawel_night_staff_live.ex": {
+      "regions": [
+        {
+          "name": "pubsub-subscribe-2",
+          "startLine": 18,
+          "endLine": 19,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 46,
+            "endLine": 19,
+            "endColumn": 55
+          }
+        },
+        {
+          "name": "presence-track-4",
+          "startLine": 33,
+          "endLine": 38,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 9,
+            "endLine": 36,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "already-tracked",
+          "startLine": 40,
+          "endLine": 43,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 16,
+            "endLine": 40,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "presence-untrack-3",
+          "startLine": 45,
+          "endLine": 52,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 10,
+            "endLine": 50,
+            "endColumn": 26
+          }
+        }
+      ]
+    },
+    "wawel_night_staff_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-click-1",
+          "startLine": 32,
+          "endLine": 36,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 31,
+            "endLine": 34,
+            "endColumn": 36
+          }
+        }
+      ]
+    }
+  }
+}

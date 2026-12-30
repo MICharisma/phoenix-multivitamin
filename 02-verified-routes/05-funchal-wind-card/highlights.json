@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "files": {
+    "wind_card_live.ex": {
+      "regions": [
+        {
+          "name": "handle-params-3",
+          "startLine": 24,
+          "endLine": 26,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 10,
+            "endLine": 25,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "link-1",
+          "startLine": 68,
+          "endLine": 68,
+          "focus": {
+            "startLine": 68,
+            "startColumn": 30,
+            "endLine": 68,
+            "endColumn": 35
+          }
+        }
+      ]
+    },
+    "wind_card_controller.ex": {
+      "regions": [
+        {
+          "name": "redirect-2",
+          "startLine": 11,
+          "endLine": 15,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 4,
+            "endLine": 12,
+            "endColumn": 12
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "title": "Montevideo Rambla scope",
+  "source": "rambla_auth.ex",
+  "steps": [
+    {
+      "label": "Always attach a scope or nil",
+      "api": "on_mount/4",
+      "regions": [
+        {
+          "name": "on-mount-4",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Check the optional hook with and without Sofía’s token",
+      "api": "assert",
+      "regions": [
+        {
+          "name": "rambla_scope_live_test.exs#assert",
+          "role": "primary"
+        },
+        {
+          "name": "on-mount-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Choose the stricter rule for the Rambla board",
+      "api": "on_mount/1",
+      "regions": [
+        {
+          "name": "rambla_scope_live.ex#on-mount-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Reuse a scope that was already assigned",
+      "api": "ensure_scope/2",
+      "regions": [
+        {
+          "name": "ensure-scope-2",
+          "role": "primary"
+        },
+        {
+          "name": "rambla_scope_live.ex#on-mount-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the board closed to guests",
+      "api": "on_mount/4",
+      "regions": [
+        {
+          "name": "on-mount-4-5",
+          "role": "primary"
+        },
+        {
+          "name": "ensure-scope-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

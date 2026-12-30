@@ -1,0 +1,44 @@
+{
+  "title": "Bukhara fog flag",
+  "source": "fog_flag_live.ex",
+  "steps": [
+    {
+      "label": "Start Nodira’s report in clear weather",
+      "api": "data-fog",
+      "regions": [
+        {
+          "name": "data-fog",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Set the flag to thick fog",
+      "api": "JS.set_attribute/2",
+      "regions": [
+        {
+          "name": "js-set-attribute-2",
+          "role": "primary"
+        },
+        {
+          "name": "data-fog",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Reveal the corresponding report",
+      "api": "class",
+      "regions": [
+        {
+          "name": "class",
+          "role": "primary"
+        },
+        {
+          "name": "js-set-attribute-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

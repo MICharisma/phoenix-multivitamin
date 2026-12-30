@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "dust_params_live.ex": {
+      "regions": [
+        {
+          "name": "assign-3",
+          "startLine": 15,
+          "endLine": 19,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 16,
+            "endLine": 17,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "handle-params-3",
+          "startLine": 23,
+          "endLine": 25,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 50,
+            "endLine": 24,
+            "endColumn": 56
+          }
+        },
+        {
+          "name": "update-3",
+          "startLine": 27,
+          "endLine": 32,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 8,
+            "endLine": 30,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "push-patch-2",
+          "startLine": 35,
+          "endLine": 40,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 5,
+            "endLine": 37,
+            "endColumn": 15
+          }
+        }
+      ]
+    }
+  }
+}

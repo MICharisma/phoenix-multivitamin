@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "autoclave_card_live.ex": {
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "startLine": 30,
+          "endLine": 46,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 20,
+            "endLine": 30,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "assign-2",
+          "startLine": 48,
+          "endLine": 59,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 19,
+            "endLine": 53,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "phx-blur",
+          "startLine": 105,
+          "endLine": 114,
+          "focus": {
+            "startLine": 111,
+            "startColumn": 12,
+            "endLine": 111,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "integer-parse",
+          "startLine": 142,
+          "endLine": 149,
+          "focus": {
+            "startLine": 143,
+            "startColumn": 9,
+            "endLine": 143,
+            "endColumn": 22
+          }
+        }
+      ]
+    }
+  }
+}

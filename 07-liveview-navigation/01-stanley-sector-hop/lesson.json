@@ -1,0 +1,58 @@
+{
+  "title": "Stanley sector hop",
+  "source": "sector_hop_live.ex",
+  "steps": [
+    {
+      "label": "Start Kezia’s hop count at zero",
+      "api": "mount/3",
+      "regions": [
+        {
+          "name": "mount-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Count the move and patch west",
+      "api": "push_patch/2",
+      "regions": [
+        {
+          "name": "push-patch-2",
+          "role": "primary"
+        },
+        {
+          "name": "mount-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Look up the new sector on the same socket",
+      "api": "handle_params/3",
+      "regions": [
+        {
+          "name": "handle-params-3",
+          "role": "primary"
+        },
+        {
+          "name": "push-patch-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the new wind beside the unchanged mount count",
+      "api": "assign/3",
+      "regions": [
+        {
+          "name": "assign-3",
+          "role": "primary"
+        },
+        {
+          "name": "handle-params-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

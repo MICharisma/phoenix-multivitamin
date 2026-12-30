@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "red_sea_board_live.ex": {
+      "regions": [
+        {
+          "name": "pubsub-broadcast-3",
+          "startLine": 38,
+          "endLine": 42,
+          "focus": {
+            "startLine": 41,
+            "startColumn": 14,
+            "endLine": 41,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "erlang-external-size-1",
+          "startLine": 44,
+          "endLine": 49,
+          "focus": {
+            "startLine": 45,
+            "startColumn": 14,
+            "endLine": 45,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "enum-map-2",
+          "startLine": 57,
+          "endLine": 65,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 18,
+            "endLine": 60,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "integer-parse-1",
+          "startLine": 67,
+          "endLine": 74,
+          "focus": {
+            "startLine": 67,
+            "startColumn": 18,
+            "endLine": 67,
+            "endColumn": 28
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "qnh_query_live.ex": {
+      "regions": [
+        {
+          "name": "map-get",
+          "startLine": 17,
+          "endLine": 22,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 10,
+            "endLine": 18,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "push-patch-2",
+          "startLine": 24,
+          "endLine": 28,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 58,
+            "endLine": 25,
+            "endColumn": 66
+          }
+        },
+        {
+          "name": "board-path-1",
+          "startLine": 30,
+          "endLine": 30,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 86,
+            "endLine": 30,
+            "endColumn": 95
+          }
+        },
+        {
+          "name": "assign-3",
+          "startLine": 47,
+          "endLine": 48,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 25,
+            "endLine": 47,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "link-1",
+          "startLine": 50,
+          "endLine": 53,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 52,
+            "endLine": 50,
+            "endColumn": 63
+          }
+        }
+      ]
+    }
+  }
+}

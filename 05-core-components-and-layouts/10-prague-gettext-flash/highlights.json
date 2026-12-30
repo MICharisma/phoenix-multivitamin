@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "gettext_flash_live.ex": {
+      "regions": [
+        {
+          "name": "gettext-1",
+          "startLine": 20,
+          "endLine": 22,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 40,
+            "endLine": 21,
+            "endColumn": 48
+          }
+        },
+        {
+          "name": "phx-click",
+          "startLine": 39,
+          "endLine": 39,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 44,
+            "endLine": 39,
+            "endColumn": 53
+          }
+        }
+      ]
+    },
+    "gettext_flash_live_test.exs": {
+      "regions": [
+        {
+          "name": "has-element-2",
+          "startLine": 16,
+          "endLine": 19,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 31,
+            "endLine": 19,
+            "endColumn": 42
+          }
+        },
+        {
+          "name": "gettext-gettext",
+          "startLine": 21,
+          "endLine": 22,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 11,
+            "endLine": 21,
+            "endColumn": 26
+          }
+        }
+      ]
+    }
+  }
+}

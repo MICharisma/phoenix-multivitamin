@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "fallback_msgid_live.ex": {
+      "regions": [
+        {
+          "name": "notam-msgid",
+          "startLine": 13,
+          "endLine": 15,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 2,
+            "endLine": 15,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "gettext-1",
+          "startLine": 18,
+          "endLine": 22,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 12,
+            "endLine": 21,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "assign-3",
+          "startLine": 30,
+          "endLine": 34,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 15,
+            "endLine": 33,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "case",
+          "startLine": 37,
+          "endLine": 47,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 6,
+            "endLine": 39,
+            "endColumn": 12
+          }
+        }
+      ]
+    },
+    "fallback_msgid_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert",
+          "startLine": 18,
+          "endLine": 26,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 31,
+            "endLine": 22,
+            "endColumn": 42
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Zaragoza Ebro multi",
+  "source": "ebro_desk.ex",
+  "steps": [
+    {
+      "label": "Fold the ordered step names into one Multi",
+      "api": "Enum.reduce/3",
+      "regions": [
+        {
+          "name": "enum-reduce-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Insert a route with draft status",
+      "api": "Multi.insert/3",
+      "regions": [
+        {
+          "name": "multi-insert-3",
+          "role": "primary"
+        },
+        {
+          "name": "enum-reduce-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "File the draft returned by the first step",
+      "api": "Multi.update/3",
+      "regions": [
+        {
+          "name": "multi-update-3",
+          "role": "primary"
+        },
+        {
+          "name": "multi-insert-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Display the steps in execution order",
+      "api": "with",
+      "regions": [
+        {
+          "name": "ebro_multi_live.ex#with",
+          "role": "primary"
+        },
+        {
+          "name": "multi-update-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Follow the Barcelona route through both states",
+      "api": "assert",
+      "regions": [
+        {
+          "name": "ebro_multi_live_test.exs#assert",
+          "role": "primary"
+        },
+        {
+          "name": "ebro_multi_live.ex#with",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

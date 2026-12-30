@@ -1,0 +1,86 @@
+{
+  "title": "Gaborone Kalahari throughput",
+  "source": "kalahari_throughput.ex",
+  "steps": [
+    {
+      "label": "Put the shared apron count under supervision",
+      "api": "Supervisor.start_child/2",
+      "regions": [
+        {
+          "name": "supervisor-start-child-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Park a CRJ and return the updated count atomically",
+      "api": "Agent.get_and_update/2",
+      "regions": [
+        {
+          "name": "agent-get-and-update-2",
+          "role": "primary"
+        },
+        {
+          "name": "supervisor-start-child-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Sample the apron while its counter is running",
+      "api": ":telemetry.execute/3",
+      "regions": [
+        {
+          "name": "telemetry-execute-3",
+          "role": "primary"
+        },
+        {
+          "name": "agent-get-and-update-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Schedule a measurement every hundred milliseconds",
+      "api": ":telemetry_poller",
+      "regions": [
+        {
+          "name": "kalahari_throughput_live.ex#telemetry-poller",
+          "role": "primary"
+        },
+        {
+          "name": "telemetry-execute-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Let later boards share the running poller",
+      "api": "Supervisor.start_child/2",
+      "regions": [
+        {
+          "name": "kalahari_throughput_live.ex#supervisor-start-child-2-5",
+          "role": "primary"
+        },
+        {
+          "name": "kalahari_throughput_live.ex#telemetry-poller",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Close the first board and park a jet on the second",
+      "api": "GenServer.stop/2",
+      "regions": [
+        {
+          "name": "kalahari_throughput_live_test.exs#genserver-stop-2",
+          "role": "primary"
+        },
+        {
+          "name": "kalahari_throughput_live.ex#supervisor-start-child-2-5",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

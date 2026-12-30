@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "files": {
+    "watch_brief.ex": {
+      "regions": [
+        {
+          "name": "enforce-keys",
+          "startLine": 9,
+          "endLine": 10,
+          "focus": {
+            "startLine": 9,
+            "startColumn": 2,
+            "endLine": 9,
+            "endColumn": 15
+          }
+        }
+      ]
+    },
+    "watch_brief_chars.ex": {
+      "regions": [
+        {
+          "name": "string-chars",
+          "startLine": 6,
+          "endLine": 10,
+          "focus": {
+            "startLine": 6,
+            "startColumn": 0,
+            "endLine": 6,
+            "endColumn": 7
+          }
+        }
+      ]
+    },
+    "guatape_mailer.ex": {
+      "regions": [
+        {
+          "name": "text-body-2",
+          "startLine": 15,
+          "endLine": 21,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 7,
+            "endLine": 20,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "enum-join-2",
+          "startLine": 23,
+          "endLine": 30,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 6,
+            "endLine": 26,
+            "endColumn": 16
+          }
+        }
+      ]
+    },
+    "guatape_mailer_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert",
+          "startLine": 19,
+          "endLine": 26,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 17,
+            "endLine": 25,
+            "endColumn": 26
+          }
+        }
+      ]
+    }
+  }
+}

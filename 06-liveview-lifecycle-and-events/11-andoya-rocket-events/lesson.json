@@ -1,0 +1,72 @@
+{
+  "title": "Andøya rocket events",
+  "source": "rocket_events_live.ex",
+  "steps": [
+    {
+      "label": "Queue the arm signal during mount",
+      "api": "push_event/3",
+      "regions": [
+        {
+          "name": "push-event-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give the stack console control of its own display",
+      "api": "phx-hook",
+      "regions": [
+        {
+          "name": "phx-hook",
+          "role": "primary"
+        },
+        {
+          "name": "push-event-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Signal a pulse without waiting for a reply",
+      "api": "push_event/3",
+      "regions": [
+        {
+          "name": "push-event-3-3",
+          "role": "primary"
+        },
+        {
+          "name": "phx-hook",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ask for a status from the colocated hook",
+      "api": "pushEvent",
+      "regions": [
+        {
+          "name": "pushevent",
+          "role": "primary"
+        },
+        {
+          "name": "push-event-3-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Return the apparatus and technician to that callback",
+      "api": ":reply",
+      "regions": [
+        {
+          "name": "reply",
+          "role": "primary"
+        },
+        {
+          "name": "pushevent",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

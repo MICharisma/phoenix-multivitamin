@@ -1,0 +1,72 @@
+{
+  "title": "Kuching hornbill ruler",
+  "source": "hornbill_ruler_live.ex",
+  "steps": [
+    {
+      "label": "Give each aircraft a span",
+      "api": "Map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Generate marks every two metres",
+      "api": "for",
+      "regions": [
+        {
+          "name": "for",
+          "role": "primary"
+        },
+        {
+          "name": "map",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send the span and ticks to the browser",
+      "api": "push_event/3",
+      "regions": [
+        {
+          "name": "push-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "for",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Reserve a canvas and a text reading",
+      "api": "phx-hook",
+      "regions": [
+        {
+          "name": "phx-hook",
+          "role": "primary"
+        },
+        {
+          "name": "push-event-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Draw the marks and give the span in words",
+      "api": "handleEvent",
+      "regions": [
+        {
+          "name": "handleevent",
+          "role": "primary"
+        },
+        {
+          "name": "phx-hook",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

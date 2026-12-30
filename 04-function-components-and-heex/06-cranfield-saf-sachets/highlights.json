@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "saf_sachet_live.ex": {
+      "regions": [
+        {
+          "name": "heex",
+          "startLine": 47,
+          "endLine": 51,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 6,
+            "endLine": 50,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "map",
+          "startLine": 81,
+          "endLine": 92,
+          "focus": {
+            "startLine": 89,
+            "startColumn": 13,
+            "endLine": 89,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "class-for-3",
+          "startLine": 113,
+          "endLine": 121,
+          "focus": {
+            "startLine": 117,
+            "startColumn": 6,
+            "endLine": 117,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "class-for-3-4",
+          "startLine": 123,
+          "endLine": 123,
+          "focus": {
+            "startLine": 123,
+            "startColumn": 17,
+            "endLine": 123,
+            "endColumn": 25
+          }
+        }
+      ]
+    }
+  }
+}

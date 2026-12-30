@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "duty_card.ex": {
+      "regions": [
+        {
+          "name": "ecto-enum",
+          "startLine": 11,
+          "endLine": 17,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 19,
+            "endLine": 15,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "cast-3",
+          "startLine": 19,
+          "endLine": 24,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 36,
+            "endLine": 21,
+            "endColumn": 43
+          }
+        },
+        {
+          "name": "get-field-2",
+          "startLine": 26,
+          "endLine": 34,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 6,
+            "endLine": 28,
+            "endColumn": 15
+          }
+        }
+      ]
+    },
+    "duty_enum_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-change-3",
+          "startLine": 12,
+          "endLine": 22,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 52,
+            "endLine": 13,
+            "endColumn": 62
+          }
+        },
+        {
+          "name": "render-submit-1",
+          "startLine": 24,
+          "endLine": 28,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 52,
+            "endLine": 25,
+            "endColumn": 62
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "vanilla_gauge_live_test.exs": {
+      "regions": [
+        {
+          "name": "events",
+          "startLine": 9,
+          "endLine": 14,
+          "focus": {
+            "startLine": 9,
+            "startColumn": 2,
+            "endLine": 9,
+            "endColumn": 9
+          }
+        },
+        {
+          "name": "telemetry-attach-many-4",
+          "startLine": 16,
+          "endLine": 30,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 6,
+            "endLine": 20,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "for",
+          "startLine": 39,
+          "endLine": 47,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 4,
+            "endLine": 39,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "assert-receive",
+          "startLine": 49,
+          "endLine": 63,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 4,
+            "endLine": 51,
+            "endColumn": 18
+          }
+        }
+      ]
+    },
+    "vanilla_gauge_live.ex": {
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "startLine": 24,
+          "endLine": 31,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 20,
+            "endLine": 24,
+            "endColumn": 37
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "files": {
+    "iroise_channel.ex": {
+      "regions": [
+        {
+          "name": "join-3",
+          "startLine": 7,
+          "endLine": 10,
+          "focus": {
+            "startLine": 7,
+            "startColumn": 6,
+            "endLine": 7,
+            "endColumn": 11
+          }
+        },
+        {
+          "name": "is-map-key-2",
+          "startLine": 13,
+          "endLine": 22,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 11,
+            "endLine": 14,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "reply",
+          "startLine": 23,
+          "endLine": 27,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 18,
+            "endLine": 24,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "noreply",
+          "startLine": 39,
+          "endLine": 41,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 5,
+            "endLine": 40,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "enum-sum-by-2",
+          "startLine": 43,
+          "endLine": 46,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 48,
+            "endLine": 44,
+            "endColumn": 59
+          }
+        }
+      ]
+    },
+    "iroise_orders_live.ex": {
+      "regions": [
+        {
+          "name": "channel-push",
+          "startLine": 60,
+          "endLine": 109,
+          "focus": {
+            "startLine": 84,
+            "startColumn": 30,
+            "endLine": 84,
+            "endColumn": 45
+          }
+        }
+      ]
+    }
+  }
+}

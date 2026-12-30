@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "files": {
+    "reef_click_board_live_test.exs": {
+      "regions": [
+        {
+          "name": "live-2",
+          "startLine": 8,
+          "endLine": 16,
+          "focus": {
+            "startLine": 9,
+            "startColumn": 24,
+            "endLine": 9,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "element-2",
+          "startLine": 18,
+          "endLine": 24,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 12,
+            "endLine": 21,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "has-element-3",
+          "startLine": 26,
+          "endLine": 33,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 31,
+            "endLine": 28,
+            "endColumn": 42
+          }
+        },
+        {
+          "name": "render-click-1",
+          "startLine": 35,
+          "endLine": 41,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 73,
+            "endLine": 37,
+            "endColumn": 85
+          }
+        }
+      ]
+    },
+    "reef_click_board_live.ex": {
+      "regions": [
+        {
+          "name": "update-3",
+          "startLine": 22,
+          "endLine": 29,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 8,
+            "endLine": 27,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "assign-3",
+          "startLine": 31,
+          "endLine": 36,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 28,
+            "endLine": 35,
+            "endColumn": 33
+          }
+        }
+      ]
+    }
+  }
+}

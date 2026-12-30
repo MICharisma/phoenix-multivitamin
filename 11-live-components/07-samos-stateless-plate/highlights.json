@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "files": {
+    "stateless_plate_live.ex": {
+      "regions": [
+        {
+          "name": "live-component-1",
+          "startLine": 35,
+          "endLine": 41,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 8,
+            "endLine": 37,
+            "endColumn": 24
+          }
+        }
+      ]
+    },
+    "stateless_plate.ex": {
+      "regions": [
+        {
+          "name": "render-1",
+          "startLine": 13,
+          "endLine": 17,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 9,
+            "endLine": 13,
+            "endColumn": 17
+          }
+        }
+      ]
+    },
+    "stateless_plate_live_test.exs": {
+      "regions": [
+        {
+          "name": "has-element-2",
+          "startLine": 9,
+          "endLine": 12,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 31,
+            "endLine": 12,
+            "endColumn": 43
+          }
+        }
+      ]
+    }
+  }
+}

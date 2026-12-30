@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "files": {
+    "nest_card_live.ex": {
+      "regions": [
+        {
+          "name": "live-component-1",
+          "startLine": 34,
+          "endLine": 39,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 15,
+            "endLine": 38,
+            "endColumn": 23
+          }
+        }
+      ]
+    },
+    "outer_cell.ex": {
+      "regions": [
+        {
+          "name": "live-component-1-2",
+          "startLine": 15,
+          "endLine": 18,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 31,
+            "endLine": 17,
+            "endColumn": 48
+          }
+        }
+      ]
+    },
+    "inner_cell.ex": {
+      "regions": [
+        {
+          "name": "render-1",
+          "startLine": 13,
+          "endLine": 15,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 28,
+            "endLine": 14,
+            "endColumn": 35
+          }
+        }
+      ]
+    }
+  }
+}

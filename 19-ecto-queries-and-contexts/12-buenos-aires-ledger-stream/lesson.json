@@ -1,0 +1,72 @@
+{
+  "title": "Buenos Aires ledger stream",
+  "source": "ledger_desk.ex",
+  "steps": [
+    {
+      "label": "Fetch ledger quantities in pairs",
+      "api": "Repo.stream/2",
+      "regions": [
+        {
+          "name": "repo-stream-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Consume the stream before the transaction ends",
+      "api": "Repo.transact/1",
+      "regions": [
+        {
+          "name": "repo-transact-1",
+          "role": "primary"
+        },
+        {
+          "name": "repo-stream-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Count both bowsers and the top-off",
+      "api": "has_element?/3",
+      "regions": [
+        {
+          "name": "ledger_stream_live_test.exs#has-element-3",
+          "role": "primary"
+        },
+        {
+          "name": "repo-transact-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Open the same stream outside a transaction",
+      "api": "Enumerable.impl_for/1",
+      "regions": [
+        {
+          "name": "ledger_stream_live_test.exs#enumerable-impl-for-1",
+          "role": "primary"
+        },
+        {
+          "name": "repo-stream-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "See when the missing transaction matters",
+      "api": "assert_raise/3",
+      "regions": [
+        {
+          "name": "ledger_stream_live_test.exs#assert-raise-3",
+          "role": "primary"
+        },
+        {
+          "name": "ledger_stream_live_test.exs#enumerable-impl-for-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Kraków Wawel night staff",
+  "source": "wawel_night_staff_live.ex",
+  "steps": [
+    {
+      "label": "Observe the floor before signing on",
+      "api": "PubSub.subscribe/2",
+      "regions": [
+        {
+          "name": "pubsub-subscribe-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Record a post and sign-on time",
+      "api": "Presence.track/4",
+      "regions": [
+        {
+          "name": "presence-track-4",
+          "role": "primary"
+        },
+        {
+          "name": "pubsub-subscribe-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Handle a duplicate sign-on",
+      "api": ":already_tracked",
+      "regions": [
+        {
+          "name": "already-tracked",
+          "role": "primary"
+        },
+        {
+          "name": "presence-track-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Leave duty while keeping the tab open",
+      "api": "Presence.untrack/3",
+      "regions": [
+        {
+          "name": "presence-untrack-3",
+          "role": "primary"
+        },
+        {
+          "name": "already-tracked",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the roster after sign-off",
+      "api": "render_click/1",
+      "regions": [
+        {
+          "name": "wawel_night_staff_live_test.exs#render-click-1",
+          "role": "primary"
+        },
+        {
+          "name": "presence-untrack-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

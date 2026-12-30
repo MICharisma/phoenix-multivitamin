@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "hold_card.ex": {
+      "regions": [
+        {
+          "name": "field-3",
+          "startLine": 11,
+          "endLine": 19,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 36,
+            "endLine": 16,
+            "endColumn": 49
+          }
+        },
+        {
+          "name": "validate-number-3",
+          "startLine": 21,
+          "endLine": 28,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 47,
+            "endLine": 23,
+            "endColumn": 58
+          }
+        },
+        {
+          "name": "put-change-3",
+          "startLine": 30,
+          "endLine": 44,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 8,
+            "endLine": 39,
+            "endColumn": 18
+          }
+        }
+      ]
+    },
+    "hold_remaining_live.ex": {
+      "regions": [
+        {
+          "name": "repo-get-2",
+          "startLine": 36,
+          "endLine": 44,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 21,
+            "endLine": 39,
+            "endColumn": 30
+          }
+        }
+      ]
+    },
+    "hold_remaining_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert",
+          "startLine": 25,
+          "endLine": 30,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 16,
+            "endLine": 29,
+            "endColumn": 29
+          }
+        }
+      ]
+    }
+  }
+}

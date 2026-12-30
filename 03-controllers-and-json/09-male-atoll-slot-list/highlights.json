@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "atoll_slot_list_controller.ex": {
+      "regions": [
+        {
+          "name": "map",
+          "startLine": 12,
+          "endLine": 19,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 5,
+            "endLine": 12,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "map-fetch",
+          "startLine": 22,
+          "endLine": 25,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 9,
+            "endLine": 23,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "put-status-2",
+          "startLine": 27,
+          "endLine": 31,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 22,
+            "endLine": 29,
+            "endColumn": 32
+          }
+        }
+      ]
+    }
+  }
+}

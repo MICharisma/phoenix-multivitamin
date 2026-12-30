@@ -1,0 +1,72 @@
+{
+  "title": "La Paz altiplano scope",
+  "source": "altiplano_require_auth.ex",
+  "steps": [
+    {
+      "label": "Match a session token or send a visitor to the roster",
+      "api": "with",
+      "regions": [
+        {
+          "name": "with",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Run the halt check after the redirect",
+      "api": "call/2",
+      "regions": [
+        {
+          "name": "call-2",
+          "role": "primary"
+        },
+        {
+          "name": "with",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Stop a connection with no assigned scope",
+      "api": "halt/1",
+      "regions": [
+        {
+          "name": "halt-1",
+          "role": "primary"
+        },
+        {
+          "name": "call-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check destination and pipeline state",
+      "api": "redirected_to/1",
+      "regions": [
+        {
+          "name": "altiplano_scope_test.exs#redirected-to-1",
+          "role": "primary"
+        },
+        {
+          "name": "halt-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "See what a second response would do without halt",
+      "api": "assert_raise/2",
+      "regions": [
+        {
+          "name": "altiplano_scope_test.exs#assert-raise-2",
+          "role": "primary"
+        },
+        {
+          "name": "with",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

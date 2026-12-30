@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "files": {
+    "hijaz_hold_wire_live.ex": {
+      "regions": [
+        {
+          "name": "with",
+          "startLine": 35,
+          "endLine": 41,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 16,
+            "endLine": 40,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "put-flash-3",
+          "startLine": 42,
+          "endLine": 52,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 15,
+            "endLine": 43,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "integer-parse-1",
+          "startLine": 66,
+          "endLine": 71,
+          "focus": {
+            "startLine": 68,
+            "startColumn": 26,
+            "endLine": 68,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "pubsub-direct-broadcast-4",
+          "startLine": 73,
+          "endLine": 80,
+          "focus": {
+            "startLine": 77,
+            "startColumn": 19,
+            "endLine": 77,
+            "endColumn": 42
+          }
+        }
+      ]
+    },
+    "hijaz_hold_wire_live_test.exs": {
+      "regions": [
+        {
+          "name": "pubsub-local-broadcast-3",
+          "startLine": 36,
+          "endLine": 51,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 20,
+            "endLine": 43,
+            "endColumn": 42
+          }
+        },
+        {
+          "name": "render-submit-3",
+          "startLine": 78,
+          "endLine": 92,
+          "focus": {
+            "startLine": 88,
+            "startColumn": 49,
+            "endLine": 88,
+            "endColumn": 71
+          }
+        }
+      ]
+    }
+  }
+}

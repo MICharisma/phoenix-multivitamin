@@ -1,0 +1,72 @@
+{
+  "title": "Granada Sierra Nevada migration",
+  "source": "metar_cards_migration.ex",
+  "steps": [
+    {
+      "label": "Define the weather table in one reversible migration",
+      "api": "change/0",
+      "regions": [
+        {
+          "name": "change-0",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Check for a change callback without running it",
+      "api": "function_exported?/3",
+      "regions": [
+        {
+          "name": "sierra_nevada_migration_live.ex#function-exported-3",
+          "role": "primary"
+        },
+        {
+          "name": "change-0",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Require a positive visibility before filing",
+      "api": "validate_number/3",
+      "regions": [
+        {
+          "name": "metar_card.ex#validate-number-3",
+          "role": "primary"
+        },
+        {
+          "name": "change-0",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Write the checked weather report",
+      "api": "Repo.insert/1",
+      "regions": [
+        {
+          "name": "sierra_nevada_migration_live.ex#repo-insert-1",
+          "role": "primary"
+        },
+        {
+          "name": "metar_card.ex#validate-number-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Leave no row for zero visibility",
+      "api": "Repo.aggregate/2",
+      "regions": [
+        {
+          "name": "sierra_nevada_migration_live_test.exs#repo-aggregate-2",
+          "role": "primary"
+        },
+        {
+          "name": "sierra_nevada_migration_live.ex#repo-insert-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

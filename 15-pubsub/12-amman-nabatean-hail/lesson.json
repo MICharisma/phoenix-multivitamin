@@ -1,0 +1,72 @@
+{
+  "title": "Amman Nabatean hail",
+  "source": "nabatean_hail_live.ex",
+  "steps": [
+    {
+      "label": "Follow the watch named in the address",
+      "api": "handle_params/3",
+      "regions": [
+        {
+          "name": "handle-params-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Replace the old sender when the watch changes",
+      "api": "PubSub.unsubscribe_sender/3",
+      "regions": [
+        {
+          "name": "pubsub-unsubscribe-sender-3",
+          "role": "primary"
+        },
+        {
+          "name": "handle-params-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send a hail on the shared station topic",
+      "api": "PubSub.broadcast/3",
+      "regions": [
+        {
+          "name": "pubsub-broadcast-3",
+          "role": "primary"
+        },
+        {
+          "name": "pubsub-unsubscribe-sender-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Forward station calls and matching watches only",
+      "api": "PubSub.Sender",
+      "regions": [
+        {
+          "name": "nabatean_watch_sender.ex#pubsub-sender",
+          "role": "primary"
+        },
+        {
+          "name": "pubsub-broadcast-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Leave Petra and listen from the Dead Sea",
+      "api": "render_click/1",
+      "regions": [
+        {
+          "name": "nabatean_hail_live_test.exs#render-click-1",
+          "role": "primary"
+        },
+        {
+          "name": "nabatean_watch_sender.ex#pubsub-sender",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

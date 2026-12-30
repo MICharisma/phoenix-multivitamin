@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "frost_slot.ex": {
+      "regions": [
+        {
+          "name": "cast-3",
+          "startLine": 17,
+          "endLine": 22,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 36,
+            "endLine": 19,
+            "endColumn": 46
+          }
+        }
+      ]
+    },
+    "frost_form_live.ex": {
+      "regions": [
+        {
+          "name": "changeset-2",
+          "startLine": 13,
+          "endLine": 14,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 33,
+            "endLine": 14,
+            "endColumn": 43
+          }
+        },
+        {
+          "name": "to-form-2",
+          "startLine": 16,
+          "endLine": 19,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 22,
+            "endLine": 19,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "form-1",
+          "startLine": 38,
+          "endLine": 42,
+          "focus": {
+            "startLine": 41,
+            "startColumn": 23,
+            "endLine": 41,
+            "endColumn": 40
+          }
+        }
+      ]
+    }
+  }
+}

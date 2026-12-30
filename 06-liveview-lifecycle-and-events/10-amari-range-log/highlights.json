@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "range_log_live.ex": {
+      "regions": [
+        {
+          "name": "temporary-assigns",
+          "startLine": 20,
+          "endLine": 25,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 35,
+            "endLine": 24,
+            "endColumn": 52
+          }
+        },
+        {
+          "name": "assign-3",
+          "startLine": 28,
+          "endLine": 36,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 15,
+            "endLine": 33,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "handle-event-3",
+          "startLine": 55,
+          "endLine": 60,
+          "focus": {
+            "startLine": 59,
+            "startColumn": 15,
+            "endLine": 59,
+            "endColumn": 24
+          }
+        }
+      ]
+    },
+    "range_log_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-click-1",
+          "startLine": 23,
+          "endLine": 27,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 31,
+            "endLine": 26,
+            "endColumn": 45
+          }
+        }
+      ]
+    }
+  }
+}

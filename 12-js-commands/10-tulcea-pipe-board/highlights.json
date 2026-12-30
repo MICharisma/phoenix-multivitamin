@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "pipe_board_live.ex": {
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "startLine": 19,
+          "endLine": 21,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 30,
+            "endLine": 20,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "phx-click",
+          "startLine": 39,
+          "endLine": 45,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 19,
+            "endLine": 42,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "js-show-1",
+          "startLine": 54,
+          "endLine": 56,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 4,
+            "endLine": 55,
+            "endColumn": 11
+          }
+        },
+        {
+          "name": "js-push-2",
+          "startLine": 57,
+          "endLine": 58,
+          "focus": {
+            "startLine": 57,
+            "startColumn": 7,
+            "endLine": 57,
+            "endColumn": 14
+          }
+        }
+      ]
+    }
+  }
+}

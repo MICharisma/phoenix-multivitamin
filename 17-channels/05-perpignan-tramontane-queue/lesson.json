@@ -1,0 +1,82 @@
+{
+  "title": "Perpignan tramontane queue",
+  "source": "tramontane_channel.ex",
+  "steps": [
+    {
+      "label": "Look up each flight’s crosswind limit",
+      "api": "join/3",
+      "regions": [
+        {
+          "name": "join-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Send a single wind report to the runway queue",
+      "api": "Endpoint.broadcast!/3",
+      "regions": [
+        {
+          "name": "tramontane_queue_live.ex#endpoint-broadcast-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Route the report through each subscriber’s channel",
+      "api": "intercept/1",
+      "regions": [
+        {
+          "name": "intercept-1",
+          "role": "primary"
+        },
+        {
+          "name": "tramontane_queue_live.ex#endpoint-broadcast-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Hold a flight that exceeds its limit",
+      "api": "handle_out/3",
+      "regions": [
+        {
+          "name": "handle-out-3",
+          "role": "primary"
+        },
+        {
+          "name": "intercept-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Give the other flights their remaining margin",
+      "api": "Map.put/3",
+      "regions": [
+        {
+          "name": "map-put-3",
+          "role": "primary"
+        },
+        {
+          "name": "intercept-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read different clearances from the same wind",
+      "api": "Channel.on",
+      "regions": [
+        {
+          "name": "tramontane_queue_live.ex#channel-on",
+          "role": "primary"
+        },
+        {
+          "name": "map-put-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

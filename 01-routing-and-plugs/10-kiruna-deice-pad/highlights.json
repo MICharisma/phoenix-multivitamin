@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "deice_pad_controller.ex": {
+      "regions": [
+        {
+          "name": "plug-pads",
+          "startLine": 12,
+          "endLine": 12,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 47,
+            "endLine": 12,
+            "endColumn": 54
+          }
+        },
+        {
+          "name": "render-pad",
+          "startLine": 14,
+          "endLine": 20,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 7,
+            "endLine": 19,
+            "endColumn": 20
+          }
+        }
+      ]
+    },
+    "deice_plug.ex": {
+      "regions": [
+        {
+          "name": "init-map",
+          "startLine": 5,
+          "endLine": 10,
+          "focus": {
+            "startLine": 8,
+            "startColumn": 19,
+            "endLine": 8,
+            "endColumn": 54
+          }
+        },
+        {
+          "name": "call-stamp",
+          "startLine": 12,
+          "endLine": 16,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 7,
+            "endLine": 16,
+            "endColumn": 67
+          }
+        }
+      ]
+    }
+  }
+}

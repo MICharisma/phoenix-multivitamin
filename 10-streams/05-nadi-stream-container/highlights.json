@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "stream_container_live.ex": {
+      "regions": [
+        {
+          "name": "stream-3",
+          "startLine": 15,
+          "endLine": 15,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 15,
+            "endLine": 15,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "stream-insert-3",
+          "startLine": 19,
+          "endLine": 21,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 15,
+            "endLine": 20,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "phx-update",
+          "startLine": 41,
+          "endLine": 43,
+          "focus": {
+            "startLine": 41,
+            "startColumn": 22,
+            "endLine": 41,
+            "endColumn": 32
+          }
+        }
+      ]
+    },
+    "stream_container_live_test.exs": {
+      "regions": [
+        {
+          "name": "has-element-3",
+          "startLine": 14,
+          "endLine": 16,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 41,
+            "endLine": 16,
+            "endColumn": 50
+          }
+        }
+      ]
+    }
+  }
+}

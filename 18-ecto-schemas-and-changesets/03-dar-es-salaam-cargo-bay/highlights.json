@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "cargo_card.ex": {
+      "regions": [
+        {
+          "name": "embeds-one-3",
+          "startLine": 13,
+          "endLine": 17,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 4,
+            "endLine": 16,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "cast-embed-3",
+          "startLine": 19,
+          "endLine": 24,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 7,
+            "endLine": 23,
+            "endColumn": 17
+          }
+        }
+      ]
+    },
+    "cargo_bay.ex": {
+      "regions": [
+        {
+          "name": "validate-number-3",
+          "startLine": 16,
+          "endLine": 23,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 20,
+            "endLine": 18,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "add-error-3",
+          "startLine": 25,
+          "endLine": 40,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 6,
+            "endLine": 33,
+            "endColumn": 17
+          }
+        }
+      ]
+    },
+    "cargo_bay_live.ex": {
+      "regions": [
+        {
+          "name": "inputs-for-1",
+          "startLine": 71,
+          "endLine": 74,
+          "focus": {
+            "startLine": 71,
+            "startColumn": 45,
+            "endLine": 71,
+            "endColumn": 49
+          }
+        }
+      ]
+    }
+  }
+}

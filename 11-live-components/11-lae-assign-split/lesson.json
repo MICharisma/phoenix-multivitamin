@@ -1,0 +1,72 @@
+{
+  "title": "Lae assign split",
+  "source": "split_cell.ex",
+  "steps": [
+    {
+      "label": "Set up a count owned by the cell",
+      "api": "mount/1",
+      "regions": [
+        {
+          "name": "mount-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Record a local tap",
+      "api": "update/3",
+      "regions": [
+        {
+          "name": "update-3",
+          "role": "primary"
+        },
+        {
+          "name": "mount-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Move the parent to the south pad",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "assign_split_live.ex#handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "update-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Accept the pad and keep local state",
+      "api": "update/2",
+      "regions": [
+        {
+          "name": "update-2",
+          "role": "primary"
+        },
+        {
+          "name": "assign_split_live.ex#handle-event-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Look for the original tap on the new pad",
+      "api": "render_click/1",
+      "regions": [
+        {
+          "name": "assign_split_live_test.exs#render-click-1",
+          "role": "primary"
+        },
+        {
+          "name": "update-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

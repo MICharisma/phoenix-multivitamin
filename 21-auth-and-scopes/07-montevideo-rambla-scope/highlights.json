@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "rambla_auth.ex": {
+      "regions": [
+        {
+          "name": "on-mount-4",
+          "startLine": 15,
+          "endLine": 18,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 15,
+            "endLine": 15,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "on-mount-4-5",
+          "startLine": 20,
+          "endLine": 30,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 9,
+            "endLine": 28,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "ensure-scope-2",
+          "startLine": 32,
+          "endLine": 36,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 33,
+            "endLine": 32,
+            "endColumn": 49
+          }
+        }
+      ]
+    },
+    "rambla_scope_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert",
+          "startLine": 30,
+          "endLine": 45,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 11,
+            "endLine": 44,
+            "endColumn": 24
+          }
+        }
+      ]
+    },
+    "rambla_scope_live.ex": {
+      "regions": [
+        {
+          "name": "on-mount-1",
+          "startLine": 11,
+          "endLine": 11,
+          "focus": {
+            "startLine": 11,
+            "startColumn": 47,
+            "endLine": 11,
+            "endColumn": 69
+          }
+        }
+      ]
+    }
+  }
+}

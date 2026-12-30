@@ -1,0 +1,72 @@
+{
+  "title": "Arica Morro scope",
+  "source": "morro_scope.ex",
+  "steps": [
+    {
+      "label": "Look up the role and station behind a badge",
+      "api": "for_badge/1",
+      "regions": [
+        {
+          "name": "for-badge-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Name the two permission checks",
+      "api": "defguard",
+      "regions": [
+        {
+          "name": "morro_auth.ex#defguard",
+          "role": "primary"
+        },
+        {
+          "name": "for-badge-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Require the right station and role to clear the runway",
+      "api": "can?/2",
+      "regions": [
+        {
+          "name": "morro_auth.ex#can-2",
+          "role": "primary"
+        },
+        {
+          "name": "morro_auth.ex#defguard",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Enforce the decision on the server",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "morro_scope_live.ex#handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "morro_auth.ex#can-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check Pilar can read the board but cannot clear it",
+      "api": "render_click/1",
+      "regions": [
+        {
+          "name": "morro_scope_live_test.exs#render-click-1",
+          "role": "primary"
+        },
+        {
+          "name": "morro_scope_live.ex#handle-event-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

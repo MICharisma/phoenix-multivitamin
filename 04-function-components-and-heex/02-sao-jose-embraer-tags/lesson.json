@@ -1,0 +1,58 @@
+{
+  "title": "São José Embraer tags",
+  "source": "embraer_tag_live.ex",
+  "steps": [
+    {
+      "label": "Give each ply a size and a week",
+      "api": "slot/3",
+      "regions": [
+        {
+          "name": "slot-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Add a close-out ply only when Caio requests it",
+      "api": ":if",
+      "regions": [
+        {
+          "name": "if",
+          "role": "primary"
+        },
+        {
+          "name": "slot-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Print the note inside each dated ply",
+      "api": "render_slot/1",
+      "regions": [
+        {
+          "name": "render-slot-1",
+          "role": "primary"
+        },
+        {
+          "name": "if",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Give an ungraded tag a footer even without an inspector",
+      "api": "render_slot/1",
+      "regions": [
+        {
+          "name": "render-slot-1-4",
+          "role": "primary"
+        },
+        {
+          "name": "render-slot-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

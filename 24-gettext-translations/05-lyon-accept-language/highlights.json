@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "files": {
+    "accept_language_plug.ex": {
+      "regions": [
+        {
+          "name": "get-req-header-2",
+          "startLine": 10,
+          "endLine": 15,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 9,
+            "endLine": 13,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "enum-max-by-3",
+          "startLine": 16,
+          "endLine": 18,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 9,
+            "endLine": 17,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "gettext-put-locale-2",
+          "startLine": 20,
+          "endLine": 25,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 4,
+            "endLine": 20,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "plug-conn-utils-params-1",
+          "startLine": 27,
+          "endLine": 32,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 58,
+            "endLine": 30,
+            "endColumn": 80
+          }
+        },
+        {
+          "name": "float-parse-1",
+          "startLine": 34,
+          "endLine": 41,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 9,
+            "endLine": 37,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "string-split-3",
+          "startLine": 43,
+          "endLine": 50,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 7,
+            "endLine": 48,
+            "endColumn": 19
+          }
+        }
+      ]
+    },
+    "accept_language_controller.ex": {
+      "regions": [
+        {
+          "name": "gettext-1",
+          "startLine": 12,
+          "endLine": 21,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 26,
+            "endLine": 19,
+            "endColumn": 34
+          }
+        }
+      ]
+    },
+    "accept_language_test.exs": {
+      "regions": [
+        {
+          "name": "put-req-header-3",
+          "startLine": 54,
+          "endLine": 62,
+          "focus": {
+            "startLine": 57,
+            "startColumn": 74,
+            "endLine": 57,
+            "endColumn": 79
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "wire_mailer.ex": {
+      "regions": [
+        {
+          "name": "text-body-2",
+          "startLine": 20,
+          "endLine": 26,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 9,
+            "endLine": 26,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "attachment-new-2",
+          "startLine": 28,
+          "endLine": 38,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 10,
+            "endLine": 31,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "mailer-deliver-1",
+          "startLine": 40,
+          "endLine": 42,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 15,
+            "endLine": 40,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "for",
+          "startLine": 44,
+          "endLine": 48,
+          "focus": {
+            "startLine": 45,
+            "startColumn": 8,
+            "endLine": 45,
+            "endColumn": 19
+          }
+        }
+      ]
+    },
+    "wire_mailer_live_test.exs": {
+      "regions": [
+        {
+          "name": "enum-map-2",
+          "startLine": 15,
+          "endLine": 20,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 49,
+            "endLine": 20,
+            "endColumn": 62
+          }
+        }
+      ]
+    }
+  }
+}

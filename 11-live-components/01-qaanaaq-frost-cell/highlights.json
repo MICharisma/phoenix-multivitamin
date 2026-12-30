@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "frost_cell_live.ex": {
+      "regions": [
+        {
+          "name": "live-component-1",
+          "startLine": 34,
+          "endLine": 34,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 49,
+            "endLine": 34,
+            "endColumn": 64
+          }
+        }
+      ]
+    },
+    "frost_cell.ex": {
+      "regions": [
+        {
+          "name": "mount-1",
+          "startLine": 11,
+          "endLine": 13,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 25,
+            "endLine": 12,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "update-3",
+          "startLine": 16,
+          "endLine": 18,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 15,
+            "endLine": 17,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "phx-target",
+          "startLine": 27,
+          "endLine": 29,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 77,
+            "endLine": 27,
+            "endColumn": 84
+          }
+        }
+      ]
+    }
+  }
+}

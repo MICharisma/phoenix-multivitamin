@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "files": {
+    "kalahari_throughput.ex": {
+      "regions": [
+        {
+          "name": "supervisor-start-child-2",
+          "startLine": 18,
+          "endLine": 25,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 9,
+            "endLine": 21,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "agent-get-and-update-2",
+          "startLine": 31,
+          "endLine": 33,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 4,
+            "endLine": 32,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "telemetry-execute-3",
+          "startLine": 35,
+          "endLine": 51,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 8,
+            "endLine": 43,
+            "endColumn": 26
+          }
+        }
+      ]
+    },
+    "kalahari_throughput_live.ex": {
+      "regions": [
+        {
+          "name": "telemetry-poller",
+          "startLine": 68,
+          "endLine": 73,
+          "focus": {
+            "startLine": 72,
+            "startColumn": 7,
+            "endLine": 72,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "supervisor-start-child-2-5",
+          "startLine": 75,
+          "endLine": 91,
+          "focus": {
+            "startLine": 84,
+            "startColumn": 11,
+            "endLine": 84,
+            "endColumn": 33
+          }
+        }
+      ]
+    },
+    "kalahari_throughput_live_test.exs": {
+      "regions": [
+        {
+          "name": "genserver-stop-2",
+          "startLine": 78,
+          "endLine": 87,
+          "focus": {
+            "startLine": 83,
+            "startColumn": 4,
+            "endLine": 83,
+            "endColumn": 18
+          }
+        }
+      ]
+    }
+  }
+}

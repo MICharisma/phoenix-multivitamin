@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "oriente_scope.ex": {
+      "regions": [
+        {
+          "name": "for-renata-0",
+          "startLine": 15,
+          "endLine": 19,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 6,
+            "endLine": 15,
+            "endColumn": 16
+          }
+        }
+      ]
+    },
+    "oriente_ledger.ex": {
+      "regions": [
+        {
+          "name": "for",
+          "startLine": 21,
+          "endLine": 23,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 32,
+            "endLine": 22,
+            "endColumn": 51
+          }
+        },
+        {
+          "name": "enum-reduce-3",
+          "startLine": 25,
+          "endLine": 29,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 7,
+            "endLine": 28,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "for-4",
+          "startLine": 31,
+          "endLine": 33,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 52,
+            "endLine": 32,
+            "endColumn": 62
+          }
+        }
+      ]
+    },
+    "oriente_scope_live_test.exs": {
+      "regions": [
+        {
+          "name": "enum-all-2",
+          "startLine": 29,
+          "endLine": 37,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 11,
+            "endLine": 34,
+            "endColumn": 20
+          }
+        }
+      ]
+    }
+  }
+}

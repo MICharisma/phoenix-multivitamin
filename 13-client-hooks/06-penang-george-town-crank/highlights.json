@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "george_town_crank_live.ex": {
+      "regions": [
+        {
+          "name": "live-component-1",
+          "startLine": 36,
+          "endLine": 37,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 54,
+            "endLine": 36,
+            "endColumn": 65
+          }
+        }
+      ]
+    },
+    "towbar_cell.ex": {
+      "regions": [
+        {
+          "name": "map-fetch-2",
+          "startLine": 16,
+          "endLine": 23,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 49,
+            "endLine": 23,
+            "endColumn": 61
+          }
+        },
+        {
+          "name": "reply",
+          "startLine": 25,
+          "endLine": 32,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 39,
+            "endLine": 26,
+            "endColumn": 51
+          }
+        },
+        {
+          "name": "data-target",
+          "startLine": 44,
+          "endLine": 54,
+          "focus": {
+            "startLine": 49,
+            "startColumn": 8,
+            "endLine": 49,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "pusheventto",
+          "startLine": 55,
+          "endLine": 71,
+          "focus": {
+            "startLine": 61,
+            "startColumn": 14,
+            "endLine": 61,
+            "endColumn": 30
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "send_update_live.ex": {
+      "regions": [
+        {
+          "name": "send-update-3",
+          "startLine": 21,
+          "endLine": 24,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 4,
+            "endLine": 22,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "live-component-1",
+          "startLine": 45,
+          "endLine": 45,
+          "focus": {
+            "startLine": 45,
+            "startColumn": 49,
+            "endLine": 45,
+            "endColumn": 62
+          }
+        }
+      ]
+    },
+    "qnh_cell.ex": {
+      "regions": [
+        {
+          "name": "update-2-4",
+          "startLine": 11,
+          "endLine": 13,
+          "focus": {
+            "startLine": 11,
+            "startColumn": 15,
+            "endLine": 11,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "update-2",
+          "startLine": 15,
+          "endLine": 17,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 10,
+            "endLine": 16,
+            "endColumn": 23
+          }
+        }
+      ]
+    },
+    "send_update_live_test.exs": {
+      "regions": [
+        {
+          "name": "has-element-3",
+          "startLine": 9,
+          "endLine": 15,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 44,
+            "endLine": 14,
+            "endColumn": 48
+          }
+        }
+      ]
+    }
+  }
+}

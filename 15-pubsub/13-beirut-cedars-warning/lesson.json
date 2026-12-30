@@ -1,0 +1,100 @@
+{
+  "title": "Beirut cedars warning",
+  "source": "cedars_warning.ex",
+  "steps": [
+    {
+      "label": "Record the issuing desk on a valid warning",
+      "api": "is_map_key/2",
+      "regions": [
+        {
+          "name": "is-map-key-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Notify every other desk and post one local copy",
+      "api": "PubSub.broadcast_from!/4",
+      "regions": [
+        {
+          "name": "cedars_warning_live.ex#pubsub-broadcast-from-4",
+          "role": "primary"
+        },
+        {
+          "name": "is-map-key-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send the acknowledgement straight back",
+      "api": "send/2",
+      "regions": [
+        {
+          "name": "cedars_warning_live.ex#send-2",
+          "role": "primary"
+        },
+        {
+          "name": "cedars_warning_live.ex#pubsub-broadcast-from-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Count each responding desk once",
+      "api": "acknowledge/2",
+      "regions": [
+        {
+          "name": "acknowledge-2",
+          "role": "primary"
+        },
+        {
+          "name": "cedars_warning_live.ex#send-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Update the line only while it remains on the board",
+      "api": "stream_insert/4",
+      "regions": [
+        {
+          "name": "cedars_warning_live.ex#stream-insert-4",
+          "role": "primary"
+        },
+        {
+          "name": "acknowledge-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Limit the desk’s record of its own issues",
+      "api": "Map.delete/2",
+      "regions": [
+        {
+          "name": "cedars_warning_live.ex#map-delete-2",
+          "role": "primary"
+        },
+        {
+          "name": "cedars_warning_live.ex#stream-insert-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Deliver a late acknowledgement after twenty newer warnings",
+      "api": "send/2",
+      "regions": [
+        {
+          "name": "cedars_warning_live_test.exs#send-2-7",
+          "role": "primary"
+        },
+        {
+          "name": "cedars_warning_live.ex#stream-insert-4",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

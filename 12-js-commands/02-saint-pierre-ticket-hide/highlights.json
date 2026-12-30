@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "ticket_hide_live.ex": {
+      "regions": [
+        {
+          "name": "js-show-1",
+          "startLine": 32,
+          "endLine": 34,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 56,
+            "endLine": 32,
+            "endColumn": 63
+          }
+        },
+        {
+          "name": "js-hide-1",
+          "startLine": 35,
+          "endLine": 37,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 56,
+            "endLine": 35,
+            "endColumn": 63
+          }
+        },
+        {
+          "name": "id",
+          "startLine": 39,
+          "endLine": 39,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 13,
+            "endLine": 39,
+            "endColumn": 25
+          }
+        }
+      ]
+    }
+  }
+}

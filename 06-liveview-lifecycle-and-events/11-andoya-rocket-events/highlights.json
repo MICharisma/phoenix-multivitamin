@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "rocket_events_live.ex": {
+      "regions": [
+        {
+          "name": "push-event-3",
+          "startLine": 21,
+          "endLine": 26,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 9,
+            "endLine": 23,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "push-event-3-3",
+          "startLine": 32,
+          "endLine": 39,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 20,
+            "endLine": 37,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "reply",
+          "startLine": 43,
+          "endLine": 50,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 5,
+            "endLine": 44,
+            "endColumn": 11
+          }
+        },
+        {
+          "name": "phx-hook",
+          "startLine": 87,
+          "endLine": 96,
+          "focus": {
+            "startLine": 89,
+            "startColumn": 8,
+            "endLine": 89,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "pushevent",
+          "startLine": 127,
+          "endLine": 148,
+          "focus": {
+            "startLine": 131,
+            "startColumn": 14,
+            "endLine": 131,
+            "endColumn": 28
+          }
+        }
+      ]
+    }
+  }
+}

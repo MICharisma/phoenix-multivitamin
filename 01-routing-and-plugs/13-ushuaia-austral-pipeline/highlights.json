@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "files": {
+    "lookout_router.ex": {
+      "regions": [
+        {
+          "name": "lookout-pipeline",
+          "startLine": 5,
+          "endLine": 7,
+          "focus": {
+            "startLine": 6,
+            "startColumn": 4,
+            "endLine": 6,
+            "endColumn": 50
+          }
+        },
+        {
+          "name": "lookout-routes",
+          "startLine": 12,
+          "endLine": 13,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 4,
+            "endLine": 12,
+            "endColumn": 44
+          }
+        },
+        {
+          "name": "nested-resources",
+          "startLine": 15,
+          "endLine": 17,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 6,
+            "endLine": 16,
+            "endColumn": 73
+          }
+        }
+      ]
+    },
+    "austral_plug.ex": {
+      "regions": [
+        {
+          "name": "stamp-austral",
+          "startLine": 8,
+          "endLine": 11,
+          "focus": {
+            "startLine": 11,
+            "startColumn": 7,
+            "endLine": 11,
+            "endColumn": 29
+          }
+        }
+      ]
+    },
+    "lookout_plug.ex": {
+      "regions": [
+        {
+          "name": "check-ticket",
+          "startLine": 17,
+          "endLine": 19,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 9,
+            "endLine": 17,
+            "endColumn": 49
+          }
+        },
+        {
+          "name": "deny-halt",
+          "startLine": 21,
+          "endLine": 28,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 11,
+            "endLine": 28,
+            "endColumn": 17
+          }
+        }
+      ]
+    },
+    "watch_controller.ex": {
+      "regions": [
+        {
+          "name": "watch-params",
+          "startLine": 25,
+          "endLine": 26,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 17,
+            "endLine": 25,
+            "endColumn": 48
+          }
+        }
+      ]
+    }
+  }
+}

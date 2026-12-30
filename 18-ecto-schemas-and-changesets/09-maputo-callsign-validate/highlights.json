@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "files": {
+    "ramp_card.ex": {
+      "regions": [
+        {
+          "name": "validate-change-3",
+          "startLine": 17,
+          "endLine": 22,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 34,
+            "endLine": 21,
+            "endColumn": 50
+          }
+        },
+        {
+          "name": "regex-match-2",
+          "startLine": 24,
+          "endLine": 30,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 7,
+            "endLine": 25,
+            "endColumn": 19
+          }
+        }
+      ]
+    },
+    "callsign_validate_live.ex": {
+      "regions": [
+        {
+          "name": "ecto-changeset-apply-action-2",
+          "startLine": 26,
+          "endLine": 40,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 20,
+            "endLine": 33,
+            "endColumn": 38
+          }
+        }
+      ]
+    }
+  }
+}

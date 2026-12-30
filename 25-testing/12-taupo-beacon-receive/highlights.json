@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "files": {
+    "beacon_test.exs": {
+      "regions": [
+        {
+          "name": "start-supervised-1",
+          "startLine": 6,
+          "endLine": 8,
+          "focus": {
+            "startLine": 7,
+            "startColumn": 10,
+            "endLine": 7,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "assert-receive",
+          "startLine": 10,
+          "endLine": 13,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 4,
+            "endLine": 12,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "assert-receive-5",
+          "startLine": 34,
+          "endLine": 40,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 20,
+            "endLine": 38,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "process-monitor-1-8",
+          "startLine": 42,
+          "endLine": 48,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 10,
+            "endLine": 44,
+            "endColumn": 25
+          }
+        }
+      ]
+    },
+    "beacon.ex": {
+      "regions": [
+        {
+          "name": "process-monitor-1",
+          "startLine": 30,
+          "endLine": 34,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 55,
+            "endLine": 32,
+            "endColumn": 70
+          }
+        },
+        {
+          "name": "send-2",
+          "startLine": 36,
+          "endLine": 44,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 6,
+            "endLine": 40,
+            "endColumn": 11
+          }
+        },
+        {
+          "name": "mapset-delete-2",
+          "startLine": 46,
+          "endLine": 55,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 16,
+            "endLine": 48,
+            "endColumn": 29
+          }
+        }
+      ]
+    },
+    "beacon_receive_live.ex": {
+      "regions": [
+        {
+          "name": "handle-info-2",
+          "startLine": 41,
+          "endLine": 45,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 6,
+            "endLine": 42,
+            "endColumn": 17
+          }
+        }
+      ]
+    }
+  }
+}

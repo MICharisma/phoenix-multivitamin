@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "fog_flag_live.ex": {
+      "regions": [
+        {
+          "name": "js-set-attribute-2",
+          "startLine": 32,
+          "endLine": 38,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 19,
+            "endLine": 35,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "data-fog",
+          "startLine": 40,
+          "endLine": 40,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 37,
+            "endLine": 40,
+            "endColumn": 53
+          }
+        },
+        {
+          "name": "class",
+          "startLine": 41,
+          "endLine": 43,
+          "focus": {
+            "startLine": 41,
+            "startColumn": 8,
+            "endLine": 43,
+            "endColumn": 10
+          }
+        }
+      ]
+    }
+  }
+}

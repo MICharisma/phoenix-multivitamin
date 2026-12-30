@@ -1,0 +1,58 @@
+{
+  "title": "Ämari range log",
+  "source": "range_log_live.ex",
+  "steps": [
+    {
+      "label": "Reset the last sighting after each render",
+      "api": "temporary_assigns",
+      "regions": [
+        {
+          "name": "temporary-assigns",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Put the front range in the temporary field and permanent log",
+      "api": "assign/3",
+      "regions": [
+        {
+          "name": "assign-3",
+          "role": "primary"
+        },
+        {
+          "name": "temporary-assigns",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read back the cleared assign",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "assign-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check why the old sighting is still on screen",
+      "api": "render_click/1",
+      "regions": [
+        {
+          "name": "range_log_live_test.exs#render-click-1",
+          "role": "primary"
+        },
+        {
+          "name": "handle-event-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

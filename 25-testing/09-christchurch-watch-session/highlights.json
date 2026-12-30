@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "watch_session_live.ex": {
+      "regions": [
+        {
+          "name": "map-get-3",
+          "startLine": 12,
+          "endLine": 20,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 17,
+            "endLine": 13,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "defp",
+          "startLine": 22,
+          "endLine": 24,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 7,
+            "endLine": 22,
+            "endColumn": 16
+          }
+        }
+      ]
+    },
+    "watch_session_live_test.exs": {
+      "regions": [
+        {
+          "name": "live-2",
+          "startLine": 8,
+          "endLine": 13,
+          "focus": {
+            "startLine": 9,
+            "startColumn": 25,
+            "endLine": 9,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "init-test-session-2",
+          "startLine": 15,
+          "endLine": 23,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 8,
+            "endLine": 15,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "has-element-3",
+          "startLine": 25,
+          "endLine": 33,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 31,
+            "endLine": 32,
+            "endColumn": 42
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "files": {
+    "stand_replace_live.ex": {
+      "regions": [
+        {
+          "name": "map-get",
+          "startLine": 20,
+          "endLine": 23,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 12,
+            "endLine": 21,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "push-patch-2",
+          "startLine": 26,
+          "endLine": 34,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 7,
+            "endLine": 32,
+            "endColumn": 20
+          }
+        }
+      ]
+    },
+    "stand_replace_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert-patch-2",
+          "startLine": 14,
+          "endLine": 18,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 4,
+            "endLine": 15,
+            "endColumn": 16
+          }
+        }
+      ]
+    }
+  }
+}

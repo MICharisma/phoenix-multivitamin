@@ -1,0 +1,44 @@
+{
+  "title": "Kutaisi lamp fade",
+  "source": "lamp_fade_live.ex",
+  "steps": [
+    {
+      "label": "Locate the threshold lamp",
+      "api": "id",
+      "regions": [
+        {
+          "name": "id",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Fade it for 700 milliseconds without blocking",
+      "api": "JS.transition/2",
+      "regions": [
+        {
+          "name": "js-transition-2",
+          "role": "primary"
+        },
+        {
+          "name": "id",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Find the target in Tamari’s rendered command",
+      "api": "has_element?/3",
+      "regions": [
+        {
+          "name": "lamp_fade_live_test.exs#has-element-3",
+          "role": "primary"
+        },
+        {
+          "name": "js-transition-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

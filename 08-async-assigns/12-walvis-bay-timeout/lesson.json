@@ -1,0 +1,44 @@
+{
+  "title": "Walvis Bay timeout",
+  "source": "timeout_live.ex",
+  "steps": [
+    {
+      "label": "Give the fog report a deadline",
+      "api": "receive",
+      "regions": [
+        {
+          "name": "receive",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Put a timeout where a reading would go",
+      "api": ":if",
+      "regions": [
+        {
+          "name": "if",
+          "role": "primary"
+        },
+        {
+          "name": "receive",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify the loading notice clears on failure",
+      "api": "render_async/1",
+      "regions": [
+        {
+          "name": "timeout_live_test.exs#render-async-1",
+          "role": "primary"
+        },
+        {
+          "name": "if",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

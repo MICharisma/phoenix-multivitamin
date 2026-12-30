@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "biosecurity_pass_controller.ex": {
+      "regions": [
+        {
+          "name": "show-2",
+          "startLine": 12,
+          "endLine": 20,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 29,
+            "endLine": 12,
+            "endColumn": 40
+          }
+        },
+        {
+          "name": "show-2-2",
+          "startLine": 22,
+          "endLine": 30,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 29,
+            "endLine": 22,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "put-status-2",
+          "startLine": 32,
+          "endLine": 36,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 18,
+            "endLine": 34,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "render-2",
+          "startLine": 38,
+          "endLine": 44,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 7,
+            "endLine": 43,
+            "endColumn": 20
+          }
+        }
+      ]
+    }
+  }
+}

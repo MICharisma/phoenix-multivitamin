@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "apron_slips_migration.ex": {
+      "regions": [
+        {
+          "name": "up-0",
+          "startLine": 11,
+          "endLine": 22,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 4,
+            "endLine": 21,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "down-0",
+          "startLine": 24,
+          "endLine": 27,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 4,
+            "endLine": 25,
+            "endColumn": 18
+          }
+        }
+      ]
+    },
+    "alentejo_migration_live.ex": {
+      "regions": [
+        {
+          "name": "function-exported-3",
+          "startLine": 16,
+          "endLine": 30,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 56,
+            "endLine": 22,
+            "endColumn": 61
+          }
+        },
+        {
+          "name": "repo-insert-1",
+          "startLine": 41,
+          "endLine": 55,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 65,
+            "endLine": 51,
+            "endColumn": 76
+          }
+        }
+      ]
+    },
+    "alentejo_migration_live_test.exs": {
+      "regions": [
+        {
+          "name": "repo-get-by-2",
+          "startLine": 19,
+          "endLine": 27,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 11,
+            "endLine": 26,
+            "endColumn": 23
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "parent_ping_live.ex": {
+      "regions": [
+        {
+          "name": "handle-info-2",
+          "startLine": 21,
+          "endLine": 23,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 19,
+            "endLine": 21,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "assign-3",
+          "startLine": 40,
+          "endLine": 40,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 26,
+            "endLine": 40,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "live-component-1",
+          "startLine": 42,
+          "endLine": 42,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 31,
+            "endLine": 42,
+            "endColumn": 45
+          }
+        }
+      ]
+    },
+    "ping_cell.ex": {
+      "regions": [
+        {
+          "name": "send-2",
+          "startLine": 11,
+          "endLine": 14,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 4,
+            "endLine": 12,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "phx-target",
+          "startLine": 20,
+          "endLine": 22,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 81,
+            "endLine": 20,
+            "endColumn": 88
+          }
+        }
+      ]
+    }
+  }
+}

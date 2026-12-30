@@ -1,0 +1,72 @@
+{
+  "title": "Dar es Salaam cargo bay",
+  "source": "cargo_card.ex",
+  "steps": [
+    {
+      "label": "Give each cargo card one bay",
+      "api": "embeds_one/3",
+      "regions": [
+        {
+          "name": "embeds-one-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Require a load plan with the card",
+      "api": "cast_embed/3",
+      "regions": [
+        {
+          "name": "cast-embed-3",
+          "role": "primary"
+        },
+        {
+          "name": "embeds-one-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Rule out negative weights at either end",
+      "api": "validate_number/3",
+      "regions": [
+        {
+          "name": "cargo_bay.ex#validate-number-3",
+          "role": "primary"
+        },
+        {
+          "name": "cast-embed-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Flag the aft field when the difference exceeds 400 kg",
+      "api": "add_error/3",
+      "regions": [
+        {
+          "name": "cargo_bay.ex#add-error-3",
+          "role": "primary"
+        },
+        {
+          "name": "cargo_bay.ex#validate-number-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Show both weights together",
+      "api": "inputs_for/1",
+      "regions": [
+        {
+          "name": "cargo_bay_live.ex#inputs-for-1",
+          "role": "primary"
+        },
+        {
+          "name": "cargo_bay.ex#add-error-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

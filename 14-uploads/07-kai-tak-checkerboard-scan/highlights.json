@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "checkerboard_scan_live.ex": {
+      "regions": [
+        {
+          "name": "allow-upload-3",
+          "startLine": 19,
+          "endLine": 19,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 80,
+            "endLine": 19,
+            "endColumn": 83
+          }
+        },
+        {
+          "name": "cond",
+          "startLine": 29,
+          "endLine": 40,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 16,
+            "endLine": 33,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "string-trim-1",
+          "startLine": 41,
+          "endLine": 49,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 42,
+            "endLine": 44,
+            "endColumn": 53
+          }
+        }
+      ]
+    },
+    "checkerboard_scan_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-upload-2",
+          "startLine": 11,
+          "endLine": 30,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 62,
+            "endLine": 13,
+            "endColumn": 65
+          }
+        }
+      ]
+    }
+  }
+}

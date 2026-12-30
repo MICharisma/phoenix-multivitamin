@@ -1,0 +1,72 @@
+{
+  "title": "Cape Town duty enum",
+  "source": "duty_card.ex",
+  "steps": [
+    {
+      "label": "Map three form values to duty atoms",
+      "api": "Ecto.Enum",
+      "regions": [
+        {
+          "name": "ecto-enum",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Cast the selected status",
+      "api": "cast/3",
+      "regions": [
+        {
+          "name": "cast-3",
+          "role": "primary"
+        },
+        {
+          "name": "ecto-enum",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the clerk’s name when releasing a flight",
+      "api": "get_field/2",
+      "regions": [
+        {
+          "name": "get-field-2",
+          "role": "primary"
+        },
+        {
+          "name": "cast-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send a value the select never offered",
+      "api": "render_change/3",
+      "regions": [
+        {
+          "name": "duty_enum_live_test.exs#render-change-3",
+          "role": "primary"
+        },
+        {
+          "name": "cast-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Confirm a listed status works",
+      "api": "render_submit/1",
+      "regions": [
+        {
+          "name": "duty_enum_live_test.exs#render-submit-1",
+          "role": "primary"
+        },
+        {
+          "name": "duty_enum_live_test.exs#render-change-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

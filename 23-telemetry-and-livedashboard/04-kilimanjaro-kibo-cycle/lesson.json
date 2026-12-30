@@ -1,0 +1,86 @@
+{
+  "title": "Kilimanjaro Kibo cycle",
+  "source": "kibo_cycle.ex",
+  "steps": [
+    {
+      "label": "Enumerate the three phases of a Kibo flight",
+      "api": "for",
+      "regions": [
+        {
+          "name": "for",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Cover the entire climb with one handler",
+      "api": ":telemetry.attach_many/4",
+      "regions": [
+        {
+          "name": "kibo_cycle_live.ex#telemetry-attach-many-4",
+          "role": "primary"
+        },
+        {
+          "name": "for",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Match a submitted phase to a known atom",
+      "api": "Map.fetch/2",
+      "regions": [
+        {
+          "name": "kibo_cycle_live.ex#map-fetch-2",
+          "role": "primary"
+        },
+        {
+          "name": "kibo_cycle_live.ex#telemetry-attach-many-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Dispatch the altitude on the matching event",
+      "api": ":telemetry.execute/3",
+      "regions": [
+        {
+          "name": "telemetry-execute-3",
+          "role": "primary"
+        },
+        {
+          "name": "kibo_cycle_live.ex#map-fetch-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Install a probe that fails on first contact",
+      "api": "raise",
+      "regions": [
+        {
+          "name": "kibo_cycle_live_test.exs#raise",
+          "role": "primary"
+        },
+        {
+          "name": "kibo_cycle_live.ex#telemetry-attach-many-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Fly again and check that the failed probe stays silent",
+      "api": "refute_receive",
+      "regions": [
+        {
+          "name": "kibo_cycle_live_test.exs#refute-receive",
+          "role": "primary"
+        },
+        {
+          "name": "kibo_cycle_live_test.exs#raise",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

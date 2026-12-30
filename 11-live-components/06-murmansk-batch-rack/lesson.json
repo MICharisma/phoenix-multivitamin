@@ -1,0 +1,72 @@
+{
+  "title": "Murmansk batch rack",
+  "source": "batch_rack_live.ex",
+  "steps": [
+    {
+      "label": "Render one cell for each pad",
+      "api": "live_component/1",
+      "regions": [
+        {
+          "name": "live-component-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Count the sockets delivered together",
+      "api": "update_many/1",
+      "regions": [
+        {
+          "name": "batch_cell.ex#update-many-1",
+          "role": "primary"
+        },
+        {
+          "name": "live-component-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Look up each reading in input order",
+      "api": "Enum.map/2",
+      "regions": [
+        {
+          "name": "batch_cell.ex#enum-map-2",
+          "role": "primary"
+        },
+        {
+          "name": "batch_cell.ex#update-many-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Put the batch size beside each pressure",
+      "api": "render/1",
+      "regions": [
+        {
+          "name": "batch_cell.ex#render-1",
+          "role": "primary"
+        },
+        {
+          "name": "batch_cell.ex#enum-map-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check a single batch supplied three pressures",
+      "api": "has_element?/3",
+      "regions": [
+        {
+          "name": "batch_rack_live_test.exs#has-element-3",
+          "role": "primary"
+        },
+        {
+          "name": "batch_cell.ex#render-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Kai Tak checkerboard scan",
+  "source": "checkerboard_scan_live.ex",
+  "steps": [
+    {
+      "label": "Set a byte limit for the caption",
+      "api": "allow_upload/3",
+      "regions": [
+        {
+          "name": "allow-upload-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give the clerk a precise refusal",
+      "api": "cond",
+      "regions": [
+        {
+          "name": "cond",
+          "role": "primary"
+        },
+        {
+          "name": "allow-upload-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read and trim a complete caption",
+      "api": "String.trim/1",
+      "regions": [
+        {
+          "name": "string-trim-1",
+          "role": "primary"
+        },
+        {
+          "name": "cond",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Replace an oversized caption and try again",
+      "api": "render_upload/2",
+      "regions": [
+        {
+          "name": "checkerboard_scan_live_test.exs#render-upload-2",
+          "role": "primary"
+        },
+        {
+          "name": "string-trim-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

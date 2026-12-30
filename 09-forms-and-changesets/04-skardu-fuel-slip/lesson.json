@@ -1,0 +1,58 @@
+{
+  "title": "Skardu fuel slip",
+  "source": "fuel_slip.ex",
+  "steps": [
+    {
+      "label": "Set a limit on the fuel slip",
+      "api": "validate_number/3",
+      "regions": [
+        {
+          "name": "validate-number-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Mark the change for error display",
+      "api": "Map.put/3",
+      "regions": [
+        {
+          "name": "fuel_slip_live.ex#map-put-3",
+          "role": "primary"
+        },
+        {
+          "name": "validate-number-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Render the error with the litres field",
+      "api": "input/1",
+      "regions": [
+        {
+          "name": "fuel_slip_live.ex#input-1",
+          "role": "primary"
+        },
+        {
+          "name": "fuel_slip_live.ex#map-put-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Try a 4,000 litre request",
+      "api": "render_change/1",
+      "regions": [
+        {
+          "name": "fuel_slip_live_test.exs#render-change-1",
+          "role": "primary"
+        },
+        {
+          "name": "fuel_slip_live.ex#input-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

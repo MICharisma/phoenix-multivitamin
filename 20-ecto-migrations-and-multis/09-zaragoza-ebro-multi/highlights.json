@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "ebro_desk.ex": {
+      "regions": [
+        {
+          "name": "enum-reduce-3",
+          "startLine": 14,
+          "endLine": 20,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 7,
+            "endLine": 19,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "multi-insert-3",
+          "startLine": 23,
+          "endLine": 34,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 19,
+            "endLine": 23,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "multi-update-3",
+          "startLine": 36,
+          "endLine": 40,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 19,
+            "endLine": 36,
+            "endColumn": 30
+          }
+        }
+      ]
+    },
+    "ebro_multi_live.ex": {
+      "regions": [
+        {
+          "name": "with",
+          "startLine": 25,
+          "endLine": 36,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 18,
+            "endLine": 32,
+            "endColumn": 29
+          }
+        }
+      ]
+    },
+    "ebro_multi_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert",
+          "startLine": 14,
+          "endLine": 22,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 46,
+            "endLine": 20,
+            "endColumn": 69
+          }
+        }
+      ]
+    }
+  }
+}

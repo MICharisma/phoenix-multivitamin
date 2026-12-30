@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "filter_reset_live.ex": {
+      "regions": [
+        {
+          "name": "stream-4",
+          "startLine": 27,
+          "endLine": 37,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 30,
+            "endLine": 32,
+            "endColumn": 41
+          }
+        },
+        {
+          "name": "for",
+          "startLine": 39,
+          "endLine": 45,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 22,
+            "endLine": 42,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "phx-value-kind",
+          "startLine": 63,
+          "endLine": 71,
+          "focus": {
+            "startLine": 68,
+            "startColumn": 8,
+            "endLine": 68,
+            "endColumn": 22
+          }
+        }
+      ]
+    },
+    "filter_reset_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-click-1",
+          "startLine": 30,
+          "endLine": 37,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 21,
+            "endLine": 34,
+            "endColumn": 32
+          }
+        }
+      ]
+    }
+  }
+}

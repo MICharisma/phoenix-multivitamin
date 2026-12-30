@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "files": {
+    "yas_stand_call_live.ex": {
+      "regions": [
+        {
+          "name": "pubsub-broadcast-3",
+          "startLine": 28,
+          "endLine": 37,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 19,
+            "endLine": 30,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "live-render-3",
+          "startLine": 92,
+          "endLine": 99,
+          "focus": {
+            "startLine": 94,
+            "startColumn": 10,
+            "endLine": 94,
+            "endColumn": 21
+          }
+        }
+      ]
+    },
+    "yas_stand_marshal_live.ex": {
+      "regions": [
+        {
+          "name": "pubsub-subscribe-2",
+          "startLine": 8,
+          "endLine": 9,
+          "focus": {
+            "startLine": 9,
+            "startColumn": 46,
+            "endLine": 9,
+            "endColumn": 55
+          }
+        },
+        {
+          "name": "pubsub-broadcast-3-5",
+          "startLine": 21,
+          "endLine": 26,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 66,
+            "endLine": 24,
+            "endColumn": 80
+          }
+        },
+        {
+          "name": "case",
+          "startLine": 31,
+          "endLine": 38,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 20,
+            "endLine": 35,
+            "endColumn": 26
+          }
+        }
+      ]
+    },
+    "yas_stand_call_live_test.exs": {
+      "regions": [
+        {
+          "name": "find-live-child-2",
+          "startLine": 21,
+          "endLine": 29,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 15,
+            "endLine": 23,
+            "endColumn": 30
+          }
+        }
+      ]
+    }
+  }
+}

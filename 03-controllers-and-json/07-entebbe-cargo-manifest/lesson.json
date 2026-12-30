@@ -1,0 +1,72 @@
+{
+  "title": "Entebbe cargo manifest",
+  "source": "cargo_manifest_controller.ex",
+  "steps": [
+    {
+      "label": "Prepare the Brussels manifest ID for the form",
+      "api": "Phoenix.Component.to_form",
+      "regions": [
+        {
+          "name": "phoenix-component-to-form",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Submit Kato’s pallet with its nested field name",
+      "api": "form/1",
+      "regions": [
+        {
+          "name": "cargo_manifest_html.ex#form-1",
+          "role": "primary"
+        },
+        {
+          "name": "phoenix-component-to-form",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Redirect only a known pallet to its own page",
+      "api": "redirect/2",
+      "regions": [
+        {
+          "name": "redirect-2",
+          "role": "primary"
+        },
+        {
+          "name": "cargo_manifest_html.ex#form-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Reject an unfiled ID before redirecting",
+      "api": "send_resp/3",
+      "regions": [
+        {
+          "name": "send-resp-3",
+          "role": "primary"
+        },
+        {
+          "name": "redirect-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Fetch the manifest when the browser follows the redirect",
+      "api": "Map.fetch!",
+      "regions": [
+        {
+          "name": "map-fetch",
+          "role": "primary"
+        },
+        {
+          "name": "redirect-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

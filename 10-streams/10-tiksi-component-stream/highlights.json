@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "component_stream_live.ex": {
+      "regions": [
+        {
+          "name": "stream-3",
+          "startLine": 17,
+          "endLine": 17,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 15,
+            "endLine": 17,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "stream-insert-3",
+          "startLine": 21,
+          "endLine": 23,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 15,
+            "endLine": 22,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "live-component-1",
+          "startLine": 44,
+          "endLine": 51,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 10,
+            "endLine": 47,
+            "endColumn": 17
+          }
+        }
+      ]
+    },
+    "hoist_cell.ex": {
+      "regions": [
+        {
+          "name": "livecomponent",
+          "startLine": 13,
+          "endLine": 15,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 9,
+            "endLine": 13,
+            "endColumn": 17
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "monsoon_card_live.ex": {
+      "regions": [
+        {
+          "name": "map-get",
+          "startLine": 26,
+          "endLine": 30,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 11,
+            "endLine": 27,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "case",
+          "startLine": 32,
+          "endLine": 45,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 6,
+            "endLine": 33,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "is-binary",
+          "startLine": 49,
+          "endLine": 57,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 14,
+            "endLine": 55,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "phx-value",
+          "startLine": 96,
+          "endLine": 106,
+          "focus": {
+            "startLine": 102,
+            "startColumn": 10,
+            "endLine": 102,
+            "endColumn": 25
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "files": {
+    "load_card.ex": {
+      "regions": [
+        {
+          "name": "embeds-many-3",
+          "startLine": 13,
+          "endLine": 17,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 4,
+            "endLine": 16,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "cast-embed-3",
+          "startLine": 19,
+          "endLine": 29,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 6,
+            "endLine": 24,
+            "endColumn": 16
+          }
+        }
+      ]
+    },
+    "bag_tag.ex": {
+      "regions": [
+        {
+          "name": "validate-number-3",
+          "startLine": 16,
+          "endLine": 21,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 52,
+            "endLine": 20,
+            "endColumn": 73
+          }
+        }
+      ]
+    },
+    "bag_tags_live.ex": {
+      "regions": [
+        {
+          "name": "inputs-for-1",
+          "startLine": 61,
+          "endLine": 73,
+          "focus": {
+            "startLine": 62,
+            "startColumn": 68,
+            "endLine": 62,
+            "endColumn": 77
+          }
+        },
+        {
+          "name": "js-dispatch-1",
+          "startLine": 74,
+          "endLine": 83,
+          "focus": {
+            "startLine": 80,
+            "startColumn": 21,
+            "endLine": 80,
+            "endColumn": 32
+          }
+        }
+      ]
+    },
+    "bag_tags_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-change-3",
+          "startLine": 39,
+          "endLine": 54,
+          "focus": {
+            "startLine": 52,
+            "startColumn": 73,
+            "endLine": 52,
+            "endColumn": 82
+          }
+        }
+      ]
+    }
+  }
+}

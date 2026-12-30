@@ -1,0 +1,72 @@
+{
+  "title": "Warsaw LOT apron",
+  "source": "lot_apron_live.ex",
+  "steps": [
+    {
+      "label": "Choose four apron counts to expose Polish plural rules",
+      "api": "@apron_counts",
+      "regions": [
+        {
+          "name": "apron-counts",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Build one translated line for each count",
+      "api": "ngettext/3",
+      "regions": [
+        {
+          "name": "ngettext-3",
+          "role": "primary"
+        },
+        {
+          "name": "apron-counts",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare one, two and five aircraft",
+      "api": "Gettext.ngettext/4",
+      "regions": [
+        {
+          "name": "lot_apron_live_test.exs#gettext-ngettext-4",
+          "role": "primary"
+        },
+        {
+          "name": "ngettext-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Accept a whole count on Basia’s board",
+      "api": "Integer.parse/1",
+      "regions": [
+        {
+          "name": "integer-parse-1",
+          "role": "primary"
+        },
+        {
+          "name": "apron-counts",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the previous line after a malformed tally",
+      "api": "render_click/3",
+      "regions": [
+        {
+          "name": "lot_apron_live_test.exs#render-click-3",
+          "role": "primary"
+        },
+        {
+          "name": "integer-parse-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

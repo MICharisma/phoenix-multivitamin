@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "files": {
+    "apron_card_live.ex": {
+      "regions": [
+        {
+          "name": "assign-3",
+          "startLine": 15,
+          "endLine": 19,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 16,
+            "endLine": 17,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "render-1",
+          "startLine": 37,
+          "endLine": 38,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 28,
+            "endLine": 37,
+            "endColumn": 36
+          }
+        }
+      ]
+    },
+    "apron_card_live_test.exs": {
+      "regions": [
+        {
+          "name": "has-element-3",
+          "startLine": 14,
+          "endLine": 18,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 31,
+            "endLine": 14,
+            "endColumn": 45
+          }
+        }
+      ]
+    }
+  }
+}

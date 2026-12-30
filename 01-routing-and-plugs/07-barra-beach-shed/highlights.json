@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "files": {
+    "beach_shed_controller.ex": {
+      "regions": [
+        {
+          "name": "declare-plugs",
+          "startLine": 12,
+          "endLine": 14,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 2,
+            "endLine": 13,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "show-action",
+          "startLine": 16,
+          "endLine": 23,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 7,
+            "endLine": 21,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "stamp-beach",
+          "startLine": 25,
+          "endLine": 30,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 7,
+            "endLine": 27,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "admit-walk-on",
+          "startLine": 35,
+          "endLine": 37,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 9,
+            "endLine": 35,
+            "endColumn": 45
+          }
+        },
+        {
+          "name": "deny-and-halt",
+          "startLine": 39,
+          "endLine": 45,
+          "focus": {
+            "startLine": 45,
+            "startColumn": 11,
+            "endLine": 45,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "stamp-turnstile",
+          "startLine": 49,
+          "endLine": 53,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 7,
+            "endLine": 51,
+            "endColumn": 54
+          }
+        }
+      ]
+    }
+  }
+}

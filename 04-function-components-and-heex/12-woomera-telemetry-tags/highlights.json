@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "telemetry_tag_live.ex": {
+      "regions": [
+        {
+          "name": "phoenix-html-safe",
+          "startLine": 20,
+          "endLine": 22,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 24,
+            "endLine": 21,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "printable-note-2",
+          "startLine": 49,
+          "endLine": 52,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 9,
+            "endLine": 50,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "render-slot-2",
+          "startLine": 53,
+          "endLine": 55,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 36,
+            "endLine": 54,
+            "endColumn": 47
+          }
+        },
+        {
+          "name": "raw-1",
+          "startLine": 60,
+          "endLine": 61,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 39,
+            "endLine": 60,
+            "endColumn": 48
+          }
+        },
+        {
+          "name": "let",
+          "startLine": 94,
+          "endLine": 96,
+          "focus": {
+            "startLine": 94,
+            "startColumn": 16,
+            "endLine": 94,
+            "endColumn": 21
+          }
+        }
+      ]
+    }
+  }
+}

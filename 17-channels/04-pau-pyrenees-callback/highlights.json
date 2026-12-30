@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "pyrenees_channel.ex": {
+      "regions": [
+        {
+          "name": "map-merge-2",
+          "startLine": 20,
+          "endLine": 28,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 13,
+            "endLine": 26,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "broadcast-3",
+          "startLine": 30,
+          "endLine": 36,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 8,
+            "endLine": 30,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "handle-in-3",
+          "startLine": 42,
+          "endLine": 45,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 23,
+            "endLine": 43,
+            "endColumn": 35
+          }
+        }
+      ]
+    },
+    "pyrenees_callback_live.ex": {
+      "regions": [
+        {
+          "name": "channel-on",
+          "startLine": 82,
+          "endLine": 123,
+          "focus": {
+            "startLine": 107,
+            "startColumn": 24,
+            "endLine": 107,
+            "endColumn": 37
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Siargao empty apron",
+  "source": "empty_apron_live.ex",
+  "steps": [
+    {
+      "label": "Start with an empty apron",
+      "api": "stream/3",
+      "regions": [
+        {
+          "name": "stream-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep a permanent label for an only child",
+      "api": "only:block",
+      "regions": [
+        {
+          "name": "only-block",
+          "role": "primary"
+        },
+        {
+          "name": "stream-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Park the first aircraft",
+      "api": "stream_insert/3",
+      "regions": [
+        {
+          "name": "stream-insert-3",
+          "role": "primary"
+        },
+        {
+          "name": "only-block",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Let a sibling hide the empty label",
+      "api": ":for",
+      "regions": [
+        {
+          "name": "for",
+          "role": "primary"
+        },
+        {
+          "name": "stream-insert-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

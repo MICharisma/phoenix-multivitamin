@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "fuel_ticket.ex": {
+      "regions": [
+        {
+          "name": "prepare-changes-2",
+          "startLine": 20,
+          "endLine": 27,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 7,
+            "endLine": 26,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "get-change-2",
+          "startLine": 29,
+          "endLine": 37,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 44,
+            "endLine": 30,
+            "endColumn": 54
+          }
+        }
+      ]
+    },
+    "fuel_prepare_live.ex": {
+      "regions": [
+        {
+          "name": "repo-insert-1",
+          "startLine": 32,
+          "endLine": 44,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 11,
+            "endLine": 36,
+            "endColumn": 22
+          }
+        }
+      ]
+    },
+    "fuel_prepare_live_test.exs": {
+      "regions": [
+        {
+          "name": "repo-get-by-2",
+          "startLine": 21,
+          "endLine": 27,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 50,
+            "endLine": 26,
+            "endColumn": 54
+          }
+        },
+        {
+          "name": "repo-update-1",
+          "startLine": 30,
+          "endLine": 43,
+          "focus": {
+            "startLine": 41,
+            "startColumn": 81,
+            "endLine": 41,
+            "endColumn": 93
+          }
+        }
+      ]
+    }
+  }
+}

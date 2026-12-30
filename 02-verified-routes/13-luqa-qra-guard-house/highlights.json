@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "files": {
+    "guard_house_controller.ex": {
+      "regions": [
+        {
+          "name": "redirect-2",
+          "startLine": 10,
+          "endLine": 15,
+          "focus": {
+            "startLine": 11,
+            "startColumn": 4,
+            "endLine": 11,
+            "endColumn": 12
+          }
+        }
+      ]
+    },
+    "guard_house_live.ex": {
+      "regions": [
+        {
+          "name": "live-action",
+          "startLine": 30,
+          "endLine": 39,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 6,
+            "endLine": 36,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "sigil-p-2",
+          "startLine": 58,
+          "endLine": 66,
+          "focus": {
+            "startLine": 65,
+            "startColumn": 67,
+            "endLine": 65,
+            "endColumn": 74
+          }
+        },
+        {
+          "name": "push-patch-2",
+          "startLine": 69,
+          "endLine": 75,
+          "focus": {
+            "startLine": 70,
+            "startColumn": 15,
+            "endLine": 70,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "deliver-pass-3",
+          "startLine": 77,
+          "endLine": 83,
+          "focus": {
+            "startLine": 79,
+            "startColumn": 30,
+            "endLine": 79,
+            "endColumn": 42
+          }
+        }
+      ]
+    },
+    "guard_house_mailer.ex": {
+      "regions": [
+        {
+          "name": "url-1",
+          "startLine": 15,
+          "endLine": 19,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 21,
+            "endLine": 15,
+            "endColumn": 25
+          }
+        }
+      ]
+    }
+  }
+}

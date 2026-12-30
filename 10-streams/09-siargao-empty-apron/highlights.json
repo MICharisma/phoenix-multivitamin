@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "empty_apron_live.ex": {
+      "regions": [
+        {
+          "name": "stream-3",
+          "startLine": 15,
+          "endLine": 15,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 15,
+            "endLine": 15,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "stream-insert-3",
+          "startLine": 19,
+          "endLine": 21,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 15,
+            "endLine": 20,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "only-block",
+          "startLine": 42,
+          "endLine": 43,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 25,
+            "endLine": 43,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "for",
+          "startLine": 44,
+          "endLine": 45,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 32,
+            "endLine": 44,
+            "endColumn": 47
+          }
+        }
+      ]
+    }
+  }
+}

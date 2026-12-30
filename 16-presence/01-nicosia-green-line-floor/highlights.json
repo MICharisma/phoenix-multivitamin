@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "green_line_floor_live_test.exs": {
+      "regions": [
+        {
+          "name": "presence-list-1",
+          "startLine": 11,
+          "endLine": 16,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 11,
+            "endLine": 15,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "presencesync-drop-3",
+          "startLine": 26,
+          "endLine": 33,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 4,
+            "endLine": 31,
+            "endColumn": 21
+          }
+        }
+      ]
+    },
+    "green_line_floor_live.ex": {
+      "regions": [
+        {
+          "name": "presence-track-4",
+          "startLine": 23,
+          "endLine": 31,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 8,
+            "endLine": 27,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "handle-info-2",
+          "startLine": 41,
+          "endLine": 43,
+          "focus": {
+            "startLine": 41,
+            "startColumn": 37,
+            "endLine": 41,
+            "endColumn": 50
+          }
+        },
+        {
+          "name": "for",
+          "startLine": 48,
+          "endLine": 55,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 33,
+            "endLine": 50,
+            "endColumn": 46
+          }
+        }
+      ]
+    }
+  }
+}

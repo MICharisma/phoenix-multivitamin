@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "files": {
+    "fuel_ledger_test.exs": {
+      "regions": [
+        {
+          "name": "datacase",
+          "startLine": 1,
+          "endLine": 6,
+          "focus": {
+            "startLine": 2,
+            "startColumn": 26,
+            "endLine": 2,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "repo-get-2",
+          "startLine": 9,
+          "endLine": 21,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 13,
+            "endLine": 19,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "repo-aggregate-2",
+          "startLine": 23,
+          "endLine": 26,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 13,
+            "endLine": 25,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "exunit-case",
+          "startLine": 30,
+          "endLine": 43,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 19,
+            "endLine": 31,
+            "endColumn": 30
+          }
+        }
+      ]
+    },
+    "fuel_ledger.ex": {
+      "regions": [
+        {
+          "name": "repo-insert-1",
+          "startLine": 14,
+          "endLine": 18,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 7,
+            "endLine": 17,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "group-by-3",
+          "startLine": 20,
+          "endLine": 26,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 7,
+            "endLine": 22,
+            "endColumn": 15
+          }
+        }
+      ]
+    },
+    "fuel_ledger_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-click-1",
+          "startLine": 10,
+          "endLine": 17,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 38,
+            "endLine": 14,
+            "endColumn": 50
+          }
+        }
+      ]
+    }
+  }
+}

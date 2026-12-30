@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "files": {
+    "inbound_log_router.ex": {
+      "regions": [
+        {
+          "name": "inner-pipeline",
+          "startLine": 5,
+          "endLine": 7,
+          "focus": {
+            "startLine": 6,
+            "startColumn": 4,
+            "endLine": 6,
+            "endColumn": 47
+          }
+        },
+        {
+          "name": "inner-routes",
+          "startLine": 9,
+          "endLine": 14,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 4,
+            "endLine": 13,
+            "endColumn": 53
+          }
+        }
+      ]
+    },
+    "inbound_plug.ex": {
+      "regions": [
+        {
+          "name": "split-path",
+          "startLine": 11,
+          "endLine": 13,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 28,
+            "endLine": 12,
+            "endColumn": 60
+          }
+        }
+      ]
+    },
+    "inbound_log_controller.ex": {
+      "regions": [
+        {
+          "name": "read-reg",
+          "startLine": 16,
+          "endLine": 18,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 17,
+            "endLine": 16,
+            "endColumn": 32
+          }
+        }
+      ]
+    }
+  }
+}

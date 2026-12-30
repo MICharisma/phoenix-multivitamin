@@ -1,0 +1,58 @@
+{
+  "title": "Rovaniemi aurora desk",
+  "source": "aurora_desk_live.ex",
+  "steps": [
+    {
+      "label": "Count a click at Aino’s aurora desk",
+      "api": "update/3",
+      "regions": [
+        {
+          "name": "update-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Leave the desk for the cabin",
+      "api": "push_navigate/2",
+      "regions": [
+        {
+          "name": "push-navigate-2",
+          "role": "primary"
+        },
+        {
+          "name": "update-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Start a fresh counter for the ATR crew",
+      "api": "mount/3",
+      "regions": [
+        {
+          "name": "aurora_cabin_live.ex#mount-3",
+          "role": "primary"
+        },
+        {
+          "name": "push-navigate-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Find the aircraft in the cabin with zero desk clicks",
+      "api": "follow_redirect/3",
+      "regions": [
+        {
+          "name": "aurora_desk_live_test.exs#follow-redirect-3",
+          "role": "primary"
+        },
+        {
+          "name": "aurora_cabin_live.ex#mount-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

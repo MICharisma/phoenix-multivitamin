@@ -1,0 +1,72 @@
+{
+  "title": "Bishkek Ala-Too scan",
+  "source": "ala_too_scan_live.ex",
+  "steps": [
+    {
+      "label": "Set up two independent image queues",
+      "api": "allow_upload/3",
+      "regions": [
+        {
+          "name": "allow-upload-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Add a preview for the overview",
+      "api": "upload_queue/1",
+      "regions": [
+        {
+          "name": "upload-queue-1",
+          "role": "primary"
+        },
+        {
+          "name": "allow-upload-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Label the detail with its own byte count",
+      "api": ":let",
+      "regions": [
+        {
+          "name": "let",
+          "role": "primary"
+        },
+        {
+          "name": "upload-queue-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Wait for both pictures before consuming either",
+      "api": "with",
+      "regions": [
+        {
+          "name": "with",
+          "role": "primary"
+        },
+        {
+          "name": "let",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Try the overview alone and then submit the pair",
+      "api": "render_submit/1",
+      "regions": [
+        {
+          "name": "ala_too_scan_live_test.exs#render-submit-1",
+          "role": "primary"
+        },
+        {
+          "name": "with",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

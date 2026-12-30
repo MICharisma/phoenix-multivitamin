@@ -1,0 +1,58 @@
+{
+  "title": "Dubai Emirates context",
+  "source": "emirates_context_live.ex",
+  "steps": [
+    {
+      "label": "Set Layla’s board to Arabic",
+      "api": "Gettext.put_locale/2",
+      "regions": [
+        {
+          "name": "gettext-put-locale-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give the word open a different context on each surface",
+      "api": "pgettext/2",
+      "regions": [
+        {
+          "name": "pgettext-2",
+          "role": "primary"
+        },
+        {
+          "name": "gettext-put-locale-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the two translations of a single English word",
+      "api": "Gettext.pgettext/4",
+      "regions": [
+        {
+          "name": "emirates_context_live_test.exs#gettext-pgettext-4",
+          "role": "primary"
+        },
+        {
+          "name": "pgettext-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Paint both states on the same board",
+      "api": "render_click/1",
+      "regions": [
+        {
+          "name": "emirates_context_live_test.exs#render-click-1",
+          "role": "primary"
+        },
+        {
+          "name": "emirates_context_live_test.exs#gettext-pgettext-4",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

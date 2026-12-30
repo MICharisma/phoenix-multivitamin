@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "emeraude_socket.ex": {
+      "regions": [
+        {
+          "name": "map-fetch-2",
+          "startLine": 13,
+          "endLine": 20,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 24,
+            "endLine": 15,
+            "endColumn": 33
+          }
+        }
+      ]
+    },
+    "emeraude_channel.ex": {
+      "regions": [
+        {
+          "name": "join-3",
+          "startLine": 8,
+          "endLine": 25,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 19,
+            "endLine": 15,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "broadcast-3",
+          "startLine": 36,
+          "endLine": 45,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 4,
+            "endLine": 38,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "reply",
+          "startLine": 47,
+          "endLine": 49,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 14,
+            "endLine": 48,
+            "endColumn": 20
+          }
+        }
+      ]
+    },
+    "emeraude_talk_live.ex": {
+      "regions": [
+        {
+          "name": "channel-join",
+          "startLine": 67,
+          "endLine": 107,
+          "focus": {
+            "startLine": 92,
+            "startColumn": 22,
+            "endLine": 92,
+            "endColumn": 28
+          }
+        }
+      ]
+    }
+  }
+}

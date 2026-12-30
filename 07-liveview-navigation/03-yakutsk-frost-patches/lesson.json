@@ -1,0 +1,44 @@
+{
+  "title": "Yakutsk frost patches",
+  "source": "frost_patches_live.ex",
+  "steps": [
+    {
+      "label": "Give Sardaana a link to the south stand",
+      "api": "link/1",
+      "regions": [
+        {
+          "name": "link-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Read the stand name or start at north",
+      "api": "handle_params/3",
+      "regions": [
+        {
+          "name": "handle-params-3",
+          "role": "primary"
+        },
+        {
+          "name": "link-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the mount count beside the changed stand",
+      "api": "assign/3",
+      "regions": [
+        {
+          "name": "assign-3",
+          "role": "primary"
+        },
+        {
+          "name": "handle-params-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

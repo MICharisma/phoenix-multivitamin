@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "files": {
+    "chinook_brief_controller.ex": {
+      "regions": [
+        {
+          "name": "put-status-2",
+          "startLine": 12,
+          "endLine": 14,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 18,
+            "endLine": 14,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "render-3",
+          "startLine": 15,
+          "endLine": 22,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 7,
+            "endLine": 15,
+            "endColumn": 19
+          }
+        }
+      ]
+    },
+    "chinook_brief_html.ex": {
+      "regions": [
+        {
+          "name": "show-1",
+          "startLine": 13,
+          "endLine": 16,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 23,
+            "endLine": 15,
+            "endColumn": 35
+          }
+        }
+      ]
+    }
+  }
+}

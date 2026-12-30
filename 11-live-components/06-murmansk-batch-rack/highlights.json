@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "batch_rack_live.ex": {
+      "regions": [
+        {
+          "name": "live-component-1",
+          "startLine": 35,
+          "endLine": 35,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 23,
+            "endLine": 35,
+            "endColumn": 27
+          }
+        }
+      ]
+    },
+    "batch_cell.ex": {
+      "regions": [
+        {
+          "name": "update-many-1",
+          "startLine": 13,
+          "endLine": 14,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 17,
+            "endLine": 14,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "enum-map-2",
+          "startLine": 16,
+          "endLine": 22,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 22,
+            "endLine": 19,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "render-1",
+          "startLine": 27,
+          "endLine": 30,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 31,
+            "endLine": 29,
+            "endColumn": 42
+          }
+        }
+      ]
+    },
+    "batch_rack_live_test.exs": {
+      "regions": [
+        {
+          "name": "has-element-3",
+          "startLine": 9,
+          "endLine": 14,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 31,
+            "endLine": 14,
+            "endColumn": 46
+          }
+        }
+      ]
+    }
+  }
+}

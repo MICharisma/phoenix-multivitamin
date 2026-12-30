@@ -1,0 +1,64 @@
+{
+  "title": "Ilulissat ice logger",
+  "source": "ilulissat_ice_watch.ex",
+  "steps": [
+    {
+      "label": "Choose the watch slug as the path segment",
+      "api": "Phoenix.Param",
+      "regions": [
+        {
+          "name": "phoenix-param",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Pass a whole watch record to the route",
+      "api": "watch_path/1",
+      "regions": [
+        {
+          "name": "ice_logger_live.ex#watch-path-1",
+          "role": "primary"
+        },
+        {
+          "name": "phoenix-param",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Let the sigil escape a name with a space",
+      "api": "is_binary",
+      "regions": [
+        {
+          "name": "ice_logger_live.ex#is-binary",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Expand several slugs into consecutive segments",
+      "api": "is_list",
+      "regions": [
+        {
+          "name": "ice_logger_live.ex#is-list",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Compare the dawn, dusk and encoded paths",
+      "api": "assign/3",
+      "regions": [
+        {
+          "name": "ice_logger_live.ex#assign-3",
+          "role": "primary"
+        },
+        {
+          "name": "ice_logger_live.ex#watch-path-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

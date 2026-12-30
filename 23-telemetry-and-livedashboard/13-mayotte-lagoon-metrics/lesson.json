@@ -1,0 +1,86 @@
+{
+  "title": "Mayotte lagoon metrics",
+  "source": "lagoon_metrics.ex",
+  "steps": [
+    {
+      "label": "Track crossings and the latest depth reading",
+      "api": "last_value/2",
+      "regions": [
+        {
+          "name": "last-value-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Choose bucket boundaries for clearing a slot",
+      "api": "distribution/2",
+      "regions": [
+        {
+          "name": "distribution-2",
+          "role": "primary"
+        },
+        {
+          "name": "last-value-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Publish the clearance time in native units",
+      "api": "System.convert_time_unit/3",
+      "regions": [
+        {
+          "name": "system-convert-time-unit-3",
+          "role": "primary"
+        },
+        {
+          "name": "last-value-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Subscribe the lagoon board to its event set",
+      "api": ":telemetry.attach_many/4",
+      "regions": [
+        {
+          "name": "lagoon_metrics_live.ex#telemetry-attach-many-4",
+          "role": "primary"
+        },
+        {
+          "name": "system-convert-time-unit-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Convert the duration back for the board",
+      "api": "System.convert_time_unit/3",
+      "regions": [
+        {
+          "name": "lagoon_metrics_live.ex#system-convert-time-unit-3-5",
+          "role": "primary"
+        },
+        {
+          "name": "lagoon_metrics_live.ex#telemetry-attach-many-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify the measurements on the wire",
+      "api": "assert_receive",
+      "regions": [
+        {
+          "name": "lagoon_metrics_live_test.exs#assert-receive",
+          "role": "primary"
+        },
+        {
+          "name": "system-convert-time-unit-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

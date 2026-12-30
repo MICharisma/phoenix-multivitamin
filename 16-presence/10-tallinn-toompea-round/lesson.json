@@ -1,0 +1,72 @@
+{
+  "title": "Tallinn Toompea round",
+  "source": "toompea_round_live.ex",
+  "steps": [
+    {
+      "label": "Key each row by inspector",
+      "api": "stream_configure/3",
+      "regions": [
+        {
+          "name": "stream-configure-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Visit each changed inspector once",
+      "api": "Enum.uniq/1",
+      "regions": [
+        {
+          "name": "enum-uniq-1",
+          "role": "primary"
+        },
+        {
+          "name": "stream-configure-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Remove a row after the last tablet leaves",
+      "api": "Presence.get_by_key/2",
+      "regions": [
+        {
+          "name": "presence-get-by-key-2",
+          "role": "primary"
+        },
+        {
+          "name": "enum-uniq-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Refresh an inspector who still has a screen",
+      "api": "stream_insert/3",
+      "regions": [
+        {
+          "name": "stream-insert-3",
+          "role": "primary"
+        },
+        {
+          "name": "presence-get-by-key-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Show the vehicle and console count together",
+      "api": "to_row/1",
+      "regions": [
+        {
+          "name": "to-row-1",
+          "role": "primary"
+        },
+        {
+          "name": "stream-insert-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

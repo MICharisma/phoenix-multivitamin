@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "jetstream_table_live.ex": {
+      "regions": [
+        {
+          "name": "string-to-integer",
+          "startLine": 41,
+          "endLine": 43,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 12,
+            "endLine": 42,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "assign-3",
+          "startLine": 44,
+          "endLine": 51,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 15,
+            "endLine": 47,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "phx-throttle",
+          "startLine": 102,
+          "endLine": 110,
+          "focus": {
+            "startLine": 107,
+            "startColumn": 10,
+            "endLine": 107,
+            "endColumn": 22
+          }
+        }
+      ]
+    },
+    "jetstream_table_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-click-1",
+          "startLine": 16,
+          "endLine": 24,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 37,
+            "endLine": 19,
+            "endColumn": 49
+          }
+        }
+      ]
+    }
+  }
+}

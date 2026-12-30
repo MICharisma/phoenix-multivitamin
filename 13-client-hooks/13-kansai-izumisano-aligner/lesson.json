@@ -1,0 +1,114 @@
+{
+  "title": "Kansai Izumisano aligner",
+  "source": "kansai_alignment.ex",
+  "steps": [
+    {
+      "label": "Define Haruka’s stand and tolerance",
+      "api": "defstruct",
+      "regions": [
+        {
+          "name": "defstruct",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Mount the paired sensors",
+      "api": "phx-hook",
+      "regions": [
+        {
+          "name": "izumisano_aligner_live.ex#phx-hook",
+          "role": "primary"
+        },
+        {
+          "name": "defstruct",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send one measurement at the current sequence",
+      "api": "pushEvent",
+      "regions": [
+        {
+          "name": "izumisano_aligner_live.ex#pushevent",
+          "role": "primary"
+        },
+        {
+          "name": "izumisano_aligner_live.ex#phx-hook",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Require an open instrument and the expected number",
+      "api": "when",
+      "regions": [
+        {
+          "name": "izumisano_aligner_live.ex#when",
+          "role": "primary"
+        },
+        {
+          "name": "izumisano_aligner_live.ex#pushevent",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Calculate offset and spread from both sensors",
+      "api": "measure/2",
+      "regions": [
+        {
+          "name": "measure-2",
+          "role": "primary"
+        },
+        {
+          "name": "izumisano_aligner_live.ex#when",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Advance the sequence only on success",
+      "api": "push_event/3",
+      "regions": [
+        {
+          "name": "izumisano_aligner_live.ex#push-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "measure-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Format one label for both displays",
+      "api": "String.Chars",
+      "regions": [
+        {
+          "name": "alignment_chars.ex#string-chars",
+          "role": "primary"
+        },
+        {
+          "name": "izumisano_aligner_live.ex#push-event-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send the label and tolerance result together",
+      "api": "alignment_snapshot/1",
+      "regions": [
+        {
+          "name": "izumisano_aligner_live.ex#alignment-snapshot-1",
+          "role": "primary"
+        },
+        {
+          "name": "alignment_chars.ex#string-chars",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

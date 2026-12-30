@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "silk_road_scan_live.ex": {
+      "regions": [
+        {
+          "name": "keyword-merge-2",
+          "startLine": 15,
+          "endLine": 15,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 13,
+            "endLine": 15,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "allow-upload-3",
+          "startLine": 20,
+          "endLine": 20,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 42,
+            "endLine": 20,
+            "endColumn": 48
+          }
+        },
+        {
+          "name": "enum-sort-1",
+          "startLine": 30,
+          "endLine": 44,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 27,
+            "endLine": 38,
+            "endColumn": 36
+          }
+        }
+      ]
+    },
+    "silk_road_scan_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-upload-2",
+          "startLine": 19,
+          "endLine": 24,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 63,
+            "endLine": 20,
+            "endColumn": 71
+          }
+        }
+      ]
+    }
+  }
+}

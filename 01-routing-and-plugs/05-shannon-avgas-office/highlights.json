@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "avgas_controller.ex": {
+      "regions": [
+        {
+          "name": "plug-with-opts",
+          "startLine": 12,
+          "endLine": 15,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 2,
+            "endLine": 12,
+            "endColumn": 46
+          }
+        },
+        {
+          "name": "render-office",
+          "startLine": 17,
+          "endLine": 22,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 7,
+            "endLine": 21,
+            "endColumn": 20
+          }
+        }
+      ]
+    },
+    "avgas_plug.ex": {
+      "regions": [
+        {
+          "name": "transform-opts",
+          "startLine": 5,
+          "endLine": 11,
+          "focus": {
+            "startLine": 5,
+            "startColumn": 2,
+            "endLine": 5,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "receive-map",
+          "startLine": 13,
+          "endLine": 20,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 17,
+            "endLine": 13,
+            "endColumn": 62
+          }
+        }
+      ]
+    }
+  }
+}

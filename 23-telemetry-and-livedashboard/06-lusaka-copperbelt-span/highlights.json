@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "files": {
+    "copperbelt_span.ex": {
+      "regions": [
+        {
+          "name": "telemetry-span-3",
+          "startLine": 17,
+          "endLine": 21,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 6,
+            "endLine": 21,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "raise",
+          "startLine": 22,
+          "endLine": 30,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 12,
+            "endLine": 24,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "rescue",
+          "startLine": 31,
+          "endLine": 35,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 15,
+            "endLine": 32,
+            "endColumn": 28
+          }
+        }
+      ]
+    },
+    "copperbelt_span_live.ex": {
+      "regions": [
+        {
+          "name": "telemetry-attach-many-4",
+          "startLine": 80,
+          "endLine": 92,
+          "focus": {
+            "startLine": 91,
+            "startColumn": 30,
+            "endLine": 91,
+            "endColumn": 37
+          }
+        }
+      ]
+    },
+    "copperbelt_span_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert-receive",
+          "startLine": 37,
+          "endLine": 47,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 27,
+            "endLine": 43,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "refute-receive",
+          "startLine": 56,
+          "endLine": 66,
+          "focus": {
+            "startLine": 65,
+            "startColumn": 4,
+            "endLine": 65,
+            "endColumn": 18
+          }
+        }
+      ]
+    }
+  }
+}

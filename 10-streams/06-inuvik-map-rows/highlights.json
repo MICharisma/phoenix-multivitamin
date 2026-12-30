@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "map_rows_live.ex": {
+      "regions": [
+        {
+          "name": "stream-configure-3",
+          "startLine": 15,
+          "endLine": 15,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 34,
+            "endLine": 15,
+            "endColumn": 41
+          }
+        },
+        {
+          "name": "stream-3",
+          "startLine": 16,
+          "endLine": 16,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 33,
+            "endLine": 16,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "stream-insert-3",
+          "startLine": 20,
+          "endLine": 22,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 54,
+            "endLine": 21,
+            "endColumn": 59
+          }
+        },
+        {
+          "name": "for",
+          "startLine": 42,
+          "endLine": 44,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 49,
+            "endLine": 43,
+            "endColumn": 56
+          }
+        }
+      ]
+    }
+  }
+}

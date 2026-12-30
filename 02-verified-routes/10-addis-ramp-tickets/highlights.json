@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "files": {
+    "addis_ramp_kiosk.ex": {
+      "regions": [
+        {
+          "name": "phoenix-router",
+          "startLine": 3,
+          "endLine": 5,
+          "focus": {
+            "startLine": 5,
+            "startColumn": 2,
+            "endLine": 5,
+            "endColumn": 12
+          }
+        }
+      ]
+    },
+    "addis_ramp_lane_controller.ex": {
+      "regions": [
+        {
+          "name": "path-2",
+          "startLine": 18,
+          "endLine": 20,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 15,
+            "endLine": 20,
+            "endColumn": 24
+          }
+        }
+      ]
+    },
+    "ramp_tickets_live.ex": {
+      "regions": [
+        {
+          "name": "sigil-p-2",
+          "startLine": 26,
+          "endLine": 28,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 4,
+            "endLine": 27,
+            "endColumn": 6
+          }
+        }
+      ]
+    }
+  }
+}

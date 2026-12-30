@@ -1,0 +1,58 @@
+{
+  "title": "Langkawi cable bells",
+  "source": "cable_bells_live.ex",
+  "steps": [
+    {
+      "label": "Pair each rescue program with a cadence",
+      "api": "Map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Accept a known program from Suri",
+      "api": "is_map_key/2",
+      "regions": [
+        {
+          "name": "is-map-key-2",
+          "role": "primary"
+        },
+        {
+          "name": "map",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Carry its name and delay through the patch",
+      "api": "data-bell-label",
+      "regions": [
+        {
+          "name": "data-bell-label",
+          "role": "primary"
+        },
+        {
+          "name": "is-map-key-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Retire the old interval before scheduling the new bell",
+      "api": "updated",
+      "regions": [
+        {
+          "name": "updated",
+          "role": "primary"
+        },
+        {
+          "name": "data-bell-label",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

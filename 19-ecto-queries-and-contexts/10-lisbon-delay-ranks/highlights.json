@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "delay_ranks.ex": {
+      "regions": [
+        {
+          "name": "windows-3",
+          "startLine": 14,
+          "endLine": 22,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 12,
+            "endLine": 19,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "over-2",
+          "startLine": 23,
+          "endLine": 29,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 21,
+            "endLine": 28,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "subquery-1",
+          "startLine": 31,
+          "endLine": 32,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 25,
+            "endLine": 31,
+            "endColumn": 33
+          }
+        }
+      ]
+    },
+    "delay_ranks_live.ex": {
+      "regions": [
+        {
+          "name": "for",
+          "startLine": 42,
+          "endLine": 44,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 12,
+            "endLine": 43,
+            "endColumn": 22
+          }
+        }
+      ]
+    },
+    "delay_ranks_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert",
+          "startLine": 12,
+          "endLine": 18,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 25,
+            "endLine": 17,
+            "endColumn": 32
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "harmattan_metar_controller.ex": {
+      "regions": [
+        {
+          "name": "get-format-1",
+          "startLine": 22,
+          "endLine": 23,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 13,
+            "endLine": 23,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "json-2",
+          "startLine": 25,
+          "endLine": 27,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 8,
+            "endLine": 27,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "render-2",
+          "startLine": 29,
+          "endLine": 36,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 11,
+            "endLine": 35,
+            "endColumn": 24
+          }
+        }
+      ]
+    },
+    "harmattan_metar_html.ex": {
+      "regions": [
+        {
+          "name": "show-1",
+          "startLine": 21,
+          "endLine": 26,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 31,
+            "endLine": 24,
+            "endColumn": 43
+          }
+        }
+      ]
+    }
+  }
+}

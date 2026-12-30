@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "files": {
+    "fuel_slip.ex": {
+      "regions": [
+        {
+          "name": "validate-number-3",
+          "startLine": 17,
+          "endLine": 23,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 7,
+            "endLine": 21,
+            "endColumn": 22
+          }
+        }
+      ]
+    },
+    "fuel_form_live.ex": {
+      "regions": [
+        {
+          "name": "to-form-2",
+          "startLine": 25,
+          "endLine": 33,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 9,
+            "endLine": 30,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "ecto-changeset-apply-action-2",
+          "startLine": 35,
+          "endLine": 48,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 24,
+            "endLine": 38,
+            "endColumn": 36
+          }
+        }
+      ]
+    },
+    "fuel_form_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-change-1",
+          "startLine": 8,
+          "endLine": 17,
+          "focus": {
+            "startLine": 8,
+            "startColumn": 8,
+            "endLine": 8,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "render-submit-1",
+          "startLine": 19,
+          "endLine": 27,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 20,
+            "endLine": 19,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "refute",
+          "startLine": 29,
+          "endLine": 34,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 4,
+            "endLine": 33,
+            "endColumn": 10
+          }
+        }
+      ]
+    }
+  }
+}

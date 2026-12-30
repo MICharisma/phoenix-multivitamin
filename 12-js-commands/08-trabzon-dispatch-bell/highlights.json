@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "dispatch_bell_live.ex": {
+      "regions": [
+        {
+          "name": "js-dispatch-2",
+          "startLine": 32,
+          "endLine": 38,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 64,
+            "endLine": 35,
+            "endColumn": 71
+          }
+        },
+        {
+          "name": "phx-hook",
+          "startLine": 40,
+          "endLine": 42,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 49,
+            "endLine": 40,
+            "endColumn": 58
+          }
+        },
+        {
+          "name": "colocatedhook",
+          "startLine": 43,
+          "endLine": 52,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 64,
+            "endLine": 48,
+            "endColumn": 76
+          }
+        }
+      ]
+    }
+  }
+}

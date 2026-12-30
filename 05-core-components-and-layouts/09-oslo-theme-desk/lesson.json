@@ -1,0 +1,58 @@
+{
+  "title": "Oslo theme desk",
+  "source": "theme_desk_live.ex",
+  "steps": [
+    {
+      "label": "Bring the catalog header into Ingrid’s night desk",
+      "api": "Layouts.catalog/1",
+      "regions": [
+        {
+          "name": "layouts-catalog-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep the station’s own surface small",
+      "api": "render/1",
+      "regions": [
+        {
+          "name": "render-1",
+          "role": "primary"
+        },
+        {
+          "name": "layouts-catalog-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Find all three theme choices in the header",
+      "api": "has_element?/2",
+      "regions": [
+        {
+          "name": "theme_desk_live_test.exs#has-element-2",
+          "role": "primary"
+        },
+        {
+          "name": "render-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Rule out a second toggle inside the desk",
+      "api": "refute/1",
+      "regions": [
+        {
+          "name": "theme_desk_live_test.exs#refute-1",
+          "role": "primary"
+        },
+        {
+          "name": "theme_desk_live_test.exs#has-element-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

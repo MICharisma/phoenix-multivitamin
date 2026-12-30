@@ -1,0 +1,86 @@
+{
+  "title": "Petropavlovsk capstone rack",
+  "source": "capstone_rack_live.ex",
+  "steps": [
+    {
+      "label": "Give each site a cell on Yegor’s rack",
+      "api": "live_component/1",
+      "regions": [
+        {
+          "name": "live-component-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Assign the sites together by id",
+      "api": "update_many/1",
+      "regions": [
+        {
+          "name": "rack_cell.ex#update-many-1",
+          "role": "primary"
+        },
+        {
+          "name": "live-component-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Address the hail to the clicked cell",
+      "api": "phx-target",
+      "regions": [
+        {
+          "name": "rack_cell.ex#phx-target",
+          "role": "primary"
+        },
+        {
+          "name": "rack_cell.ex#update-many-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Take the site name from its socket",
+      "api": "send/2",
+      "regions": [
+        {
+          "name": "rack_cell.ex#send-2",
+          "role": "primary"
+        },
+        {
+          "name": "rack_cell.ex#phx-target",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Announce the last hail on the parent",
+      "api": "handle_info/2",
+      "regions": [
+        {
+          "name": "handle-info-2",
+          "role": "primary"
+        },
+        {
+          "name": "rack_cell.ex#send-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify a stray site parameter cannot change the caller",
+      "api": "render_click/2",
+      "regions": [
+        {
+          "name": "capstone_rack_live_test.exs#render-click-2",
+          "role": "primary"
+        },
+        {
+          "name": "handle-info-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "files": {
+    "sharjah_creek_hails.ex": {
+      "regions": [
+        {
+          "name": "pubsub-subscribe-2",
+          "startLine": 9,
+          "endLine": 9,
+          "focus": {
+            "startLine": 9,
+            "startColumn": 6,
+            "endLine": 9,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "tap-2",
+          "startLine": 20,
+          "endLine": 25,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 7,
+            "endLine": 24,
+            "endColumn": 11
+          }
+        },
+        {
+          "name": "pubsub-broadcast-3",
+          "startLine": 27,
+          "endLine": 31,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 19,
+            "endLine": 28,
+            "endColumn": 28
+          }
+        }
+      ]
+    },
+    "sharjah_creek_hail.ex": {
+      "regions": [
+        {
+          "name": "update-change-3",
+          "startLine": 17,
+          "endLine": 23,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 7,
+            "endLine": 21,
+            "endColumn": 20
+          }
+        }
+      ]
+    },
+    "creek_hail_live.ex": {
+      "regions": [
+        {
+          "name": "stream-insert-4",
+          "startLine": 43,
+          "endLine": 45,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 58,
+            "endLine": 44,
+            "endColumn": 67
+          }
+        }
+      ]
+    },
+    "creek_hail_live_test.exs": {
+      "regions": [
+        {
+          "name": "refute-received-1",
+          "startLine": 50,
+          "endLine": 54,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 4,
+            "endLine": 53,
+            "endColumn": 19
+          }
+        }
+      ]
+    }
+  }
+}

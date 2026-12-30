@@ -1,0 +1,44 @@
+{
+  "title": "La Ferté-Alais signal flags",
+  "source": "signal_flags_live.ex",
+  "steps": [
+    {
+      "label": "Give the day and night boards separate checked paths",
+      "api": "sigil_p/2",
+      "regions": [
+        {
+          "name": "sigil-p-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Select the board for this watch",
+      "api": "live_action",
+      "regions": [
+        {
+          "name": "live-action",
+          "role": "primary"
+        },
+        {
+          "name": "sigil-p-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Let Clémence switch boards from either page",
+      "api": "link/1",
+      "regions": [
+        {
+          "name": "link-1",
+          "role": "primary"
+        },
+        {
+          "name": "live-action",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

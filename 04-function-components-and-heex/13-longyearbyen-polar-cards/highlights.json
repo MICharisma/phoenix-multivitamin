@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "files": {
+    "polar_card_live.ex": {
+      "regions": [
+        {
+          "name": "slot-3",
+          "startLine": 49,
+          "endLine": 58,
+          "focus": {
+            "startLine": 49,
+            "startColumn": 7,
+            "endLine": 49,
+            "endColumn": 12
+          }
+        },
+        {
+          "name": "global",
+          "startLine": 62,
+          "endLine": 70,
+          "focus": {
+            "startLine": 66,
+            "startColumn": 8,
+            "endLine": 66,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "for",
+          "startLine": 72,
+          "endLine": 80,
+          "focus": {
+            "startLine": 76,
+            "startColumn": 15,
+            "endLine": 76,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "render-slot-1",
+          "startLine": 82,
+          "endLine": 82,
+          "focus": {
+            "startLine": 82,
+            "startColumn": 48,
+            "endLine": 82,
+            "endColumn": 54
+          }
+        },
+        {
+          "name": "key",
+          "startLine": 111,
+          "endLine": 119,
+          "focus": {
+            "startLine": 115,
+            "startColumn": 8,
+            "endLine": 115,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "pass",
+          "startLine": 120,
+          "endLine": 126,
+          "focus": {
+            "startLine": 121,
+            "startColumn": 15,
+            "endLine": 121,
+            "endColumn": 23
+          }
+        }
+      ]
+    }
+  }
+}

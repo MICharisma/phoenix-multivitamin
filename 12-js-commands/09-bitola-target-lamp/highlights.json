@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "files": {
+    "target_lamp_live.ex": {
+      "regions": [
+        {
+          "name": "js-add-class-2",
+          "startLine": 32,
+          "endLine": 38,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 39,
+            "endLine": 35,
+            "endColumn": 42
+          }
+        },
+        {
+          "name": "id",
+          "startLine": 40,
+          "endLine": 42,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 13,
+            "endLine": 40,
+            "endColumn": 26
+          }
+        }
+      ]
+    },
+    "target_lamp_live_test.exs": {
+      "regions": [
+        {
+          "name": "has-element-2",
+          "startLine": 9,
+          "endLine": 13,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 44,
+            "endLine": 12,
+            "endColumn": 53
+          }
+        }
+      ]
+    }
+  }
+}

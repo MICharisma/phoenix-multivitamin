@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "brief_push_live.ex": {
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "startLine": 20,
+          "endLine": 23,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 6,
+            "endLine": 21,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "put-flash-3",
+          "startLine": 25,
+          "endLine": 27,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 15,
+            "endLine": 26,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "assign-3",
+          "startLine": 44,
+          "endLine": 44,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 28,
+            "endLine": 44,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "js-push-3",
+          "startLine": 46,
+          "endLine": 61,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 13,
+            "endLine": 53,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "hidden",
+          "startLine": 63,
+          "endLine": 63,
+          "focus": {
+            "startLine": 63,
+            "startColumn": 27,
+            "endLine": 63,
+            "endColumn": 33
+          }
+        }
+      ]
+    }
+  }
+}

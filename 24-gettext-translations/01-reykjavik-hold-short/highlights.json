@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "reykjavik_gettext.ex": {
+      "regions": [
+        {
+          "name": "gettext-backend",
+          "startLine": 3,
+          "endLine": 5,
+          "focus": {
+            "startLine": 3,
+            "startColumn": 6,
+            "endLine": 3,
+            "endColumn": 21
+          }
+        }
+      ]
+    },
+    "hold_short_live.ex": {
+      "regions": [
+        {
+          "name": "use",
+          "startLine": 10,
+          "endLine": 11,
+          "focus": {
+            "startLine": 11,
+            "startColumn": 2,
+            "endLine": 11,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "gettext-put-locale-2",
+          "startLine": 13,
+          "endLine": 15,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 4,
+            "endLine": 15,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "gettext-1",
+          "startLine": 28,
+          "endLine": 30,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 42,
+            "endLine": 29,
+            "endColumn": 50
+          }
+        }
+      ]
+    },
+    "hold_short_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-click-1",
+          "startLine": 16,
+          "endLine": 20,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 11,
+            "endLine": 16,
+            "endColumn": 23
+          }
+        }
+      ]
+    }
+  }
+}

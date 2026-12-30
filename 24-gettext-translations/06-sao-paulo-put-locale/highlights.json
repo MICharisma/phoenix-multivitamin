@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "files": {
+    "put_locale_live.ex": {
+      "regions": [
+        {
+          "name": "supported",
+          "startLine": 12,
+          "endLine": 14,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 2,
+            "endLine": 14,
+            "endColumn": 12
+          }
+        },
+        {
+          "name": "handle-params-3",
+          "startLine": 29,
+          "endLine": 31,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 57,
+            "endLine": 30,
+            "endColumn": 68
+          }
+        },
+        {
+          "name": "handle-params-3-3",
+          "startLine": 33,
+          "endLine": 36,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 34,
+            "endLine": 33,
+            "endColumn": 42
+          }
+        },
+        {
+          "name": "gettext-put-locale-2",
+          "startLine": 38,
+          "endLine": 47,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 4,
+            "endLine": 39,
+            "endColumn": 22
+          }
+        }
+      ]
+    },
+    "put_locale_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-patch-2",
+          "startLine": 14,
+          "endLine": 19,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 11,
+            "endLine": 16,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "refute",
+          "startLine": 27,
+          "endLine": 32,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 4,
+            "endLine": 30,
+            "endColumn": 10
+          }
+        }
+      ]
+    }
+  }
+}

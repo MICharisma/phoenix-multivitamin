@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "komodo_cell.ex": {
+      "regions": [
+        {
+          "name": "send-2",
+          "startLine": 12,
+          "endLine": 17,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 4,
+            "endLine": 13,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "phx-target",
+          "startLine": 25,
+          "endLine": 33,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 20,
+            "endLine": 30,
+            "endColumn": 27
+          }
+        }
+      ]
+    },
+    "komodo_cell_live.ex": {
+      "regions": [
+        {
+          "name": "handle-params-3",
+          "startLine": 20,
+          "endLine": 23,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 30,
+            "endLine": 22,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "handle-info-2",
+          "startLine": 26,
+          "endLine": 31,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 5,
+            "endLine": 28,
+            "endColumn": 15
+          }
+        }
+      ]
+    }
+  }
+}

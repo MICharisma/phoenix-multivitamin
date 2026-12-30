@@ -1,0 +1,58 @@
+{
+  "title": "Ittoqqortoormiit ignore",
+  "source": "ignore_live.ex",
+  "steps": [
+    {
+      "label": "Leave the open attribute under browser control",
+      "api": "JS.ignore_attributes/2",
+      "regions": [
+        {
+          "name": "js-ignore-attributes-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Close the report locally",
+      "api": "form",
+      "regions": [
+        {
+          "name": "form",
+          "role": "primary"
+        },
+        {
+          "name": "js-ignore-attributes-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Request the next tick",
+      "api": "phx-click",
+      "regions": [
+        {
+          "name": "phx-click",
+          "role": "primary"
+        },
+        {
+          "name": "form",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Patch the tick while the dialog stays closed",
+      "api": "update/3",
+      "regions": [
+        {
+          "name": "update-3",
+          "role": "primary"
+        },
+        {
+          "name": "phx-click",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

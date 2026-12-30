@@ -1,0 +1,86 @@
+{
+  "title": "Oslo extract hangar",
+  "source": "hangar_plate.ex",
+  "steps": [
+    {
+      "label": "Require an aircraft tail and bay on Ingrid’s inspection plate",
+      "api": "@enforce_keys",
+      "regions": [
+        {
+          "name": "enforce-keys",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Park LN-NIE in Bay 3 with a Norwegian locale",
+      "api": "new/2",
+      "regions": [
+        {
+          "name": "extract_hangar_live.ex#new-2",
+          "role": "primary"
+        },
+        {
+          "name": "enforce-keys",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Give the extractor a literal hangar message",
+      "api": "gettext/1",
+      "regions": [
+        {
+          "name": "extract_hangar_live.ex#gettext-1",
+          "role": "primary"
+        },
+        {
+          "name": "extract_hangar_live.ex#new-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Add the stamp message from the button handler",
+      "api": "gettext/1",
+      "regions": [
+        {
+          "name": "extract_hangar_live.ex#gettext-1-4",
+          "role": "primary"
+        },
+        {
+          "name": "extract_hangar_live.ex#gettext-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare source IDs in the template with their Norwegian translations",
+      "api": "File.read!/1",
+      "regions": [
+        {
+          "name": "extract_hangar_live_test.exs#file-read-1",
+          "role": "primary"
+        },
+        {
+          "name": "extract_hangar_live.ex#gettext-1-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the stamped plate in the running hangar",
+      "api": "render_click/1",
+      "regions": [
+        {
+          "name": "extract_hangar_live_test.exs#render-click-1",
+          "role": "primary"
+        },
+        {
+          "name": "extract_hangar_live_test.exs#file-read-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

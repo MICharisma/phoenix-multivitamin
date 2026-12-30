@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "files": {
+    "timeout_live.ex": {
+      "regions": [
+        {
+          "name": "receive",
+          "startLine": 16,
+          "endLine": 22,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 7,
+            "endLine": 19,
+            "endColumn": 12
+          }
+        },
+        {
+          "name": "if",
+          "startLine": 40,
+          "endLine": 42,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 14,
+            "endLine": 42,
+            "endColumn": 30
+          }
+        }
+      ]
+    },
+    "timeout_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-async-1",
+          "startLine": 9,
+          "endLine": 15,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 20,
+            "endLine": 12,
+            "endColumn": 36
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "atis_feed_controller.ex": {
+      "regions": [
+        {
+          "name": "action-fallback",
+          "startLine": 11,
+          "endLine": 11,
+          "focus": {
+            "startLine": 11,
+            "startColumn": 2,
+            "endLine": 11,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "with",
+          "startLine": 29,
+          "endLine": 35,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 4,
+            "endLine": 30,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "ecto-changeset-apply-action",
+          "startLine": 39,
+          "endLine": 48,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 7,
+            "endLine": 47,
+            "endColumn": 34
+          }
+        }
+      ]
+    },
+    "atis_fallback.ex": {
+      "regions": [
+        {
+          "name": "ecto-changeset-traverse-errors",
+          "startLine": 11,
+          "endLine": 22,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 8,
+            "endLine": 17,
+            "endColumn": 38
+          }
+        }
+      ]
+    }
+  }
+}

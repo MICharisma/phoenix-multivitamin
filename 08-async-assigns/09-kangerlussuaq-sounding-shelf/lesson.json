@@ -1,0 +1,72 @@
+{
+  "title": "Kangerlussuaq sounding shelf",
+  "source": "sounding.ex",
+  "steps": [
+    {
+      "label": "Give Malik a shelf for temperatures",
+      "api": "schema/2",
+      "regions": [
+        {
+          "name": "schema-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Fetch just the newest sounding",
+      "api": "stream_async/4",
+      "regions": [
+        {
+          "name": "sounding_shelf_live.ex#stream-async-4",
+          "role": "primary"
+        },
+        {
+          "name": "schema-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Replace the shelf even when no row exists",
+      "api": ":reset",
+      "regions": [
+        {
+          "name": "sounding_shelf_live.ex#reset",
+          "role": "primary"
+        },
+        {
+          "name": "sounding_shelf_live.ex#stream-async-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Announce when the shelf opens",
+      "api": "async_result/1",
+      "regions": [
+        {
+          "name": "sounding_shelf_live.ex#async-result-1",
+          "role": "primary"
+        },
+        {
+          "name": "sounding_shelf_live.ex#reset",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Iterate the stream and keep the empty label in place",
+      "api": "phx-update",
+      "regions": [
+        {
+          "name": "sounding_shelf_live.ex#phx-update",
+          "role": "primary"
+        },
+        {
+          "name": "sounding_shelf_live.ex#async-result-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

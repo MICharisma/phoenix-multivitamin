@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "ice_city_upload_live.ex": {
+      "regions": [
+        {
+          "name": "allow-upload-3",
+          "startLine": 21,
+          "endLine": 26,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 17,
+            "endLine": 22,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "path-extname-1",
+          "startLine": 36,
+          "endLine": 41,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 32,
+            "endLine": 40,
+            "endColumn": 44
+          }
+        },
+        {
+          "name": "enum-frequencies-by-2",
+          "startLine": 43,
+          "endLine": 49,
+          "focus": {
+            "startLine": 45,
+            "startColumn": 11,
+            "endLine": 45,
+            "endColumn": 30
+          }
+        }
+      ]
+    },
+    "ice_city_upload_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-upload-2",
+          "startLine": 27,
+          "endLine": 37,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 69,
+            "endLine": 33,
+            "endColumn": 81
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Beja Alentejo migration",
+  "source": "apron_slips_migration.ex",
+  "steps": [
+    {
+      "label": "Create the apron table and index its stands",
+      "api": "up/0",
+      "regions": [
+        {
+          "name": "up-0",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Undo the index before dropping the table",
+      "api": "down/0",
+      "regions": [
+        {
+          "name": "down-0",
+          "role": "primary"
+        },
+        {
+          "name": "up-0",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Detect which migration directions are available",
+      "api": "function_exported?/3",
+      "regions": [
+        {
+          "name": "alentejo_migration_live.ex#function-exported-3",
+          "role": "primary"
+        },
+        {
+          "name": "down-0",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Post a slip against the new columns",
+      "api": "Repo.insert/1",
+      "regions": [
+        {
+          "name": "alentejo_migration_live.ex#repo-insert-1",
+          "role": "primary"
+        },
+        {
+          "name": "alentejo_migration_live.ex#function-exported-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read back the stand’s chocks status",
+      "api": "Repo.get_by!/2",
+      "regions": [
+        {
+          "name": "alentejo_migration_live_test.exs#repo-get-by-2",
+          "role": "primary"
+        },
+        {
+          "name": "alentejo_migration_live.ex#repo-insert-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

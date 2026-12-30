@@ -1,0 +1,86 @@
+{
+  "title": "Alderney Casquets wire",
+  "source": "casquets_socket.ex",
+  "steps": [
+    {
+      "label": "Tie a dispatcher and a desk to one shift",
+      "api": "Phoenix.Token.sign/4",
+      "regions": [
+        {
+          "name": "phoenix-token-sign-4",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Reject an expired shift before connecting",
+      "api": "Phoenix.Token.verify/4",
+      "regions": [
+        {
+          "name": "phoenix-token-verify-4",
+          "role": "primary"
+        },
+        {
+          "name": "phoenix-token-sign-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Return the Casquets reading to the signed-in dispatcher",
+      "api": "join/3",
+      "regions": [
+        {
+          "name": "casquets_channel.ex#join-3",
+          "role": "primary"
+        },
+        {
+          "name": "phoenix-token-verify-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Join the wire and light the desk lamp",
+      "api": "Socket.channel",
+      "regions": [
+        {
+          "name": "casquets_wire_live.ex#socket-channel",
+          "role": "primary"
+        },
+        {
+          "name": "casquets_channel.ex#join-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Address every socket on the same desk",
+      "api": "id/1",
+      "regions": [
+        {
+          "name": "id-1",
+          "role": "primary"
+        },
+        {
+          "name": "phoenix-token-verify-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Sign off the whole desk at once",
+      "api": "Endpoint.broadcast/3",
+      "regions": [
+        {
+          "name": "casquets_wire_live.ex#endpoint-broadcast-3",
+          "role": "primary"
+        },
+        {
+          "name": "id-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

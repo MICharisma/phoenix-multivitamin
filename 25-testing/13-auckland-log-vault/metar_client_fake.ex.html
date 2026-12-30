@@ -1,0 +1,27 @@
+﻿<pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0"><code><span class="line" data-line="1" data-region=""><span style="color:var(--shiki-token-comment)"># Testing · 13 · Auckland METAR fake</span></span>
+<span class="line" data-line="2" data-region=""><span style="color:var(--shiki-token-comment)">#</span></span>
+<span class="line" data-line="3" data-region=""><span style="color:var(--shiki-token-comment)"># Teaches:</span></span>
+<span class="line" data-line="4" data-region=""><span style="color:var(--shiki-token-comment)"># - A Fake module implements the behaviour without Mox</span></span>
+<span class="line" data-line="5" data-region=""></span>
+<span class="line" data-line="6" data-region=""><span style="color:var(--shiki-token-keyword)">defmodule</span><span style="color:var(--shiki-token-function)"> PhoenixMultivitamin</span><span style="color:var(--shiki-foreground)">.</span><span style="color:var(--shiki-token-function)">AucklandMetarClient</span><span style="color:var(--shiki-foreground)">.</span><span style="color:var(--shiki-token-function)">Fake</span><span style="color:var(--shiki-token-keyword)"> do</span></span>
+<span class="line" data-line="7" data-region=""><span style="color:var(--shiki-token-comment)">  @moduledoc false</span></span>
+<span class="line" data-line="8" data-region="behaviour"><span style="color:var(--shiki-foreground)">  </span><span class="mv-focus" data-region="behaviour"><span style="color:var(--shiki-foreground)">@behaviour</span></span><span style="color:var(--shiki-foreground)"> </span><span style="color:var(--shiki-token-function)">PhoenixMultivitamin</span><span style="color:var(--shiki-token-punctuation)">.</span><span style="color:var(--shiki-token-function)">AucklandMetarClient</span></span>
+<span class="line" data-line="9" data-region="behaviour"></span>
+<span class="line" data-line="10" data-region="behaviour"><span style="color:var(--shiki-foreground)">  @impl </span><span style="color:var(--shiki-token-constant)">true</span></span>
+<span class="line" data-line="11" data-region="behaviour"><span style="color:var(--shiki-token-keyword)">  def</span><span style="color:var(--shiki-token-function)"> fetch</span><span style="color:var(--shiki-foreground)">(station) </span><span style="color:var(--shiki-token-keyword)">do</span></span>
+<span class="line" data-line="12" data-region="behaviour"><span style="color:var(--shiki-token-keyword)">    case</span><span style="color:var(--shiki-foreground)"> station </span><span style="color:var(--shiki-token-keyword)">do</span></span>
+<span class="line" data-line="13" data-region="behaviour"><span style="color:var(--shiki-token-string-expression)">      "NZAA"</span><span style="color:var(--shiki-token-keyword)"> -></span></span>
+<span class="line" data-line="14" data-region="behaviour"><span style="color:var(--shiki-foreground)">        {:ok</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
+<span class="line" data-line="15" data-region="behaviour"><span style="color:var(--shiki-foreground)">         %{</span></span>
+<span class="line" data-line="16" data-region="behaviour"><span style="color:var(--shiki-foreground)">           station: </span><span style="color:var(--shiki-token-string-expression)">"NZAA"</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
+<span class="line" data-line="17" data-region="behaviour"><span style="color:var(--shiki-foreground)">           wind: </span><span style="color:var(--shiki-token-string-expression)">"24012KT"</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
+<span class="line" data-line="18" data-region="behaviour"><span style="color:var(--shiki-foreground)">           observer: </span><span style="color:var(--shiki-token-string-expression)">"Mere"</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
+<span class="line" data-line="19" data-region="behaviour"><span style="color:var(--shiki-foreground)">           craft: </span><span style="color:var(--shiki-token-string-expression)">"A320"</span></span>
+<span class="line" data-line="20" data-region="behaviour"><span style="color:var(--shiki-foreground)">         }}</span></span>
+<span class="line" data-line="21" data-region="behaviour"></span>
+<span class="line" data-line="22" data-region="behaviour"><span style="color:var(--shiki-foreground)">      other </span><span style="color:var(--shiki-token-keyword)">-></span></span>
+<span class="line" data-line="23" data-region="behaviour"><span style="color:var(--shiki-foreground)">        {:error</span><span style="color:var(--shiki-token-punctuation)">,</span><span style="color:var(--shiki-foreground)"> {:unknown_station</span><span style="color:var(--shiki-token-punctuation)">,</span><span style="color:var(--shiki-foreground)"> other}}</span></span>
+<span class="line" data-line="24" data-region="behaviour"><span style="color:var(--shiki-token-keyword)">    end</span></span>
+<span class="line" data-line="25" data-region="behaviour"><span style="color:var(--shiki-token-keyword)">  end</span></span>
+<span class="line" data-line="26" data-region=""><span style="color:var(--shiki-token-keyword)">end</span></span>
+<span class="line" data-line="27" data-region=""></span></code></pre>

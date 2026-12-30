@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "weather_round_live.ex": {
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "startLine": 26,
+          "endLine": 36,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 57,
+            "endLine": 26,
+            "endColumn": 65
+          }
+        },
+        {
+          "name": "stray-3",
+          "startLine": 38,
+          "endLine": 40,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 15,
+            "endLine": 39,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "phx-key",
+          "startLine": 76,
+          "endLine": 84,
+          "focus": {
+            "startLine": 76,
+            "startColumn": 66,
+            "endLine": 76,
+            "endColumn": 74
+          }
+        }
+      ]
+    },
+    "weather_round_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-keydown-2",
+          "startLine": 26,
+          "endLine": 32,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 7,
+            "endLine": 28,
+            "endColumn": 21
+          }
+        }
+      ]
+    }
+  }
+}

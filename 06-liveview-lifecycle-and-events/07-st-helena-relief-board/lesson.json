@@ -1,0 +1,54 @@
+{
+  "title": "St Helena relief board",
+  "source": "relief_board_live.ex",
+  "steps": [
+    {
+      "label": "Give the radio operator half a second to pause",
+      "api": "phx-debounce",
+      "regions": [
+        {
+          "name": "phx-debounce",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Post the latest text after the debounce",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "phx-debounce",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Hold the landing note until focus moves",
+      "api": "phx-debounce",
+      "regions": [
+        {
+          "name": "phx-debounce-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Identify which field sent the latest entry",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "handle-event-3-4",
+          "role": "primary"
+        },
+        {
+          "name": "phx-debounce-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

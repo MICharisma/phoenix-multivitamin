@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "files": {
+    "indian_ocean_wait_live.ex": {
+      "regions": [
+        {
+          "name": "endpoint-events",
+          "startLine": 12,
+          "endLine": 20,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 2,
+            "endLine": 12,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "make-ref-0",
+          "startLine": 24,
+          "endLine": 28,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 43,
+            "endLine": 24,
+            "endColumn": 51
+          }
+        },
+        {
+          "name": "telemetry-attach-many-4",
+          "startLine": 37,
+          "endLine": 50,
+          "focus": {
+            "startLine": 41,
+            "startColumn": 13,
+            "endLine": 41,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "enum-take-2",
+          "startLine": 80,
+          "endLine": 93,
+          "focus": {
+            "startLine": 92,
+            "startColumn": 37,
+            "endLine": 92,
+            "endColumn": 46
+          }
+        },
+        {
+          "name": "map-take-2",
+          "startLine": 95,
+          "endLine": 101,
+          "focus": {
+            "startLine": 98,
+            "startColumn": 29,
+            "endLine": 98,
+            "endColumn": 37
+          }
+        }
+      ]
+    },
+    "indian_ocean_wait_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert-receive",
+          "startLine": 32,
+          "endLine": 47,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 4,
+            "endLine": 36,
+            "endColumn": 18
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Payerne Roadster flight plate",
+  "source": "flight_plate_live.ex",
+  "steps": [
+    {
+      "label": "Declare the required plate fields and allowed kinds",
+      "api": "attr/3",
+      "regions": [
+        {
+          "name": "attr-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Leave the showroom puff count at its default",
+      "api": "flight_plate/1",
+      "regions": [
+        {
+          "name": "flight-plate-1",
+          "role": "primary"
+        },
+        {
+          "name": "attr-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Supply the prototype count explicitly",
+      "api": "flight_plate/1",
+      "regions": [
+        {
+          "name": "flight-plate-1-3",
+          "role": "primary"
+        },
+        {
+          "name": "attr-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Print the count alongside the thruster state",
+      "api": "puffs_line/1",
+      "regions": [
+        {
+          "name": "puffs-line-1",
+          "role": "primary"
+        },
+        {
+          "name": "flight-plate-1-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

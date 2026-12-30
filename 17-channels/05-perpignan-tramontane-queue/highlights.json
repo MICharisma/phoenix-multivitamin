@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "files": {
+    "tramontane_channel.ex": {
+      "regions": [
+        {
+          "name": "intercept-1",
+          "startLine": 4,
+          "endLine": 4,
+          "focus": {
+            "startLine": 4,
+            "startColumn": 2,
+            "endLine": 4,
+            "endColumn": 11
+          }
+        },
+        {
+          "name": "join-3",
+          "startLine": 9,
+          "endLine": 13,
+          "focus": {
+            "startLine": 10,
+            "startColumn": 22,
+            "endLine": 10,
+            "endColumn": 42
+          }
+        },
+        {
+          "name": "handle-out-3",
+          "startLine": 20,
+          "endLine": 33,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 11,
+            "endLine": 25,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "map-put-3",
+          "startLine": 35,
+          "endLine": 43,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 20,
+            "endLine": 39,
+            "endColumn": 30
+          }
+        }
+      ]
+    },
+    "tramontane_queue_live.ex": {
+      "regions": [
+        {
+          "name": "endpoint-broadcast-3",
+          "startLine": 38,
+          "endLine": 52,
+          "focus": {
+            "startLine": 46,
+            "startColumn": 29,
+            "endLine": 46,
+            "endColumn": 48
+          }
+        },
+        {
+          "name": "channel-on",
+          "startLine": 91,
+          "endLine": 135,
+          "focus": {
+            "startLine": 129,
+            "startColumn": 14,
+            "endLine": 129,
+            "endColumn": 19
+          }
+        }
+      ]
+    }
+  }
+}

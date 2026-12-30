@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "files": {
+    "los_rios_tokens.ex": {
+      "regions": [
+        {
+          "name": "phoenix-token-sign-4",
+          "startLine": 13,
+          "endLine": 17,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 4,
+            "endLine": 16,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "phoenix-token-verify-4",
+          "startLine": 19,
+          "endLine": 28,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 56,
+            "endLine": 21,
+            "endColumn": 63
+          }
+        }
+      ]
+    },
+    "los_rios_scope.ex": {
+      "regions": [
+        {
+          "name": "for-clerk-1",
+          "startLine": 10,
+          "endLine": 17,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 13,
+            "endLine": 13,
+            "endColumn": 24
+          }
+        }
+      ]
+    },
+    "los_rios_scope_live.ex": {
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "startLine": 32,
+          "endLine": 50,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 20,
+            "endLine": 38,
+            "endColumn": 33
+          }
+        }
+      ]
+    },
+    "los_rios_scope_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert",
+          "startLine": 11,
+          "endLine": 22,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 52,
+            "endLine": 21,
+            "endColumn": 61
+          }
+        },
+        {
+          "name": "render-submit-1",
+          "startLine": 48,
+          "endLine": 60,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 55,
+            "endLine": 48,
+            "endColumn": 68
+          }
+        }
+      ]
+    }
+  }
+}

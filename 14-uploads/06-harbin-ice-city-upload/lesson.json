@@ -1,0 +1,58 @@
+{
+  "title": "Harbin ice-city upload",
+  "source": "ice_city_upload_live.ex",
+  "steps": [
+    {
+      "label": "Accept either photographic format",
+      "api": "allow_upload/3",
+      "regions": [
+        {
+          "name": "allow-upload-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Normalize extensions on the receipts",
+      "api": "Path.extname/1",
+      "regions": [
+        {
+          "name": "path-extname-1",
+          "role": "primary"
+        },
+        {
+          "name": "allow-upload-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Count and sort the formats",
+      "api": "Enum.frequencies_by/2",
+      "regions": [
+        {
+          "name": "enum-frequencies-by-2",
+          "role": "primary"
+        },
+        {
+          "name": "path-extname-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Withdraw a text attachment from the photo queue",
+      "api": "render_upload/2",
+      "regions": [
+        {
+          "name": "ice_city_upload_live_test.exs#render-upload-2",
+          "role": "primary"
+        },
+        {
+          "name": "allow-upload-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

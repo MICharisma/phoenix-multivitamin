@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "metar_drum_live.ex": {
+      "regions": [
+        {
+          "name": "uri",
+          "startLine": 15,
+          "endLine": 15,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 14,
+            "endLine": 15,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "url-1",
+          "startLine": 24,
+          "endLine": 25,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 30,
+            "endLine": 25,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "url-2",
+          "startLine": 26,
+          "endLine": 29,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 7,
+            "endLine": 28,
+            "endColumn": 22
+          }
+        }
+      ]
+    },
+    "metar_drum_controller.ex": {
+      "regions": [
+        {
+          "name": "put-router-url-2",
+          "startLine": 11,
+          "endLine": 15,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 11,
+            "endLine": 12,
+            "endColumn": 25
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Eilat desert banner",
+  "source": "desert_banner_live.ex",
+  "steps": [
+    {
+      "label": "Start Noa’s pressure field at 1011",
+      "api": "to_form/1",
+      "regions": [
+        {
+          "name": "to-form-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Replace the field styles while keeping its form binding",
+      "api": "input/1",
+      "regions": [
+        {
+          "name": "input-1",
+          "role": "primary"
+        },
+        {
+          "name": "to-form-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Apply a new reading on change",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "input-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check that 1008 still reaches the board",
+      "api": "render_change/2",
+      "regions": [
+        {
+          "name": "desert_banner_live_test.exs#render-change-2",
+          "role": "primary"
+        },
+        {
+          "name": "handle-event-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

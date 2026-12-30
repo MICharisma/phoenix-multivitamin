@@ -1,0 +1,72 @@
+{
+  "title": "Tbilisi Mtatsminda relief",
+  "source": "mtatsminda_relief.ex",
+  "steps": [
+    {
+      "label": "Check the station, replacement and duration",
+      "api": "with",
+      "regions": [
+        {
+          "name": "with",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Publish a relief before clearing the name",
+      "api": "PubSub.broadcast/3",
+      "regions": [
+        {
+          "name": "mtatsminda_relief_live.ex#pubsub-broadcast-3",
+          "role": "primary"
+        },
+        {
+          "name": "with",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the entered rota on rejection",
+      "api": "put_flash/3",
+      "regions": [
+        {
+          "name": "mtatsminda_relief_live.ex#put-flash-3",
+          "role": "primary"
+        },
+        {
+          "name": "mtatsminda_relief_live.ex#pubsub-broadcast-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the relief on a separate subscriber",
+      "api": "assert_receive/2",
+      "regions": [
+        {
+          "name": "mtatsminda_relief_live_test.exs#assert-receive-2",
+          "role": "primary"
+        },
+        {
+          "name": "mtatsminda_relief_live.ex#put-flash-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify the sending desk never joined the topic",
+      "api": "PubSub",
+      "regions": [
+        {
+          "name": "mtatsminda_relief_live_test.exs#pubsub",
+          "role": "primary"
+        },
+        {
+          "name": "mtatsminda_relief_live_test.exs#assert-receive-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

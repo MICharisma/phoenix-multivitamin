@@ -1,0 +1,58 @@
+{
+  "title": "Gifu autoclave card",
+  "source": "autoclave_card_live.ex",
+  "steps": [
+    {
+      "label": "Send the autoclave reading only on focus loss",
+      "api": "phx-blur",
+      "regions": [
+        {
+          "name": "phx-blur",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Require a positive whole reading with no leftover characters",
+      "api": "Integer.parse",
+      "regions": [
+        {
+          "name": "integer-parse",
+          "role": "primary"
+        },
+        {
+          "name": "phx-blur",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the previous temperature if a reading is incomplete",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "integer-parse",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Post the cure time separately on its own blur",
+      "api": "assign/2",
+      "regions": [
+        {
+          "name": "assign-2",
+          "role": "primary"
+        },
+        {
+          "name": "integer-parse",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

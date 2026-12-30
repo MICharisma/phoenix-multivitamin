@@ -1,0 +1,82 @@
+{
+  "title": "Constanța Black Sea wire",
+  "source": "black_sea_wire_live.ex",
+  "steps": [
+    {
+      "label": "Pack a track report in the browser",
+      "api": "DataView",
+      "regions": [
+        {
+          "name": "dataview",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Decode the transponder and check the heading",
+      "api": "<<>>",
+      "regions": [
+        {
+          "name": "black_sea_channel.ex#expression",
+          "role": "primary"
+        },
+        {
+          "name": "dataview",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Publish a readable track with a fuel warning",
+      "api": "broadcast!/3",
+      "regions": [
+        {
+          "name": "black_sea_channel.ex#broadcast-3",
+          "role": "primary"
+        },
+        {
+          "name": "black_sea_channel.ex#expression",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Return a compact count and warning byte",
+      "api": ":binary",
+      "regions": [
+        {
+          "name": "black_sea_channel.ex#binary",
+          "role": "primary"
+        },
+        {
+          "name": "black_sea_channel.ex#broadcast-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Explain a bad heading, length or wire format",
+      "api": "handle_in/3",
+      "regions": [
+        {
+          "name": "black_sea_channel.ex#handle-in-3",
+          "role": "primary"
+        },
+        {
+          "name": "black_sea_channel.ex#expression",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Prefix a depth table with the platform count",
+      "api": "for",
+      "regions": [
+        {
+          "name": "black_sea_channel.ex#for",
+          "role": "primary"
+        }
+      ]
+    }
+  ]
+}

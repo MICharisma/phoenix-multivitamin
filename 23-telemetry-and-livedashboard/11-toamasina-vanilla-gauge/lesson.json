@@ -1,0 +1,68 @@
+{
+  "title": "Toamasina vanilla gauge",
+  "source": "vanilla_gauge_live_test.exs",
+  "steps": [
+    {
+      "label": "List mount and event spans for Fara’s ledger",
+      "api": "@events",
+      "regions": [
+        {
+          "name": "events",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Start listening before opening the page",
+      "api": ":telemetry.attach_many/4",
+      "regions": [
+        {
+          "name": "telemetry-attach-many-4",
+          "role": "primary"
+        },
+        {
+          "name": "events",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Match each mount to its stop across both connections",
+      "api": "for",
+      "regions": [
+        {
+          "name": "for",
+          "role": "primary"
+        },
+        {
+          "name": "telemetry-attach-many-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Record a delivery of vanilla",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "vanilla_gauge_live.ex#handle-event-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Find the crate event between its start and stop",
+      "api": "assert_receive",
+      "regions": [
+        {
+          "name": "assert-receive",
+          "role": "primary"
+        },
+        {
+          "name": "vanilla_gauge_live.ex#handle-event-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

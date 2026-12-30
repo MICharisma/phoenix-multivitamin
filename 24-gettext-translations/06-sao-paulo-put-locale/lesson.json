@@ -1,0 +1,86 @@
+{
+  "title": "São Paulo put_locale",
+  "source": "put_locale_live.ex",
+  "steps": [
+    {
+      "label": "List the languages Márcia can announce",
+      "api": "@supported",
+      "regions": [
+        {
+          "name": "supported",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Guard the query parameter before dispatching it",
+      "api": "handle_params/3",
+      "regions": [
+        {
+          "name": "handle-params-3",
+          "role": "primary"
+        },
+        {
+          "name": "supported",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep a rejected tag distinct from a missing one",
+      "api": "handle_params/3",
+      "regions": [
+        {
+          "name": "handle-params-3-3",
+          "role": "primary"
+        },
+        {
+          "name": "handle-params-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Translate after setting the locale and clear stale warnings",
+      "api": "Gettext.put_locale/2",
+      "regions": [
+        {
+          "name": "gettext-put-locale-2",
+          "role": "primary"
+        },
+        {
+          "name": "handle-params-3-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Switch to English without remounting",
+      "api": "render_patch/2",
+      "regions": [
+        {
+          "name": "put_locale_live_test.exs#render-patch-2",
+          "role": "primary"
+        },
+        {
+          "name": "gettext-put-locale-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Remove an invalid query and check the warning disappears",
+      "api": "refute",
+      "regions": [
+        {
+          "name": "put_locale_live_test.exs#refute",
+          "role": "primary"
+        },
+        {
+          "name": "put_locale_live_test.exs#render-patch-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

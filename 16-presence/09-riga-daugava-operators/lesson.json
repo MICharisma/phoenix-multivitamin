@@ -1,0 +1,72 @@
+{
+  "title": "Riga Daugava operators",
+  "source": "riga_daugava_presence.ex",
+  "steps": [
+    {
+      "label": "Look up licences in one batch",
+      "api": "fetch/2",
+      "regions": [
+        {
+          "name": "fetch-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Read the enriched list",
+      "api": "OpsPresence.list/1",
+      "regions": [
+        {
+          "name": "daugava_operators_live.ex#opspresence-list-1",
+          "role": "primary"
+        },
+        {
+          "name": "fetch-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Separate arrivals and departures from updates",
+      "api": "handle_info/2",
+      "regions": [
+        {
+          "name": "daugava_operators_live.ex#handle-info-2",
+          "role": "primary"
+        },
+        {
+          "name": "daugava_operators_live.ex#opspresence-list-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the latest six ticker entries",
+      "api": "Enum.take/2",
+      "regions": [
+        {
+          "name": "daugava_operators_live.ex#enum-take-2",
+          "role": "primary"
+        },
+        {
+          "name": "daugava_operators_live.ex#handle-info-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the departing operator still has a name",
+      "api": "assert_received/1",
+      "regions": [
+        {
+          "name": "daugava_operators_live_test.exs#assert-received-1",
+          "role": "primary"
+        },
+        {
+          "name": "daugava_operators_live.ex#enum-take-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

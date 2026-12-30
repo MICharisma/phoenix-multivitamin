@@ -1,0 +1,86 @@
+{
+  "title": "Juist windsock book",
+  "source": "windsock_book_live.ex",
+  "steps": [
+    {
+      "label": "Start one watch and queue its first strike",
+      "api": "send/2",
+      "regions": [
+        {
+          "name": "send-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Preserve the tally at the instant of the click",
+      "api": "assign/3",
+      "regions": [
+        {
+          "name": "assign-3",
+          "role": "primary"
+        },
+        {
+          "name": "send-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Record the next strike and give the timer an identity",
+      "api": "Process.send_after",
+      "regions": [
+        {
+          "name": "process-send-after",
+          "role": "primary"
+        },
+        {
+          "name": "assign-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Stop the watch and cancel its timer",
+      "api": "cancel_strike/1",
+      "regions": [
+        {
+          "name": "cancel-strike-1",
+          "role": "primary"
+        },
+        {
+          "name": "process-send-after",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ignore a queued tick belonging to a previous watch",
+      "api": "handle_info/2",
+      "regions": [
+        {
+          "name": "handle-info-2",
+          "role": "primary"
+        },
+        {
+          "name": "cancel-strike-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the first render with the count after delivery",
+      "api": ":sys.get_state",
+      "regions": [
+        {
+          "name": "windsock_book_live_test.exs#sys-get-state",
+          "role": "primary"
+        },
+        {
+          "name": "assign-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Quito altitude tags",
+  "source": "altitude_tags_live.ex",
+  "steps": [
+    {
+      "label": "Ask for oxygen labels at the Quito desk",
+      "api": "list_tags_matching/1",
+      "regions": [
+        {
+          "name": "list-tags-matching-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Normalize the search term in Elixir",
+      "api": "String.downcase/1",
+      "regions": [
+        {
+          "name": "tag_desk.ex#string-downcase-1",
+          "role": "primary"
+        },
+        {
+          "name": "list-tags-matching-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the stored labels in SQLite",
+      "api": "fragment/1",
+      "regions": [
+        {
+          "name": "tag_desk.ex#fragment-1",
+          "role": "primary"
+        },
+        {
+          "name": "tag_desk.ex#string-downcase-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Combine each original label with its altitude",
+      "api": "fragment/1",
+      "regions": [
+        {
+          "name": "tag_desk.ex#fragment-1-4",
+          "role": "primary"
+        },
+        {
+          "name": "tag_desk.ex#fragment-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check both capitalizations survive the projection",
+      "api": "has_element?/3",
+      "regions": [
+        {
+          "name": "altitude_tags_live_test.exs#has-element-3",
+          "role": "primary"
+        },
+        {
+          "name": "tag_desk.ex#fragment-1-4",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

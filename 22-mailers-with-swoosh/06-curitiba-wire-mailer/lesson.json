@@ -1,0 +1,72 @@
+{
+  "title": "Curitiba wire mailer",
+  "source": "wire_mailer.ex",
+  "steps": [
+    {
+      "label": "Prepare one set of instructions for the mechanic",
+      "api": "text_body/2",
+      "regions": [
+        {
+          "name": "text-body-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Turn both torque cards into CSV attachments",
+      "api": "Attachment.new/2",
+      "regions": [
+        {
+          "name": "attachment-new-2",
+          "role": "primary"
+        },
+        {
+          "name": "text-body-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Deliver the combined package",
+      "api": "Mailer.deliver/1",
+      "regions": [
+        {
+          "name": "mailer-deliver-1",
+          "role": "primary"
+        },
+        {
+          "name": "attachment-new-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the attachment metadata back",
+      "api": "for",
+      "regions": [
+        {
+          "name": "for",
+          "role": "primary"
+        },
+        {
+          "name": "attachment-new-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the order after prepending the two cards",
+      "api": "Enum.map/2",
+      "regions": [
+        {
+          "name": "wire_mailer_live_test.exs#enum-map-2",
+          "role": "primary"
+        },
+        {
+          "name": "for",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

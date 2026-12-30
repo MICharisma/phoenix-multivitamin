@@ -1,0 +1,86 @@
+{
+  "title": "Vitoria Basque multi",
+  "source": "basque_desk.ex",
+  "steps": [
+    {
+      "label": "Record a bay and passenger count",
+      "api": "Multi.insert/3",
+      "regions": [
+        {
+          "name": "multi-insert-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Use the validated count to make the receipt",
+      "api": "Multi.insert/3",
+      "regions": [
+        {
+          "name": "multi-insert-3-2",
+          "role": "primary"
+        },
+        {
+          "name": "multi-insert-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Specify what a completed handover must contain",
+      "api": "@enforce_keys",
+      "regions": [
+        {
+          "name": "handover_result.ex#enforce-keys",
+          "role": "primary"
+        },
+        {
+          "name": "multi-insert-3-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Return only the details the desk needs",
+      "api": "case",
+      "regions": [
+        {
+          "name": "case",
+          "role": "primary"
+        },
+        {
+          "name": "handover_result.ex#enforce-keys",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Give the result a printable form",
+      "api": "String.Chars",
+      "regions": [
+        {
+          "name": "handover_result_chars.ex#string-chars",
+          "role": "primary"
+        },
+        {
+          "name": "case",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify a lone passenger gets a singular receipt",
+      "api": "has_element?/3",
+      "regions": [
+        {
+          "name": "basque_multi_live_test.exs#has-element-3",
+          "role": "primary"
+        },
+        {
+          "name": "handover_result_chars.ex#string-chars",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

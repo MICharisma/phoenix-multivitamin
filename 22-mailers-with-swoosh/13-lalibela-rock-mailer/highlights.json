@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "files": {
+    "rock_mailer.ex": {
+      "regions": [
+        {
+          "name": "render-notice-1",
+          "startLine": 35,
+          "endLine": 45,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 19,
+            "endLine": 43,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "text-body-2",
+          "startLine": 47,
+          "endLine": 54,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 7,
+            "endLine": 54,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "attachment-2",
+          "startLine": 55,
+          "endLine": 62,
+          "focus": {
+            "startLine": 59,
+            "startColumn": 14,
+            "endLine": 59,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "attachment-2-5",
+          "startLine": 63,
+          "endLine": 70,
+          "focus": {
+            "startLine": 67,
+            "startColumn": 14,
+            "endLine": 67,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "memory-get-1",
+          "startLine": 72,
+          "endLine": 83,
+          "focus": {
+            "startLine": 81,
+            "startColumn": 13,
+            "endLine": 81,
+            "endColumn": 23
+          }
+        }
+      ]
+    },
+    "rock_html.ex": {
+      "regions": [
+        {
+          "name": "sigil-h-2",
+          "startLine": 10,
+          "endLine": 23,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 36,
+            "endLine": 17,
+            "endColumn": 42
+          }
+        }
+      ]
+    },
+    "rock_mailer_live_test.exs": {
+      "regions": [
+        {
+          "name": "refute",
+          "startLine": 45,
+          "endLine": 60,
+          "focus": {
+            "startLine": 49,
+            "startColumn": 26,
+            "endLine": 49,
+            "endColumn": 33
+          }
+        }
+      ]
+    }
+  }
+}

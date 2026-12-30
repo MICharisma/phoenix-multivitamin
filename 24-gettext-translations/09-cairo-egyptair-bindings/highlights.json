@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "files": {
+    "egyptair_bindings_live.ex": {
+      "regions": [
+        {
+          "name": "calls",
+          "startLine": 13,
+          "endLine": 16,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 2,
+            "endLine": 13,
+            "endColumn": 8
+          }
+        },
+        {
+          "name": "enum-map-2",
+          "startLine": 20,
+          "endLine": 24,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 9,
+            "endLine": 24,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "enum-find-2",
+          "startLine": 39,
+          "endLine": 44,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 9,
+            "endLine": 40,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "gettext-2",
+          "startLine": 46,
+          "endLine": 50,
+          "focus": {
+            "startLine": 49,
+            "startColumn": 92,
+            "endLine": 49,
+            "endColumn": 95
+          }
+        },
+        {
+          "name": "map-new-2",
+          "startLine": 52,
+          "endLine": 55,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 15,
+            "endLine": 53,
+            "endColumn": 22
+          }
+        }
+      ]
+    },
+    "egyptair_bindings_live_test.exs": {
+      "regions": [
+        {
+          "name": "with-log-1",
+          "startLine": 26,
+          "endLine": 33,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 6,
+            "endLine": 27,
+            "endColumn": 14
+          }
+        }
+      ]
+    }
+  }
+}

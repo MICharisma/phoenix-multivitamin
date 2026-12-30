@@ -1,0 +1,86 @@
+{
+  "title": "Valdivia Los Ríos scope",
+  "source": "los_rios_tokens.ex",
+  "steps": [
+    {
+      "label": "Mint a signed link for the fog desk",
+      "api": "Phoenix.Token.sign/4",
+      "regions": [
+        {
+          "name": "phoenix-token-sign-4",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Check the signature and the 15-minute lifetime",
+      "api": "Phoenix.Token.verify/4",
+      "regions": [
+        {
+          "name": "phoenix-token-verify-4",
+          "role": "primary"
+        },
+        {
+          "name": "phoenix-token-sign-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep only clerk and station in the scope",
+      "api": "for_clerk/1",
+      "regions": [
+        {
+          "name": "los_rios_scope.ex#for-clerk-1",
+          "role": "primary"
+        },
+        {
+          "name": "phoenix-token-verify-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Clear a redeemed link and open the board",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "los_rios_scope_live.ex#handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "los_rios_scope.ex#for-clerk-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the expiry without waiting",
+      "api": "assert",
+      "regions": [
+        {
+          "name": "los_rios_scope_live_test.exs#assert",
+          "role": "primary"
+        },
+        {
+          "name": "phoenix-token-verify-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Try a bad link and redeem a fresh one",
+      "api": "render_submit/1",
+      "regions": [
+        {
+          "name": "los_rios_scope_live_test.exs#render-submit-1",
+          "role": "primary"
+        },
+        {
+          "name": "los_rios_scope_live.ex#handle-event-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

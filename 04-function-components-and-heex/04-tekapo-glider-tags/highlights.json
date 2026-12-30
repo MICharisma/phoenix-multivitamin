@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "glider_tag_live.ex": {
+      "regions": [
+        {
+          "name": "update-3",
+          "startLine": 36,
+          "endLine": 39,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 44,
+            "endLine": 38,
+            "endColumn": 55
+          }
+        },
+        {
+          "name": "render-slot-2",
+          "startLine": 50,
+          "endLine": 50,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 29,
+            "endLine": 50,
+            "endColumn": 40
+          }
+        },
+        {
+          "name": "key",
+          "startLine": 78,
+          "endLine": 85,
+          "focus": {
+            "startLine": 82,
+            "startColumn": 10,
+            "endLine": 82,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "if",
+          "startLine": 86,
+          "endLine": 88,
+          "focus": {
+            "startLine": 87,
+            "startColumn": 21,
+            "endLine": 87,
+            "endColumn": 37
+          }
+        }
+      ]
+    }
+  }
+}

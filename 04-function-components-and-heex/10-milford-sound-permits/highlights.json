@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "files": {
+    "milford_permit_live.ex": {
+      "regions": [
+        {
+          "name": "update-3",
+          "startLine": 35,
+          "endLine": 37,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 15,
+            "endLine": 36,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "to-form-2",
+          "startLine": 39,
+          "endLine": 41,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 37,
+            "endLine": 40,
+            "endColumn": 44
+          }
+        },
+        {
+          "name": "assign-new-3",
+          "startLine": 48,
+          "endLine": 51,
+          "focus": {
+            "startLine": 49,
+            "startColumn": 6,
+            "endLine": 49,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "dynamic-tag-1",
+          "startLine": 54,
+          "endLine": 56,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 27,
+            "endLine": 54,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "intersperse-1",
+          "startLine": 66,
+          "endLine": 69,
+          "focus": {
+            "startLine": 67,
+            "startColumn": 9,
+            "endLine": 67,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "used-input-1",
+          "startLine": 116,
+          "endLine": 120,
+          "focus": {
+            "startLine": 117,
+            "startColumn": 12,
+            "endLine": 117,
+            "endColumn": 23
+          }
+        }
+      ]
+    }
+  }
+}

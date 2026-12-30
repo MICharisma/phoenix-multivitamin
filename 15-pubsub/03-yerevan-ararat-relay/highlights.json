@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "files": {
+    "ararat_relay_live.ex": {
+      "regions": [
+        {
+          "name": "pubsub-subscribe-2",
+          "startLine": 16,
+          "endLine": 17,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 46,
+            "endLine": 17,
+            "endColumn": 55
+          }
+        },
+        {
+          "name": "integer-parse-1",
+          "startLine": 28,
+          "endLine": 31,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 7,
+            "endLine": 30,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "pubsub-broadcast-from-4",
+          "startLine": 33,
+          "endLine": 40,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 10,
+            "endLine": 35,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "handle-info-2",
+          "startLine": 48,
+          "endLine": 51,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 19,
+            "endLine": 48,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "log-report-2",
+          "startLine": 53,
+          "endLine": 58,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 9,
+            "endLine": 55,
+            "endColumn": 16
+          }
+        }
+      ]
+    },
+    "ararat_relay_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert-receive-2",
+          "startLine": 14,
+          "endLine": 20,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 53,
+            "endLine": 17,
+            "endColumn": 61
+          }
+        }
+      ]
+    }
+  }
+}

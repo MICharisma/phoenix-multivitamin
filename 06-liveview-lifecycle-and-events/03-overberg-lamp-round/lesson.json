@@ -1,0 +1,58 @@
+{
+  "title": "Overberg lamp round",
+  "source": "lamp_round_live.ex",
+  "steps": [
+    {
+      "label": "Record any change to the lamp round",
+      "api": "phx-change",
+      "regions": [
+        {
+          "name": "phx-change",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Find the lamp that moved and read its new value",
+      "api": "get_in/2",
+      "regions": [
+        {
+          "name": "get-in-2",
+          "role": "primary"
+        },
+        {
+          "name": "phx-change",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Post one log line for that lamp",
+      "api": "assign/3",
+      "regions": [
+        {
+          "name": "assign-3",
+          "role": "primary"
+        },
+        {
+          "name": "get-in-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Accept a round without a named target",
+      "api": "Map.merge",
+      "regions": [
+        {
+          "name": "map-merge",
+          "role": "primary"
+        },
+        {
+          "name": "phx-change",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

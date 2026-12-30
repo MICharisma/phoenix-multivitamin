@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "files": {
+    "slot_relay_mailer.ex": {
+      "regions": [
+        {
+          "name": "url-1",
+          "startLine": 17,
+          "endLine": 19,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 4,
+            "endLine": 18,
+            "endColumn": 8
+          }
+        },
+        {
+          "name": "phoenix-html-safe-to-iodata",
+          "startLine": 21,
+          "endLine": 28,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 9,
+            "endLine": 27,
+            "endColumn": 36
+          }
+        }
+      ]
+    },
+    "slot_relay_html.ex": {
+      "regions": [
+        {
+          "name": "watch-notice-1",
+          "startLine": 7,
+          "endLine": 10,
+          "focus": {
+            "startLine": 8,
+            "startColumn": 67,
+            "endLine": 8,
+            "endColumn": 72
+          }
+        }
+      ]
+    },
+    "slot_relay_live.ex": {
+      "regions": [
+        {
+          "name": "deliver-slot-watch-2",
+          "startLine": 30,
+          "endLine": 37,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 27,
+            "endLine": 32,
+            "endColumn": 45
+          }
+        }
+      ]
+    }
+  }
+}

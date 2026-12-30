@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "update_cell.ex": {
+      "regions": [
+        {
+          "name": "mount-1",
+          "startLine": 11,
+          "endLine": 13,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 25,
+            "endLine": 12,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "update-2",
+          "startLine": 16,
+          "endLine": 21,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 8,
+            "endLine": 19,
+            "endColumn": 23
+          }
+        }
+      ]
+    },
+    "update_desk_live.ex": {
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "startLine": 21,
+          "endLine": 23,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 38,
+            "endLine": 22,
+            "endColumn": 44
+          }
+        },
+        {
+          "name": "live-component-1",
+          "startLine": 45,
+          "endLine": 45,
+          "focus": {
+            "startLine": 45,
+            "startColumn": 66,
+            "endLine": 45,
+            "endColumn": 72
+          }
+        }
+      ]
+    },
+    "update_desk_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-click-1",
+          "startLine": 10,
+          "endLine": 15,
+          "focus": {
+            "startLine": 11,
+            "startColumn": 31,
+            "endLine": 11,
+            "endColumn": 44
+          }
+        }
+      ]
+    }
+  }
+}

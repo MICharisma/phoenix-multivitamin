@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "jig_floor_controller.ex": {
+      "regions": [
+        {
+          "name": "list-jigs",
+          "startLine": 18,
+          "endLine": 25,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 4,
+            "endLine": 24,
+            "endColumn": 50
+          }
+        },
+        {
+          "name": "show-jig",
+          "startLine": 27,
+          "endLine": 30,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 17,
+            "endLine": 27,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "pick-format",
+          "startLine": 33,
+          "endLine": 35,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 9,
+            "endLine": 33,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "render-html",
+          "startLine": 37,
+          "endLine": 45,
+          "focus": {
+            "startLine": 45,
+            "startColumn": 11,
+            "endLine": 45,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "json-payload",
+          "startLine": 49,
+          "endLine": 58,
+          "focus": {
+            "startLine": 49,
+            "startColumn": 2,
+            "endLine": 58,
+            "endColumn": 5
+          }
+        }
+      ]
+    }
+  }
+}

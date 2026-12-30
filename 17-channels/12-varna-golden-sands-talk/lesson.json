@@ -1,0 +1,100 @@
+{
+  "title": "Varna Golden Sands talk",
+  "source": "golden_sands_talk_live.ex",
+  "steps": [
+    {
+      "label": "Choose whether to wait past the desk delay",
+      "api": "select",
+      "regions": [
+        {
+          "name": "select",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Try a timeout and then a longer wait",
+      "api": "Channel.push",
+      "regions": [
+        {
+          "name": "channel-push",
+          "role": "primary"
+        },
+        {
+          "name": "select",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Start a calculation for a free flight number",
+      "api": "Task.async/3",
+      "regions": [
+        {
+          "name": "golden_sands_channel.ex#task-async-3",
+          "role": "primary"
+        },
+        {
+          "name": "channel-push",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Save the caller with the task reference",
+      "api": "socket_ref/1",
+      "regions": [
+        {
+          "name": "golden_sands_channel.ex#socket-ref-1",
+          "role": "primary"
+        },
+        {
+          "name": "golden_sands_channel.ex#task-async-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Add taxi time and the destination delay",
+      "api": "Time.add/3",
+      "regions": [
+        {
+          "name": "varna_slot_desk.ex#time-add-3",
+          "role": "primary"
+        },
+        {
+          "name": "golden_sands_channel.ex#task-async-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Route the result back to the original push",
+      "api": "reply/2",
+      "regions": [
+        {
+          "name": "golden_sands_channel.ex#reply-2",
+          "role": "primary"
+        },
+        {
+          "name": "golden_sands_channel.ex#socket-ref-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Confirm a duplicate cannot displace the first request",
+      "api": "assert_reply/3",
+      "regions": [
+        {
+          "name": "golden_sands_talk_test.exs#assert-reply-3",
+          "role": "primary"
+        },
+        {
+          "name": "golden_sands_channel.ex#reply-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "fault_line_live.ex": {
+      "regions": [
+        {
+          "name": "sigil-p-2",
+          "startLine": 24,
+          "endLine": 24,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 29,
+            "endLine": 24,
+            "endColumn": 31
+          }
+        }
+      ]
+    },
+    "fault_line_live_test.exs": {
+      "regions": [
+        {
+          "name": "compile-probe-1",
+          "startLine": 16,
+          "endLine": 21,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 68,
+            "endLine": 19,
+            "endColumn": 83
+          }
+        },
+        {
+          "name": "assert-1",
+          "startLine": 23,
+          "endLine": 28,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 23,
+            "endLine": 24,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "sigil-p-2-4",
+          "startLine": 44,
+          "endLine": 49,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 10,
+            "endLine": 47,
+            "endColumn": 12
+          }
+        },
+        {
+          "name": "refute-1",
+          "startLine": 51,
+          "endLine": 53,
+          "focus": {
+            "startLine": 52,
+            "startColumn": 4,
+            "endLine": 52,
+            "endColumn": 10
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "title": "Cairo EgyptAir bindings",
+  "source": "egyptair_bindings_live.ex",
+  "steps": [
+    {
+      "label": "Pair each flight with a stand",
+      "api": "@calls",
+      "regions": [
+        {
+          "name": "calls",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Translate the call sheet in Arabic",
+      "api": "Enum.map/2",
+      "regions": [
+        {
+          "name": "enum-map-2",
+          "role": "primary"
+        },
+        {
+          "name": "calls",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Bind flight and stand by name inside one sentence",
+      "api": "Map.new/2",
+      "regions": [
+        {
+          "name": "map-new-2",
+          "role": "primary"
+        },
+        {
+          "name": "enum-map-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Activate a flight only if it appears on the board",
+      "api": "Enum.find/2",
+      "regions": [
+        {
+          "name": "enum-find-2",
+          "role": "primary"
+        },
+        {
+          "name": "calls",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Deliberately omit both bindings",
+      "api": "gettext/2",
+      "regions": [
+        {
+          "name": "gettext-2",
+          "role": "primary"
+        },
+        {
+          "name": "map-new-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the unfilled placeholders and the logged error",
+      "api": "with_log/1",
+      "regions": [
+        {
+          "name": "egyptair_bindings_live_test.exs#with-log-1",
+          "role": "primary"
+        },
+        {
+          "name": "gettext-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

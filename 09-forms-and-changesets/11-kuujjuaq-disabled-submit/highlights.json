@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "ice_card.ex": {
+      "regions": [
+        {
+          "name": "validate-number-3",
+          "startLine": 17,
+          "endLine": 22,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 36,
+            "endLine": 19,
+            "endColumn": 43
+          }
+        }
+      ]
+    },
+    "disabled_submit_live.ex": {
+      "regions": [
+        {
+          "name": "apply-action-2",
+          "startLine": 34,
+          "endLine": 43,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 24,
+            "endLine": 39,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "to-form-2",
+          "startLine": 45,
+          "endLine": 50,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 19,
+            "endLine": 47,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "disabled",
+          "startLine": 75,
+          "endLine": 77,
+          "focus": {
+            "startLine": 75,
+            "startColumn": 46,
+            "endLine": 75,
+            "endColumn": 54
+          }
+        }
+      ]
+    },
+    "disabled_submit_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-submit-1",
+          "startLine": 22,
+          "endLine": 33,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 31,
+            "endLine": 28,
+            "endColumn": 42
+          }
+        }
+      ]
+    }
+  }
+}

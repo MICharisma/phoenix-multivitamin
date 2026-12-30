@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "files": {
+    "lake_reading.ex": {
+      "regions": [
+        {
+          "name": "def",
+          "startLine": 13,
+          "endLine": 18,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 11,
+            "endLine": 14,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "case",
+          "startLine": 20,
+          "endLine": 27,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 11,
+            "endLine": 25,
+            "endColumn": 15
+          }
+        }
+      ]
+    },
+    "lake_reading_chars.ex": {
+      "regions": [
+        {
+          "name": "string-chars",
+          "startLine": 6,
+          "endLine": 10,
+          "focus": {
+            "startLine": 6,
+            "startColumn": 0,
+            "endLine": 6,
+            "endColumn": 7
+          }
+        }
+      ]
+    },
+    "lake_counts.ex": {
+      "regions": [
+        {
+          "name": "last-value-2",
+          "startLine": 17,
+          "endLine": 25,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 6,
+            "endLine": 19,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "telemetry-execute-3",
+          "startLine": 27,
+          "endLine": 39,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 4,
+            "endLine": 28,
+            "endColumn": 22
+          }
+        }
+      ]
+    },
+    "lake_counts_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert-receive",
+          "startLine": 39,
+          "endLine": 45,
+          "focus": {
+            "startLine": 41,
+            "startColumn": 4,
+            "endLine": 41,
+            "endColumn": 18
+          }
+        }
+      ]
+    }
+  }
+}

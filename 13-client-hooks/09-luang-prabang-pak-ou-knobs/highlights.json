@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "files": {
+    "pak_ou_knobs_live.ex": {
+      "regions": [
+        {
+          "name": "map-new-2",
+          "startLine": 14,
+          "endLine": 17,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 6,
+            "endLine": 15,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "stream-configure-3",
+          "startLine": 22,
+          "endLine": 24,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 8,
+            "endLine": 23,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "stream-insert-4",
+          "startLine": 28,
+          "endLine": 42,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 50,
+            "endLine": 37,
+            "endColumn": 62
+          }
+        },
+        {
+          "name": "map-pop-2",
+          "startLine": 49,
+          "endLine": 60,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 9,
+            "endLine": 50,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "phx-hook",
+          "startLine": 81,
+          "endLine": 102,
+          "focus": {
+            "startLine": 86,
+            "startColumn": 20,
+            "endLine": 86,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "updated",
+          "startLine": 105,
+          "endLine": 121,
+          "focus": {
+            "startLine": 110,
+            "startColumn": 62,
+            "endLine": 110,
+            "endColumn": 81
+          }
+        }
+      ]
+    }
+  }
+}

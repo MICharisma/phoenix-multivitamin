@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "files": {
+    "medevac_navigate_live.ex": {
+      "regions": [
+        {
+          "name": "link-1",
+          "startLine": 34,
+          "endLine": 39,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 8,
+            "endLine": 36,
+            "endColumn": 17
+          }
+        }
+      ]
+    },
+    "medevac_hold_live.ex": {
+      "regions": [
+        {
+          "name": "mount-3",
+          "startLine": 11,
+          "endLine": 15,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 8,
+            "endLine": 14,
+            "endColumn": 23
+          }
+        }
+      ]
+    },
+    "medevac_navigate_live_test.exs": {
+      "regions": [
+        {
+          "name": "follow-redirect-3",
+          "startLine": 14,
+          "endLine": 21,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 9,
+            "endLine": 18,
+            "endColumn": 24
+          }
+        }
+      ]
+    }
+  }
+}

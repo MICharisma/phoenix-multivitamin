@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "files": {
+    "capstone_rack_live.ex": {
+      "regions": [
+        {
+          "name": "handle-info-2",
+          "startLine": 22,
+          "endLine": 24,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 30,
+            "endLine": 23,
+            "endColumn": 40
+          }
+        },
+        {
+          "name": "live-component-1",
+          "startLine": 43,
+          "endLine": 43,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 23,
+            "endLine": 43,
+            "endColumn": 27
+          }
+        }
+      ]
+    },
+    "rack_cell.ex": {
+      "regions": [
+        {
+          "name": "update-many-1",
+          "startLine": 13,
+          "endLine": 20,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 30,
+            "endLine": 18,
+            "endColumn": 40
+          }
+        },
+        {
+          "name": "send-2",
+          "startLine": 23,
+          "endLine": 26,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 56,
+            "endLine": 23,
+            "endColumn": 66
+          }
+        },
+        {
+          "name": "phx-target",
+          "startLine": 34,
+          "endLine": 41,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 20,
+            "endLine": 38,
+            "endColumn": 27
+          }
+        }
+      ]
+    },
+    "capstone_rack_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-click-2",
+          "startLine": 19,
+          "endLine": 22,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 21,
+            "endLine": 21,
+            "endColumn": 37
+          }
+        }
+      ]
+    }
+  }
+}

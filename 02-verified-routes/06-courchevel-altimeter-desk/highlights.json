@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "altimeter_desk_live.ex": {
+      "regions": [
+        {
+          "name": "handle-params-3",
+          "startLine": 24,
+          "endLine": 28,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 25,
+            "endLine": 26,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "push-patch-2",
+          "startLine": 41,
+          "endLine": 43,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 15,
+            "endLine": 42,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "push-navigate-2",
+          "startLine": 45,
+          "endLine": 47,
+          "focus": {
+            "startLine": 46,
+            "startColumn": 15,
+            "endLine": 46,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "update-3",
+          "startLine": 49,
+          "endLine": 51,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 15,
+            "endLine": 50,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "sigil-p-2",
+          "startLine": 55,
+          "endLine": 60,
+          "focus": {
+            "startLine": 56,
+            "startColumn": 4,
+            "endLine": 56,
+            "endColumn": 6
+          }
+        }
+      ]
+    }
+  }
+}

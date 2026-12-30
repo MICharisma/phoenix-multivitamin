@@ -1,0 +1,86 @@
+{
+  "title": "Longyearbyen polar cards",
+  "source": "polar_card_live.ex",
+  "steps": [
+    {
+      "label": "Define pass counts, an optional watch and ice stages",
+      "api": "slot/3",
+      "regions": [
+        {
+          "name": "slot-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep a card for each occupied stand",
+      "api": ":key",
+      "regions": [
+        {
+          "name": "key",
+          "role": "primary"
+        },
+        {
+          "name": "slot-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Supply the three turn counts and any night watch",
+      "api": ":pass",
+      "regions": [
+        {
+          "name": "pass",
+          "role": "primary"
+        },
+        {
+          "name": "key",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Add a banner for packed ice and forward the crest",
+      "api": ":global",
+      "regions": [
+        {
+          "name": "global",
+          "role": "primary"
+        },
+        {
+          "name": "slot-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Render chips only for positive counts",
+      "api": ":for",
+      "regions": [
+        {
+          "name": "for",
+          "role": "primary"
+        },
+        {
+          "name": "pass",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Give stand B a note when the watch is absent",
+      "api": "render_slot/1",
+      "regions": [
+        {
+          "name": "render-slot-1",
+          "role": "primary"
+        },
+        {
+          "name": "for",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

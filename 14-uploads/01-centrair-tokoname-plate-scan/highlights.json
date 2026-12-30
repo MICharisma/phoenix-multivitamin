@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "plate_scan_live.ex": {
+      "regions": [
+        {
+          "name": "keyword",
+          "startLine": 13,
+          "endLine": 13,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 2,
+            "endLine": 13,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "allow-upload-3",
+          "startLine": 21,
+          "endLine": 21,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 10,
+            "endLine": 21,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "consume-uploaded-entries-3",
+          "startLine": 27,
+          "endLine": 36,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 10,
+            "endLine": 31,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "live-file-input-1",
+          "startLine": 64,
+          "endLine": 69,
+          "focus": {
+            "startLine": 65,
+            "startColumn": 10,
+            "endLine": 65,
+            "endColumn": 25
+          }
+        }
+      ]
+    },
+    "plate_scan_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-upload-2",
+          "startLine": 13,
+          "endLine": 22,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 31,
+            "endLine": 21,
+            "endColumn": 45
+          }
+        }
+      ]
+    }
+  }
+}

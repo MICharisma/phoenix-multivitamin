@@ -1,0 +1,58 @@
+{
+  "title": "Dakar harmattan METAR",
+  "source": "harmattan_metar_controller.ex",
+  "steps": [
+    {
+      "label": "Read the format negotiated for this report",
+      "api": "get_format/1",
+      "regions": [
+        {
+          "name": "get-format-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Return the Dakar observations for a JSON request",
+      "api": "json/2",
+      "regions": [
+        {
+          "name": "json-2",
+          "role": "primary"
+        },
+        {
+          "name": "get-format-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Let the HTML view know which format won",
+      "api": "render/2",
+      "regions": [
+        {
+          "name": "render-2",
+          "role": "primary"
+        },
+        {
+          "name": "get-format-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Print the chosen format beside the weather",
+      "api": "show/1",
+      "regions": [
+        {
+          "name": "harmattan_metar_html.ex#show-1",
+          "role": "primary"
+        },
+        {
+          "name": "render-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Goma ash task",
+  "source": "ash_task_live.ex",
+  "steps": [
+    {
+      "label": "Give the ash task a name",
+      "api": "start_async/3",
+      "regions": [
+        {
+          "name": "start-async-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Save the altitude on success",
+      "api": "handle_async/3",
+      "regions": [
+        {
+          "name": "handle-async-3",
+          "role": "primary"
+        },
+        {
+          "name": "start-async-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Write a fallback if the task exits",
+      "api": "handle_async/3",
+      "regions": [
+        {
+          "name": "handle-async-3-3",
+          "role": "primary"
+        },
+        {
+          "name": "start-async-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Replace the pending message with the ash line",
+      "api": ":if",
+      "regions": [
+        {
+          "name": "if",
+          "role": "primary"
+        },
+        {
+          "name": "handle-async-3-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

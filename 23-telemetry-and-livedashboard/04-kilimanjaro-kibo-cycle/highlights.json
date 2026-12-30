@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "files": {
+    "kibo_cycle.ex": {
+      "regions": [
+        {
+          "name": "for",
+          "startLine": 18,
+          "endLine": 22,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 4,
+            "endLine": 19,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "telemetry-execute-3",
+          "startLine": 24,
+          "endLine": 40,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 4,
+            "endLine": 33,
+            "endColumn": 22
+          }
+        }
+      ]
+    },
+    "kibo_cycle_live.ex": {
+      "regions": [
+        {
+          "name": "telemetry-attach-many-4",
+          "startLine": 29,
+          "endLine": 37,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 10,
+            "endLine": 30,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "map-fetch-2",
+          "startLine": 51,
+          "endLine": 66,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 23,
+            "endLine": 55,
+            "endColumn": 32
+          }
+        }
+      ]
+    },
+    "kibo_cycle_live_test.exs": {
+      "regions": [
+        {
+          "name": "raise",
+          "startLine": 43,
+          "endLine": 53,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 17,
+            "endLine": 50,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "refute-receive",
+          "startLine": 55,
+          "endLine": 64,
+          "focus": {
+            "startLine": 64,
+            "startColumn": 4,
+            "endLine": 64,
+            "endColumn": 18
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "triple_fetch_live.ex": {
+      "regions": [
+        {
+          "name": "assign-async-3",
+          "startLine": 16,
+          "endLine": 18,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 21,
+            "endLine": 16,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "if",
+          "startLine": 35,
+          "endLine": 37,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 18,
+            "endLine": 35,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "asyncresult",
+          "startLine": 38,
+          "endLine": 40,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 42,
+            "endLine": 39,
+            "endColumn": 54
+          }
+        }
+      ]
+    },
+    "triple_fetch_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-async-1",
+          "startLine": 11,
+          "endLine": 16,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 31,
+            "endLine": 16,
+            "endColumn": 46
+          }
+        }
+      ]
+    }
+  }
+}

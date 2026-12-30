@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "caspian_handover_live.ex": {
+      "regions": [
+        {
+          "name": "module-attribute",
+          "startLine": 12,
+          "endLine": 12,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 2,
+            "endLine": 12,
+            "endColumn": 8
+          }
+        },
+        {
+          "name": "pubsub-subscribe-2",
+          "startLine": 16,
+          "endLine": 17,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 7,
+            "endLine": 17,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "pubsub-broadcast-3",
+          "startLine": 31,
+          "endLine": 42,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 12,
+            "endLine": 35,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "handle-info-2",
+          "startLine": 49,
+          "endLine": 51,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 43,
+            "endLine": 50,
+            "endColumn": 52
+          }
+        }
+      ]
+    },
+    "caspian_handover_live_test.exs": {
+      "regions": [
+        {
+          "name": "live-2",
+          "startLine": 22,
+          "endLine": 32,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 10,
+            "endLine": 24,
+            "endColumn": 21
+          }
+        }
+      ]
+    }
+  }
+}

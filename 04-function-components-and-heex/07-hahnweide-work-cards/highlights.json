@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "work_card_live.ex": {
+      "regions": [
+        {
+          "name": "slot-3",
+          "startLine": 37,
+          "endLine": 41,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 2,
+            "endLine": 38,
+            "endColumn": 12
+          }
+        },
+        {
+          "name": "render-slot-2",
+          "startLine": 47,
+          "endLine": 53,
+          "focus": {
+            "startLine": 49,
+            "startColumn": 11,
+            "endLine": 49,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "render-slot-1-5",
+          "startLine": 54,
+          "endLine": 54,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 29,
+            "endLine": 54,
+            "endColumn": 47
+          }
+        },
+        {
+          "name": "let",
+          "startLine": 84,
+          "endLine": 89,
+          "focus": {
+            "startLine": 84,
+            "startColumn": 18,
+            "endLine": 84,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "render-slot-1",
+          "startLine": 91,
+          "endLine": 93,
+          "focus": {
+            "startLine": 92,
+            "startColumn": 9,
+            "endLine": 92,
+            "endColumn": 19
+          }
+        }
+      ]
+    }
+  }
+}

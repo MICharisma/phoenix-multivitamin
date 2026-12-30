@@ -1,0 +1,86 @@
+{
+  "title": "Tunis on_mount locale",
+  "source": "on_mount_locale_live.ex",
+  "steps": [
+    {
+      "label": "Put the locale hook ahead of Amira’s mount",
+      "api": "on_mount",
+      "regions": [
+        {
+          "name": "on-mount",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Choose a supported session language or default to French",
+      "api": "Map.get/3",
+      "regions": [
+        {
+          "name": "on_mount_locale.ex#map-get-3",
+          "role": "primary"
+        },
+        {
+          "name": "on-mount",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Set the current process locale and continue with the socket",
+      "api": "Gettext.put_locale/2",
+      "regions": [
+        {
+          "name": "on_mount_locale.ex#gettext-put-locale-2",
+          "role": "primary"
+        },
+        {
+          "name": "on_mount_locale.ex#map-get-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Translate the pushback brief during mount",
+      "api": "gettext/1",
+      "regions": [
+        {
+          "name": "gettext-1",
+          "role": "primary"
+        },
+        {
+          "name": "on_mount_locale.ex#gettext-put-locale-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the hook ran before the default brief",
+      "api": "assert",
+      "regions": [
+        {
+          "name": "on_mount_locale_live_test.exs#assert",
+          "role": "primary"
+        },
+        {
+          "name": "gettext-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Open another session in Arabic",
+      "api": "init_test_session/2",
+      "regions": [
+        {
+          "name": "on_mount_locale_live_test.exs#init-test-session-2",
+          "role": "primary"
+        },
+        {
+          "name": "gettext-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

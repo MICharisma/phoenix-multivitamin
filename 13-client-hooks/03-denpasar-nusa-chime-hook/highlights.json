@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "chime_hook_live.ex": {
+      "regions": [
+        {
+          "name": "update-3",
+          "startLine": 21,
+          "endLine": 23,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 30,
+            "endLine": 22,
+            "endColumn": 44
+          }
+        },
+        {
+          "name": "handle-event-3",
+          "startLine": 25,
+          "endLine": 35,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 21,
+            "endLine": 28,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "js-dispatch-2",
+          "startLine": 57,
+          "endLine": 64,
+          "focus": {
+            "startLine": 61,
+            "startColumn": 60,
+            "endLine": 61,
+            "endColumn": 67
+          }
+        },
+        {
+          "name": "if",
+          "startLine": 69,
+          "endLine": 78,
+          "focus": {
+            "startLine": 70,
+            "startColumn": 13,
+            "endLine": 70,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "destroyed",
+          "startLine": 82,
+          "endLine": 95,
+          "focus": {
+            "startLine": 92,
+            "startColumn": 19,
+            "endLine": 92,
+            "endColumn": 38
+          }
+        }
+      ]
+    }
+  }
+}

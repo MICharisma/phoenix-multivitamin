@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "triple_bridge_relief_live.ex": {
+      "regions": [
+        {
+          "name": "presence-update-4",
+          "startLine": 41,
+          "endLine": 49,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 6,
+            "endLine": 44,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "map-has-key-2",
+          "startLine": 60,
+          "endLine": 70,
+          "focus": {
+            "startLine": 67,
+            "startColumn": 40,
+            "endLine": 67,
+            "endColumn": 52
+          }
+        }
+      ]
+    },
+    "triple_bridge_relief_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert-received-1",
+          "startLine": 38,
+          "endLine": 44,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 31,
+            "endLine": 40,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "phx-ref-prev",
+          "startLine": 45,
+          "endLine": 46,
+          "focus": {
+            "startLine": 45,
+            "startColumn": 56,
+            "endLine": 45,
+            "endColumn": 68
+          }
+        }
+      ]
+    }
+  }
+}

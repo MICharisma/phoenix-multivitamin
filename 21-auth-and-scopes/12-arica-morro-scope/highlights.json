@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "files": {
+    "morro_scope.ex": {
+      "regions": [
+        {
+          "name": "for-badge-1",
+          "startLine": 15,
+          "endLine": 27,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 16,
+            "endLine": 15,
+            "endColumn": 27
+          }
+        }
+      ]
+    },
+    "morro_auth.ex": {
+      "regions": [
+        {
+          "name": "defguard",
+          "startLine": 13,
+          "endLine": 17,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 2,
+            "endLine": 13,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "can-2",
+          "startLine": 19,
+          "endLine": 21,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 58,
+            "endLine": 19,
+            "endColumn": 71
+          }
+        }
+      ]
+    },
+    "morro_scope_live.ex": {
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "startLine": 38,
+          "endLine": 53,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 9,
+            "endLine": 39,
+            "endColumn": 31
+          }
+        }
+      ]
+    },
+    "morro_scope_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-click-1",
+          "startLine": 45,
+          "endLine": 61,
+          "focus": {
+            "startLine": 58,
+            "startColumn": 47,
+            "endLine": 58,
+            "endColumn": 57
+          }
+        }
+      ]
+    }
+  }
+}

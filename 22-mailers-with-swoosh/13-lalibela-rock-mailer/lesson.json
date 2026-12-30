@@ -1,0 +1,100 @@
+{
+  "title": "Lalibela rock mailer",
+  "source": "rock_mailer.ex",
+  "steps": [
+    {
+      "label": "Share a crest identifier with the mail template",
+      "api": "render_notice/1",
+      "regions": [
+        {
+          "name": "render-notice-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Point the HTML image at the inline part",
+      "api": "sigil_H/2",
+      "regions": [
+        {
+          "name": "rock_html.ex#sigil-h-2",
+          "role": "primary"
+        },
+        {
+          "name": "render-notice-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Give text readers the same board link",
+      "api": "text_body/2",
+      "regions": [
+        {
+          "name": "text-body-2",
+          "role": "primary"
+        },
+        {
+          "name": "render-notice-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Attach the image with the matching content ID",
+      "api": "attachment/2",
+      "regions": [
+        {
+          "name": "attachment-2",
+          "role": "primary"
+        },
+        {
+          "name": "text-body-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Make the CSV a separate download",
+      "api": "attachment/2",
+      "regions": [
+        {
+          "name": "attachment-2-5",
+          "role": "primary"
+        },
+        {
+          "name": "attachment-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare Test delivery with a Local preview",
+      "api": "Memory.get/1",
+      "regions": [
+        {
+          "name": "memory-get-1",
+          "role": "primary"
+        },
+        {
+          "name": "attachment-2-5",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify repeated previews keep separate copies",
+      "api": "refute",
+      "regions": [
+        {
+          "name": "rock_mailer_live_test.exs#refute",
+          "role": "primary"
+        },
+        {
+          "name": "memory-get-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

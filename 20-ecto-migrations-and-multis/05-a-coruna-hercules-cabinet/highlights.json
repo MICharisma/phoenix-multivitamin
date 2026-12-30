@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "files": {
+    "hercules_cabinet_migration.ex": {
+      "regions": [
+        {
+          "name": "create-2",
+          "startLine": 11,
+          "endLine": 18,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 4,
+            "endLine": 12,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "alter-2",
+          "startLine": 20,
+          "endLine": 22,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 46,
+            "endLine": 21,
+            "endColumn": 56
+          }
+        }
+      ]
+    },
+    "column_probe.ex": {
+      "regions": [
+        {
+          "name": "sql-query-2",
+          "startLine": 15,
+          "endLine": 21,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 38,
+            "endLine": 16,
+            "endColumn": 44
+          }
+        },
+        {
+          "name": "repo-checkout-1",
+          "startLine": 23,
+          "endLine": 25,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 24,
+            "endLine": 25,
+            "endColumn": 41
+          }
+        },
+        {
+          "name": "after",
+          "startLine": 27,
+          "endLine": 39,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 26,
+            "endLine": 36,
+            "endColumn": 36
+          }
+        }
+      ]
+    },
+    "hercules_cabinet_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-click-2",
+          "startLine": 35,
+          "endLine": 45,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 26,
+            "endLine": 39,
+            "endColumn": 44
+          }
+        }
+      ]
+    }
+  }
+}

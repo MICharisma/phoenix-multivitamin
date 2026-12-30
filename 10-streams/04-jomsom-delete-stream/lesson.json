@@ -1,0 +1,58 @@
+{
+  "title": "Jomsom delete stream",
+  "source": "delete_stream_live.ex",
+  "steps": [
+    {
+      "label": "Start Dorje with two posted legs",
+      "api": "stream/3",
+      "regions": [
+        {
+          "name": "stream-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Send the finished leg’s DOM id",
+      "api": "phx-value-dom_id",
+      "regions": [
+        {
+          "name": "phx-value-dom-id",
+          "role": "primary"
+        },
+        {
+          "name": "stream-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Match the prefix and remove a known leg",
+      "api": "stream_delete_by_dom_id/3",
+      "regions": [
+        {
+          "name": "stream-delete-by-dom-id-3",
+          "role": "primary"
+        },
+        {
+          "name": "phx-value-dom-id",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep both rows on a bad request",
+      "api": "put_flash/3",
+      "regions": [
+        {
+          "name": "put-flash-3",
+          "role": "primary"
+        },
+        {
+          "name": "phx-value-dom-id",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

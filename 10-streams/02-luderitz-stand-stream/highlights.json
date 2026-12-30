@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "stand_stream_live.ex": {
+      "regions": [
+        {
+          "name": "stream-3",
+          "startLine": 15,
+          "endLine": 15,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 31,
+            "endLine": 15,
+            "endColumn": 40
+          }
+        },
+        {
+          "name": "stream-insert-3",
+          "startLine": 19,
+          "endLine": 21,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 15,
+            "endLine": 20,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "phx-click",
+          "startLine": 38,
+          "endLine": 40,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 51,
+            "endLine": 38,
+            "endColumn": 60
+          }
+        },
+        {
+          "name": "for",
+          "startLine": 42,
+          "endLine": 46,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 34,
+            "endLine": 43,
+            "endColumn": 49
+          }
+        }
+      ]
+    }
+  }
+}

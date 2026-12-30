@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "files": {
+    "tower_socket.ex": {
+      "regions": [
+        {
+          "name": "connect-3",
+          "startLine": 13,
+          "endLine": 17,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 2,
+            "endLine": 13,
+            "endColumn": 13
+          }
+        }
+      ]
+    },
+    "tower_channel.ex": {
+      "regions": [
+        {
+          "name": "join-3",
+          "startLine": 12,
+          "endLine": 16,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 2,
+            "endLine": 12,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "with",
+          "startLine": 18,
+          "endLine": 28,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 33,
+            "endLine": 21,
+            "endColumn": 44
+          }
+        }
+      ]
+    },
+    "tower_channel_test.exs": {
+      "regions": [
+        {
+          "name": "subscribe-and-join-3",
+          "startLine": 6,
+          "endLine": 10,
+          "focus": {
+            "startLine": 6,
+            "startColumn": 8,
+            "endLine": 6,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "assert-reply",
+          "startLine": 12,
+          "endLine": 15,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 4,
+            "endLine": 13,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "refute-broadcast",
+          "startLine": 34,
+          "endLine": 40,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 4,
+            "endLine": 39,
+            "endColumn": 20
+          }
+        }
+      ]
+    }
+  }
+}

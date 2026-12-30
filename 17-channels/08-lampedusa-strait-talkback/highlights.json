@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "strait_channel.ex": {
+      "regions": [
+        {
+          "name": "map-put-3",
+          "startLine": 7,
+          "endLine": 9,
+          "focus": {
+            "startLine": 8,
+            "startColumn": 16,
+            "endLine": 8,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "log-since-1",
+          "startLine": 11,
+          "endLine": 28,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 15,
+            "endLine": 19,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "handle-in-3",
+          "startLine": 35,
+          "endLine": 43,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 18,
+            "endLine": 40,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "reply",
+          "startLine": 45,
+          "endLine": 47,
+          "focus": {
+            "startLine": 46,
+            "startColumn": 24,
+            "endLine": 46,
+            "endColumn": 36
+          }
+        }
+      ]
+    },
+    "strait_talkback_live.ex": {
+      "regions": [
+        {
+          "name": "sessionstorage-setitem",
+          "startLine": 53,
+          "endLine": 107,
+          "focus": {
+            "startLine": 81,
+            "startColumn": 18,
+            "endLine": 81,
+            "endColumn": 40
+          }
+        }
+      ]
+    }
+  }
+}

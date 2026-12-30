@@ -1,0 +1,72 @@
+{
+  "title": "Johannesburg bay filters",
+  "source": "bay_filters_live.ex",
+  "steps": [
+    {
+      "label": "Turn form fields into typed search terms",
+      "api": "Ecto.Changeset.cast/3",
+      "regions": [
+        {
+          "name": "ecto-changeset-cast-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Start with every bay and narrow by name or status",
+      "api": "dynamic/2",
+      "regions": [
+        {
+          "name": "bay_desk.ex#dynamic-2",
+          "role": "primary"
+        },
+        {
+          "name": "ecto-changeset-cast-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Add a numeric threshold only when supplied",
+      "api": "Enum.reduce/3",
+      "regions": [
+        {
+          "name": "bay_desk.ex#enum-reduce-3",
+          "role": "primary"
+        },
+        {
+          "name": "bay_desk.ex#dynamic-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Apply the combined condition before sorting",
+      "api": "where/3",
+      "regions": [
+        {
+          "name": "bay_desk.ex#where-3",
+          "role": "primary"
+        },
+        {
+          "name": "bay_desk.ex#enum-reduce-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Clear the threshold while keeping the status",
+      "api": "render_change/1",
+      "regions": [
+        {
+          "name": "bay_filters_live_test.exs#render-change-1",
+          "role": "primary"
+        },
+        {
+          "name": "bay_desk.ex#where-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

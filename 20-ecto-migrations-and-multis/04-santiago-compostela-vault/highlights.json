@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "files": {
+    "compostela_vault_migration.ex": {
+      "regions": [
+        {
+          "name": "unique-index-2",
+          "startLine": 11,
+          "endLine": 21,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 11,
+            "endLine": 21,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "constraint-3",
+          "startLine": 23,
+          "endLine": 27,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 4,
+            "endLine": 26,
+            "endColumn": 21
+          }
+        }
+      ]
+    },
+    "vault_ticket.ex": {
+      "regions": [
+        {
+          "name": "unique-constraint-3",
+          "startLine": 21,
+          "endLine": 27,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 7,
+            "endLine": 26,
+            "endColumn": 24
+          }
+        }
+      ]
+    },
+    "compostela_vault_live.ex": {
+      "regions": [
+        {
+          "name": "access-get-2",
+          "startLine": 42,
+          "endLine": 54,
+          "focus": {
+            "startLine": 46,
+            "startColumn": 19,
+            "endLine": 46,
+            "endColumn": 36
+          }
+        }
+      ]
+    },
+    "compostela_vault_live_test.exs": {
+      "regions": [
+        {
+          "name": "refute",
+          "startLine": 47,
+          "endLine": 52,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 48,
+            "endLine": 50,
+            "endColumn": 66
+          }
+        }
+      ]
+    },
+    "sqlite_constraint_probe.ex": {
+      "regions": [
+        {
+          "name": "execute-ddl-1",
+          "startLine": 9,
+          "endLine": 21,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 37,
+            "endLine": 16,
+            "endColumn": 48
+          }
+        }
+      ]
+    }
+  }
+}

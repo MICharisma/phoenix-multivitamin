@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "registan_scan_live.ex": {
+      "regions": [
+        {
+          "name": "allow-upload-3",
+          "startLine": 19,
+          "endLine": 24,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 7,
+            "endLine": 23,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "consume-uploaded-entries-3",
+          "startLine": 30,
+          "endLine": 43,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 47,
+            "endLine": 38,
+            "endColumn": 55
+          }
+        },
+        {
+          "name": "map-put-3",
+          "startLine": 45,
+          "endLine": 49,
+          "focus": {
+            "startLine": 49,
+            "startColumn": 17,
+            "endLine": 49,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "enum-reduce-3",
+          "startLine": 51,
+          "endLine": 57,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 15,
+            "endLine": 53,
+            "endColumn": 30
+          }
+        }
+      ]
+    },
+    "registan_scan_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-upload-3",
+          "startLine": 18,
+          "endLine": 24,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 50,
+            "endLine": 19,
+            "endColumn": 53
+          }
+        }
+      ]
+    }
+  }
+}

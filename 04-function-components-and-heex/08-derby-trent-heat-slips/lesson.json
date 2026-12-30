@@ -1,0 +1,58 @@
+{
+  "title": "Derby Trent heat slips",
+  "source": "trent_heat_live.ex",
+  "steps": [
+    {
+      "label": "Add the fan case once to heat 14",
+      "api": "Access.filter",
+      "regions": [
+        {
+          "name": "access-filter",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give every heat stage a stable row",
+      "api": ":key",
+      "regions": [
+        {
+          "name": "key",
+          "role": "primary"
+        },
+        {
+          "name": "access-filter",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pass just the alloy label and ID to the chip",
+      "api": "alloy_chip/1",
+      "regions": [
+        {
+          "name": "alloy-chip-1",
+          "role": "primary"
+        },
+        {
+          "name": "key",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Display the billet without access to the cell",
+      "api": "alloy_chip/1",
+      "regions": [
+        {
+          "name": "alloy-chip-1-4",
+          "role": "primary"
+        },
+        {
+          "name": "alloy-chip-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

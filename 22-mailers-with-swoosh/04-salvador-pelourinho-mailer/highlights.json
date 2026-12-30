@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "pelourinho_mailer.ex": {
+      "regions": [
+        {
+          "name": "application-fetch-env-2",
+          "startLine": 17,
+          "endLine": 23,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 7,
+            "endLine": 21,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "header-3",
+          "startLine": 25,
+          "endLine": 32,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 16,
+            "endLine": 32,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "memory-get-1",
+          "startLine": 34,
+          "endLine": 37,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 17,
+            "endLine": 36,
+            "endColumn": 27
+          }
+        }
+      ]
+    },
+    "pelourinho_mailer_live_test.exs": {
+      "regions": [
+        {
+          "name": "refute-email-sent-0",
+          "startLine": 18,
+          "endLine": 29,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 4,
+            "endLine": 28,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "assert",
+          "startLine": 31,
+          "endLine": 47,
+          "focus": {
+            "startLine": 45,
+            "startColumn": 11,
+            "endLine": 45,
+            "endColumn": 25
+          }
+        }
+      ]
+    }
+  }
+}

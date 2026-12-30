@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "files": {
+    "aurora_desk_live.ex": {
+      "regions": [
+        {
+          "name": "update-3",
+          "startLine": 20,
+          "endLine": 22,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 15,
+            "endLine": 21,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "push-navigate-2",
+          "startLine": 24,
+          "endLine": 29,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 5,
+            "endLine": 26,
+            "endColumn": 18
+          }
+        }
+      ]
+    },
+    "aurora_cabin_live.ex": {
+      "regions": [
+        {
+          "name": "mount-3",
+          "startLine": 12,
+          "endLine": 17,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 15,
+            "endLine": 16,
+            "endColumn": 22
+          }
+        }
+      ]
+    },
+    "aurora_desk_live_test.exs": {
+      "regions": [
+        {
+          "name": "follow-redirect-3",
+          "startLine": 17,
+          "endLine": 25,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 9,
+            "endLine": 21,
+            "endColumn": 24
+          }
+        }
+      ]
+    }
+  }
+}

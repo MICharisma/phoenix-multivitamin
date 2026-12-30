@@ -1,0 +1,72 @@
+{
+  "title": "Split Diocletian watch",
+  "source": "diocletian_watch_live.ex",
+  "steps": [
+    {
+      "label": "Seed the Split roster once",
+      "api": "Presence.list/1",
+      "regions": [
+        {
+          "name": "presence-list-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Apply each later change to the current roster",
+      "api": "handle_info/2",
+      "regions": [
+        {
+          "name": "handle-info-2",
+          "role": "primary"
+        },
+        {
+          "name": "presence-list-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Process departures before arrivals",
+      "api": "Enum.reduce/3",
+      "regions": [
+        {
+          "name": "enum-reduce-3",
+          "role": "primary"
+        },
+        {
+          "name": "handle-info-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Remove only the console that left",
+      "api": "MapSet.new/2",
+      "regions": [
+        {
+          "name": "mapset-new-2",
+          "role": "primary"
+        },
+        {
+          "name": "enum-reduce-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep one copy of each arriving reference",
+      "api": "Enum.uniq_by/2",
+      "regions": [
+        {
+          "name": "enum-uniq-by-2",
+          "role": "primary"
+        },
+        {
+          "name": "mapset-new-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Figari Bonifacio isolation",
+  "source": "bonifacio_channel.ex",
+  "steps": [
+    {
+      "label": "Refuse a hazard with no isolation procedure",
+      "api": "handle_in/3",
+      "regions": [
+        {
+          "name": "handle-in-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Send the checklist only to the requesting unit",
+      "api": "push/3",
+      "regions": [
+        {
+          "name": "push-3",
+          "role": "primary"
+        },
+        {
+          "name": "handle-in-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Warn the other units and return a reference",
+      "api": "broadcast_from!/3",
+      "regions": [
+        {
+          "name": "broadcast-from-3",
+          "role": "primary"
+        },
+        {
+          "name": "push-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Tell everyone when the stand reopens",
+      "api": "broadcast!/3",
+      "regions": [
+        {
+          "name": "broadcast-3",
+          "role": "primary"
+        },
+        {
+          "name": "broadcast-from-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Mute just the isolation notice",
+      "api": "Channel.off",
+      "regions": [
+        {
+          "name": "bonifacio_isolation_live.ex#channel-off",
+          "role": "primary"
+        },
+        {
+          "name": "broadcast-from-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

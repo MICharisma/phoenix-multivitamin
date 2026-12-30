@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "balloon_line_controller.ex": {
+      "regions": [
+        {
+          "name": "list-private",
+          "startLine": 13,
+          "endLine": 13,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 19,
+            "endLine": 13,
+            "endColumn": 45
+          }
+        },
+        {
+          "name": "copy-private",
+          "startLine": 18,
+          "endLine": 19,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 36,
+            "endLine": 18,
+            "endColumn": 62
+          }
+        },
+        {
+          "name": "missing-assign",
+          "startLine": 20,
+          "endLine": 20,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 35,
+            "endLine": 20,
+            "endColumn": 61
+          }
+        }
+      ]
+    },
+    "balloon_plug.ex": {
+      "regions": [
+        {
+          "name": "assign-crew",
+          "startLine": 8,
+          "endLine": 11,
+          "focus": {
+            "startLine": 11,
+            "startColumn": 7,
+            "endLine": 11,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "put-private",
+          "startLine": 12,
+          "endLine": 13,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 7,
+            "endLine": 12,
+            "endColumn": 48
+          }
+        }
+      ]
+    }
+  }
+}

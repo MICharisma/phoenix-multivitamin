@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "embraer_tag_live.ex": {
+      "regions": [
+        {
+          "name": "slot-3",
+          "startLine": 37,
+          "endLine": 48,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 2,
+            "endLine": 39,
+            "endColumn": 11
+          }
+        },
+        {
+          "name": "render-slot-1",
+          "startLine": 59,
+          "endLine": 64,
+          "focus": {
+            "startLine": 62,
+            "startColumn": 46,
+            "endLine": 62,
+            "endColumn": 62
+          }
+        },
+        {
+          "name": "render-slot-1-4",
+          "startLine": 65,
+          "endLine": 71,
+          "focus": {
+            "startLine": 71,
+            "startColumn": 48,
+            "endLine": 71,
+            "endColumn": 55
+          }
+        },
+        {
+          "name": "if",
+          "startLine": 101,
+          "endLine": 110,
+          "focus": {
+            "startLine": 101,
+            "startColumn": 8,
+            "endLine": 110,
+            "endColumn": 18
+          }
+        }
+      ]
+    }
+  }
+}

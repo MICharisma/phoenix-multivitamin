@@ -1,0 +1,58 @@
+{
+  "title": "Pau Pyrenees callback",
+  "source": "pyrenees_channel.ex",
+  "steps": [
+    {
+      "label": "Fill in the landing zone from the valley register",
+      "api": "Map.merge/2",
+      "regions": [
+        {
+          "name": "map-merge-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Page the crew and reply to dispatch with an ETA",
+      "api": "broadcast!/3",
+      "regions": [
+        {
+          "name": "broadcast-3",
+          "role": "primary"
+        },
+        {
+          "name": "map-merge-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Give each arriving callout its own button",
+      "api": "Channel.on",
+      "regions": [
+        {
+          "name": "pyrenees_callback_live.ex#channel-on",
+          "role": "primary"
+        },
+        {
+          "name": "broadcast-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Report the responding crew member by callsign",
+      "api": "handle_in/3",
+      "regions": [
+        {
+          "name": "handle-in-3",
+          "role": "primary"
+        },
+        {
+          "name": "pyrenees_callback_live.ex#channel-on",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

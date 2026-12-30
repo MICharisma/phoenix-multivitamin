@@ -1,0 +1,72 @@
+{
+  "title": "Kuujjuaq disabled submit",
+  "source": "ice_card.ex",
+  "steps": [
+    {
+      "label": "Set the permitted range of ice thickness",
+      "api": "validate_number/3",
+      "regions": [
+        {
+          "name": "validate-number-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Drive the form and its flag from one check",
+      "api": "to_form/2",
+      "regions": [
+        {
+          "name": "disabled_submit_live.ex#to-form-2",
+          "role": "primary"
+        },
+        {
+          "name": "validate-number-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the stamp off until the card passes",
+      "api": "disabled",
+      "regions": [
+        {
+          "name": "disabled_submit_live.ex#disabled",
+          "role": "primary"
+        },
+        {
+          "name": "disabled_submit_live.ex#to-form-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the actual submission again",
+      "api": "apply_action/2",
+      "regions": [
+        {
+          "name": "disabled_submit_live.ex#apply-action-2",
+          "role": "primary"
+        },
+        {
+          "name": "disabled_submit_live.ex#disabled",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Reject a changed value and stamp twelve millimetres",
+      "api": "render_submit/1",
+      "regions": [
+        {
+          "name": "disabled_submit_live_test.exs#render-submit-1",
+          "role": "primary"
+        },
+        {
+          "name": "disabled_submit_live.ex#apply-action-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

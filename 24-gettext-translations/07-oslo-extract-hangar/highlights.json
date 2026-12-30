@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "files": {
+    "hangar_plate.ex": {
+      "regions": [
+        {
+          "name": "enforce-keys",
+          "startLine": 4,
+          "endLine": 9,
+          "focus": {
+            "startLine": 4,
+            "startColumn": 2,
+            "endLine": 4,
+            "endColumn": 15
+          }
+        }
+      ]
+    },
+    "extract_hangar_live.ex": {
+      "regions": [
+        {
+          "name": "new-2",
+          "startLine": 21,
+          "endLine": 23,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 12,
+            "endLine": 23,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "gettext-1",
+          "startLine": 30,
+          "endLine": 34,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 26,
+            "endLine": 32,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "gettext-1-4",
+          "startLine": 37,
+          "endLine": 39,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 43,
+            "endLine": 38,
+            "endColumn": 51
+          }
+        }
+      ]
+    },
+    "extract_hangar_live_test.exs": {
+      "regions": [
+        {
+          "name": "file-read-1",
+          "startLine": 12,
+          "endLine": 19,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 10,
+            "endLine": 13,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "render-click-1",
+          "startLine": 28,
+          "endLine": 32,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 39,
+            "endLine": 31,
+            "endColumn": 51
+          }
+        }
+      ]
+    }
+  }
+}

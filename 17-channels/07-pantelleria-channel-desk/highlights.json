@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "files": {
+    "pantelleria_channel.ex": {
+      "regions": [
+        {
+          "name": "send-2",
+          "startLine": 16,
+          "endLine": 22,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 17,
+            "endLine": 18,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "push-3",
+          "startLine": 25,
+          "endLine": 28,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 17,
+            "endLine": 26,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "with",
+          "startLine": 30,
+          "endLine": 40,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 21,
+            "endLine": 35,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "handle-info-2",
+          "startLine": 42,
+          "endLine": 42,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 28,
+            "endLine": 42,
+            "endColumn": 45
+          }
+        },
+        {
+          "name": "assign-3",
+          "startLine": 45,
+          "endLine": 53,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 20,
+            "endLine": 47,
+            "endColumn": 31
+          }
+        }
+      ]
+    },
+    "channel_desk_live.ex": {
+      "regions": [
+        {
+          "name": "channel-push",
+          "startLine": 51,
+          "endLine": 93,
+          "focus": {
+            "startLine": 57,
+            "startColumn": 12,
+            "endLine": 57,
+            "endColumn": 25
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "hoist_exit_live.ex": {
+      "regions": [
+        {
+          "name": "mount-3",
+          "startLine": 12,
+          "endLine": 17,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 15,
+            "endLine": 16,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "assign-async-3",
+          "startLine": 20,
+          "endLine": 25,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 7,
+            "endLine": 23,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "phx-click",
+          "startLine": 42,
+          "endLine": 43,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 32,
+            "endLine": 42,
+            "endColumn": 41
+          }
+        }
+      ]
+    },
+    "hoist_exit_live_test.exs": {
+      "regions": [
+        {
+          "name": "process-monitor-1",
+          "startLine": 14,
+          "endLine": 24,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 20,
+            "endLine": 24,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "live-2",
+          "startLine": 26,
+          "endLine": 28,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 10,
+            "endLine": 26,
+            "endColumn": 16
+          }
+        }
+      ]
+    }
+  }
+}

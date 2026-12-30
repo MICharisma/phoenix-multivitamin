@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "signal_flags_live.ex": {
+      "regions": [
+        {
+          "name": "live-action",
+          "startLine": 24,
+          "endLine": 31,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 30,
+            "endLine": 25,
+            "endColumn": 41
+          }
+        },
+        {
+          "name": "sigil-p-2",
+          "startLine": 47,
+          "endLine": 49,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 26,
+            "endLine": 47,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "link-1",
+          "startLine": 74,
+          "endLine": 75,
+          "focus": {
+            "startLine": 74,
+            "startColumn": 35,
+            "endLine": 74,
+            "endColumn": 44
+          }
+        }
+      ]
+    }
+  }
+}

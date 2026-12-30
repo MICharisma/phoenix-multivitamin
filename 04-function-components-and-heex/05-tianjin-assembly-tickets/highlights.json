@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "assembly_ticket_live.ex": {
+      "regions": [
+        {
+          "name": "attr-3",
+          "startLine": 43,
+          "endLine": 45,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 14,
+            "endLine": 43,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "global",
+          "startLine": 49,
+          "endLine": 49,
+          "focus": {
+            "startLine": 49,
+            "startColumn": 22,
+            "endLine": 49,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "global-5",
+          "startLine": 69,
+          "endLine": 69,
+          "focus": {
+            "startLine": 69,
+            "startColumn": 29,
+            "endLine": 69,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "join-ticket-1",
+          "startLine": 104,
+          "endLine": 112,
+          "focus": {
+            "startLine": 111,
+            "startColumn": 15,
+            "endLine": 111,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "global-4",
+          "startLine": 122,
+          "endLine": 128,
+          "focus": {
+            "startLine": 127,
+            "startColumn": 8,
+            "endLine": 127,
+            "endColumn": 17
+          }
+        }
+      ]
+    }
+  }
+}

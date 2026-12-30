@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "cargo_modal_live.ex": {
+      "regions": [
+        {
+          "name": "to-form-1",
+          "startLine": 17,
+          "endLine": 18,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 22,
+            "endLine": 17,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "handle-event-3",
+          "startLine": 22,
+          "endLine": 24,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 20,
+            "endLine": 22,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "put-flash-3",
+          "startLine": 34,
+          "endLine": 39,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 8,
+            "endLine": 38,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "input-1",
+          "startLine": 56,
+          "endLine": 58,
+          "focus": {
+            "startLine": 57,
+            "startColumn": 37,
+            "endLine": 57,
+            "endColumn": 47
+          }
+        },
+        {
+          "name": "modal-1",
+          "startLine": 62,
+          "endLine": 70,
+          "focus": {
+            "startLine": 62,
+            "startColumn": 48,
+            "endLine": 62,
+            "endColumn": 58
+          }
+        }
+      ]
+    }
+  }
+}

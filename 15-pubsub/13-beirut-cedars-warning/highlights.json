@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "files": {
+    "cedars_warning.ex": {
+      "regions": [
+        {
+          "name": "is-map-key-2",
+          "startLine": 12,
+          "endLine": 22,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 7,
+            "endLine": 20,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "acknowledge-2",
+          "startLine": 26,
+          "endLine": 28,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 7,
+            "endLine": 27,
+            "endColumn": 19
+          }
+        }
+      ]
+    },
+    "cedars_warning_live.ex": {
+      "regions": [
+        {
+          "name": "pubsub-broadcast-from-4",
+          "startLine": 42,
+          "endLine": 55,
+          "focus": {
+            "startLine": 45,
+            "startColumn": 23,
+            "endLine": 45,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "send-2",
+          "startLine": 63,
+          "endLine": 66,
+          "focus": {
+            "startLine": 64,
+            "startColumn": 4,
+            "endLine": 64,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "stream-insert-4",
+          "startLine": 68,
+          "endLine": 80,
+          "focus": {
+            "startLine": 76,
+            "startColumn": 51,
+            "endLine": 76,
+            "endColumn": 63
+          }
+        },
+        {
+          "name": "map-delete-2",
+          "startLine": 83,
+          "endLine": 91,
+          "focus": {
+            "startLine": 87,
+            "startColumn": 25,
+            "endLine": 87,
+            "endColumn": 33
+          }
+        }
+      ]
+    },
+    "cedars_warning_live_test.exs": {
+      "regions": [
+        {
+          "name": "send-2-7",
+          "startLine": 74,
+          "endLine": 85,
+          "focus": {
+            "startLine": 83,
+            "startColumn": 21,
+            "endLine": 83,
+            "endColumn": 32
+          }
+        }
+      ]
+    }
+  }
+}

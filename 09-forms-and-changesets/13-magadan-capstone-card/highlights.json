@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "files": {
+    "capstone_card_live.ex": {
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "startLine": 24,
+          "endLine": 26,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 55,
+            "endLine": 25,
+            "endColumn": 64
+          }
+        },
+        {
+          "name": "repo-insert-1",
+          "startLine": 28,
+          "endLine": 40,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 11,
+            "endLine": 32,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "inputs-for-1",
+          "startLine": 71,
+          "endLine": 74,
+          "focus": {
+            "startLine": 71,
+            "startColumn": 21,
+            "endLine": 71,
+            "endColumn": 35
+          }
+        }
+      ]
+    },
+    "fuel_card.ex": {
+      "regions": [
+        {
+          "name": "cast-embed-3",
+          "startLine": 22,
+          "endLine": 28,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 7,
+            "endLine": 27,
+            "endColumn": 17
+          }
+        }
+      ]
+    },
+    "payload.ex": {
+      "regions": [
+        {
+          "name": "validate-number-3",
+          "startLine": 16,
+          "endLine": 22,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 20,
+            "endLine": 18,
+            "endColumn": 29
+          }
+        }
+      ]
+    },
+    "capstone_card_live_test.exs": {
+      "regions": [
+        {
+          "name": "repo-get-by-2",
+          "startLine": 31,
+          "endLine": 32,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 11,
+            "endLine": 32,
+            "endColumn": 22
+          }
+        }
+      ]
+    }
+  }
+}

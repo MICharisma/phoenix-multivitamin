@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "harmattan_handle_live.ex": {
+      "regions": [
+        {
+          "name": "asyncresult-loading-0",
+          "startLine": 18,
+          "endLine": 19,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 28,
+            "endLine": 18,
+            "endColumn": 47
+          }
+        },
+        {
+          "name": "asyncresult-ok-2",
+          "startLine": 23,
+          "endLine": 25,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 43,
+            "endLine": 24,
+            "endColumn": 57
+          }
+        },
+        {
+          "name": "asyncresult-failed-2",
+          "startLine": 27,
+          "endLine": 30,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 33,
+            "endLine": 29,
+            "endColumn": 51
+          }
+        },
+        {
+          "name": "if",
+          "startLine": 47,
+          "endLine": 49,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 14,
+            "endLine": 48,
+            "endColumn": 32
+          }
+        }
+      ]
+    }
+  }
+}

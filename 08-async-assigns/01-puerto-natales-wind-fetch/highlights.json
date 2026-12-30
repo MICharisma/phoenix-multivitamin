@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "wind_fetch_live.ex": {
+      "regions": [
+        {
+          "name": "assign-async-3",
+          "startLine": 16,
+          "endLine": 17,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 8,
+            "endLine": 17,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "async-result-1",
+          "startLine": 34,
+          "endLine": 37,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 9,
+            "endLine": 35,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "failed",
+          "startLine": 38,
+          "endLine": 42,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 9,
+            "endLine": 38,
+            "endColumn": 16
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "stand_slate_live.ex": {
+      "regions": [
+        {
+          "name": "map-has-key",
+          "startLine": 32,
+          "endLine": 43,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 29,
+            "endLine": 43,
+            "endColumn": 41
+          }
+        },
+        {
+          "name": "handle-event-3",
+          "startLine": 46,
+          "endLine": 55,
+          "focus": {
+            "startLine": 46,
+            "startColumn": 20,
+            "endLine": 46,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "assign-3",
+          "startLine": 61,
+          "endLine": 72,
+          "focus": {
+            "startLine": 72,
+            "startColumn": 17,
+            "endLine": 72,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "phx-submit",
+          "startLine": 105,
+          "endLine": 105,
+          "focus": {
+            "startLine": 105,
+            "startColumn": 61,
+            "endLine": 105,
+            "endColumn": 71
+          }
+        },
+        {
+          "name": "enum-find",
+          "startLine": 145,
+          "endLine": 159,
+          "focus": {
+            "startLine": 158,
+            "startColumn": 15,
+            "endLine": 158,
+            "endColumn": 24
+          }
+        }
+      ]
+    }
+  }
+}

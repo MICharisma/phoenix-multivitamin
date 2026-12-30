@@ -1,0 +1,72 @@
+{
+  "title": "Tobruk update desk",
+  "source": "update_cell.ex",
+  "steps": [
+    {
+      "label": "Start counting updates at mount",
+      "api": "mount/1",
+      "regions": [
+        {
+          "name": "mount-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Pass the current stand to the desk",
+      "api": "live_component/1",
+      "regions": [
+        {
+          "name": "update_desk_live.ex#live-component-1",
+          "role": "primary"
+        },
+        {
+          "name": "mount-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Merge the new stand before counting the update",
+      "api": "update/2",
+      "regions": [
+        {
+          "name": "update-2",
+          "role": "primary"
+        },
+        {
+          "name": "update_desk_live.ex#live-component-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Swing the parent to the west stand",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "update_desk_live.ex#handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "update-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the second update reached the same cell",
+      "api": "render_click/1",
+      "regions": [
+        {
+          "name": "update_desk_live_test.exs#render-click-1",
+          "role": "primary"
+        },
+        {
+          "name": "update_desk_live.ex#handle-event-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

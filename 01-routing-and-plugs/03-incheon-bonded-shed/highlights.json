@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "declarations_controller.ex": {
+      "regions": [
+        {
+          "name": "list-lane",
+          "startLine": 26,
+          "endLine": 34,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 19,
+            "endLine": 27,
+            "endColumn": 54
+          }
+        },
+        {
+          "name": "match-id",
+          "startLine": 36,
+          "endLine": 37,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 17,
+            "endLine": 36,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "string-id",
+          "startLine": 42,
+          "endLine": 43,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 41,
+            "endLine": 43,
+            "endColumn": 54
+          }
+        },
+        {
+          "name": "pick-lane",
+          "startLine": 48,
+          "endLine": 49,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 2,
+            "endLine": 49,
+            "endColumn": 53
+          }
+        }
+      ]
+    },
+    "inspector_plug.ex": {
+      "regions": [
+        {
+          "name": "read-lane",
+          "startLine": 7,
+          "endLine": 11,
+          "focus": {
+            "startLine": 8,
+            "startColumn": 11,
+            "endLine": 8,
+            "endColumn": 38
+          }
+        }
+      ]
+    }
+  }
+}

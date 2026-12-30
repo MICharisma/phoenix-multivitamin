@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "files": {
+    "hold_navigate_live.ex": {
+      "regions": [
+        {
+          "name": "update-3",
+          "startLine": 20,
+          "endLine": 22,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 15,
+            "endLine": 21,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "push-navigate-2",
+          "startLine": 24,
+          "endLine": 27,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 5,
+            "endLine": 26,
+            "endColumn": 18
+          }
+        }
+      ]
+    },
+    "hold_stack_live.ex": {
+      "regions": [
+        {
+          "name": "mount-3",
+          "startLine": 11,
+          "endLine": 16,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 15,
+            "endLine": 15,
+            "endColumn": 21
+          }
+        }
+      ]
+    },
+    "hold_navigate_live_test.exs": {
+      "regions": [
+        {
+          "name": "follow-redirect-3",
+          "startLine": 15,
+          "endLine": 23,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 32,
+            "endLine": 22,
+            "endColumn": 44
+          }
+        }
+      ]
+    }
+  }
+}

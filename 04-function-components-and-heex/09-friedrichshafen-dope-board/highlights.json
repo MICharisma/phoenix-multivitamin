@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "dope_board_live.ex": {
+      "regions": [
+        {
+          "name": "map-put",
+          "startLine": 42,
+          "endLine": 43,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 14,
+            "endLine": 43,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "assign-3",
+          "startLine": 58,
+          "endLine": 59,
+          "focus": {
+            "startLine": 59,
+            "startColumn": 14,
+            "endLine": 59,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "quiet-chip-1",
+          "startLine": 111,
+          "endLine": 115,
+          "focus": {
+            "startLine": 115,
+            "startColumn": 10,
+            "endLine": 115,
+            "endColumn": 20
+          }
+        }
+      ]
+    },
+    "dope_board_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-click-1",
+          "startLine": 19,
+          "endLine": 25,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 4,
+            "endLine": 24,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "render-click-1-5",
+          "startLine": 32,
+          "endLine": 36,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 29,
+            "endLine": 36,
+            "endColumn": 39
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "ash_task_live.ex": {
+      "regions": [
+        {
+          "name": "start-async-3",
+          "startLine": 16,
+          "endLine": 17,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 8,
+            "endLine": 17,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "handle-async-3",
+          "startLine": 21,
+          "endLine": 23,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 30,
+            "endLine": 21,
+            "endColumn": 41
+          }
+        },
+        {
+          "name": "handle-async-3-3",
+          "startLine": 25,
+          "endLine": 27,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 30,
+            "endLine": 25,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "if",
+          "startLine": 44,
+          "endLine": 45,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 21,
+            "endLine": 44,
+            "endColumn": 30
+          }
+        }
+      ]
+    }
+  }
+}

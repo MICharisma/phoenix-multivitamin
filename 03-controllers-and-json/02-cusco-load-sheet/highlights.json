@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "files": {
+    "load_sheet_live.ex": {
+      "regions": [
+        {
+          "name": "link-1",
+          "startLine": 34,
+          "endLine": 36,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 31,
+            "endLine": 34,
+            "endColumn": 36
+          }
+        }
+      ]
+    },
+    "load_sheet_controller.ex": {
+      "regions": [
+        {
+          "name": "map",
+          "startLine": 12,
+          "endLine": 20,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 6,
+            "endLine": 16,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "put-status-2",
+          "startLine": 22,
+          "endLine": 25,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 18,
+            "endLine": 23,
+            "endColumn": 26
+          }
+        }
+      ]
+    }
+  }
+}

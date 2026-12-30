@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "files": {
+    "capstone_stream_live.ex": {
+      "regions": [
+        {
+          "name": "stream-insert-3",
+          "startLine": 19,
+          "endLine": 24,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 27,
+            "endLine": 22,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "stream-delete-3",
+          "startLine": 26,
+          "endLine": 31,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 8,
+            "endLine": 30,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "stream-4",
+          "startLine": 33,
+          "endLine": 38,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 28,
+            "endLine": 37,
+            "endColumn": 39
+          }
+        },
+        {
+          "name": "mapset-size-1",
+          "startLine": 54,
+          "endLine": 54,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 27,
+            "endLine": 54,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "mapset-new-1",
+          "startLine": 74,
+          "endLine": 78,
+          "focus": {
+            "startLine": 76,
+            "startColumn": 25,
+            "endLine": 76,
+            "endColumn": 35
+          }
+        }
+      ]
+    },
+    "capstone_stream_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-click-1",
+          "startLine": 28,
+          "endLine": 36,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 21,
+            "endLine": 34,
+            "endColumn": 33
+          }
+        }
+      ]
+    }
+  }
+}

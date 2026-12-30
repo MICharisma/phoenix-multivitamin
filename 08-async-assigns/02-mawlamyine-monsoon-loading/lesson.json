@@ -1,0 +1,58 @@
+{
+  "title": "Mawlamyine monsoon loading",
+  "source": "monsoon_loading_live.ex",
+  "steps": [
+    {
+      "label": "Request the Salween sounding",
+      "api": "assign_async/3",
+      "regions": [
+        {
+          "name": "assign-async-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Name the reading and reserve its space",
+      "api": "async_result/1",
+      "regions": [
+        {
+          "name": "async-result-1",
+          "role": "primary"
+        },
+        {
+          "name": "assign-async-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Give a failed fetch its own message",
+      "api": ":failed",
+      "regions": [
+        {
+          "name": "failed",
+          "role": "primary"
+        },
+        {
+          "name": "async-result-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Wait for rain and check that the placeholder disappears",
+      "api": "render_async/1",
+      "regions": [
+        {
+          "name": "monsoon_loading_live_test.exs#render-async-1",
+          "role": "primary"
+        },
+        {
+          "name": "failed",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

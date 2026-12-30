@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "myself_cell.ex": {
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "startLine": 16,
+          "endLine": 18,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 30,
+            "endLine": 17,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "self-0",
+          "startLine": 20,
+          "endLine": 23,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 9,
+            "endLine": 21,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "phx-target",
+          "startLine": 30,
+          "endLine": 35,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 79,
+            "endLine": 30,
+            "endColumn": 86
+          }
+        }
+      ]
+    },
+    "myself_live.ex": {
+      "regions": [
+        {
+          "name": "handle-info-2",
+          "startLine": 21,
+          "endLine": 23,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 30,
+            "endLine": 22,
+            "endColumn": 43
+          }
+        }
+      ]
+    },
+    "myself_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-click-1",
+          "startLine": 13,
+          "endLine": 18,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 31,
+            "endLine": 15,
+            "endColumn": 44
+          }
+        }
+      ]
+    }
+  }
+}

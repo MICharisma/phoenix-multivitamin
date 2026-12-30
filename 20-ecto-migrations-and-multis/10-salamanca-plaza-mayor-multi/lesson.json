@@ -1,0 +1,72 @@
+{
+  "title": "Salamanca Plaza Mayor multi",
+  "source": "plaza_desk.ex",
+  "steps": [
+    {
+      "label": "Open a parts order for the stand",
+      "api": "Multi.insert/3",
+      "regions": [
+        {
+          "name": "multi-insert-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Use its ID to validate a line item",
+      "api": "Multi.insert/3",
+      "regions": [
+        {
+          "name": "multi-insert-3-2",
+          "role": "primary"
+        },
+        {
+          "name": "multi-insert-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Require a positive quantity",
+      "api": "validate_number/3",
+      "regions": [
+        {
+          "name": "plaza_line.ex#validate-number-3",
+          "role": "primary"
+        },
+        {
+          "name": "multi-insert-3-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the partial result with the database after rollback",
+      "api": "Repo.get/2",
+      "regions": [
+        {
+          "name": "repo-get-2",
+          "role": "primary"
+        },
+        {
+          "name": "plaza_line.ex#validate-number-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Prove neither row survived a failed line",
+      "api": "Repo.aggregate/2",
+      "regions": [
+        {
+          "name": "plaza_mayor_multi_live_test.exs#repo-aggregate-2",
+          "role": "primary"
+        },
+        {
+          "name": "repo-get-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

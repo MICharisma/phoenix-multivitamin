@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "paraguay_scope_live.ex": {
+      "regions": [
+        {
+          "name": "on-mount-1",
+          "startLine": 11,
+          "endLine": 11,
+          "focus": {
+            "startLine": 11,
+            "startColumn": 2,
+            "endLine": 11,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "mount-3",
+          "startLine": 14,
+          "endLine": 21,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 29,
+            "endLine": 20,
+            "endColumn": 40
+          }
+        }
+      ]
+    },
+    "paraguay_auth.ex": {
+      "regions": [
+        {
+          "name": "on-mount-4",
+          "startLine": 15,
+          "endLine": 23,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 9,
+            "endLine": 21,
+            "endColumn": 14
+          }
+        }
+      ]
+    },
+    "paraguay_scope_live_test.exs": {
+      "regions": [
+        {
+          "name": "live-2",
+          "startLine": 8,
+          "endLine": 10,
+          "focus": {
+            "startLine": 9,
+            "startColumn": 21,
+            "endLine": 9,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "put-session-3",
+          "startLine": 12,
+          "endLine": 24,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 46,
+            "endLine": 23,
+            "endColumn": 57
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Réunion credential card",
+  "source": "credential_card.ex",
+  "steps": [
+    {
+      "label": "Conceal a credential when inspecting a card",
+      "api": "field/3",
+      "regions": [
+        {
+          "name": "field-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Limit the attributes a visitor can submit",
+      "api": "cast/3",
+      "regions": [
+        {
+          "name": "cast-3",
+          "role": "primary"
+        },
+        {
+          "name": "field-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Stamp a trusted hangar code separately",
+      "api": "change/2",
+      "regions": [
+        {
+          "name": "change-2",
+          "role": "primary"
+        },
+        {
+          "name": "cast-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the newly issued credential",
+      "api": "Repo.insert/1",
+      "regions": [
+        {
+          "name": "credential_card_live.ex#repo-insert-1",
+          "role": "primary"
+        },
+        {
+          "name": "change-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the token is stored but absent from inspection",
+      "api": "refute",
+      "regions": [
+        {
+          "name": "credential_card_live_test.exs#refute",
+          "role": "primary"
+        },
+        {
+          "name": "credential_card_live.ex#repo-insert-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Balmaceda capstone desk",
+  "source": "capstone_desk_live.ex",
+  "steps": [
+    {
+      "label": "Launch wind and icing independently",
+      "api": "assign_async/3",
+      "regions": [
+        {
+          "name": "assign-async-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Return a different result for each probe state",
+      "api": "read_probe/1",
+      "regions": [
+        {
+          "name": "read-probe-1",
+          "role": "primary"
+        },
+        {
+          "name": "assign-async-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Confirm the wind survives the fault",
+      "api": "render_async/1",
+      "regions": [
+        {
+          "name": "capstone_desk_live_test.exs#render-async-1",
+          "role": "primary"
+        },
+        {
+          "name": "read-probe-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Retry just the icing probe",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "capstone_desk_live_test.exs#render-async-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the rime report beside the original gust",
+      "api": "render_async/1",
+      "regions": [
+        {
+          "name": "capstone_desk_live_test.exs#render-async-1-5",
+          "role": "primary"
+        },
+        {
+          "name": "handle-event-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

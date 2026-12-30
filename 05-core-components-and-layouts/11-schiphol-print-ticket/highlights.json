@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "print_ticket_live.ex": {
+      "regions": [
+        {
+          "name": "live-action",
+          "startLine": 21,
+          "endLine": 26,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 28,
+            "endLine": 21,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "link-1",
+          "startLine": 44,
+          "endLine": 49,
+          "focus": {
+            "startLine": 46,
+            "startColumn": 10,
+            "endLine": 46,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "print-jacket-1",
+          "startLine": 57,
+          "endLine": 65,
+          "focus": {
+            "startLine": 58,
+            "startColumn": 13,
+            "endLine": 58,
+            "endColumn": 25
+          }
+        }
+      ]
+    }
+  }
+}

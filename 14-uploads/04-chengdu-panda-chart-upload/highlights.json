@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "chart_upload_live.ex": {
+      "regions": [
+        {
+          "name": "cancel-upload-3",
+          "startLine": 25,
+          "endLine": 34,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 16,
+            "endLine": 27,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "consume-uploaded-entries-3",
+          "startLine": 40,
+          "endLine": 51,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 53,
+            "endLine": 47,
+            "endColumn": 67
+          }
+        },
+        {
+          "name": "upload-queue-1",
+          "startLine": 80,
+          "endLine": 80,
+          "focus": {
+            "startLine": 80,
+            "startColumn": 66,
+            "endLine": 80,
+            "endColumn": 78
+          }
+        }
+      ]
+    },
+    "chart_upload_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-upload-3",
+          "startLine": 18,
+          "endLine": 25,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 55,
+            "endLine": 21,
+            "endColumn": 68
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "files": {
+    "basque_desk.ex": {
+      "regions": [
+        {
+          "name": "multi-insert-3",
+          "startLine": 16,
+          "endLine": 26,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 6,
+            "endLine": 19,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "multi-insert-3-2",
+          "startLine": 27,
+          "endLine": 36,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 6,
+            "endLine": 29,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "case",
+          "startLine": 37,
+          "endLine": 48,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 9,
+            "endLine": 40,
+            "endColumn": 31
+          }
+        }
+      ]
+    },
+    "handover_result.ex": {
+      "regions": [
+        {
+          "name": "enforce-keys",
+          "startLine": 9,
+          "endLine": 10,
+          "focus": {
+            "startLine": 9,
+            "startColumn": 2,
+            "endLine": 9,
+            "endColumn": 15
+          }
+        }
+      ]
+    },
+    "handover_result_chars.ex": {
+      "regions": [
+        {
+          "name": "string-chars",
+          "startLine": 6,
+          "endLine": 16,
+          "focus": {
+            "startLine": 6,
+            "startColumn": 0,
+            "endLine": 6,
+            "endColumn": 7
+          }
+        }
+      ]
+    },
+    "basque_multi_live_test.exs": {
+      "regions": [
+        {
+          "name": "has-element-3",
+          "startLine": 26,
+          "endLine": 30,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 49,
+            "endLine": 29,
+            "endColumn": 58
+          }
+        }
+      ]
+    }
+  }
+}

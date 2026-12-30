@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "class_desk_live.ex": {
+      "regions": [
+        {
+          "name": "js-add-class-2",
+          "startLine": 32,
+          "endLine": 38,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 19,
+            "endLine": 35,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "js-remove-class-2",
+          "startLine": 39,
+          "endLine": 45,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 19,
+            "endLine": 42,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "class",
+          "startLine": 47,
+          "endLine": 50,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 40,
+            "endLine": 47,
+            "endColumn": 48
+          }
+        }
+      ]
+    }
+  }
+}

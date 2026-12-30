@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "pampulha_mailer.ex": {
+      "regions": [
+        {
+          "name": "legs",
+          "startLine": 14,
+          "endLine": 18,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 2,
+            "endLine": 14,
+            "endColumn": 7
+          }
+        },
+        {
+          "name": "for",
+          "startLine": 20,
+          "endLine": 27,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 16,
+            "endLine": 21,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "mailer-deliver-2",
+          "startLine": 29,
+          "endLine": 32,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 48,
+            "endLine": 29,
+            "endColumn": 68
+          }
+        }
+      ]
+    },
+    "pampulha_mailer_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert-email-sent-1",
+          "startLine": 11,
+          "endLine": 21,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 4,
+            "endLine": 17,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "refute-email-sent-0",
+          "startLine": 23,
+          "endLine": 26,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 4,
+            "endLine": 25,
+            "endColumn": 21
+          }
+        }
+      ]
+    }
+  }
+}

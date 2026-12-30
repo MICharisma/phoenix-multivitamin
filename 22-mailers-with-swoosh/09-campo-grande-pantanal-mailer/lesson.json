@@ -1,0 +1,86 @@
+{
+  "title": "Campo Grande Pantanal mailer",
+  "source": "pantanal_mailer.ex",
+  "steps": [
+    {
+      "label": "Keep one delivery function for both paths",
+      "api": "Mailer.deliver/1",
+      "regions": [
+        {
+          "name": "mailer-deliver-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Report the brief immediately on the synchronous path",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "pantanal_mailer_live.ex#handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "mailer-deliver-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pass the ranger and craft into a background task",
+      "api": "start_async/3",
+      "regions": [
+        {
+          "name": "pantanal_mailer_live.ex#start-async-3",
+          "role": "primary"
+        },
+        {
+          "name": "mailer-deliver-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Handle a result or a task exit on the board",
+      "api": "handle_async/3",
+      "regions": [
+        {
+          "name": "pantanal_mailer_live.ex#handle-async-3",
+          "role": "primary"
+        },
+        {
+          "name": "pantanal_mailer_live.ex#start-async-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Follow a standalone delivery across the task boundary",
+      "api": "Task.async/1",
+      "regions": [
+        {
+          "name": "pantanal_mailer_live_test.exs#task-async-1",
+          "role": "primary"
+        },
+        {
+          "name": "mailer-deliver-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Wait for the board before checking the final subject",
+      "api": "render_async/1",
+      "regions": [
+        {
+          "name": "pantanal_mailer_live_test.exs#render-async-1",
+          "role": "primary"
+        },
+        {
+          "name": "pantanal_mailer_live.ex#handle-async-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

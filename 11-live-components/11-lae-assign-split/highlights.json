@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "split_cell.ex": {
+      "regions": [
+        {
+          "name": "mount-1",
+          "startLine": 11,
+          "endLine": 13,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 25,
+            "endLine": 12,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "update-2",
+          "startLine": 16,
+          "endLine": 18,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 23,
+            "endLine": 16,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "update-3",
+          "startLine": 21,
+          "endLine": 23,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 15,
+            "endLine": 22,
+            "endColumn": 22
+          }
+        }
+      ]
+    },
+    "assign_split_live.ex": {
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "startLine": 21,
+          "endLine": 23,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 30,
+            "endLine": 22,
+            "endColumn": 34
+          }
+        }
+      ]
+    },
+    "assign_split_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-click-1",
+          "startLine": 10,
+          "endLine": 16,
+          "focus": {
+            "startLine": 11,
+            "startColumn": 31,
+            "endLine": 11,
+            "endColumn": 41
+          }
+        }
+      ]
+    }
+  }
+}

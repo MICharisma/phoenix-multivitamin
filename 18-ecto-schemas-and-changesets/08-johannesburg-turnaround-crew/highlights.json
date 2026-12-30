@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "files": {
+    "turnaround.ex": {
+      "regions": [
+        {
+          "name": "has-many-3",
+          "startLine": 13,
+          "endLine": 20,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 4,
+            "endLine": 17,
+            "endColumn": 12
+          }
+        },
+        {
+          "name": "cast-assoc-3",
+          "startLine": 22,
+          "endLine": 27,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 7,
+            "endLine": 26,
+            "endColumn": 17
+          }
+        }
+      ]
+    },
+    "crew_leg.ex": {
+      "regions": [
+        {
+          "name": "belongs-to-3",
+          "startLine": 13,
+          "endLine": 19,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 4,
+            "endLine": 16,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "validate-inclusion-3",
+          "startLine": 21,
+          "endLine": 26,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 7,
+            "endLine": 25,
+            "endColumn": 25
+          }
+        }
+      ]
+    },
+    "turnaround_crew_live.ex": {
+      "regions": [
+        {
+          "name": "repo-preload-2",
+          "startLine": 30,
+          "endLine": 37,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 23,
+            "endLine": 33,
+            "endColumn": 35
+          }
+        }
+      ]
+    },
+    "turnaround_crew_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert",
+          "startLine": 35,
+          "endLine": 38,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 84,
+            "endLine": 37,
+            "endColumn": 93
+          }
+        }
+      ]
+    }
+  }
+}

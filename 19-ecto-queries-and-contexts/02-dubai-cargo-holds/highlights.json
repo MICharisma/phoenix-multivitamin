@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "files": {
+    "cargo_holds.ex": {
+      "regions": [
+        {
+          "name": "where-3",
+          "startLine": 14,
+          "endLine": 16,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 7,
+            "endLine": 16,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "order-by-3",
+          "startLine": 17,
+          "endLine": 19,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 7,
+            "endLine": 17,
+            "endColumn": 15
+          }
+        }
+      ]
+    },
+    "cargo_holds_live.ex": {
+      "regions": [
+        {
+          "name": "repo-all-1",
+          "startLine": 15,
+          "endLine": 21,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 28,
+            "endLine": 15,
+            "endColumn": 45
+          }
+        }
+      ]
+    },
+    "cargo_holds_live_test.exs": {
+      "regions": [
+        {
+          "name": "refute",
+          "startLine": 12,
+          "endLine": 17,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 4,
+            "endLine": 15,
+            "endColumn": 10
+          }
+        }
+      ]
+    }
+  }
+}

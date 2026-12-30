@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "nile_mailer.ex": {
+      "regions": [
+        {
+          "name": "mailer-deliver-1",
+          "startLine": 15,
+          "endLine": 26,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 9,
+            "endLine": 22,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "with",
+          "startLine": 42,
+          "endLine": 47,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 46,
+            "endLine": 42,
+            "endColumn": 54
+          }
+        }
+      ]
+    },
+    "nile_mailer_live_test.exs": {
+      "regions": [
+        {
+          "name": "refute-email-sent-0",
+          "startLine": 11,
+          "endLine": 15,
+          "focus": {
+            "startLine": 11,
+            "startColumn": 46,
+            "endLine": 11,
+            "endColumn": 59
+          }
+        },
+        {
+          "name": "assert",
+          "startLine": 17,
+          "endLine": 24,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 21,
+            "endLine": 18,
+            "endColumn": 35
+          }
+        }
+      ]
+    },
+    "nile_failing_adapter.ex": {
+      "regions": [
+        {
+          "name": "deliver-2",
+          "startLine": 12,
+          "endLine": 18,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 16,
+            "endLine": 14,
+            "endColumn": 30
+          }
+        }
+      ]
+    }
+  }
+}

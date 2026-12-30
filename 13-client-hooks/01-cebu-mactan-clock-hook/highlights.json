@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "clock_hook_live.ex": {
+      "regions": [
+        {
+          "name": "assign-3",
+          "startLine": 16,
+          "endLine": 16,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 15,
+            "endLine": 16,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "phx-hook",
+          "startLine": 34,
+          "endLine": 42,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 20,
+            "endLine": 36,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "data-zone",
+          "startLine": 43,
+          "endLine": 46,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 85,
+            "endLine": 43,
+            "endColumn": 88
+          }
+        },
+        {
+          "name": "intl-datetimeformat",
+          "startLine": 49,
+          "endLine": 68,
+          "focus": {
+            "startLine": 52,
+            "startColumn": 34,
+            "endLine": 52,
+            "endColumn": 53
+          }
+        }
+      ]
+    }
+  }
+}

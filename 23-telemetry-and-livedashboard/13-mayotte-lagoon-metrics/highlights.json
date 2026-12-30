@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "files": {
+    "lagoon_metrics.ex": {
+      "regions": [
+        {
+          "name": "last-value-2",
+          "startLine": 19,
+          "endLine": 34,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 6,
+            "endLine": 30,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "distribution-2",
+          "startLine": 35,
+          "endLine": 53,
+          "focus": {
+            "startLine": 49,
+            "startColumn": 27,
+            "endLine": 49,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "system-convert-time-unit-3",
+          "startLine": 75,
+          "endLine": 86,
+          "focus": {
+            "startLine": 77,
+            "startColumn": 67,
+            "endLine": 77,
+            "endColumn": 74
+          }
+        }
+      ]
+    },
+    "lagoon_metrics_live.ex": {
+      "regions": [
+        {
+          "name": "telemetry-attach-many-4",
+          "startLine": 28,
+          "endLine": 42,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 10,
+            "endLine": 29,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "system-convert-time-unit-3-5",
+          "startLine": 96,
+          "endLine": 104,
+          "focus": {
+            "startLine": 102,
+            "startColumn": 53,
+            "endLine": 102,
+            "endColumn": 65
+          }
+        }
+      ]
+    },
+    "lagoon_metrics_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert-receive",
+          "startLine": 50,
+          "endLine": 57,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 4,
+            "endLine": 50,
+            "endColumn": 18
+          }
+        }
+      ]
+    }
+  }
+}

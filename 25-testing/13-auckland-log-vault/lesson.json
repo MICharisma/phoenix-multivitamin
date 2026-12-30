@@ -1,0 +1,114 @@
+{
+  "title": "Auckland log vault",
+  "source": "metar_client.ex",
+  "steps": [
+    {
+      "label": "Specify what Mere’s weather client returns",
+      "api": "@callback",
+      "regions": [
+        {
+          "name": "callback",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Resolve the configured client at runtime",
+      "api": "Application.get_env/3",
+      "regions": [
+        {
+          "name": "application-get-env-3",
+          "role": "primary"
+        },
+        {
+          "name": "callback",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Serve a known Auckland report from the offline fake",
+      "api": "@behaviour",
+      "regions": [
+        {
+          "name": "metar_client_fake.ex#behaviour",
+          "role": "primary"
+        },
+        {
+          "name": "application-get-env-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Write the report only after a successful lookup",
+      "api": "with",
+      "regions": [
+        {
+          "name": "log_vault.ex#with",
+          "role": "primary"
+        },
+        {
+          "name": "metar_client_fake.ex#behaviour",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the JSON back from a fresh test directory",
+      "api": "@tag",
+      "regions": [
+        {
+          "name": "log_vault_test.exs#tag",
+          "role": "primary"
+        },
+        {
+          "name": "log_vault.ex#with",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Capture the warning and check a refused station left no file",
+      "api": "capture_log/1",
+      "regions": [
+        {
+          "name": "log_vault_test.exs#capture-log-1",
+          "role": "primary"
+        },
+        {
+          "name": "log_vault_test.exs#tag",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Restore the board’s directory after its test",
+      "api": "on_exit/1",
+      "regions": [
+        {
+          "name": "log_vault_live_test.exs#on-exit-1",
+          "role": "primary"
+        },
+        {
+          "name": "log_vault_test.exs#tag",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check that the displayed path points to the saved report",
+      "api": "File.regular?/1",
+      "regions": [
+        {
+          "name": "log_vault_live_test.exs#file-regular-1",
+          "role": "primary"
+        },
+        {
+          "name": "log_vault_live_test.exs#on-exit-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

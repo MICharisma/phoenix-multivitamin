@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "monsoon_loading_live.ex": {
+      "regions": [
+        {
+          "name": "assign-async-3",
+          "startLine": 16,
+          "endLine": 16,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 21,
+            "endLine": 16,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "async-result-1",
+          "startLine": 35,
+          "endLine": 38,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 21,
+            "endLine": 35,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "failed",
+          "startLine": 39,
+          "endLine": 43,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 9,
+            "endLine": 39,
+            "endColumn": 16
+          }
+        }
+      ]
+    },
+    "monsoon_loading_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-async-1",
+          "startLine": 16,
+          "endLine": 22,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 11,
+            "endLine": 18,
+            "endColumn": 29
+          }
+        }
+      ]
+    }
+  }
+}

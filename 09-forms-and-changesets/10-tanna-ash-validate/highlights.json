@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "ash_validate_live.ex": {
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "startLine": 28,
+          "endLine": 31,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 30,
+            "endLine": 29,
+            "endColumn": 39
+          }
+        },
+        {
+          "name": "handle-event-3-3",
+          "startLine": 33,
+          "endLine": 37,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 30,
+            "endLine": 34,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "form-action",
+          "startLine": 54,
+          "endLine": 55,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 27,
+            "endLine": 54,
+            "endColumn": 39
+          }
+        },
+        {
+          "name": "phx-change",
+          "startLine": 57,
+          "endLine": 62,
+          "focus": {
+            "startLine": 61,
+            "startColumn": 8,
+            "endLine": 61,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "map-put-3",
+          "startLine": 72,
+          "endLine": 76,
+          "focus": {
+            "startLine": 75,
+            "startColumn": 15,
+            "endLine": 75,
+            "endColumn": 22
+          }
+        }
+      ]
+    }
+  }
+}

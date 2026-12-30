@@ -1,0 +1,58 @@
+{
+  "title": "Upernavik triple fetch",
+  "source": "triple_fetch_live.ex",
+  "steps": [
+    {
+      "label": "Fetch three observations in one task",
+      "api": "assign_async/3",
+      "regions": [
+        {
+          "name": "assign-async-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Use wind to signal the shared wait",
+      "api": ":if",
+      "regions": [
+        {
+          "name": "if",
+          "role": "primary"
+        },
+        {
+          "name": "assign-async-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read each value from its own assign",
+      "api": "AsyncResult",
+      "regions": [
+        {
+          "name": "asyncresult",
+          "role": "primary"
+        },
+        {
+          "name": "if",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify all three arrived before the wait ended",
+      "api": "render_async/1",
+      "regions": [
+        {
+          "name": "triple_fetch_live_test.exs#render-async-1",
+          "role": "primary"
+        },
+        {
+          "name": "asyncresult",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

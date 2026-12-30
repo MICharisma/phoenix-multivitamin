@@ -1,0 +1,68 @@
+{
+  "title": "Auckland apron count",
+  "source": "apron_desk.ex",
+  "steps": [
+    {
+      "label": "Count occupied stands without loading them",
+      "api": "Repo.aggregate/2",
+      "regions": [
+        {
+          "name": "repo-aggregate-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Count free stands by primary key",
+      "api": "Repo.aggregate/3",
+      "regions": [
+        {
+          "name": "repo-aggregate-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Carry both counts onto the apron board",
+      "api": "assign/3",
+      "regions": [
+        {
+          "name": "apron_count_live.ex#assign-3",
+          "role": "primary"
+        },
+        {
+          "name": "repo-aggregate-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify the split on a working apron",
+      "api": "has_element?/3",
+      "regions": [
+        {
+          "name": "apron_count_live_test.exs#has-element-3",
+          "role": "primary"
+        },
+        {
+          "name": "apron_count_live.ex#assign-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check both totals on an empty apron",
+      "api": "assert",
+      "regions": [
+        {
+          "name": "apron_count_live_test.exs#assert",
+          "role": "primary"
+        },
+        {
+          "name": "apron_count_live.ex#assign-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

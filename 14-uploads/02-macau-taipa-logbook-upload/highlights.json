@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "logbook_upload_live.ex": {
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "startLine": 25,
+          "endLine": 27,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 37,
+            "endLine": 26,
+            "endColumn": 49
+          }
+        },
+        {
+          "name": "with",
+          "startLine": 29,
+          "endLine": 32,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 17,
+            "endLine": 31,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "string-split-3",
+          "startLine": 33,
+          "endLine": 46,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 15,
+            "endLine": 39,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "form-1",
+          "startLine": 82,
+          "endLine": 95,
+          "focus": {
+            "startLine": 89,
+            "startColumn": 23,
+            "endLine": 89,
+            "endColumn": 38
+          }
+        }
+      ]
+    },
+    "logbook_upload_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-submit-1",
+          "startLine": 25,
+          "endLine": 33,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 55,
+            "endLine": 32,
+            "endColumn": 60
+          }
+        }
+      ]
+    }
+  }
+}

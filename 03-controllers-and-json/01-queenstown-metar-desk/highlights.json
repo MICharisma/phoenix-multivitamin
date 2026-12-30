@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "metar_desk_controller.ex": {
+      "regions": [
+        {
+          "name": "metar",
+          "startLine": 11,
+          "endLine": 21,
+          "focus": {
+            "startLine": 11,
+            "startColumn": 2,
+            "endLine": 11,
+            "endColumn": 8
+          }
+        },
+        {
+          "name": "render-2",
+          "startLine": 23,
+          "endLine": 29,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 7,
+            "endLine": 28,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "json-2",
+          "startLine": 31,
+          "endLine": 33,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 4,
+            "endLine": 32,
+            "endColumn": 9
+          }
+        }
+      ]
+    },
+    "metar_desk_html.ex": {
+      "regions": [
+        {
+          "name": "show-1",
+          "startLine": 20,
+          "endLine": 25,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 29,
+            "endLine": 23,
+            "endColumn": 40
+          }
+        }
+      ]
+    }
+  }
+}

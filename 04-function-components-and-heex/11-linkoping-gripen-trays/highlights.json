@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "gripen_tray_live.ex": {
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "startLine": 25,
+          "endLine": 27,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 37,
+            "endLine": 26,
+            "endColumn": 43
+          }
+        },
+        {
+          "name": "attr-3",
+          "startLine": 33,
+          "endLine": 36,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 37,
+            "endLine": 33,
+            "endColumn": 44
+          }
+        },
+        {
+          "name": "mark-tray-1",
+          "startLine": 75,
+          "endLine": 75,
+          "focus": {
+            "startLine": 75,
+            "startColumn": 35,
+            "endLine": 75,
+            "endColumn": 47
+          }
+        },
+        {
+          "name": "mark-line-1",
+          "startLine": 80,
+          "endLine": 83,
+          "focus": {
+            "startLine": 83,
+            "startColumn": 7,
+            "endLine": 83,
+            "endColumn": 23
+          }
+        }
+      ]
+    },
+    "gripen_tray_live_test.exs": {
+      "regions": [
+        {
+          "name": "has-element-3",
+          "startLine": 20,
+          "endLine": 25,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 65,
+            "endLine": 22,
+            "endColumn": 71
+          }
+        }
+      ]
+    }
+  }
+}

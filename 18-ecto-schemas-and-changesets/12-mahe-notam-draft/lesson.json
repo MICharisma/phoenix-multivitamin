@@ -1,0 +1,58 @@
+{
+  "title": "Mahé NOTAM draft",
+  "source": "notam_draft.ex",
+  "steps": [
+    {
+      "label": "Describe a draft with a map of field types",
+      "api": "@types",
+      "regions": [
+        {
+          "name": "types",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Cast into an empty map and bound the validity period",
+      "api": "cast/3",
+      "regions": [
+        {
+          "name": "cast-3",
+          "role": "primary"
+        },
+        {
+          "name": "types",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "File the draft and check what came back",
+      "api": "Ecto.Changeset.apply_action/2",
+      "regions": [
+        {
+          "name": "notam_draft_live.ex#ecto-changeset-apply-action-2",
+          "role": "primary"
+        },
+        {
+          "name": "cast-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Confirm the result on the notice board",
+      "api": "has_element?/3",
+      "regions": [
+        {
+          "name": "notam_draft_live_test.exs#has-element-3",
+          "role": "primary"
+        },
+        {
+          "name": "notam_draft_live.ex#ecto-changeset-apply-action-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

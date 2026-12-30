@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "mtatsminda_relief.ex": {
+      "regions": [
+        {
+          "name": "with",
+          "startLine": 10,
+          "endLine": 22,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 17,
+            "endLine": 14,
+            "endColumn": 27
+          }
+        }
+      ]
+    },
+    "mtatsminda_relief_live.ex": {
+      "regions": [
+        {
+          "name": "pubsub-broadcast-3",
+          "startLine": 27,
+          "endLine": 33,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 16,
+            "endLine": 29,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "put-flash-3",
+          "startLine": 34,
+          "endLine": 44,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 12,
+            "endLine": 42,
+            "endColumn": 30
+          }
+        }
+      ]
+    },
+    "mtatsminda_relief_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert-receive-2",
+          "startLine": 15,
+          "endLine": 24,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 4,
+            "endLine": 22,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "pubsub",
+          "startLine": 50,
+          "endLine": 55,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 4,
+            "endLine": 53,
+            "endColumn": 15
+          }
+        }
+      ]
+    }
+  }
+}

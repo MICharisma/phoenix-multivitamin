@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "hornbill_ruler_live.ex": {
+      "regions": [
+        {
+          "name": "map",
+          "startLine": 11,
+          "endLine": 11,
+          "focus": {
+            "startLine": 11,
+            "startColumn": 2,
+            "endLine": 11,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "for",
+          "startLine": 22,
+          "endLine": 25,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 38,
+            "endLine": 25,
+            "endColumn": 47
+          }
+        },
+        {
+          "name": "push-event-3",
+          "startLine": 27,
+          "endLine": 35,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 12,
+            "endLine": 30,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "phx-hook",
+          "startLine": 74,
+          "endLine": 85,
+          "focus": {
+            "startLine": 74,
+            "startColumn": 41,
+            "endLine": 74,
+            "endColumn": 51
+          }
+        },
+        {
+          "name": "handleevent",
+          "startLine": 88,
+          "endLine": 106,
+          "focus": {
+            "startLine": 91,
+            "startColumn": 37,
+            "endLine": 91,
+            "endColumn": 53
+          }
+        }
+      ]
+    }
+  }
+}

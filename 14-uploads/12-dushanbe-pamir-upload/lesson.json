@@ -1,0 +1,72 @@
+{
+  "title": "Dushanbe Pamir upload",
+  "source": "pamir_upload_live.ex",
+  "steps": [
+    {
+      "label": "Inspect the contents before issuing a receipt",
+      "api": "consume_uploaded_entries/3",
+      "regions": [
+        {
+          "name": "consume-uploaded-entries-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep the entry when the first line fails",
+      "api": ":postpone",
+      "regions": [
+        {
+          "name": "postpone",
+          "role": "primary"
+        },
+        {
+          "name": "consume-uploaded-entries-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pin the refusal to that upload",
+      "api": ":let",
+      "regions": [
+        {
+          "name": "let",
+          "role": "primary"
+        },
+        {
+          "name": "postpone",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Withdraw the report and clear its error",
+      "api": "cancel_upload/3",
+      "regions": [
+        {
+          "name": "cancel-upload-3",
+          "role": "primary"
+        },
+        {
+          "name": "let",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "File a corrected report",
+      "api": "render_upload/2",
+      "regions": [
+        {
+          "name": "pamir_upload_live_test.exs#render-upload-2",
+          "role": "primary"
+        },
+        {
+          "name": "cancel-upload-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

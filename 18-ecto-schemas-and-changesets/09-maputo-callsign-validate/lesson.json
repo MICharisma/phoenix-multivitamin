@@ -1,0 +1,44 @@
+{
+  "title": "Maputo callsign validate",
+  "source": "ramp_card.ex",
+  "steps": [
+    {
+      "label": "Run a custom check when the callsign changes",
+      "api": "validate_change/3",
+      "regions": [
+        {
+          "name": "validate-change-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Match a carrier, flight number and optional suffix",
+      "api": "Regex.match?/2",
+      "regions": [
+        {
+          "name": "regex-match-2",
+          "role": "primary"
+        },
+        {
+          "name": "validate-change-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Post the accepted callsign or return field errors",
+      "api": "Ecto.Changeset.apply_action/2",
+      "regions": [
+        {
+          "name": "callsign_validate_live.ex#ecto-changeset-apply-action-2",
+          "role": "primary"
+        },
+        {
+          "name": "regex-match-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

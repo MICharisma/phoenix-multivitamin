@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "ala_too_scan_live.ex": {
+      "regions": [
+        {
+          "name": "allow-upload-3",
+          "startLine": 19,
+          "endLine": 20,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 21,
+            "endLine": 19,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "with",
+          "startLine": 26,
+          "endLine": 48,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 37,
+            "endLine": 28,
+            "endColumn": 44
+          }
+        },
+        {
+          "name": "upload-queue-1",
+          "startLine": 72,
+          "endLine": 80,
+          "focus": {
+            "startLine": 75,
+            "startColumn": 72,
+            "endLine": 75,
+            "endColumn": 80
+          }
+        },
+        {
+          "name": "let",
+          "startLine": 81,
+          "endLine": 89,
+          "focus": {
+            "startLine": 85,
+            "startColumn": 21,
+            "endLine": 85,
+            "endColumn": 33
+          }
+        }
+      ]
+    },
+    "ala_too_scan_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-submit-1",
+          "startLine": 12,
+          "endLine": 23,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 31,
+            "endLine": 22,
+            "endColumn": 44
+          }
+        }
+      ]
+    }
+  }
+}

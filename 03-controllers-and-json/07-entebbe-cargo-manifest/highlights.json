@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "cargo_manifest_controller.ex": {
+      "regions": [
+        {
+          "name": "phoenix-component-to-form",
+          "startLine": 24,
+          "endLine": 30,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 21,
+            "endLine": 28,
+            "endColumn": 46
+          }
+        },
+        {
+          "name": "redirect-2",
+          "startLine": 32,
+          "endLine": 36,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 4,
+            "endLine": 33,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "send-resp-3",
+          "startLine": 38,
+          "endLine": 38,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 49,
+            "endLine": 38,
+            "endColumn": 70
+          }
+        },
+        {
+          "name": "map-fetch",
+          "startLine": 40,
+          "endLine": 48,
+          "focus": {
+            "startLine": 41,
+            "startColumn": 15,
+            "endLine": 41,
+            "endColumn": 25
+          }
+        }
+      ]
+    },
+    "cargo_manifest_html.ex": {
+      "regions": [
+        {
+          "name": "form-1",
+          "startLine": 18,
+          "endLine": 26,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 35,
+            "endLine": 24,
+            "endColumn": 45
+          }
+        }
+      ]
+    }
+  }
+}

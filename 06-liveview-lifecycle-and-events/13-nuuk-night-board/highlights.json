@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "files": {
+    "night_board_live.ex": {
+      "regions": [
+        {
+          "name": "connected-1",
+          "startLine": 31,
+          "endLine": 43,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 29,
+            "endLine": 43,
+            "endColumn": 40
+          }
+        },
+        {
+          "name": "handle-params-3",
+          "startLine": 49,
+          "endLine": 58,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 4,
+            "endLine": 50,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "handle-event-3",
+          "startLine": 69,
+          "endLine": 75,
+          "focus": {
+            "startLine": 69,
+            "startColumn": 20,
+            "endLine": 69,
+            "endColumn": 39
+          }
+        },
+        {
+          "name": "handle-info-2",
+          "startLine": 78,
+          "endLine": 90,
+          "focus": {
+            "startLine": 83,
+            "startColumn": 18,
+            "endLine": 83,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "terminate-2",
+          "startLine": 93,
+          "endLine": 102,
+          "focus": {
+            "startLine": 93,
+            "startColumn": 6,
+            "endLine": 93,
+            "endColumn": 15
+          }
+        }
+      ]
+    },
+    "departure_desk.ex": {
+      "regions": [
+        {
+          "name": "agent-update",
+          "startLine": 9,
+          "endLine": 13,
+          "focus": {
+            "startLine": 11,
+            "startColumn": 6,
+            "endLine": 11,
+            "endColumn": 18
+          }
+        }
+      ]
+    }
+  }
+}

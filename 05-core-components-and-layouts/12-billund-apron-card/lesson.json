@@ -1,0 +1,44 @@
+{
+  "title": "Billund apron card",
+  "source": "apron_card_live.ex",
+  "steps": [
+    {
+      "label": "Keep Mads and the CRJ900 on the apron card",
+      "api": "assign/3",
+      "regions": [
+        {
+          "name": "assign-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Print the two station details here",
+      "api": "render/1",
+      "regions": [
+        {
+          "name": "render-1",
+          "role": "primary"
+        },
+        {
+          "name": "assign-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify the shared brand stays independent of Billund",
+      "api": "has_element?/3",
+      "regions": [
+        {
+          "name": "apron_card_live_test.exs#has-element-3",
+          "role": "primary"
+        },
+        {
+          "name": "render-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

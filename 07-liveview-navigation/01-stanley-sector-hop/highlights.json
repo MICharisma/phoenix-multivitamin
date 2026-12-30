@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "sector_hop_live.ex": {
+      "regions": [
+        {
+          "name": "mount-3",
+          "startLine": 17,
+          "endLine": 24,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 15,
+            "endLine": 23,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "handle-params-3",
+          "startLine": 27,
+          "endLine": 30,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 21,
+            "endLine": 28,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "push-patch-2",
+          "startLine": 33,
+          "endLine": 40,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 8,
+            "endLine": 37,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "assign-3",
+          "startLine": 61,
+          "endLine": 68,
+          "focus": {
+            "startLine": 64,
+            "startColumn": 30,
+            "endLine": 64,
+            "endColumn": 42
+          }
+        }
+      ]
+    }
+  }
+}

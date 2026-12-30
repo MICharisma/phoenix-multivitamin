@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "ok_board_live.ex": {
+      "regions": [
+        {
+          "name": "assign-async-3",
+          "startLine": 16,
+          "endLine": 16,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 21,
+            "endLine": 16,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "asyncresult",
+          "startLine": 34,
+          "endLine": 35,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 25,
+            "endLine": 34,
+            "endColumn": 33
+          }
+        }
+      ]
+    },
+    "ok_board_live_test.exs": {
+      "regions": [
+        {
+          "name": "html-response-2",
+          "startLine": 9,
+          "endLine": 12,
+          "focus": {
+            "startLine": 9,
+            "startColumn": 11,
+            "endLine": 9,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "render-async-1",
+          "startLine": 14,
+          "endLine": 19,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 11,
+            "endLine": 15,
+            "endColumn": 23
+          }
+        }
+      ]
+    }
+  }
+}

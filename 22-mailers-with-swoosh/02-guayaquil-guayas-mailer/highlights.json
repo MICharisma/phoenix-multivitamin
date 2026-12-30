@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "guayas_mailer.ex": {
+      "regions": [
+        {
+          "name": "with",
+          "startLine": 18,
+          "endLine": 21,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 33,
+            "endLine": 19,
+            "endColumn": 46
+          }
+        },
+        {
+          "name": "bcc-2",
+          "startLine": 23,
+          "endLine": 30,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 11,
+            "endLine": 27,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "reply-to-2",
+          "startLine": 31,
+          "endLine": 35,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 11,
+            "endLine": 32,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "sigil-h-2",
+          "startLine": 52,
+          "endLine": 63,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 4,
+            "endLine": 55,
+            "endColumn": 6
+          }
+        }
+      ]
+    },
+    "guayas_mailer_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert",
+          "startLine": 21,
+          "endLine": 27,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 36,
+            "endLine": 26,
+            "endColumn": 40
+          }
+        }
+      ]
+    }
+  }
+}

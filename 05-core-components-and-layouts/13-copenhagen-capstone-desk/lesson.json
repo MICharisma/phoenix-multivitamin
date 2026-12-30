@@ -1,0 +1,86 @@
+{
+  "title": "Copenhagen capstone desk",
+  "source": "capstone_desk_live.ex",
+  "steps": [
+    {
+      "label": "Display A17 and B09 with stable row IDs",
+      "api": "table/1",
+      "regions": [
+        {
+          "name": "table-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Open Freja’s confirmation and wire its release",
+      "api": "modal/1",
+      "regions": [
+        {
+          "name": "modal-1",
+          "role": "primary"
+        },
+        {
+          "name": "table-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send a hold only after confirmation",
+      "api": ":confirm",
+      "regions": [
+        {
+          "name": "confirm",
+          "role": "primary"
+        },
+        {
+          "name": "modal-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Mark only A17 held and post the flash",
+      "api": "update/3",
+      "regions": [
+        {
+          "name": "update-3",
+          "role": "primary"
+        },
+        {
+          "name": "confirm",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the notice and both rows",
+      "api": "has_element?/3",
+      "regions": [
+        {
+          "name": "capstone_desk_live_test.exs#has-element-3",
+          "role": "primary"
+        },
+        {
+          "name": "update-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Cancel an unconfirmed hold and open the dialog again",
+      "api": "render_click/2",
+      "regions": [
+        {
+          "name": "capstone_desk_live_test.exs#render-click-2",
+          "role": "primary"
+        },
+        {
+          "name": "modal-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

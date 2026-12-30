@@ -1,0 +1,58 @@
+{
+  "title": "Comodoro Saab patch",
+  "source": "saab_patch_live.ex",
+  "steps": [
+    {
+      "label": "Send the gust from a button",
+      "api": "phx-click",
+      "regions": [
+        {
+          "name": "phx-click",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Count the observation before moving",
+      "api": "update/3",
+      "regions": [
+        {
+          "name": "update-3",
+          "role": "primary"
+        },
+        {
+          "name": "phx-click",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Put the south pad in the query",
+      "api": "push_patch/2",
+      "regions": [
+        {
+          "name": "push-patch-2",
+          "role": "primary"
+        },
+        {
+          "name": "update-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read that pad back into the board",
+      "api": "handle_params/3",
+      "regions": [
+        {
+          "name": "handle-params-3",
+          "role": "primary"
+        },
+        {
+          "name": "push-patch-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

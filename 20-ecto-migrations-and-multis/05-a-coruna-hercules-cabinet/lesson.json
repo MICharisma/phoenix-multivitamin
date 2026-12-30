@@ -1,0 +1,86 @@
+{
+  "title": "A Coruña Hercules cabinet",
+  "source": "hercules_cabinet_migration.ex",
+  "steps": [
+    {
+      "label": "Start with a cabinet that has no lamp counter",
+      "api": "create/2",
+      "regions": [
+        {
+          "name": "create-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Add a required counter with a value for old rows",
+      "api": "alter/2",
+      "regions": [
+        {
+          "name": "alter-2",
+          "role": "primary"
+        },
+        {
+          "name": "create-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the actual column defaults",
+      "api": "SQL.query!/2",
+      "regions": [
+        {
+          "name": "column_probe.ex#sql-query-2",
+          "role": "primary"
+        },
+        {
+          "name": "alter-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the experiment on a single connection",
+      "api": "Repo.checkout/1",
+      "regions": [
+        {
+          "name": "column_probe.ex#repo-checkout-1",
+          "role": "primary"
+        },
+        {
+          "name": "column_probe.ex#sql-query-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Try the same change without a default and clean up",
+      "api": "after",
+      "regions": [
+        {
+          "name": "column_probe.ex#after",
+          "role": "primary"
+        },
+        {
+          "name": "column_probe.ex#repo-checkout-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Repeat the probe before logging a cabinet",
+      "api": "render_click/2",
+      "regions": [
+        {
+          "name": "hercules_cabinet_live_test.exs#render-click-2",
+          "role": "primary"
+        },
+        {
+          "name": "column_probe.ex#after",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "plaza_desk.ex": {
+      "regions": [
+        {
+          "name": "multi-insert-3",
+          "startLine": 15,
+          "endLine": 25,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 6,
+            "endLine": 19,
+            "endColumn": 12
+          }
+        },
+        {
+          "name": "multi-insert-3-2",
+          "startLine": 26,
+          "endLine": 35,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 20,
+            "endLine": 26,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "repo-get-2",
+          "startLine": 41,
+          "endLine": 52,
+          "focus": {
+            "startLine": 49,
+            "startColumn": 45,
+            "endLine": 49,
+            "endColumn": 54
+          }
+        }
+      ]
+    },
+    "plaza_line.ex": {
+      "regions": [
+        {
+          "name": "validate-number-3",
+          "startLine": 21,
+          "endLine": 26,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 7,
+            "endLine": 25,
+            "endColumn": 22
+          }
+        }
+      ]
+    },
+    "plaza_mayor_multi_live_test.exs": {
+      "regions": [
+        {
+          "name": "repo-aggregate-2",
+          "startLine": 24,
+          "endLine": 37,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 32,
+            "endLine": 32,
+            "endColumn": 48
+          }
+        }
+      ]
+    }
+  }
+}

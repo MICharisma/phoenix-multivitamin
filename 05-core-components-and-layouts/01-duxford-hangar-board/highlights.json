@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "hangar_board_live.ex": {
+      "regions": [
+        {
+          "name": "assign-3",
+          "startLine": 14,
+          "endLine": 18,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 15,
+            "endLine": 18,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "layouts-app-1",
+          "startLine": 22,
+          "endLine": 26,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 15,
+            "endLine": 22,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "layouts-catalog-1",
+          "startLine": 41,
+          "endLine": 47,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 4,
+            "endLine": 43,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "link-1",
+          "startLine": 54,
+          "endLine": 61,
+          "focus": {
+            "startLine": 57,
+            "startColumn": 10,
+            "endLine": 57,
+            "endColumn": 15
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "files": {
+    "bare_plate_live.ex": {
+      "regions": [
+        {
+          "name": "assign-3",
+          "startLine": 15,
+          "endLine": 19,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 16,
+            "endLine": 17,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "render-1",
+          "startLine": 25,
+          "endLine": 32,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 4,
+            "endLine": 25,
+            "endColumn": 9
+          }
+        }
+      ]
+    },
+    "bare_plate_live_test.exs": {
+      "regions": [
+        {
+          "name": "refute-1",
+          "startLine": 14,
+          "endLine": 18,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 20,
+            "endLine": 14,
+            "endColumn": 33
+          }
+        }
+      ]
+    }
+  }
+}

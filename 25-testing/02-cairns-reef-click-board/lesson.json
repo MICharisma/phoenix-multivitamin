@@ -1,0 +1,86 @@
+{
+  "title": "Cairns reef click board",
+  "source": "reef_click_board_live_test.exs",
+  "steps": [
+    {
+      "label": "Connect to a clear reef with Marlee on duty",
+      "api": "live/2",
+      "regions": [
+        {
+          "name": "live-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Log the first hazard and find its warning",
+      "api": "element/2",
+      "regions": [
+        {
+          "name": "element-2",
+          "role": "primary"
+        },
+        {
+          "name": "live-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Add a caution without lowering a hold",
+      "api": "update/3",
+      "regions": [
+        {
+          "name": "reef_click_board_live.ex#update-3",
+          "role": "primary"
+        },
+        {
+          "name": "element-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Hold the reef after a turtle sighting",
+      "api": "assign/3",
+      "regions": [
+        {
+          "name": "reef_click_board_live.ex#assign-3",
+          "role": "primary"
+        },
+        {
+          "name": "reef_click_board_live.ex#update-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the hold and clear the reef",
+      "api": "has_element?/3",
+      "regions": [
+        {
+          "name": "has-element-3",
+          "role": "primary"
+        },
+        {
+          "name": "reef_click_board_live.ex#assign-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Reverse the sightings and try clearing twice",
+      "api": "render_click/1",
+      "regions": [
+        {
+          "name": "render-click-1",
+          "role": "primary"
+        },
+        {
+          "name": "reef_click_board_live.ex#update-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

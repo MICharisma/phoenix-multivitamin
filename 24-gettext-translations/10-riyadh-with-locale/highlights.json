@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "with_locale_live.ex": {
+      "regions": [
+        {
+          "name": "gettext-put-locale-2",
+          "startLine": 16,
+          "endLine": 17,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 4,
+            "endLine": 17,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "gettext-with-locale-3",
+          "startLine": 33,
+          "endLine": 39,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 6,
+            "endLine": 37,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "gettext-get-locale-1",
+          "startLine": 41,
+          "endLine": 48,
+          "focus": {
+            "startLine": 41,
+            "startColumn": 15,
+            "endLine": 41,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "gettext-with-locale-3-4",
+          "startLine": 50,
+          "endLine": 61,
+          "focus": {
+            "startLine": 56,
+            "startColumn": 40,
+            "endLine": 56,
+            "endColumn": 44
+          }
+        }
+      ]
+    },
+    "with_locale_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert",
+          "startLine": 24,
+          "endLine": 30,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 31,
+            "endLine": 28,
+            "endColumn": 45
+          }
+        }
+      ]
+    }
+  }
+}

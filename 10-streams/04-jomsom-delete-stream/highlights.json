@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "delete_stream_live.ex": {
+      "regions": [
+        {
+          "name": "stream-3",
+          "startLine": 16,
+          "endLine": 19,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 15,
+            "endLine": 16,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "stream-delete-by-dom-id-3",
+          "startLine": 23,
+          "endLine": 26,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 15,
+            "endLine": 25,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "put-flash-3",
+          "startLine": 28,
+          "endLine": 30,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 15,
+            "endLine": 29,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "phx-value-dom-id",
+          "startLine": 47,
+          "endLine": 54,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 8,
+            "endLine": 51,
+            "endColumn": 24
+          }
+        }
+      ]
+    }
+  }
+}

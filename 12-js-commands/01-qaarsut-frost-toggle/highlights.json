@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "frost_toggle_live.ex": {
+      "regions": [
+        {
+          "name": "phx-click",
+          "startLine": 33,
+          "endLine": 41,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 8,
+            "endLine": 36,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "id",
+          "startLine": 43,
+          "endLine": 43,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 15,
+            "endLine": 43,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "js-toggle-1",
+          "startLine": 48,
+          "endLine": 58,
+          "focus": {
+            "startLine": 49,
+            "startColumn": 4,
+            "endLine": 49,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "js-toggle-attribute-3",
+          "startLine": 59,
+          "endLine": 60,
+          "focus": {
+            "startLine": 59,
+            "startColumn": 7,
+            "endLine": 59,
+            "endColumn": 26
+          }
+        }
+      ]
+    }
+  }
+}

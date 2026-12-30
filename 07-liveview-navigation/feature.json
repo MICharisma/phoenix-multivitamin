@@ -1,0 +1,26 @@
+{
+  "feature": "liveview-navigation",
+  "title": "LiveView navigation",
+  "covers": [
+    "mount/3",
+    "push_patch/2",
+    "handle_params/3",
+    "assign/3",
+    "update/3",
+    "push_navigate/2",
+    "follow_redirect/3",
+    "link/1",
+    "Map.get",
+    "assert_patch/2",
+    "phx-click",
+    "board_path/1",
+    "assign/2",
+    "phx-target",
+    "send/2",
+    "handle_info/2",
+    "connected?/1",
+    ":if",
+    "html_response/2",
+    "live/2"
+  ]
+}

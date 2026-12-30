@@ -1,0 +1,72 @@
+{
+  "title": "Pemba clove counters",
+  "source": "clove_counters.ex",
+  "steps": [
+    {
+      "label": "Count sacks and sum their weight on the same event",
+      "api": "counter/2",
+      "regions": [
+        {
+          "name": "counter-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Look up the field that feeds the kilogram total",
+      "api": "assert",
+      "regions": [
+        {
+          "name": "clove_counters_live_test.exs#assert",
+          "role": "primary"
+        },
+        {
+          "name": "counter-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Weigh a sack on Pemba’s clove scale",
+      "api": ":telemetry.execute/3",
+      "regions": [
+        {
+          "name": "telemetry-execute-3",
+          "role": "primary"
+        },
+        {
+          "name": "counter-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Add its weight to the running tally",
+      "api": "update/3",
+      "regions": [
+        {
+          "name": "clove_counters_live.ex#update-3",
+          "role": "primary"
+        },
+        {
+          "name": "telemetry-execute-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Confirm the board and the listener saw the same sack",
+      "api": "assert_receive",
+      "regions": [
+        {
+          "name": "clove_counters_live_test.exs#assert-receive",
+          "role": "primary"
+        },
+        {
+          "name": "telemetry-execute-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

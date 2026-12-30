@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "files": {
+    "visby_gotland_presence.ex": {
+      "regions": [
+        {
+          "name": "fetch-2",
+          "startLine": 19,
+          "endLine": 23,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 18,
+            "endLine": 21,
+            "endColumn": 27
+          }
+        }
+      ]
+    },
+    "gotland_radio_net.ex": {
+      "regions": [
+        {
+          "name": "map-new-2",
+          "startLine": 6,
+          "endLine": 19,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 11,
+            "endLine": 13,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "enum-flat-map-2",
+          "startLine": 21,
+          "endLine": 28,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 22,
+            "endLine": 27,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "enum-filter-2",
+          "startLine": 33,
+          "endLine": 40,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 48,
+            "endLine": 37,
+            "endColumn": 56
+          }
+        }
+      ]
+    },
+    "gotland_radio_live.ex": {
+      "regions": [
+        {
+          "name": "netpresence-update-4",
+          "startLine": 40,
+          "endLine": 52,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 8,
+            "endLine": 50,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "netpresence-untrack-3",
+          "startLine": 64,
+          "endLine": 79,
+          "focus": {
+            "startLine": 65,
+            "startColumn": 10,
+            "endLine": 65,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "stream-4",
+          "startLine": 82,
+          "endLine": 94,
+          "focus": {
+            "startLine": 93,
+            "startColumn": 38,
+            "endLine": 93,
+            "endColumn": 48
+          }
+        }
+      ]
+    },
+    "gotland_radio_live_test.exs": {
+      "regions": [
+        {
+          "name": "presencesync-drop-3",
+          "startLine": 56,
+          "endLine": 66,
+          "focus": {
+            "startLine": 64,
+            "startColumn": 4,
+            "endLine": 64,
+            "endColumn": 21
+          }
+        }
+      ]
+    }
+  }
+}

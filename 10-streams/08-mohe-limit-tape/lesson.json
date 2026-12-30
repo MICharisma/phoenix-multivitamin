@@ -1,0 +1,72 @@
+{
+  "title": "Mohe limit tape",
+  "source": "limit_tape_live.ex",
+  "steps": [
+    {
+      "label": "Pair each tape id with its message",
+      "api": "Enum.zip/2",
+      "regions": [
+        {
+          "name": "enum-zip-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Open Bai’s three-line tape",
+      "api": "stream/4",
+      "regions": [
+        {
+          "name": "stream-4",
+          "role": "primary"
+        },
+        {
+          "name": "enum-zip-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Move the aurora to the front and trim the tail",
+      "api": "stream_insert/4",
+      "regions": [
+        {
+          "name": "stream-insert-4",
+          "role": "primary"
+        },
+        {
+          "name": "stream-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the last three when appending",
+      "api": "stream_insert/4",
+      "regions": [
+        {
+          "name": "stream-insert-4-4",
+          "role": "primary"
+        },
+        {
+          "name": "stream-insert-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Follow the same report between ends",
+      "api": "has_element?/2",
+      "regions": [
+        {
+          "name": "limit_tape_live_test.exs#has-element-2",
+          "role": "primary"
+        },
+        {
+          "name": "stream-insert-4-4",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

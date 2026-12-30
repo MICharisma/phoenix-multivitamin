@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "lot_apron_live.ex": {
+      "regions": [
+        {
+          "name": "apron-counts",
+          "startLine": 13,
+          "endLine": 13,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 2,
+            "endLine": 13,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "ngettext-3",
+          "startLine": 16,
+          "endLine": 22,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 16,
+            "endLine": 21,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "integer-parse-1",
+          "startLine": 36,
+          "endLine": 45,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 9,
+            "endLine": 37,
+            "endColumn": 22
+          }
+        }
+      ]
+    },
+    "lot_apron_live_test.exs": {
+      "regions": [
+        {
+          "name": "gettext-ngettext-4",
+          "startLine": 13,
+          "endLine": 32,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 11,
+            "endLine": 13,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "render-click-3",
+          "startLine": 50,
+          "endLine": 55,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 52,
+            "endLine": 53,
+            "endColumn": 56
+          }
+        }
+      ]
+    }
+  }
+}

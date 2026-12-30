@@ -1,0 +1,44 @@
+{
+  "title": "Iqaluit medevac navigate",
+  "source": "medevac_navigate_live.ex",
+  "steps": [
+    {
+      "label": "Leave the medevac pad for the hold",
+      "api": "link/1",
+      "regions": [
+        {
+          "name": "link-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give the hold its own copy of Aput’s assignment",
+      "api": "mount/3",
+      "regions": [
+        {
+          "name": "medevac_hold_live.ex#mount-3",
+          "role": "primary"
+        },
+        {
+          "name": "link-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the new surface and the same Dash 8",
+      "api": "follow_redirect/3",
+      "regions": [
+        {
+          "name": "medevac_navigate_live_test.exs#follow-redirect-3",
+          "role": "primary"
+        },
+        {
+          "name": "medevac_hold_live.ex#mount-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

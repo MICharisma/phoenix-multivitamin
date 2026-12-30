@@ -1,0 +1,58 @@
+{
+  "title": "Duxford hangar board",
+  "source": "hangar_board_live.ex",
+  "steps": [
+    {
+      "label": "Put Gwendolen and the Hurricane on the socket",
+      "api": "assign/3",
+      "regions": [
+        {
+          "name": "assign-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Open the hangar inside the catalog shell",
+      "api": "Layouts.catalog/1",
+      "regions": [
+        {
+          "name": "layouts-catalog-1",
+          "role": "primary"
+        },
+        {
+          "name": "assign-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Follow the link to the other layout",
+      "api": "link/1",
+      "regions": [
+        {
+          "name": "link-1",
+          "role": "primary"
+        },
+        {
+          "name": "layouts-catalog-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Select the app shell from the action",
+      "api": "Layouts.app/1",
+      "regions": [
+        {
+          "name": "layouts-app-1",
+          "role": "primary"
+        },
+        {
+          "name": "link-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

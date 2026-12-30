@@ -1,0 +1,86 @@
+{
+  "title": "Mombasa Moi duration",
+  "source": "moi_turnaround.ex",
+  "steps": [
+    {
+      "label": "Share an event prefix across the Mombasa turnaround",
+      "api": "@prefix",
+      "regions": [
+        {
+          "name": "prefix",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Return the clearance with its own turnaround measurement",
+      "api": ":telemetry.span/3",
+      "regions": [
+        {
+          "name": "telemetry-span-3",
+          "role": "primary"
+        },
+        {
+          "name": "prefix",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Follow both ends of the turnaround",
+      "api": ":telemetry.attach_many/4",
+      "regions": [
+        {
+          "name": "moi_duration_live.ex#telemetry-attach-many-4",
+          "role": "primary"
+        },
+        {
+          "name": "telemetry-span-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Match the start and stop by context",
+      "api": "assert_receive",
+      "regions": [
+        {
+          "name": "moi_duration_live_test.exs#assert-receive",
+          "role": "primary"
+        },
+        {
+          "name": "moi_duration_live.ex#telemetry-attach-many-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep minutes on the stand separate from elapsed runtime",
+      "api": "Access.get/2",
+      "regions": [
+        {
+          "name": "moi_duration_live.ex#access-get-2",
+          "role": "primary"
+        },
+        {
+          "name": "telemetry-span-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Convert native time before printing microseconds",
+      "api": "System.convert_time_unit/3",
+      "regions": [
+        {
+          "name": "moi_duration_live.ex#system-convert-time-unit-3",
+          "role": "primary"
+        },
+        {
+          "name": "moi_duration_live.ex#access-get-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "theme_desk_live.ex": {
+      "regions": [
+        {
+          "name": "layouts-catalog-1",
+          "startLine": 21,
+          "endLine": 26,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 4,
+            "endLine": 23,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "render-1",
+          "startLine": 33,
+          "endLine": 35,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 13,
+            "endLine": 34,
+            "endColumn": 25
+          }
+        }
+      ]
+    },
+    "theme_desk_live_test.exs": {
+      "regions": [
+        {
+          "name": "has-element-2",
+          "startLine": 13,
+          "endLine": 15,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 33,
+            "endLine": 14,
+            "endColumn": 45
+          }
+        },
+        {
+          "name": "refute-1",
+          "startLine": 17,
+          "endLine": 17,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 31,
+            "endLine": 17,
+            "endColumn": 44
+          }
+        }
+      ]
+    }
+  }
+}

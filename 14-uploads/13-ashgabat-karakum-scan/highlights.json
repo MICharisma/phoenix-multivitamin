@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "files": {
+    "karakum_scan_live.ex": {
+      "regions": [
+        {
+          "name": "stream-configure-3",
+          "startLine": 16,
+          "endLine": 30,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 7,
+            "endLine": 24,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "consume-uploaded-entries-3",
+          "startLine": 44,
+          "endLine": 53,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 17,
+            "endLine": 51,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "for",
+          "startLine": 55,
+          "endLine": 59,
+          "focus": {
+            "startLine": 56,
+            "startColumn": 49,
+            "endLine": 56,
+            "endColumn": 58
+          }
+        },
+        {
+          "name": "stream-3",
+          "startLine": 61,
+          "endLine": 65,
+          "focus": {
+            "startLine": 63,
+            "startColumn": 12,
+            "endLine": 63,
+            "endColumn": 26
+          }
+        }
+      ]
+    },
+    "archive.ex": {
+      "regions": [
+        {
+          "name": "file-cp-2",
+          "startLine": 8,
+          "endLine": 16,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 16,
+            "endLine": 13,
+            "endColumn": 23
+          }
+        }
+      ]
+    },
+    "karakum_scan_live_test.exs": {
+      "regions": [
+        {
+          "name": "lazyhtml-attribute-2",
+          "startLine": 29,
+          "endLine": 38,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 27,
+            "endLine": 29,
+            "endColumn": 39
+          }
+        },
+        {
+          "name": "file-read-1",
+          "startLine": 45,
+          "endLine": 47,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 11,
+            "endLine": 47,
+            "endColumn": 21
+          }
+        }
+      ]
+    }
+  }
+}

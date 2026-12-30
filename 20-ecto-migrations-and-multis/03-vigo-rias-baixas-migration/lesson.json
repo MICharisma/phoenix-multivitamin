@@ -1,0 +1,86 @@
+{
+  "title": "Vigo Rías Baixas migration",
+  "source": "rias_baixas_migration.ex",
+  "steps": [
+    {
+      "label": "Give every harbour stand an identity",
+      "api": "create/2",
+      "regions": [
+        {
+          "name": "create-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Link each bay card and index the foreign key",
+      "api": "references/2",
+      "regions": [
+        {
+          "name": "references-2",
+          "role": "primary"
+        },
+        {
+          "name": "create-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Map the stand association onto that exact column",
+      "api": "belongs_to/3",
+      "regions": [
+        {
+          "name": "bay_card.ex#belongs-to-3",
+          "role": "primary"
+        },
+        {
+          "name": "references-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Insert both records or roll back the stand",
+      "api": "Repo.transact/1",
+      "regions": [
+        {
+          "name": "rias_baixas_migration_live.ex#repo-transact-1",
+          "role": "primary"
+        },
+        {
+          "name": "bay_card.ex#belongs-to-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "List only the heavy bays",
+      "api": "for",
+      "regions": [
+        {
+          "name": "rias_baixas_migration_live.ex#for",
+          "role": "primary"
+        },
+        {
+          "name": "rias_baixas_migration_live.ex#repo-transact-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check an invalid weight leaves neither record",
+      "api": "Repo.exists?/1",
+      "regions": [
+        {
+          "name": "rias_baixas_migration_live_test.exs#repo-exists-1",
+          "role": "primary"
+        },
+        {
+          "name": "rias_baixas_migration_live.ex#repo-transact-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

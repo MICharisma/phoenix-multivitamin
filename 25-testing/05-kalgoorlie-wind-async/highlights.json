@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "wind_async_live_test.exs": {
+      "regions": [
+        {
+          "name": "html-response-2",
+          "startLine": 8,
+          "endLine": 14,
+          "focus": {
+            "startLine": 9,
+            "startColumn": 11,
+            "endLine": 9,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "render-async-1",
+          "startLine": 16,
+          "endLine": 20,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 8,
+            "endLine": 16,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "refute",
+          "startLine": 21,
+          "endLine": 24,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 4,
+            "endLine": 23,
+            "endColumn": 10
+          }
+        }
+      ]
+    },
+    "wind_async_live.ex": {
+      "regions": [
+        {
+          "name": "assign-async-3",
+          "startLine": 18,
+          "endLine": 25,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 8,
+            "endLine": 20,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "async-result-1",
+          "startLine": 50,
+          "endLine": 62,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 9,
+            "endLine": 51,
+            "endColumn": 22
+          }
+        }
+      ]
+    }
+  }
+}

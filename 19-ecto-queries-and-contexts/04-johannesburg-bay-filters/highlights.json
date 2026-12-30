@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "bay_filters_live.ex": {
+      "regions": [
+        {
+          "name": "ecto-changeset-cast-3",
+          "startLine": 23,
+          "endLine": 31,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 58,
+            "endLine": 24,
+            "endColumn": 66
+          }
+        }
+      ]
+    },
+    "bay_desk.ex": {
+      "regions": [
+        {
+          "name": "where-3",
+          "startLine": 14,
+          "endLine": 19,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 13,
+            "endLine": 16,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "dynamic-2",
+          "startLine": 21,
+          "endLine": 27,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 25,
+            "endLine": 22,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "enum-reduce-3",
+          "startLine": 29,
+          "endLine": 35,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 37,
+            "endLine": 30,
+            "endColumn": 54
+          }
+        }
+      ]
+    },
+    "bay_filters_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-change-1",
+          "startLine": 29,
+          "endLine": 37,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 53,
+            "endLine": 32,
+            "endColumn": 64
+          }
+        }
+      ]
+    }
+  }
+}

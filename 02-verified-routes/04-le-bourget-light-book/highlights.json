@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "light_book_live.ex": {
+      "regions": [
+        {
+          "name": "sigil-p-2",
+          "startLine": 15,
+          "endLine": 17,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 12,
+            "endLine": 15,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "static-path-2",
+          "startLine": 27,
+          "endLine": 31,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 29,
+            "endLine": 27,
+            "endColumn": 41
+          }
+        },
+        {
+          "name": "inspect-1",
+          "startLine": 58,
+          "endLine": 63,
+          "focus": {
+            "startLine": 63,
+            "startColumn": 42,
+            "endLine": 63,
+            "endColumn": 58
+          }
+        }
+      ]
+    }
+  }
+}

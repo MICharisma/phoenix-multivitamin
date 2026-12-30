@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "relief_board_live.ex": {
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "startLine": 27,
+          "endLine": 33,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 20,
+            "endLine": 27,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "handle-event-3-4",
+          "startLine": 35,
+          "endLine": 41,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 20,
+            "endLine": 35,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "phx-debounce",
+          "startLine": 74,
+          "endLine": 84,
+          "focus": {
+            "startLine": 81,
+            "startColumn": 25,
+            "endLine": 81,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "phx-debounce-3",
+          "startLine": 89,
+          "endLine": 99,
+          "focus": {
+            "startLine": 96,
+            "startColumn": 25,
+            "endLine": 96,
+            "endColumn": 31
+          }
+        }
+      ]
+    }
+  }
+}

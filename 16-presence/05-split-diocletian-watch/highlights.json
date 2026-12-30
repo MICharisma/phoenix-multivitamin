@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "diocletian_watch_live.ex": {
+      "regions": [
+        {
+          "name": "presence-list-1",
+          "startLine": 22,
+          "endLine": 29,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 8,
+            "endLine": 26,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "handle-info-2",
+          "startLine": 38,
+          "endLine": 43,
+          "focus": {
+            "startLine": 41,
+            "startColumn": 25,
+            "endLine": 41,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "enum-reduce-3",
+          "startLine": 45,
+          "endLine": 48,
+          "focus": {
+            "startLine": 46,
+            "startColumn": 41,
+            "endLine": 46,
+            "endColumn": 52
+          }
+        },
+        {
+          "name": "mapset-new-2",
+          "startLine": 50,
+          "endLine": 57,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 33,
+            "endLine": 51,
+            "endColumn": 40
+          }
+        },
+        {
+          "name": "enum-uniq-by-2",
+          "startLine": 59,
+          "endLine": 66,
+          "focus": {
+            "startLine": 64,
+            "startColumn": 7,
+            "endLine": 64,
+            "endColumn": 19
+          }
+        }
+      ]
+    }
+  }
+}

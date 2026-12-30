@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "khareef_alert_live.ex": {
+      "regions": [
+        {
+          "name": "cond",
+          "startLine": 29,
+          "endLine": 34,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 16,
+            "endLine": 31,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "pubsub-broadcast-3",
+          "startLine": 36,
+          "endLine": 40,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 7,
+            "endLine": 39,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "process-send-after-3",
+          "startLine": 46,
+          "endLine": 51,
+          "focus": {
+            "startLine": 49,
+            "startColumn": 4,
+            "endLine": 49,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "handle-info-2",
+          "startLine": 57,
+          "endLine": 63,
+          "focus": {
+            "startLine": 57,
+            "startColumn": 55,
+            "endLine": 57,
+            "endColumn": 69
+          }
+        }
+      ]
+    },
+    "khareef_alert_live_test.exs": {
+      "regions": [
+        {
+          "name": "send-2",
+          "startLine": 29,
+          "endLine": 37,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 19,
+            "endLine": 32,
+            "endColumn": 31
+          }
+        }
+      ]
+    }
+  }
+}

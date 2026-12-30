@@ -1,0 +1,44 @@
+{
+  "title": "Le Bourget light book",
+  "source": "light_book_live.ex",
+  "steps": [
+    {
+      "label": "Check the plate, icon and robots file as static assets",
+      "api": "sigil_p/2",
+      "regions": [
+        {
+          "name": "sigil-p-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Look up the endpoint path and integrity value",
+      "api": "static_path/2",
+      "regions": [
+        {
+          "name": "static-path-2",
+          "role": "primary"
+        },
+        {
+          "name": "sigil-p-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Show Colette the plate’s three readings",
+      "api": "inspect/1",
+      "regions": [
+        {
+          "name": "inspect-1",
+          "role": "primary"
+        },
+        {
+          "name": "static-path-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

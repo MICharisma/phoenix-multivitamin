@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "controller_slip_controller.ex": {
+      "regions": [
+        {
+          "name": "new-2",
+          "startLine": 14,
+          "endLine": 19,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 4,
+            "endLine": 18,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "apply-action-2",
+          "startLine": 21,
+          "endLine": 29,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 8,
+            "endLine": 26,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "render-3",
+          "startLine": 30,
+          "endLine": 33,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 8,
+            "endLine": 31,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "to-form-2",
+          "startLine": 39,
+          "endLine": 41,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 47,
+            "endLine": 40,
+            "endColumn": 54
+          }
+        }
+      ]
+    },
+    "controller_slip_html.ex": {
+      "regions": [
+        {
+          "name": "form-1",
+          "startLine": 17,
+          "endLine": 22,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 8,
+            "endLine": 20,
+            "endColumn": 21
+          }
+        }
+      ]
+    }
+  }
+}

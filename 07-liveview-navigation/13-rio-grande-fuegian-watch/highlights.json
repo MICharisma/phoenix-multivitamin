@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "files": {
+    "fuegian_watch_live.ex": {
+      "regions": [
+        {
+          "name": "update-3",
+          "startLine": 27,
+          "endLine": 29,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 15,
+            "endLine": 28,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "push-patch-2",
+          "startLine": 31,
+          "endLine": 36,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 5,
+            "endLine": 33,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "push-navigate-2",
+          "startLine": 38,
+          "endLine": 43,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 5,
+            "endLine": 40,
+            "endColumn": 18
+          }
+        }
+      ]
+    },
+    "fuegian_watch_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert-patch-2",
+          "startLine": 14,
+          "endLine": 19,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 31,
+            "endLine": 18,
+            "endColumn": 44
+          }
+        },
+        {
+          "name": "follow-redirect-3",
+          "startLine": 21,
+          "endLine": 29,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 33,
+            "endLine": 28,
+            "endColumn": 47
+          }
+        }
+      ]
+    },
+    "fuegian_relief_live.ex": {
+      "regions": [
+        {
+          "name": "mount-3",
+          "startLine": 11,
+          "endLine": 16,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 15,
+            "endLine": 15,
+            "endColumn": 22
+          }
+        }
+      ]
+    }
+  }
+}

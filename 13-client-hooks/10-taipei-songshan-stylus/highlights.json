@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "songshan_stylus_live.ex": {
+      "regions": [
+        {
+          "name": "when",
+          "startLine": 21,
+          "endLine": 22,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 55,
+            "endLine": 22,
+            "endColumn": 60
+          }
+        },
+        {
+          "name": "enum-reduce-while-3",
+          "startLine": 23,
+          "endLine": 30,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 11,
+            "endLine": 29,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "reply",
+          "startLine": 32,
+          "endLine": 44,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 18,
+            "endLine": 34,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "phx-hook",
+          "startLine": 64,
+          "endLine": 74,
+          "focus": {
+            "startLine": 72,
+            "startColumn": 52,
+            "endLine": 72,
+            "endColumn": 73
+          }
+        },
+        {
+          "name": "abortcontroller",
+          "startLine": 78,
+          "endLine": 134,
+          "focus": {
+            "startLine": 84,
+            "startColumn": 29,
+            "endLine": 84,
+            "endColumn": 48
+          }
+        }
+      ]
+    }
+  }
+}

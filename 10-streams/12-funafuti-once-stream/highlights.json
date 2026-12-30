@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "once_stream_live.ex": {
+      "regions": [
+        {
+          "name": "length-1",
+          "startLine": 12,
+          "endLine": 18,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 27,
+            "endLine": 17,
+            "endColumn": 39
+          }
+        },
+        {
+          "name": "update-3",
+          "startLine": 22,
+          "endLine": 29,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 58,
+            "endLine": 22,
+            "endColumn": 70
+          }
+        },
+        {
+          "name": "disabled",
+          "startLine": 46,
+          "endLine": 50,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 73,
+            "endLine": 48,
+            "endColumn": 81
+          }
+        },
+        {
+          "name": "for",
+          "startLine": 52,
+          "endLine": 54,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 30,
+            "endLine": 53,
+            "endColumn": 43
+          }
+        }
+      ]
+    },
+    "once_stream_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-click-2",
+          "startLine": 18,
+          "endLine": 22,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 13,
+            "endLine": 20,
+            "endColumn": 17
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "files": {
+    "composed_desk_live.ex": {
+      "regions": [
+        {
+          "name": "integer-parse-1",
+          "startLine": 23,
+          "endLine": 39,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 11,
+            "endLine": 25,
+            "endColumn": 24
+          }
+        }
+      ]
+    },
+    "composed_desk.ex": {
+      "regions": [
+        {
+          "name": "list-legs-1",
+          "startLine": 14,
+          "endLine": 22,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 7,
+            "endLine": 19,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "from-2",
+          "startLine": 24,
+          "endLine": 33,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 9,
+            "endLine": 32,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "where-3",
+          "startLine": 35,
+          "endLine": 40,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 37,
+            "endLine": 39,
+            "endColumn": 47
+          }
+        },
+        {
+          "name": "order-by-3",
+          "startLine": 42,
+          "endLine": 50,
+          "focus": {
+            "startLine": 45,
+            "startColumn": 37,
+            "endLine": 45,
+            "endColumn": 49
+          }
+        }
+      ]
+    },
+    "composed_desk_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-change-1",
+          "startLine": 17,
+          "endLine": 24,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 83,
+            "endLine": 18,
+            "endColumn": 88
+          }
+        }
+      ]
+    }
+  }
+}

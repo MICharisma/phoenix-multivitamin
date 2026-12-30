@@ -1,0 +1,72 @@
+{
+  "title": "Muscat khareef alert",
+  "source": "khareef_alert_live.ex",
+  "steps": [
+    {
+      "label": "Classify the monsoon gust",
+      "api": "cond",
+      "regions": [
+        {
+          "name": "cond",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Publish its level and speed",
+      "api": "PubSub.broadcast/3",
+      "regions": [
+        {
+          "name": "pubsub-broadcast-3",
+          "role": "primary"
+        },
+        {
+          "name": "cond",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Give each alert a numbered expiry",
+      "api": "Process.send_after/3",
+      "regions": [
+        {
+          "name": "process-send-after-3",
+          "role": "primary"
+        },
+        {
+          "name": "pubsub-broadcast-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Let only the current timer clear it",
+      "api": "handle_info/2",
+      "regions": [
+        {
+          "name": "handle-info-2",
+          "role": "primary"
+        },
+        {
+          "name": "process-send-after-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Deliver an old expiry after a stronger gust",
+      "api": "send/2",
+      "regions": [
+        {
+          "name": "khareef_alert_live_test.exs#send-2",
+          "role": "primary"
+        },
+        {
+          "name": "handle-info-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

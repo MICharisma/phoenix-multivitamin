@@ -1,0 +1,58 @@
+{
+  "title": "Keflavik jet-stream table",
+  "source": "jetstream_table_live.ex",
+  "steps": [
+    {
+      "label": "Limit rapid clicks on the plus button in the browser",
+      "api": "phx-throttle",
+      "regions": [
+        {
+          "name": "phx-throttle",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Accept just the two signed one-knot steps",
+      "api": "String.to_integer",
+      "regions": [
+        {
+          "name": "string-to-integer",
+          "role": "primary"
+        },
+        {
+          "name": "phx-throttle",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep a count even when the speed reaches zero",
+      "api": "assign/3",
+      "regions": [
+        {
+          "name": "assign-3",
+          "role": "primary"
+        },
+        {
+          "name": "string-to-integer",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send two clicks directly and compare the server count",
+      "api": "render_click/1",
+      "regions": [
+        {
+          "name": "jetstream_table_live_test.exs#render-click-1",
+          "role": "primary"
+        },
+        {
+          "name": "assign-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

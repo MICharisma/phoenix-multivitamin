@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "camino_leg.ex": {
+      "regions": [
+        {
+          "name": "validate-format-3",
+          "startLine": 21,
+          "endLine": 31,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 36,
+            "endLine": 23,
+            "endColumn": 46
+          }
+        }
+      ]
+    },
+    "camino_desk.ex": {
+      "regions": [
+        {
+          "name": "multi-merge-2",
+          "startLine": 15,
+          "endLine": 24,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 12,
+            "endLine": 20,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "multi-insert-3",
+          "startLine": 26,
+          "endLine": 37,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 6,
+            "endLine": 29,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "multi-insert-3-4",
+          "startLine": 39,
+          "endLine": 48,
+          "focus": {
+            "startLine": 45,
+            "startColumn": 28,
+            "endLine": 45,
+            "endColumn": 34
+          }
+        }
+      ]
+    },
+    "camino_multi_live_test.exs": {
+      "regions": [
+        {
+          "name": "repo-get-by-2",
+          "startLine": 19,
+          "endLine": 24,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 41,
+            "endLine": 23,
+            "endColumn": 59
+          }
+        }
+      ]
+    }
+  }
+}

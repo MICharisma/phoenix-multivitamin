@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "qra_table_live.ex": {
+      "regions": [
+        {
+          "name": "assign-3",
+          "startLine": 17,
+          "endLine": 20,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 15,
+            "endLine": 17,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "for",
+          "startLine": 24,
+          "endLine": 31,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 6,
+            "endLine": 26,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "table-1",
+          "startLine": 48,
+          "endLine": 52,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 43,
+            "endLine": 48,
+            "endColumn": 50
+          }
+        },
+        {
+          "name": "button-1",
+          "startLine": 54,
+          "endLine": 56,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 35,
+            "endLine": 54,
+            "endColumn": 44
+          }
+        }
+      ]
+    }
+  }
+}

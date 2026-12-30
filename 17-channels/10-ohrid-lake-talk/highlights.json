@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "files": {
+    "ohrid_socket.ex": {
+      "regions": [
+        {
+          "name": "channel-2",
+          "startLine": 4,
+          "endLine": 5,
+          "focus": {
+            "startLine": 4,
+            "startColumn": 2,
+            "endLine": 4,
+            "endColumn": 9
+          }
+        }
+      ]
+    },
+    "ohrid_lake_channel.ex": {
+      "regions": [
+        {
+          "name": "string-split-2",
+          "startLine": 5,
+          "endLine": 10,
+          "focus": {
+            "startLine": 6,
+            "startColumn": 18,
+            "endLine": 6,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "integer-parse-1",
+          "startLine": 18,
+          "endLine": 29,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 9,
+            "endLine": 22,
+            "endColumn": 22
+          }
+        }
+      ]
+    },
+    "lake_talk_live.ex": {
+      "regions": [
+        {
+          "name": "channel-join",
+          "startLine": 65,
+          "endLine": 115,
+          "focus": {
+            "startLine": 71,
+            "startColumn": 12,
+            "endLine": 71,
+            "endColumn": 24
+          }
+        }
+      ]
+    },
+    "ohrid_tower_channel.ex": {
+      "regions": [
+        {
+          "name": "endpoint-broadcast-3",
+          "startLine": 10,
+          "endLine": 17,
+          "focus": {
+            "startLine": 11,
+            "startColumn": 27,
+            "endLine": 11,
+            "endColumn": 46
+          }
+        }
+      ]
+    }
+  }
+}

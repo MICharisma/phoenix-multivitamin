@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "files": {
+    "tow_card.ex": {
+      "regions": [
+        {
+          "name": "embeds-one-3",
+          "startLine": 13,
+          "endLine": 17,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 4,
+            "endLine": 16,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "cast-embed-3",
+          "startLine": 19,
+          "endLine": 24,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 7,
+            "endLine": 23,
+            "endColumn": 17
+          }
+        }
+      ]
+    },
+    "tow.ex": {
+      "regions": [
+        {
+          "name": "validate-number-3",
+          "startLine": 16,
+          "endLine": 21,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 20,
+            "endLine": 18,
+            "endColumn": 27
+          }
+        }
+      ]
+    },
+    "tow_embed_live.ex": {
+      "regions": [
+        {
+          "name": "inputs-for-1",
+          "startLine": 55,
+          "endLine": 58,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 21,
+            "endLine": 55,
+            "endColumn": 31
+          }
+        }
+      ]
+    }
+  }
+}

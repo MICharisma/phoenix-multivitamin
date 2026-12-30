@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "toompea_round_live.ex": {
+      "regions": [
+        {
+          "name": "stream-configure-3",
+          "startLine": 41,
+          "endLine": 42,
+          "focus": {
+            "startLine": 41,
+            "startColumn": 8,
+            "endLine": 41,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "enum-uniq-1",
+          "startLine": 46,
+          "endLine": 49,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 26,
+            "endLine": 48,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "presence-get-by-key-2",
+          "startLine": 51,
+          "endLine": 56,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 11,
+            "endLine": 55,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "stream-insert-3",
+          "startLine": 57,
+          "endLine": 62,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 30,
+            "endLine": 60,
+            "endColumn": 40
+          }
+        },
+        {
+          "name": "to-row-1",
+          "startLine": 64,
+          "endLine": 66,
+          "focus": {
+            "startLine": 64,
+            "startColumn": 36,
+            "endLine": 64,
+            "endColumn": 43
+          }
+        }
+      ]
+    }
+  }
+}

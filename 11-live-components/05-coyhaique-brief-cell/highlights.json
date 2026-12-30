@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "brief_cell_live.ex": {
+      "regions": [
+        {
+          "name": "send-2",
+          "startLine": 21,
+          "endLine": 24,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 17,
+            "endLine": 22,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "handle-info-2",
+          "startLine": 27,
+          "endLine": 29,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 30,
+            "endLine": 28,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "live-component-1",
+          "startLine": 51,
+          "endLine": 51,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 67,
+            "endLine": 51,
+            "endColumn": 73
+          }
+        }
+      ]
+    },
+    "brief_cell.ex": {
+      "regions": [
+        {
+          "name": "update-2",
+          "startLine": 11,
+          "endLine": 13,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 10,
+            "endLine": 12,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "render-1",
+          "startLine": 18,
+          "endLine": 20,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 26,
+            "endLine": 19,
+            "endColumn": 32
+          }
+        }
+      ]
+    }
+  }
+}

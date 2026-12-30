@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "files": {
+    "rioja_migration.ex": {
+      "regions": [
+        {
+          "name": "unique-index-2",
+          "startLine": 21,
+          "endLine": 32,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 11,
+            "endLine": 21,
+            "endColumn": 23
+          }
+        }
+      ]
+    },
+    "rioja_desk.ex": {
+      "regions": [
+        {
+          "name": "multi-insert-3",
+          "startLine": 15,
+          "endLine": 26,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 16,
+            "endLine": 24,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "multi-run-3",
+          "startLine": 27,
+          "endLine": 29,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 17,
+            "endLine": 27,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "multi-update-3",
+          "startLine": 30,
+          "endLine": 32,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 20,
+            "endLine": 30,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "multi-insert-3-5",
+          "startLine": 33,
+          "endLine": 40,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 20,
+            "endLine": 33,
+            "endColumn": 25
+          }
+        }
+      ]
+    },
+    "rioja_handover_live_test.exs": {
+      "regions": [
+        {
+          "name": "repo-aggregate-2",
+          "startLine": 41,
+          "endLine": 46,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 46,
+            "endLine": 44,
+            "endColumn": 53
+          }
+        },
+        {
+          "name": "refute",
+          "startLine": 48,
+          "endLine": 58,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 46,
+            "endLine": 55,
+            "endColumn": 52
+          }
+        }
+      ]
+    }
+  }
+}

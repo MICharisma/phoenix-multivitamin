@@ -1,0 +1,72 @@
+{
+  "title": "Sion alpine fault line",
+  "source": "fault_line_live.ex",
+  "steps": [
+    {
+      "label": "Keep the current span under route verification",
+      "api": "sigil_p/2",
+      "regions": [
+        {
+          "name": "sigil-p-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Compile the missing ridge only inside the test",
+      "api": "compile_probe/1",
+      "regions": [
+        {
+          "name": "fault_line_live_test.exs#compile-probe-1",
+          "role": "primary"
+        },
+        {
+          "name": "sigil-p-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the warning and the path the function still returns",
+      "api": "assert/1",
+      "regions": [
+        {
+          "name": "fault_line_live_test.exs#assert-1",
+          "role": "primary"
+        },
+        {
+          "name": "fault_line_live_test.exs#compile-probe-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Try two adjacent dynamic segments",
+      "api": "sigil_p/2",
+      "regions": [
+        {
+          "name": "fault_line_live_test.exs#sigil-p-2-4",
+          "role": "primary"
+        },
+        {
+          "name": "fault_line_live_test.exs#compile-probe-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "See which warning the compiler can no longer give",
+      "api": "refute/1",
+      "regions": [
+        {
+          "name": "fault_line_live_test.exs#refute-1",
+          "role": "primary"
+        },
+        {
+          "name": "fault_line_live_test.exs#sigil-p-2-4",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

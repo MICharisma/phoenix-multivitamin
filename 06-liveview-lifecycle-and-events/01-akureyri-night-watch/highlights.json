@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "night_watch_live.ex": {
+      "regions": [
+        {
+          "name": "connected-1",
+          "startLine": 30,
+          "endLine": 31,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 23,
+            "endLine": 31,
+            "endColumn": 41
+          }
+        },
+        {
+          "name": "process-send-after",
+          "startLine": 41,
+          "endLine": 47,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 8,
+            "endLine": 43,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "handle-params-3",
+          "startLine": 53,
+          "endLine": 62,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 4,
+            "endLine": 54,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "handle-event-3",
+          "startLine": 65,
+          "endLine": 71,
+          "focus": {
+            "startLine": 65,
+            "startColumn": 20,
+            "endLine": 65,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "handle-info-2",
+          "startLine": 90,
+          "endLine": 99,
+          "focus": {
+            "startLine": 97,
+            "startColumn": 31,
+            "endLine": 97,
+            "endColumn": 39
+          }
+        }
+      ]
+    }
+  }
+}

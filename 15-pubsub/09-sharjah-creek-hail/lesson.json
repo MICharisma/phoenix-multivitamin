@@ -1,0 +1,86 @@
+{
+  "title": "Sharjah creek hail",
+  "source": "sharjah_creek_hails.ex",
+  "steps": [
+    {
+      "label": "Join the creek log through its context",
+      "api": "PubSub.subscribe/2",
+      "regions": [
+        {
+          "name": "pubsub-subscribe-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Normalize the callsign",
+      "api": "update_change/3",
+      "regions": [
+        {
+          "name": "sharjah_creek_hail.ex#update-change-3",
+          "role": "primary"
+        },
+        {
+          "name": "pubsub-subscribe-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Insert a hail and forward the result unchanged",
+      "api": "tap/2",
+      "regions": [
+        {
+          "name": "tap-2",
+          "role": "primary"
+        },
+        {
+          "name": "sharjah_creek_hail.ex#update-change-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Announce only successful writes",
+      "api": "PubSub.broadcast/3",
+      "regions": [
+        {
+          "name": "pubsub-broadcast-3",
+          "role": "primary"
+        },
+        {
+          "name": "tap-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Show the latest ten hails",
+      "api": "stream_insert/4",
+      "regions": [
+        {
+          "name": "creek_hail_live.ex#stream-insert-4",
+          "role": "primary"
+        },
+        {
+          "name": "pubsub-broadcast-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Confirm a rejected hail stays off the wire",
+      "api": "refute_received/1",
+      "regions": [
+        {
+          "name": "creek_hail_live_test.exs#refute-received-1",
+          "role": "primary"
+        },
+        {
+          "name": "pubsub-broadcast-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

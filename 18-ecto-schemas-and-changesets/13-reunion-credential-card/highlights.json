@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "credential_card.ex": {
+      "regions": [
+        {
+          "name": "field-3",
+          "startLine": 12,
+          "endLine": 19,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 34,
+            "endLine": 16,
+            "endColumn": 46
+          }
+        },
+        {
+          "name": "cast-3",
+          "startLine": 21,
+          "endLine": 27,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 7,
+            "endLine": 23,
+            "endColumn": 12
+          }
+        },
+        {
+          "name": "change-2",
+          "startLine": 29,
+          "endLine": 34,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 7,
+            "endLine": 31,
+            "endColumn": 14
+          }
+        }
+      ]
+    },
+    "credential_card_live.ex": {
+      "regions": [
+        {
+          "name": "repo-insert-1",
+          "startLine": 34,
+          "endLine": 46,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 20,
+            "endLine": 43,
+            "endColumn": 33
+          }
+        }
+      ]
+    },
+    "credential_card_live_test.exs": {
+      "regions": [
+        {
+          "name": "refute",
+          "startLine": 25,
+          "endLine": 30,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 4,
+            "endLine": 30,
+            "endColumn": 10
+          }
+        }
+      ]
+    }
+  }
+}

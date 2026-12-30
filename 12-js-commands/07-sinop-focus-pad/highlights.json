@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "focus_pad_live.ex": {
+      "regions": [
+        {
+          "name": "js-focus-1",
+          "startLine": 32,
+          "endLine": 34,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 55,
+            "endLine": 32,
+            "endColumn": 64
+          }
+        },
+        {
+          "name": "js-focus-first-1",
+          "startLine": 35,
+          "endLine": 37,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 60,
+            "endLine": 35,
+            "endColumn": 74
+          }
+        },
+        {
+          "name": "id",
+          "startLine": 39,
+          "endLine": 44,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 15,
+            "endLine": 39,
+            "endColumn": 25
+          }
+        }
+      ]
+    }
+  }
+}

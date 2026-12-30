@@ -1,0 +1,44 @@
+{
+  "title": "Lhasa oxygen plan",
+  "source": "oxygen_plan_controller.ex",
+  "steps": [
+    {
+      "label": "Assemble Dawa’s multiline oxygen ticket",
+      "api": "Heredoc",
+      "regions": [
+        {
+          "name": "heredoc",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Choose plain text for the handoff",
+      "api": "put_resp_content_type/2",
+      "regions": [
+        {
+          "name": "put-resp-content-type-2",
+          "role": "primary"
+        },
+        {
+          "name": "heredoc",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send the ticket and status in a single call",
+      "api": "send_resp/3",
+      "regions": [
+        {
+          "name": "send-resp-3",
+          "role": "primary"
+        },
+        {
+          "name": "put-resp-content-type-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

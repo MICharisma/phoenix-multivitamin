@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "files": {
+    "on_mount_locale_live.ex": {
+      "regions": [
+        {
+          "name": "on-mount",
+          "startLine": 11,
+          "endLine": 13,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 2,
+            "endLine": 13,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "gettext-1",
+          "startLine": 15,
+          "endLine": 25,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 28,
+            "endLine": 23,
+            "endColumn": 36
+          }
+        }
+      ]
+    },
+    "on_mount_locale.ex": {
+      "regions": [
+        {
+          "name": "map-get-3",
+          "startLine": 10,
+          "endLine": 14,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 9,
+            "endLine": 13,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "gettext-put-locale-2",
+          "startLine": 16,
+          "endLine": 24,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 4,
+            "endLine": 16,
+            "endColumn": 22
+          }
+        }
+      ]
+    },
+    "on_mount_locale_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert",
+          "startLine": 8,
+          "endLine": 14,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 31,
+            "endLine": 13,
+            "endColumn": 48
+          }
+        },
+        {
+          "name": "init-test-session-2",
+          "startLine": 16,
+          "endLine": 24,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 9,
+            "endLine": 19,
+            "endColumn": 26
+          }
+        }
+      ]
+    }
+  }
+}

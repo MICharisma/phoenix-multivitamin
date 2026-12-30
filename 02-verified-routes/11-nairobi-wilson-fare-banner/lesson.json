@@ -1,0 +1,58 @@
+{
+  "title": "Nairobi Wilson fare banner",
+  "source": "fare_banner_live.ex",
+  "steps": [
+    {
+      "label": "Give Amina’s banner a named path function",
+      "api": "sigil_p/2",
+      "regions": [
+        {
+          "name": "sigil-p-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Interpolate the vehicle lane in one place",
+      "api": "vehicle_lane_path/1",
+      "regions": [
+        {
+          "name": "vehicle-lane-path-1",
+          "role": "primary"
+        },
+        {
+          "name": "sigil-p-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Use a number for lane two and a string for lane three",
+      "api": "assign/3",
+      "regions": [
+        {
+          "name": "assign-3",
+          "role": "primary"
+        },
+        {
+          "name": "vehicle-lane-path-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Call the helpers directly in the fare board",
+      "api": "link/1",
+      "regions": [
+        {
+          "name": "link-1",
+          "role": "primary"
+        },
+        {
+          "name": "assign-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

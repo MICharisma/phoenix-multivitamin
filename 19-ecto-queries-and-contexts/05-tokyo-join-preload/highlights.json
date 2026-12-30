@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "files": {
+    "crew_desk.ex": {
+      "regions": [
+        {
+          "name": "join-5",
+          "startLine": 14,
+          "endLine": 17,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 25,
+            "endLine": 17,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "preload-3",
+          "startLine": 18,
+          "endLine": 21,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 18,
+            "endLine": 18,
+            "endColumn": 40
+          }
+        }
+      ]
+    },
+    "join_preload_live.ex": {
+      "regions": [
+        {
+          "name": "for",
+          "startLine": 42,
+          "endLine": 44,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 40,
+            "endLine": 43,
+            "endColumn": 58
+          }
+        }
+      ]
+    },
+    "join_preload_live_test.exs": {
+      "regions": [
+        {
+          "name": "has-element-3",
+          "startLine": 12,
+          "endLine": 15,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 47,
+            "endLine": 13,
+            "endColumn": 61
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "frost_patches_live.ex": {
+      "regions": [
+        {
+          "name": "handle-params-3",
+          "startLine": 20,
+          "endLine": 23,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 12,
+            "endLine": 21,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "assign-3",
+          "startLine": 39,
+          "endLine": 41,
+          "focus": {
+            "startLine": 41,
+            "startColumn": 27,
+            "endLine": 41,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "link-1",
+          "startLine": 43,
+          "endLine": 48,
+          "focus": {
+            "startLine": 45,
+            "startColumn": 8,
+            "endLine": 45,
+            "endColumn": 14
+          }
+        }
+      ]
+    }
+  }
+}

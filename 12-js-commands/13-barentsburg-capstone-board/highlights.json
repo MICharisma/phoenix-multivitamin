@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "files": {
+    "capstone_board_live.ex": {
+      "regions": [
+        {
+          "name": "update-3",
+          "startLine": 19,
+          "endLine": 21,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 30,
+            "endLine": 20,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "phx-click",
+          "startLine": 40,
+          "endLine": 48,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 8,
+            "endLine": 44,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "js-toggle-1",
+          "startLine": 56,
+          "endLine": 57,
+          "focus": {
+            "startLine": 57,
+            "startColumn": 4,
+            "endLine": 57,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "js-transition-3",
+          "startLine": 58,
+          "endLine": 62,
+          "focus": {
+            "startLine": 58,
+            "startColumn": 7,
+            "endLine": 58,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "js-push-2",
+          "startLine": 63,
+          "endLine": 64,
+          "focus": {
+            "startLine": 63,
+            "startColumn": 7,
+            "endLine": 63,
+            "endColumn": 14
+          }
+        }
+      ]
+    },
+    "capstone_board_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-click-1",
+          "startLine": 15,
+          "endLine": 21,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 45,
+            "endLine": 21,
+            "endColumn": 64
+          }
+        }
+      ]
+    }
+  }
+}

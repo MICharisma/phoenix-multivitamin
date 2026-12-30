@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "ilha_mailer.ex": {
+      "regions": [
+        {
+          "name": "assign-3",
+          "startLine": 19,
+          "endLine": 30,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 16,
+            "endLine": 29,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "render-roster-1",
+          "startLine": 36,
+          "endLine": 37,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 47,
+            "endLine": 37,
+            "endColumn": 60
+          }
+        },
+        {
+          "name": "enum-map-join-3",
+          "startLine": 38,
+          "endLine": 47,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 9,
+            "endLine": 40,
+            "endColumn": 22
+          }
+        }
+      ]
+    },
+    "ilha_html.ex": {
+      "regions": [
+        {
+          "name": "for",
+          "startLine": 11,
+          "endLine": 23,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 12,
+            "endLine": 17,
+            "endColumn": 17
+          }
+        }
+      ]
+    },
+    "ilha_mailer_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert",
+          "startLine": 15,
+          "endLine": 22,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 37,
+            "endLine": 19,
+            "endColumn": 46
+          }
+        }
+      ]
+    }
+  }
+}

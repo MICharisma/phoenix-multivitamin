@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "files": {
+    "notam.ex": {
+      "regions": [
+        {
+          "name": "defstruct",
+          "startLine": 3,
+          "endLine": 4,
+          "focus": {
+            "startLine": 4,
+            "startColumn": 2,
+            "endLine": 4,
+            "endColumn": 11
+          }
+        }
+      ]
+    },
+    "notam_label.ex": {
+      "regions": [
+        {
+          "name": "string-chars",
+          "startLine": 1,
+          "endLine": 3,
+          "focus": {
+            "startLine": 1,
+            "startColumn": 0,
+            "endLine": 1,
+            "endColumn": 7
+          }
+        }
+      ]
+    },
+    "front_stream_live.ex": {
+      "regions": [
+        {
+          "name": "struct",
+          "startLine": 13,
+          "endLine": 16,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 2,
+            "endLine": 13,
+            "endColumn": 9
+          }
+        },
+        {
+          "name": "stream-insert-4",
+          "startLine": 27,
+          "endLine": 33,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 55,
+            "endLine": 29,
+            "endColumn": 60
+          }
+        },
+        {
+          "name": "to-string-1",
+          "startLine": 54,
+          "endLine": 56,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 58,
+            "endLine": 55,
+            "endColumn": 67
+          }
+        }
+      ]
+    },
+    "front_stream_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-click-3",
+          "startLine": 19,
+          "endLine": 23,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 54,
+            "endLine": 19,
+            "endColumn": 62
+          }
+        }
+      ]
+    }
+  }
+}

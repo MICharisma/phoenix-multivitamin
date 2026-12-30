@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "motlawa_presence_live.ex": {
+      "regions": [
+        {
+          "name": "presence-list-1",
+          "startLine": 40,
+          "endLine": 40,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 16,
+            "endLine": 40,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "enum-sort-by-2",
+          "startLine": 42,
+          "endLine": 47,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 25,
+            "endLine": 47,
+            "endColumn": 43
+          }
+        },
+        {
+          "name": "for",
+          "startLine": 49,
+          "endLine": 52,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 17,
+            "endLine": 51,
+            "endColumn": 27
+          }
+        }
+      ]
+    },
+    "motlawa_presence_live_test.exs": {
+      "regions": [
+        {
+          "name": "presence",
+          "startLine": 17,
+          "endLine": 21,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 26,
+            "endLine": 21,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "presencesync-drop-3",
+          "startLine": 30,
+          "endLine": 35,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 4,
+            "endLine": 32,
+            "endColumn": 21
+          }
+        }
+      ]
+    }
+  }
+}

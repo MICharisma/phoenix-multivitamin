@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "files": {
+    "spice_run_ticket_live.ex": {
+      "regions": [
+        {
+          "name": "link-1",
+          "startLine": 35,
+          "endLine": 40,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 10,
+            "endLine": 37,
+            "endColumn": 15
+          }
+        }
+      ]
+    },
+    "spice_run_ticket_controller.ex": {
+      "regions": [
+        {
+          "name": "tickets",
+          "startLine": 12,
+          "endLine": 16,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 2,
+            "endLine": 12,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "json-2",
+          "startLine": 18,
+          "endLine": 20,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 49,
+            "endLine": 19,
+            "endColumn": 66
+          }
+        }
+      ]
+    }
+  }
+}

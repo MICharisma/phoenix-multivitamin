@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "files": {
+    "frost_cell.ex": {
+      "regions": [
+        {
+          "name": "mount-1",
+          "startLine": 12,
+          "endLine": 14,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 2,
+            "endLine": 12,
+            "endColumn": 11
+          }
+        },
+        {
+          "name": "update-2",
+          "startLine": 16,
+          "endLine": 26,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 15,
+            "endLine": 21,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "send-2",
+          "startLine": 28,
+          "endLine": 33,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 4,
+            "endLine": 31,
+            "endColumn": 9
+          }
+        }
+      ]
+    },
+    "frost_cell_live.ex": {
+      "regions": [
+        {
+          "name": "handle-info-2",
+          "startLine": 21,
+          "endLine": 24,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 6,
+            "endLine": 22,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "send-update-2",
+          "startLine": 26,
+          "endLine": 34,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 4,
+            "endLine": 28,
+            "endColumn": 15
+          }
+        }
+      ]
+    },
+    "frost_cell_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-click-1",
+          "startLine": 8,
+          "endLine": 17,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 37,
+            "endLine": 14,
+            "endColumn": 49
+          }
+        },
+        {
+          "name": "has-element-3",
+          "startLine": 19,
+          "endLine": 24,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 31,
+            "endLine": 23,
+            "endColumn": 42
+          }
+        }
+      ]
+    }
+  }
+}

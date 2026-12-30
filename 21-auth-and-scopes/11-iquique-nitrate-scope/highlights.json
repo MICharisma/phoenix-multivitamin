@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "files": {
+    "nitrate_boards.ex": {
+      "regions": [
+        {
+          "name": "phoenix-pubsub-subscribe-2",
+          "startLine": 14,
+          "endLine": 22,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 38,
+            "endLine": 21,
+            "endColumn": 50
+          }
+        },
+        {
+          "name": "phoenix-pubsub-broadcast-3",
+          "startLine": 32,
+          "endLine": 41,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 53,
+            "endLine": 33,
+            "endColumn": 66
+          }
+        }
+      ]
+    },
+    "nitrate_scope_live.ex": {
+      "regions": [
+        {
+          "name": "connected-1",
+          "startLine": 26,
+          "endLine": 32,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 9,
+            "endLine": 27,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "handle-info-2",
+          "startLine": 66,
+          "endLine": 72,
+          "focus": {
+            "startLine": 68,
+            "startColumn": 50,
+            "endLine": 68,
+            "endColumn": 72
+          }
+        },
+        {
+          "name": "unsubscribe-1",
+          "startLine": 74,
+          "endLine": 87,
+          "focus": {
+            "startLine": 78,
+            "startColumn": 10,
+            "endLine": 78,
+            "endColumn": 35
+          }
+        }
+      ]
+    },
+    "nitrate_scope_live_test.exs": {
+      "regions": [
+        {
+          "name": "send-2",
+          "startLine": 64,
+          "endLine": 76,
+          "focus": {
+            "startLine": 74,
+            "startColumn": 43,
+            "endLine": 74,
+            "endColumn": 57
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Coyhaique brief cell",
+  "source": "brief_cell_live.ex",
+  "steps": [
+    {
+      "label": "Queue a request for Ximena’s desk",
+      "api": "send/2",
+      "regions": [
+        {
+          "name": "send-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Fill the brief when the message arrives",
+      "api": "handle_info/2",
+      "regions": [
+        {
+          "name": "handle-info-2",
+          "role": "primary"
+        },
+        {
+          "name": "send-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pass the new forecast into the cell",
+      "api": "live_component/1",
+      "regions": [
+        {
+          "name": "live-component-1",
+          "role": "primary"
+        },
+        {
+          "name": "handle-info-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Receive the parent’s assigns",
+      "api": "update/2",
+      "regions": [
+        {
+          "name": "brief_cell.ex#update-2",
+          "role": "primary"
+        },
+        {
+          "name": "live-component-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Show the Simpson wave",
+      "api": "render/1",
+      "regions": [
+        {
+          "name": "brief_cell.ex#render-1",
+          "role": "primary"
+        },
+        {
+          "name": "brief_cell.ex#update-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

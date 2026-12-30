@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "files": {
+    "sierras_auth.ex": {
+      "regions": [
+        {
+          "name": "on-mount-4",
+          "startLine": 14,
+          "endLine": 22,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 15,
+            "endLine": 14,
+            "endColumn": 30
+          }
+        }
+      ]
+    },
+    "sierras_scope.ex": {
+      "regions": [
+        {
+          "name": "for-clerk-1",
+          "startLine": 14,
+          "endLine": 18,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 16,
+            "endLine": 14,
+            "endColumn": 24
+          }
+        }
+      ]
+    },
+    "sierras_scope_live.ex": {
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "startLine": 34,
+          "endLine": 43,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 36,
+            "endLine": 37,
+            "endColumn": 51
+          }
+        },
+        {
+          "name": "put-flash-3",
+          "startLine": 45,
+          "endLine": 51,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 8,
+            "endLine": 50,
+            "endColumn": 17
+          }
+        }
+      ]
+    },
+    "sierras_scope_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-click-1",
+          "startLine": 19,
+          "endLine": 26,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 45,
+            "endLine": 22,
+            "endColumn": 57
+          }
+        }
+      ]
+    }
+  }
+}

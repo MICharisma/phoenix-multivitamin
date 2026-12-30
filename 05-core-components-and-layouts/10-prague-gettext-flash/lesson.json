@@ -1,0 +1,58 @@
+{
+  "title": "Prague gettext flash",
+  "source": "gettext_flash_live.ex",
+  "steps": [
+    {
+      "label": "Ask Jana to hold short",
+      "api": "phx-click",
+      "regions": [
+        {
+          "name": "phx-click",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Translate the instruction before the flash",
+      "api": "gettext/1",
+      "regions": [
+        {
+          "name": "gettext-1",
+          "role": "primary"
+        },
+        {
+          "name": "phx-click",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the notice at the layout destination",
+      "api": "has_element?/2",
+      "regions": [
+        {
+          "name": "gettext_flash_live_test.exs#has-element-2",
+          "role": "primary"
+        },
+        {
+          "name": "gettext-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Confirm the same wording through the backend",
+      "api": "Gettext.gettext",
+      "regions": [
+        {
+          "name": "gettext_flash_live_test.exs#gettext-gettext",
+          "role": "primary"
+        },
+        {
+          "name": "gettext-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

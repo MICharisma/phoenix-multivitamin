@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "files": {
+    "manifest_desk.ex": {
+      "regions": [
+        {
+          "name": "repo-all-1",
+          "startLine": 14,
+          "endLine": 17,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 7,
+            "endLine": 17,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "repo-preload-2",
+          "startLine": 18,
+          "endLine": 19,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 7,
+            "endLine": 18,
+            "endColumn": 19
+          }
+        }
+      ]
+    },
+    "late_preload_live.ex": {
+      "regions": [
+        {
+          "name": "for",
+          "startLine": 43,
+          "endLine": 45,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 54,
+            "endLine": 44,
+            "endColumn": 79
+          }
+        }
+      ]
+    },
+    "late_preload_live_test.exs": {
+      "regions": [
+        {
+          "name": "has-element-3",
+          "startLine": 12,
+          "endLine": 14,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 54,
+            "endLine": 13,
+            "endColumn": 65
+          }
+        }
+      ]
+    }
+  }
+}

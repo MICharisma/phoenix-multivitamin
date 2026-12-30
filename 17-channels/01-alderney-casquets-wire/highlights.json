@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "files": {
+    "casquets_socket.ex": {
+      "regions": [
+        {
+          "name": "phoenix-token-verify-4",
+          "startLine": 10,
+          "endLine": 18,
+          "focus": {
+            "startLine": 11,
+            "startColumn": 9,
+            "endLine": 11,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "id-1",
+          "startLine": 23,
+          "endLine": 25,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 22,
+            "endLine": 23,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "phoenix-token-sign-4",
+          "startLine": 27,
+          "endLine": 29,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 4,
+            "endLine": 28,
+            "endColumn": 22
+          }
+        }
+      ]
+    },
+    "casquets_channel.ex": {
+      "regions": [
+        {
+          "name": "join-3",
+          "startLine": 13,
+          "endLine": 16,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 6,
+            "endLine": 13,
+            "endColumn": 11
+          }
+        }
+      ]
+    },
+    "casquets_wire_live.ex": {
+      "regions": [
+        {
+          "name": "endpoint-broadcast-3",
+          "startLine": 32,
+          "endLine": 40,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 6,
+            "endLine": 35,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "socket-channel",
+          "startLine": 74,
+          "endLine": 105,
+          "focus": {
+            "startLine": 87,
+            "startColumn": 23,
+            "endLine": 87,
+            "endColumn": 32
+          }
+        }
+      ]
+    }
+  }
+}

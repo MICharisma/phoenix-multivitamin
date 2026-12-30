@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "files": {
+    "locale_plug.ex": {
+      "regions": [
+        {
+          "name": "cond",
+          "startLine": 10,
+          "endLine": 19,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 6,
+            "endLine": 15,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "put-session-3",
+          "startLine": 21,
+          "endLine": 27,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 7,
+            "endLine": 26,
+            "endColumn": 18
+          }
+        }
+      ]
+    },
+    "hamad_capstone_controller.ex": {
+      "regions": [
+        {
+          "name": "ngettext-3",
+          "startLine": 14,
+          "endLine": 20,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 6,
+            "endLine": 20,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "dgettext-2",
+          "startLine": 28,
+          "endLine": 33,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 26,
+            "endLine": 30,
+            "endColumn": 35
+          }
+        }
+      ]
+    },
+    "hamad_capstone_test.exs": {
+      "regions": [
+        {
+          "name": "gettext-ngettext-4",
+          "startLine": 14,
+          "endLine": 22,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 56,
+            "endLine": 22,
+            "endColumn": 60
+          }
+        },
+        {
+          "name": "assert",
+          "startLine": 47,
+          "endLine": 61,
+          "focus": {
+            "startLine": 56,
+            "startColumn": 12,
+            "endLine": 56,
+            "endColumn": 17
+          }
+        }
+      ]
+    },
+    "load_sheet.ex": {
+      "regions": [
+        {
+          "name": "validate-number-3",
+          "startLine": 11,
+          "endLine": 16,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 7,
+            "endLine": 15,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "gettext-dngettext-6",
+          "startLine": 18,
+          "endLine": 32,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 10,
+            "endLine": 25,
+            "endColumn": 27
+          }
+        }
+      ]
+    }
+  }
+}

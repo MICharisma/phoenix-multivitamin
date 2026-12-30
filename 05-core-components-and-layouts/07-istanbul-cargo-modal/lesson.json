@@ -1,0 +1,72 @@
+{
+  "title": "Istanbul cargo modal",
+  "source": "cargo_modal_live.ex",
+  "steps": [
+    {
+      "label": "Start Deniz’s cargo draft at twelve tonnes",
+      "api": "to_form/1",
+      "regions": [
+        {
+          "name": "to-form-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Bind the kilogram field to the draft",
+      "api": "input/1",
+      "regions": [
+        {
+          "name": "input-1",
+          "role": "primary"
+        },
+        {
+          "name": "to-form-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the edited weight ready for confirmation",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "input-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Show the weight and offer a way back to loading",
+      "api": "modal/1",
+      "regions": [
+        {
+          "name": "modal-1",
+          "role": "primary"
+        },
+        {
+          "name": "handle-event-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Close the dialog and post the confirmed weight",
+      "api": "put_flash/3",
+      "regions": [
+        {
+          "name": "put-flash-3",
+          "role": "primary"
+        },
+        {
+          "name": "modal-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

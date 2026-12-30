@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "files": {
+    "hydrant_tape_live.ex": {
+      "regions": [
+        {
+          "name": "check-socket",
+          "startLine": 15,
+          "endLine": 15,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 24,
+            "endLine": 15,
+            "endColumn": 60
+          }
+        },
+        {
+          "name": "copy-assigns",
+          "startLine": 22,
+          "endLine": 23,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 8,
+            "endLine": 22,
+            "endColumn": 62
+          }
+        },
+        {
+          "name": "show-shift",
+          "startLine": 57,
+          "endLine": 57,
+          "focus": {
+            "startLine": 57,
+            "startColumn": 28,
+            "endLine": 57,
+            "endColumn": 36
+          }
+        }
+      ]
+    },
+    "hydrant_plug.ex": {
+      "regions": [
+        {
+          "name": "pick-shift",
+          "startLine": 8,
+          "endLine": 13,
+          "focus": {
+            "startLine": 9,
+            "startColumn": 11,
+            "endLine": 9,
+            "endColumn": 53
+          }
+        },
+        {
+          "name": "assign-shift",
+          "startLine": 15,
+          "endLine": 18,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 7,
+            "endLine": 16,
+            "endColumn": 28
+          }
+        }
+      ]
+    },
+    "hydrant_tape_controller.ex": {
+      "regions": [
+        {
+          "name": "render-tape",
+          "startLine": 11,
+          "endLine": 17,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 7,
+            "endLine": 16,
+            "endColumn": 20
+          }
+        }
+      ]
+    }
+  }
+}

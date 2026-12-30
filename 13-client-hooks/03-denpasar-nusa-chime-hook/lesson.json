@@ -1,0 +1,72 @@
+{
+  "title": "Denpasar Nusa chime hook",
+  "source": "chime_hook_live.ex",
+  "steps": [
+    {
+      "label": "Rehearse two strikes",
+      "api": "JS.dispatch/2",
+      "regions": [
+        {
+          "name": "js-dispatch-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Mount the bell only while it is unpacked",
+      "api": ":if",
+      "regions": [
+        {
+          "name": "if",
+          "role": "primary"
+        },
+        {
+          "name": "js-dispatch-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Listen on the window and release the listener on removal",
+      "api": "destroyed",
+      "regions": [
+        {
+          "name": "destroyed",
+          "role": "primary"
+        },
+        {
+          "name": "if",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Count only valid strikes on a present bell",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "destroyed",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pack the bell and retire its hook",
+      "api": "update/3",
+      "regions": [
+        {
+          "name": "update-3",
+          "role": "primary"
+        },
+        {
+          "name": "handle-event-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

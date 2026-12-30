@@ -1,0 +1,58 @@
+{
+  "title": "Berbera event cell",
+  "source": "event_cell.ex",
+  "steps": [
+    {
+      "label": "Start with no assigned stand",
+      "api": "mount/1",
+      "regions": [
+        {
+          "name": "mount-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep the parking event in the cell",
+      "api": "phx-target",
+      "regions": [
+        {
+          "name": "phx-target",
+          "role": "primary"
+        },
+        {
+          "name": "mount-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Park at the south stand",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "phx-target",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Confirm the parent stayed quiet",
+      "api": "has_element?/3",
+      "regions": [
+        {
+          "name": "event_cell_live_test.exs#has-element-3",
+          "role": "primary"
+        },
+        {
+          "name": "handle-event-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Concepción Biobío scope",
+  "source": "biobio_scope.ex",
+  "steps": [
+    {
+      "label": "Record when the clerk last authenticated",
+      "api": "for_clerk/2",
+      "regions": [
+        {
+          "name": "for-clerk-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Require a timestamp inside the five-minute window",
+      "api": "DateTime.diff/3",
+      "regions": [
+        {
+          "name": "biobio_sudo.ex#datetime-diff-3",
+          "role": "primary"
+        },
+        {
+          "name": "for-clerk-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Decide whether to unlock the master plates",
+      "api": "cond",
+      "regions": [
+        {
+          "name": "biobio_scope_live.ex#cond",
+          "role": "primary"
+        },
+        {
+          "name": "biobio_sudo.ex#datetime-diff-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Renew the socket’s scope and clear the warning",
+      "api": "put_authenticated_at/2",
+      "regions": [
+        {
+          "name": "biobio_scope_live.ex#put-authenticated-at-2",
+          "role": "primary"
+        },
+        {
+          "name": "biobio_scope_live.ex#cond",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Try the locked drawer again after renewal",
+      "api": "render_click/1",
+      "regions": [
+        {
+          "name": "biobio_scope_live_test.exs#render-click-1",
+          "role": "primary"
+        },
+        {
+          "name": "biobio_scope_live.ex#put-authenticated-at-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

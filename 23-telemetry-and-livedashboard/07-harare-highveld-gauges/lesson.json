@@ -1,0 +1,86 @@
+{
+  "title": "Harare Highveld gauges",
+  "source": "highveld_gauges.ex",
+  "steps": [
+    {
+      "label": "Summarize taxi times and bucket them by runway",
+      "api": "distribution/2",
+      "regions": [
+        {
+          "name": "distribution-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Choose one runway tag even if metadata is incomplete",
+      "api": "defp",
+      "regions": [
+        {
+          "name": "defp",
+          "role": "primary"
+        },
+        {
+          "name": "distribution-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Test the tag function on a real runway",
+      "api": "assert",
+      "regions": [
+        {
+          "name": "highveld_gauges_live_test.exs#assert",
+          "role": "primary"
+        },
+        {
+          "name": "defp",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send a taxi time with its departure",
+      "api": ":telemetry.execute/3",
+      "regions": [
+        {
+          "name": "telemetry-execute-3",
+          "role": "primary"
+        },
+        {
+          "name": "distribution-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Retain the twelve most recent departures",
+      "api": "Enum.take/2",
+      "regions": [
+        {
+          "name": "highveld_gauges_live.ex#enum-take-2",
+          "role": "primary"
+        },
+        {
+          "name": "telemetry-execute-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Split that same window into runway lists",
+      "api": "Enum.group_by/2",
+      "regions": [
+        {
+          "name": "enum-group-by-2",
+          "role": "primary"
+        },
+        {
+          "name": "highveld_gauges_live.ex#enum-take-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

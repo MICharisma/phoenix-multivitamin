@@ -1,0 +1,100 @@
+{
+  "title": "Ashgabat Karakum scan",
+  "source": "karakum_scan_live.ex",
+  "steps": [
+    {
+      "label": "Give each dispatch packet a private batch",
+      "api": "stream_configure/3",
+      "regions": [
+        {
+          "name": "stream-configure-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep a failed copy available for retry",
+      "api": "consume_uploaded_entries/3",
+      "regions": [
+        {
+          "name": "consume-uploaded-entries-3",
+          "role": "primary"
+        },
+        {
+          "name": "stream-configure-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Store each file under its generated id",
+      "api": "File.cp/2",
+      "regions": [
+        {
+          "name": "archive.ex#file-cp-2",
+          "role": "primary"
+        },
+        {
+          "name": "consume-uploaded-entries-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Separate completed plates from deferred ones",
+      "api": "for",
+      "regions": [
+        {
+          "name": "for",
+          "role": "primary"
+        },
+        {
+          "name": "archive.ex#file-cp-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Count only the plates stored",
+      "api": "stream/3",
+      "regions": [
+        {
+          "name": "stream-3",
+          "role": "primary"
+        },
+        {
+          "name": "for",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check that the receipt hides the filesystem path",
+      "api": "LazyHTML.attribute/2",
+      "regions": [
+        {
+          "name": "karakum_scan_live_test.exs#lazyhtml-attribute-2",
+          "role": "primary"
+        },
+        {
+          "name": "stream-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the stored bytes through the test fixture",
+      "api": "File.read!/1",
+      "regions": [
+        {
+          "name": "karakum_scan_live_test.exs#file-read-1",
+          "role": "primary"
+        },
+        {
+          "name": "karakum_scan_live_test.exs#lazyhtml-attribute-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

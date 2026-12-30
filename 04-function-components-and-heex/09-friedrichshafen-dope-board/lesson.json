@@ -1,0 +1,68 @@
+{
+  "title": "Friedrichshafen dope board",
+  "source": "dope_board_live.ex",
+  "steps": [
+    {
+      "label": "Write an untracked firing pass",
+      "api": "Map.put",
+      "regions": [
+        {
+          "name": "map-put",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Record the same change through Phoenix",
+      "api": "assign/3",
+      "regions": [
+        {
+          "name": "assign-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Leave the loft temperature off the quiet chip",
+      "api": "quiet_chip/1",
+      "regions": [
+        {
+          "name": "quiet-chip-1",
+          "role": "primary"
+        },
+        {
+          "name": "assign-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Raise the temperature and find the one pass that changed",
+      "api": "render_click/1",
+      "regions": [
+        {
+          "name": "dope_board_live_test.exs#render-click-1",
+          "role": "primary"
+        },
+        {
+          "name": "quiet-chip-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Dip the tint and check the quiet chip again",
+      "api": "render_click/1",
+      "regions": [
+        {
+          "name": "dope_board_live_test.exs#render-click-1-5",
+          "role": "primary"
+        },
+        {
+          "name": "dope_board_live_test.exs#render-click-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

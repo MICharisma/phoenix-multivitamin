@@ -1,0 +1,72 @@
+{
+  "title": "Turku archipelago crew",
+  "source": "archipelago_crew_live.ex",
+  "steps": [
+    {
+      "label": "Find the crew who just went quiet",
+      "api": "Map.drop/2",
+      "regions": [
+        {
+          "name": "map-drop-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Tie each timeout to the departing console",
+      "api": "Process.send_after/3",
+      "regions": [
+        {
+          "name": "process-send-after-3",
+          "role": "primary"
+        },
+        {
+          "name": "map-drop-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Cancel the silence when a crew member returns",
+      "api": "Process.cancel_timer/1",
+      "regions": [
+        {
+          "name": "process-cancel-timer-1",
+          "role": "primary"
+        },
+        {
+          "name": "process-send-after-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ignore a stale timeout already in the mailbox",
+      "api": "handle_info/2",
+      "regions": [
+        {
+          "name": "handle-info-2",
+          "role": "primary"
+        },
+        {
+          "name": "process-send-after-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Deliver the old and current timeouts to Saara’s desk",
+      "api": "send/2",
+      "regions": [
+        {
+          "name": "archipelago_crew_live_test.exs#send-2",
+          "role": "primary"
+        },
+        {
+          "name": "handle-info-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

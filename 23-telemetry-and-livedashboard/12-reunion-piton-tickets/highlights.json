@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "files": {
+    "piton_tickets_page.ex": {
+      "regions": [
+        {
+          "name": "init-1",
+          "startLine": 14,
+          "endLine": 19,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 2,
+            "endLine": 15,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "menu-link-2",
+          "startLine": 21,
+          "endLine": 28,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 5,
+            "endLine": 23,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "enum-count-2",
+          "startLine": 30,
+          "endLine": 41,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 19,
+            "endLine": 39,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "ngettext-3",
+          "startLine": 44,
+          "endLine": 62,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 13,
+            "endLine": 51,
+            "endColumn": 21
+          }
+        }
+      ]
+    },
+    "piton_tickets_live.ex": {
+      "regions": [
+        {
+          "name": "enum-map-2",
+          "startLine": 40,
+          "endLine": 48,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 6,
+            "endLine": 42,
+            "endColumn": 14
+          }
+        }
+      ]
+    },
+    "piton_tickets_live_test.exs": {
+      "regions": [
+        {
+          "name": "live-2",
+          "startLine": 34,
+          "endLine": 41,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 25,
+            "endLine": 35,
+            "endColumn": 30
+          }
+        }
+      ]
+    }
+  }
+}

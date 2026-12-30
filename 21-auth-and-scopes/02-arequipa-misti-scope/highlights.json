@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "misti_assign_scope.ex": {
+      "regions": [
+        {
+          "name": "init-1",
+          "startLine": 17,
+          "endLine": 22,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 19,
+            "endLine": 19,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "call-2",
+          "startLine": 25,
+          "endLine": 29,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 9,
+            "endLine": 28,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "plug-conn-assign-3",
+          "startLine": 30,
+          "endLine": 33,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 14,
+            "endLine": 31,
+            "endColumn": 28
+          }
+        }
+      ]
+    },
+    "misti_scope.ex": {
+      "regions": [
+        {
+          "name": "from-token-1",
+          "startLine": 14,
+          "endLine": 18,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 17,
+            "endLine": 14,
+            "endColumn": 27
+          }
+        }
+      ]
+    },
+    "misti_scope_test.exs": {
+      "regions": [
+        {
+          "name": "init-test-session-2",
+          "startLine": 16,
+          "endLine": 31,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 15,
+            "endLine": 28,
+            "endColumn": 41
+          }
+        }
+      ]
+    }
+  }
+}

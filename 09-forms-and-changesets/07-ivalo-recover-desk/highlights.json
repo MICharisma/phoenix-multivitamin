@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "recover_desk_live.ex": {
+      "regions": [
+        {
+          "name": "phx-change",
+          "startLine": 28,
+          "endLine": 30,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 19,
+            "endLine": 28,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "handle-event-3",
+          "startLine": 32,
+          "endLine": 37,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 15,
+            "endLine": 35,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "phx-auto-recover",
+          "startLine": 56,
+          "endLine": 61,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 8,
+            "endLine": 60,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "to-form-2",
+          "startLine": 71,
+          "endLine": 76,
+          "focus": {
+            "startLine": 75,
+            "startColumn": 7,
+            "endLine": 75,
+            "endColumn": 14
+          }
+        }
+      ]
+    },
+    "recover_desk_live_test.exs": {
+      "regions": [
+        {
+          "name": "has-element-3",
+          "startLine": 22,
+          "endLine": 25,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 20,
+            "endLine": 25,
+            "endColumn": 27
+          }
+        }
+      ]
+    }
+  }
+}

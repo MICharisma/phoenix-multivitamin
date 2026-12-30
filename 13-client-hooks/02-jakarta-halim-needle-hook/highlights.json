@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "needle_hook_live.ex": {
+      "regions": [
+        {
+          "name": "integer-parse-1",
+          "startLine": 20,
+          "endLine": 28,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 6,
+            "endLine": 22,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "phx-update",
+          "startLine": 50,
+          "endLine": 55,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 77,
+            "endLine": 50,
+            "endColumn": 89
+          }
+        },
+        {
+          "name": "phx-value-bearing",
+          "startLine": 58,
+          "endLine": 60,
+          "focus": {
+            "startLine": 58,
+            "startColumn": 70,
+            "endLine": 58,
+            "endColumn": 87
+          }
+        },
+        {
+          "name": "beforeupdate",
+          "startLine": 63,
+          "endLine": 85,
+          "focus": {
+            "startLine": 66,
+            "startColumn": 10,
+            "endLine": 66,
+            "endColumn": 24
+          }
+        }
+      ]
+    }
+  }
+}

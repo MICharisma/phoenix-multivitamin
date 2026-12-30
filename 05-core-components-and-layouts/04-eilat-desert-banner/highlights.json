@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "desert_banner_live.ex": {
+      "regions": [
+        {
+          "name": "to-form-1",
+          "startLine": 14,
+          "endLine": 17,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 22,
+            "endLine": 17,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "handle-event-3",
+          "startLine": 21,
+          "endLine": 23,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 20,
+            "endLine": 21,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "input-1",
+          "startLine": 40,
+          "endLine": 47,
+          "focus": {
+            "startLine": 45,
+            "startColumn": 10,
+            "endLine": 45,
+            "endColumn": 16
+          }
+        }
+      ]
+    },
+    "desert_banner_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-change-2",
+          "startLine": 18,
+          "endLine": 21,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 4,
+            "endLine": 20,
+            "endColumn": 17
+          }
+        }
+      ]
+    }
+  }
+}

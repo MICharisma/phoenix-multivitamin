@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "files": {
+    "white_city_scope.ex": {
+      "regions": [
+        {
+          "name": "for-station-1",
+          "startLine": 10,
+          "endLine": 21,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 6,
+            "endLine": 19,
+            "endColumn": 17
+          }
+        }
+      ]
+    },
+    "white_city_boards.ex": {
+      "regions": [
+        {
+          "name": "enum-filter-2",
+          "startLine": 19,
+          "endLine": 23,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 4,
+            "endLine": 20,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "get-slip-2",
+          "startLine": 25,
+          "endLine": 32,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 6,
+            "endLine": 27,
+            "endColumn": 11
+          }
+        }
+      ]
+    },
+    "white_city_scope_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert-raise-3",
+          "startLine": 38,
+          "endLine": 50,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 4,
+            "endLine": 47,
+            "endColumn": 16
+          }
+        }
+      ]
+    }
+  }
+}

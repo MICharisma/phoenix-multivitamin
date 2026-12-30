@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "sheremetyevo_plurals_live.ex": {
+      "regions": [
+        {
+          "name": "gettext-put-locale-2",
+          "startLine": 14,
+          "endLine": 15,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 4,
+            "endLine": 15,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "enum-reduce-3",
+          "startLine": 17,
+          "endLine": 25,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 9,
+            "endLine": 19,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "enum-find-2",
+          "startLine": 38,
+          "endLine": 43,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 9,
+            "endLine": 39,
+            "endColumn": 18
+          }
+        }
+      ]
+    },
+    "sheremetyevo_plurals_live_test.exs": {
+      "regions": [
+        {
+          "name": "gettext-ngettext-4",
+          "startLine": 15,
+          "endLine": 19,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 58,
+            "endLine": 18,
+            "endColumn": 61
+          }
+        },
+        {
+          "name": "render-click-3",
+          "startLine": 27,
+          "endLine": 32,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 56,
+            "endLine": 30,
+            "endColumn": 60
+          }
+        }
+      ]
+    }
+  }
+}

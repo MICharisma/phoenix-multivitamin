@@ -1,0 +1,72 @@
+{
+  "title": "Santorini caldera desk",
+  "source": "santorini_caldera_presence.ex",
+  "steps": [
+    {
+      "label": "Count handovers while classifying new consoles",
+      "api": "Enum.map_reduce/3",
+      "regions": [
+        {
+          "name": "enum-map-reduce-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Tell a closed console from an empty desk",
+      "api": "Map.fetch/2",
+      "regions": [
+        {
+          "name": "map-fetch-2",
+          "role": "primary"
+        },
+        {
+          "name": "enum-map-reduce-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Relay each event to the local desk log",
+      "api": "PubSub.local_broadcast/3",
+      "regions": [
+        {
+          "name": "pubsub-local-broadcast-3",
+          "role": "primary"
+        },
+        {
+          "name": "map-fetch-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Put the newest entry first",
+      "api": "stream_insert/4",
+      "regions": [
+        {
+          "name": "caldera_desk_live.ex#stream-insert-4",
+          "role": "primary"
+        },
+        {
+          "name": "pubsub-local-broadcast-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check one console can close without a departure",
+      "api": "PresenceSync.drop/3",
+      "regions": [
+        {
+          "name": "caldera_desk_live_test.exs#presencesync-drop-3",
+          "role": "primary"
+        },
+        {
+          "name": "caldera_desk_live.ex#stream-insert-4",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

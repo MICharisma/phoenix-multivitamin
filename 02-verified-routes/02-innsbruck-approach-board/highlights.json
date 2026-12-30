@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "approach_board_live.ex": {
+      "regions": [
+        {
+          "name": "map-get",
+          "startLine": 23,
+          "endLine": 25,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 10,
+            "endLine": 24,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "approach-query-path",
+          "startLine": 31,
+          "endLine": 35,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 16,
+            "endLine": 35,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "push-patch-2",
+          "startLine": 43,
+          "endLine": 45,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 15,
+            "endLine": 44,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "sigil-p-2",
+          "startLine": 53,
+          "endLine": 55,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 63,
+            "endLine": 54,
+            "endColumn": 72
+          }
+        }
+      ]
+    }
+  }
+}

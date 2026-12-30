@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "knossos_presence_live.ex": {
+      "regions": [
+        {
+          "name": "presence-track-4",
+          "startLine": 20,
+          "endLine": 24,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 20,
+            "endLine": 23,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "enum-flat-map-2",
+          "startLine": 43,
+          "endLine": 50,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 9,
+            "endLine": 47,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "presence-get-by-key-2",
+          "startLine": 52,
+          "endLine": 56,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 50,
+            "endLine": 54,
+            "endColumn": 60
+          }
+        },
+        {
+          "name": "supervisor-watch-1",
+          "startLine": 58,
+          "endLine": 61,
+          "focus": {
+            "startLine": 58,
+            "startColumn": 7,
+            "endLine": 58,
+            "endColumn": 27
+          }
+        }
+      ]
+    },
+    "knossos_presence_live_test.exs": {
+      "regions": [
+        {
+          "name": "presencesync-drop-3",
+          "startLine": 33,
+          "endLine": 39,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 4,
+            "endLine": 38,
+            "endColumn": 21
+          }
+        }
+      ]
+    }
+  }
+}

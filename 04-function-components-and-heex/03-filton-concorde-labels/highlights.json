@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "concorde_label_live.ex": {
+      "regions": [
+        {
+          "name": "embed-templates-1",
+          "startLine": 12,
+          "endLine": 12,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 2,
+            "endLine": 12,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "attr-3",
+          "startLine": 14,
+          "endLine": 18,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 7,
+            "endLine": 16,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "if",
+          "startLine": 72,
+          "endLine": 73,
+          "focus": {
+            "startLine": 72,
+            "startColumn": 20,
+            "endLine": 72,
+            "endColumn": 26
+          }
+        }
+      ]
+    },
+    "g_boac.html.heex": {
+      "regions": [
+        {
+          "name": "g-boac-1",
+          "startLine": 5,
+          "endLine": 8,
+          "focus": {
+            "startLine": 8,
+            "startColumn": 28,
+            "endLine": 8,
+            "endColumn": 35
+          }
+        }
+      ]
+    },
+    "f_btsd.html.heex": {
+      "regions": [
+        {
+          "name": "f-btsd-1",
+          "startLine": 5,
+          "endLine": 8,
+          "focus": {
+            "startLine": 8,
+            "startColumn": 29,
+            "endLine": 8,
+            "endColumn": 37
+          }
+        }
+      ]
+    }
+  }
+}

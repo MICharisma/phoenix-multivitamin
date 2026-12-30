@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "designator.ex": {
+      "regions": [
+        {
+          "name": "unique-constraint-3",
+          "startLine": 19,
+          "endLine": 25,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 7,
+            "endLine": 24,
+            "endColumn": 24
+          }
+        }
+      ]
+    },
+    "designator_live.ex": {
+      "regions": [
+        {
+          "name": "map-put-3",
+          "startLine": 24,
+          "endLine": 32,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 26,
+            "endLine": 28,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "repo-insert-1",
+          "startLine": 34,
+          "endLine": 43,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 11,
+            "endLine": 38,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "keyword-get-values-2",
+          "startLine": 45,
+          "endLine": 54,
+          "focus": {
+            "startLine": 49,
+            "startColumn": 69,
+            "endLine": 49,
+            "endColumn": 76
+          }
+        }
+      ]
+    },
+    "designator_live_test.exs": {
+      "regions": [
+        {
+          "name": "refute",
+          "startLine": 28,
+          "endLine": 40,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 4,
+            "endLine": 37,
+            "endColumn": 10
+          }
+        }
+      ]
+    }
+  }
+}

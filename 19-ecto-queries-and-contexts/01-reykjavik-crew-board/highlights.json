@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "files": {
+    "crew_board.ex": {
+      "regions": [
+        {
+          "name": "from-2",
+          "startLine": 14,
+          "endLine": 21,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 15,
+            "endLine": 17,
+            "endColumn": 32
+          }
+        }
+      ]
+    },
+    "crew_board_live.ex": {
+      "regions": [
+        {
+          "name": "list-posted-assignments-0",
+          "startLine": 14,
+          "endLine": 21,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 37,
+            "endLine": 15,
+            "endColumn": 60
+          }
+        },
+        {
+          "name": "for",
+          "startLine": 43,
+          "endLine": 45,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 30,
+            "endLine": 44,
+            "endColumn": 45
+          }
+        }
+      ]
+    },
+    "crew_board_live_test.exs": {
+      "regions": [
+        {
+          "name": "has-element-3",
+          "startLine": 13,
+          "endLine": 18,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 51,
+            "endLine": 17,
+            "endColumn": 65
+          }
+        }
+      ]
+    }
+  }
+}

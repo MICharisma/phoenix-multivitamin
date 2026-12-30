@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "event_cell.ex": {
+      "regions": [
+        {
+          "name": "mount-1",
+          "startLine": 11,
+          "endLine": 13,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 33,
+            "endLine": 12,
+            "endColumn": 39
+          }
+        },
+        {
+          "name": "handle-event-3",
+          "startLine": 16,
+          "endLine": 18,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 38,
+            "endLine": 17,
+            "endColumn": 45
+          }
+        },
+        {
+          "name": "phx-target",
+          "startLine": 24,
+          "endLine": 27,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 79,
+            "endLine": 25,
+            "endColumn": 86
+          }
+        }
+      ]
+    },
+    "event_cell_live_test.exs": {
+      "regions": [
+        {
+          "name": "has-element-3",
+          "startLine": 13,
+          "endLine": 15,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 31,
+            "endLine": 15,
+            "endColumn": 44
+          }
+        }
+      ]
+    }
+  }
+}

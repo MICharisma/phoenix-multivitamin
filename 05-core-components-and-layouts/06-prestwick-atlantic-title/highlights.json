@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "atlantic_title_live.ex": {
+      "regions": [
+        {
+          "name": "assign-3",
+          "startLine": 15,
+          "endLine": 19,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 16,
+            "endLine": 16,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "handle-event-3",
+          "startLine": 23,
+          "endLine": 25,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 30,
+            "endLine": 24,
+            "endColumn": 41
+          }
+        }
+      ]
+    },
+    "atlantic_title_live_test.exs": {
+      "regions": [
+        {
+          "name": "page-title-1",
+          "startLine": 16,
+          "endLine": 19,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 22,
+            "endLine": 19,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "page-title-1-4",
+          "startLine": 20,
+          "endLine": 21,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 11,
+            "endLine": 21,
+            "endColumn": 21
+          }
+        }
+      ]
+    }
+  }
+}

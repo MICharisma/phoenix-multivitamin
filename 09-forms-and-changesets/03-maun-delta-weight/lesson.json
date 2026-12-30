@@ -1,0 +1,72 @@
+{
+  "title": "Maun delta weight",
+  "source": "delta_weight_live.ex",
+  "steps": [
+    {
+      "label": "Send the safari headcount for stamping",
+      "api": "phx-submit",
+      "regions": [
+        {
+          "name": "phx-submit",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Limit the Airvan to eight people",
+      "api": "validate_number/3",
+      "regions": [
+        {
+          "name": "weight_card.ex#validate-number-3",
+          "role": "primary"
+        },
+        {
+          "name": "phx-submit",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Post the count only after validation",
+      "api": "apply_action/2",
+      "regions": [
+        {
+          "name": "apply-action-2",
+          "role": "primary"
+        },
+        {
+          "name": "weight_card.ex#validate-number-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the rejected card on the form",
+      "api": "to_form/2",
+      "regions": [
+        {
+          "name": "to-form-2",
+          "role": "primary"
+        },
+        {
+          "name": "apply-action-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Try twelve seats and then five",
+      "api": "render_submit/1",
+      "regions": [
+        {
+          "name": "delta_weight_live_test.exs#render-submit-1",
+          "role": "primary"
+        },
+        {
+          "name": "to-form-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

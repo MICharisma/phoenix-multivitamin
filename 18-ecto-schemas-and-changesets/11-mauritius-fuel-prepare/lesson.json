@@ -1,0 +1,72 @@
+{
+  "title": "Mauritius fuel prepare",
+  "source": "fuel_ticket.ex",
+  "steps": [
+    {
+      "label": "Register a conversion on valid tickets",
+      "api": "prepare_changes/2",
+      "regions": [
+        {
+          "name": "prepare-changes-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Convert only a newly entered quantity",
+      "api": "get_change/2",
+      "regions": [
+        {
+          "name": "get-change-2",
+          "role": "primary"
+        },
+        {
+          "name": "prepare-changes-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Write the ticket and report the litres",
+      "api": "Repo.insert/1",
+      "regions": [
+        {
+          "name": "fuel_prepare_live.ex#repo-insert-1",
+          "role": "primary"
+        },
+        {
+          "name": "get-change-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the stored quantity for 1,000 US gallons",
+      "api": "Repo.get_by!/2",
+      "regions": [
+        {
+          "name": "fuel_prepare_live_test.exs#repo-get-by-2",
+          "role": "primary"
+        },
+        {
+          "name": "fuel_prepare_live.ex#repo-insert-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Correct the clerk without converting the fuel twice",
+      "api": "Repo.update!/1",
+      "regions": [
+        {
+          "name": "fuel_prepare_live_test.exs#repo-update-1",
+          "role": "primary"
+        },
+        {
+          "name": "fuel_prepare_live_test.exs#repo-get-by-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

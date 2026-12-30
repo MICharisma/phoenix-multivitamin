@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "mekong_gauges_live.ex": {
+      "regions": [
+        {
+          "name": "reply",
+          "startLine": 21,
+          "endLine": 24,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 13,
+            "endLine": 23,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "push-event-3",
+          "startLine": 30,
+          "endLine": 37,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 15,
+            "endLine": 36,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "enum-reduce-3",
+          "startLine": 39,
+          "endLine": 48,
+          "focus": {
+            "startLine": 41,
+            "startColumn": 6,
+            "endLine": 41,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "phx-hook",
+          "startLine": 64,
+          "endLine": 67,
+          "focus": {
+            "startLine": 64,
+            "startColumn": 40,
+            "endLine": 64,
+            "endColumn": 53
+          }
+        },
+        {
+          "name": "reconnected",
+          "startLine": 71,
+          "endLine": 94,
+          "focus": {
+            "startLine": 81,
+            "startColumn": 10,
+            "endLine": 81,
+            "endColumn": 23
+          }
+        }
+      ]
+    }
+  }
+}

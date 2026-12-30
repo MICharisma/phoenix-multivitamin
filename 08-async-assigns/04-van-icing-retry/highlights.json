@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "icing_retry_live.ex": {
+      "regions": [
+        {
+          "name": "assign-3",
+          "startLine": 13,
+          "endLine": 17,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 15,
+            "endLine": 16,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "handle-event-3",
+          "startLine": 21,
+          "endLine": 26,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 8,
+            "endLine": 25,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "if",
+          "startLine": 43,
+          "endLine": 44,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 14,
+            "endLine": 43,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "assign-async-3",
+          "startLine": 51,
+          "endLine": 61,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 6,
+            "endLine": 55,
+            "endColumn": 14
+          }
+        }
+      ]
+    }
+  }
+}

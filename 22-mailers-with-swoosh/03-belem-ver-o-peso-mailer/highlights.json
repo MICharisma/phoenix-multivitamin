@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "files": {
+    "ver_o_peso_mailer.ex": {
+      "regions": [
+        {
+          "name": "when",
+          "startLine": 14,
+          "endLine": 20,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 40,
+            "endLine": 14,
+            "endColumn": 53
+          }
+        },
+        {
+          "name": "mailer-deliver-1",
+          "startLine": 22,
+          "endLine": 26,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 9,
+            "endLine": 22,
+            "endColumn": 23
+          }
+        }
+      ]
+    },
+    "ver_o_peso_mailer_live.ex": {
+      "regions": [
+        {
+          "name": "case",
+          "startLine": 28,
+          "endLine": 46,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 6,
+            "endLine": 29,
+            "endColumn": 17
+          }
+        }
+      ]
+    },
+    "ver_o_peso_mailer_live_test.exs": {
+      "regions": [
+        {
+          "name": "refute-email-sent-0",
+          "startLine": 19,
+          "endLine": 24,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 4,
+            "endLine": 23,
+            "endColumn": 21
+          }
+        }
+      ]
+    }
+  }
+}

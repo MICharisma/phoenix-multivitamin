@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "archipelago_crew_live.ex": {
+      "regions": [
+        {
+          "name": "map-drop-2",
+          "startLine": 36,
+          "endLine": 46,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 17,
+            "endLine": 38,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "handle-info-2",
+          "startLine": 48,
+          "endLine": 56,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 31,
+            "endLine": 50,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "process-send-after-3",
+          "startLine": 58,
+          "endLine": 63,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 62,
+            "endLine": 60,
+            "endColumn": 74
+          }
+        },
+        {
+          "name": "process-cancel-timer-1",
+          "startLine": 65,
+          "endLine": 76,
+          "focus": {
+            "startLine": 69,
+            "startColumn": 18,
+            "endLine": 69,
+            "endColumn": 30
+          }
+        }
+      ]
+    },
+    "archipelago_crew_live_test.exs": {
+      "regions": [
+        {
+          "name": "send-2",
+          "startLine": 35,
+          "endLine": 43,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 44,
+            "endLine": 39,
+            "endColumn": 60
+          }
+        }
+      ]
+    }
+  }
+}

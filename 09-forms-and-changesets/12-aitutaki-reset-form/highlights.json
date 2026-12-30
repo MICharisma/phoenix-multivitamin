@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "reset_form_live.ex": {
+      "regions": [
+        {
+          "name": "apply-changes-1",
+          "startLine": 22,
+          "endLine": 30,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 30,
+            "endLine": 30,
+            "endColumn": 43
+          }
+        },
+        {
+          "name": "assign-3",
+          "startLine": 32,
+          "endLine": 37,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 25,
+            "endLine": 34,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "to-form-2",
+          "startLine": 69,
+          "endLine": 76,
+          "focus": {
+            "startLine": 75,
+            "startColumn": 7,
+            "endLine": 75,
+            "endColumn": 14
+          }
+        }
+      ]
+    },
+    "reset_form_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-submit-1",
+          "startLine": 12,
+          "endLine": 18,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 31,
+            "endLine": 17,
+            "endColumn": 47
+          }
+        }
+      ]
+    }
+  }
+}

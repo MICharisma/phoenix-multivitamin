@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "files": {
+    "tag_range_test.exs": {
+      "regions": [
+        {
+          "name": "moduletag",
+          "startLine": 6,
+          "endLine": 6,
+          "focus": {
+            "startLine": 6,
+            "startColumn": 2,
+            "endLine": 6,
+            "endColumn": 12
+          }
+        },
+        {
+          "name": "setup-all",
+          "startLine": 8,
+          "endLine": 10,
+          "focus": {
+            "startLine": 8,
+            "startColumn": 2,
+            "endLine": 8,
+            "endColumn": 11
+          }
+        },
+        {
+          "name": "setup",
+          "startLine": 12,
+          "endLine": 14,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 2,
+            "endLine": 12,
+            "endColumn": 9
+          }
+        },
+        {
+          "name": "describetag",
+          "startLine": 16,
+          "endLine": 17,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 4,
+            "endLine": 17,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "assert",
+          "startLine": 19,
+          "endLine": 27,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 13,
+            "endLine": 25,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "tag",
+          "startLine": 29,
+          "endLine": 38,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 4,
+            "endLine": 29,
+            "endColumn": 8
+          }
+        },
+        {
+          "name": "describetag-7",
+          "startLine": 41,
+          "endLine": 48,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 4,
+            "endLine": 42,
+            "endColumn": 16
+          }
+        }
+      ]
+    }
+  }
+}

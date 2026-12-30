@@ -1,0 +1,72 @@
+{
+  "title": "Kaohsiung Love River scope",
+  "source": "love_river_scope_live.ex",
+  "steps": [
+    {
+      "label": "Record whether Chia-chen has a live connection",
+      "api": "connected?/1",
+      "regions": [
+        {
+          "name": "connected-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Offer a static message before the socket opens",
+      "api": ":if",
+      "regions": [
+        {
+          "name": "if",
+          "role": "primary"
+        },
+        {
+          "name": "connected-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Mount the scope after connection",
+      "api": "phx-hook",
+      "regions": [
+        {
+          "name": "phx-hook",
+          "role": "primary"
+        },
+        {
+          "name": "connected-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Subscribe to sweeps before arming the scope",
+      "api": "handleEvent",
+      "regions": [
+        {
+          "name": "handleevent",
+          "role": "primary"
+        },
+        {
+          "name": "phx-hook",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Accept the river handshake and send three bearings",
+      "api": "push_event/3",
+      "regions": [
+        {
+          "name": "push-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "handleevent",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Norilsk hoist exit",
+  "source": "hoist_exit_live.ex",
+  "steps": [
+    {
+      "label": "Leave the hoist idle on arrival",
+      "api": "mount/3",
+      "regions": [
+        {
+          "name": "mount-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Start the drill deliberately",
+      "api": "phx-click",
+      "regions": [
+        {
+          "name": "phx-click",
+          "role": "primary"
+        },
+        {
+          "name": "mount-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Snap the cable in a linked task",
+      "api": "assign_async/3",
+      "regions": [
+        {
+          "name": "assign-async-3",
+          "role": "primary"
+        },
+        {
+          "name": "phx-click",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Observe the view exit even if the click never returns",
+      "api": "Process.monitor/1",
+      "regions": [
+        {
+          "name": "hoist_exit_live_test.exs#process-monitor-1",
+          "role": "primary"
+        },
+        {
+          "name": "assign-async-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the relief crew can start again",
+      "api": "live/2",
+      "regions": [
+        {
+          "name": "hoist_exit_live_test.exs#live-2",
+          "role": "primary"
+        },
+        {
+          "name": "hoist_exit_live_test.exs#process-monitor-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

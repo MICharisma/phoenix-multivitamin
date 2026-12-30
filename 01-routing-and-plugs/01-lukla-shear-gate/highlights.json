@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "files": {
+    "shear_gate_controller.ex": {
+      "regions": [
+        {
+          "name": "declare-plugs",
+          "startLine": 14,
+          "endLine": 15,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 2,
+            "endLine": 14,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "render-board",
+          "startLine": 17,
+          "endLine": 22,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 7,
+            "endLine": 21,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "stamp-shear-window",
+          "startLine": 24,
+          "endLine": 29,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 7,
+            "endLine": 26,
+            "endColumn": 56
+          }
+        },
+        {
+          "name": "stamp-request-meta",
+          "startLine": 31,
+          "endLine": 35,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 7,
+            "endLine": 33,
+            "endColumn": 43
+          }
+        }
+      ]
+    },
+    "shear_gate_plug.ex": {
+      "regions": [
+        {
+          "name": "name-approach",
+          "startLine": 8,
+          "endLine": 11,
+          "focus": {
+            "startLine": 9,
+            "startColumn": 7,
+            "endLine": 9,
+            "endColumn": 43
+          }
+        },
+        {
+          "name": "stamp-trace",
+          "startLine": 14,
+          "endLine": 16,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 2,
+            "endLine": 16,
+            "endColumn": 5
+          }
+        }
+      ]
+    },
+    "shear_gate_html.ex": {
+      "regions": [
+        {
+          "name": "plug-order",
+          "startLine": 35,
+          "endLine": 35,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 14,
+            "endLine": 35,
+            "endColumn": 44
+          }
+        }
+      ]
+    }
+  }
+}

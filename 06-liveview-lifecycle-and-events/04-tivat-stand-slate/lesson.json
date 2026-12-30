@@ -1,0 +1,72 @@
+{
+  "title": "Tivat stand slate",
+  "source": "stand_slate_live.ex",
+  "steps": [
+    {
+      "label": "Wire preview and posting to the same form",
+      "api": "phx-submit",
+      "regions": [
+        {
+          "name": "phx-submit",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Show the preview and remember the changed field",
+      "api": "Map.has_key?",
+      "regions": [
+        {
+          "name": "map-has-key",
+          "role": "primary"
+        },
+        {
+          "name": "phx-submit",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the tail and look for a stand already in use",
+      "api": "Enum.find",
+      "regions": [
+        {
+          "name": "enum-find",
+          "role": "primary"
+        },
+        {
+          "name": "map-has-key",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check again when the clerk submits the slate",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "phx-submit",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Add the accepted assignment and clear the tail field",
+      "api": "assign/3",
+      "regions": [
+        {
+          "name": "assign-3",
+          "role": "primary"
+        },
+        {
+          "name": "handle-event-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

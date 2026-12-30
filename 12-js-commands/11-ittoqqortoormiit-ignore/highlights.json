@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "ignore_live.ex": {
+      "regions": [
+        {
+          "name": "update-3",
+          "startLine": 19,
+          "endLine": 21,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 15,
+            "endLine": 20,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "phx-click",
+          "startLine": 40,
+          "endLine": 42,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 43,
+            "endLine": 40,
+            "endColumn": 52
+          }
+        },
+        {
+          "name": "js-ignore-attributes-2",
+          "startLine": 44,
+          "endLine": 50,
+          "focus": {
+            "startLine": 49,
+            "startColumn": 21,
+            "endLine": 49,
+            "endColumn": 41
+          }
+        },
+        {
+          "name": "form",
+          "startLine": 51,
+          "endLine": 55,
+          "focus": {
+            "startLine": 52,
+            "startColumn": 14,
+            "endLine": 52,
+            "endColumn": 29
+          }
+        }
+      ]
+    }
+  }
+}

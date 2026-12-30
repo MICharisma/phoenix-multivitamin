@@ -1,0 +1,72 @@
+{
+  "title": "Nairobi cargo totals",
+  "source": "cargo_totals.ex",
+  "steps": [
+    {
+      "label": "Group cargo by airline and filter the sums",
+      "api": "having/3",
+      "regions": [
+        {
+          "name": "having-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Return total weight and leg count in descending weight order",
+      "api": "count/1",
+      "regions": [
+        {
+          "name": "count-1",
+          "role": "primary"
+        },
+        {
+          "name": "having-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Set the Nairobi threshold at 3,000 kg",
+      "api": "airline_totals_above/1",
+      "regions": [
+        {
+          "name": "cargo_totals_live.ex#airline-totals-above-1",
+          "role": "primary"
+        },
+        {
+          "name": "count-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Report the number of legs in each total",
+      "api": "ngettext/3",
+      "regions": [
+        {
+          "name": "cargo_totals_live.ex#ngettext-3",
+          "role": "primary"
+        },
+        {
+          "name": "cargo_totals_live.ex#airline-totals-above-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check which carrier clears the threshold",
+      "api": "has_element?/3",
+      "regions": [
+        {
+          "name": "cargo_totals_live_test.exs#has-element-3",
+          "role": "primary"
+        },
+        {
+          "name": "cargo_totals_live.ex#ngettext-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

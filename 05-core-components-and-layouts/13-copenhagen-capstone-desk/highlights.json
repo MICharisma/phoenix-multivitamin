@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "files": {
+    "capstone_desk_live.ex": {
+      "regions": [
+        {
+          "name": "update-3",
+          "startLine": 32,
+          "endLine": 43,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 8,
+            "endLine": 36,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "table-1",
+          "startLine": 60,
+          "endLine": 64,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 49,
+            "endLine": 60,
+            "endColumn": 56
+          }
+        },
+        {
+          "name": "modal-1",
+          "startLine": 66,
+          "endLine": 69,
+          "focus": {
+            "startLine": 68,
+            "startColumn": 48,
+            "endLine": 68,
+            "endColumn": 58
+          }
+        },
+        {
+          "name": "confirm",
+          "startLine": 70,
+          "endLine": 75,
+          "focus": {
+            "startLine": 70,
+            "startColumn": 8,
+            "endLine": 75,
+            "endColumn": 15
+          }
+        }
+      ]
+    },
+    "capstone_desk_live_test.exs": {
+      "regions": [
+        {
+          "name": "has-element-3",
+          "startLine": 22,
+          "endLine": 27,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 31,
+            "endLine": 27,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "render-click-2",
+          "startLine": 30,
+          "endLine": 40,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 24,
+            "endLine": 35,
+            "endColumn": 34
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "malmi_menders_live.ex": {
+      "regions": [
+        {
+          "name": "case",
+          "startLine": 19,
+          "endLine": 25,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 22,
+            "endLine": 24,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "presence-track-4",
+          "startLine": 27,
+          "endLine": 33,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 12,
+            "endLine": 30,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "map-new-2",
+          "startLine": 46,
+          "endLine": 47,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 46,
+            "endLine": 47,
+            "endColumn": 53
+          }
+        },
+        {
+          "name": "enum-reduce-3",
+          "startLine": 49,
+          "endLine": 59,
+          "focus": {
+            "startLine": 56,
+            "startColumn": 35,
+            "endLine": 56,
+            "endColumn": 48
+          }
+        }
+      ]
+    },
+    "malmi_menders_live_test.exs": {
+      "regions": [
+        {
+          "name": "has-element-3",
+          "startLine": 29,
+          "endLine": 33,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 31,
+            "endLine": 32,
+            "endColumn": 45
+          }
+        }
+      ]
+    }
+  }
+}

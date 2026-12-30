@@ -1,0 +1,72 @@
+{
+  "title": "Córdoba Sierras scope",
+  "source": "sierras_auth.ex",
+  "steps": [
+    {
+      "label": "Keep the wind report public",
+      "api": "on_mount/4",
+      "regions": [
+        {
+          "name": "on-mount-4",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Recognize Emilia’s session",
+      "api": "for_clerk/1",
+      "regions": [
+        {
+          "name": "sierras_scope.ex#for-clerk-1",
+          "role": "primary"
+        },
+        {
+          "name": "on-mount-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Open the charter desk for a scoped visitor",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "sierras_scope_live.ex#handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "sierras_scope.ex#for-clerk-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Give guests a sign-in message",
+      "api": "put_flash/3",
+      "regions": [
+        {
+          "name": "sierras_scope_live.ex#put-flash-3",
+          "role": "primary"
+        },
+        {
+          "name": "sierras_scope_live.ex#handle-event-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify the event enforces the restriction",
+      "api": "render_click/1",
+      "regions": [
+        {
+          "name": "sierras_scope_live_test.exs#render-click-1",
+          "role": "primary"
+        },
+        {
+          "name": "sierras_scope_live.ex#put-flash-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

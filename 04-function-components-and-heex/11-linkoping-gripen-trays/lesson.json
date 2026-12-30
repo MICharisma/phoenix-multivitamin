@@ -1,0 +1,72 @@
+{
+  "title": "Linköping Gripen trays",
+  "source": "gripen_tray_live.ex",
+  "steps": [
+    {
+      "label": "List three allowed marks at compile time",
+      "api": "attr/3",
+      "regions": [
+        {
+          "name": "attr-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Load a fourth mark at runtime",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "attr-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pass the dynamic value to the tray",
+      "api": "mark_tray/1",
+      "regions": [
+        {
+          "name": "mark-tray-1",
+          "role": "primary"
+        },
+        {
+          "name": "handle-event-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Provide a label for an unfamiliar mark",
+      "api": "mark_line/1",
+      "regions": [
+        {
+          "name": "mark-line-1",
+          "role": "primary"
+        },
+        {
+          "name": "mark-tray-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Prove the tray can show the unlisted value",
+      "api": "has_element?/3",
+      "regions": [
+        {
+          "name": "gripen_tray_live_test.exs#has-element-3",
+          "role": "primary"
+        },
+        {
+          "name": "mark-line-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

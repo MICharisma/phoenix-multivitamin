@@ -1,0 +1,58 @@
+{
+  "title": "Osh filter reset",
+  "source": "filter_reset_live.ex",
+  "steps": [
+    {
+      "label": "Offer all directions from one loop",
+      "api": "phx-value-kind",
+      "regions": [
+        {
+          "name": "phx-value-kind",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Pin the chosen direction to the leg pattern",
+      "api": "for",
+      "regions": [
+        {
+          "name": "for",
+          "role": "primary"
+        },
+        {
+          "name": "phx-value-kind",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Replace the board only for a supported filter",
+      "api": "stream/4",
+      "regions": [
+        {
+          "name": "stream-4",
+          "role": "primary"
+        },
+        {
+          "name": "for",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Bring Khujand back after the east watch",
+      "api": "render_click/1",
+      "regions": [
+        {
+          "name": "filter_reset_live_test.exs#render-click-1",
+          "role": "primary"
+        },
+        {
+          "name": "stream-4",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "cargo_changeset_live.ex": {
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "startLine": 27,
+          "endLine": 30,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 40,
+            "endLine": 27,
+            "endColumn": 52
+          }
+        },
+        {
+          "name": "to-form-2",
+          "startLine": 31,
+          "endLine": 34,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 42,
+            "endLine": 31,
+            "endColumn": 51
+          }
+        },
+        {
+          "name": "phx-change",
+          "startLine": 51,
+          "endLine": 55,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 46,
+            "endLine": 51,
+            "endColumn": 56
+          }
+        }
+      ]
+    },
+    "cargo_card.ex": {
+      "regions": [
+        {
+          "name": "validate-number-3",
+          "startLine": 17,
+          "endLine": 22,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 58,
+            "endLine": 21,
+            "endColumn": 63
+          }
+        }
+      ]
+    }
+  }
+}

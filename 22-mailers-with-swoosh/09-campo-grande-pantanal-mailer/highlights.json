@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "files": {
+    "pantanal_mailer.ex": {
+      "regions": [
+        {
+          "name": "mailer-deliver-1",
+          "startLine": 20,
+          "endLine": 27,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 9,
+            "endLine": 23,
+            "endColumn": 23
+          }
+        }
+      ]
+    },
+    "pantanal_mailer_live.ex": {
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "startLine": 27,
+          "endLine": 31,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 28,
+            "endLine": 30,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "start-async-3",
+          "startLine": 33,
+          "endLine": 42,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 8,
+            "endLine": 39,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "handle-async-3",
+          "startLine": 45,
+          "endLine": 60,
+          "focus": {
+            "startLine": 45,
+            "startColumn": 6,
+            "endLine": 45,
+            "endColumn": 18
+          }
+        }
+      ]
+    },
+    "pantanal_mailer_live_test.exs": {
+      "regions": [
+        {
+          "name": "task-async-1",
+          "startLine": 19,
+          "endLine": 29,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 6,
+            "endLine": 21,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "render-async-1",
+          "startLine": 34,
+          "endLine": 41,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 4,
+            "endLine": 38,
+            "endColumn": 16
+          }
+        }
+      ]
+    }
+  }
+}

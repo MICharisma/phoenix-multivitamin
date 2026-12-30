@@ -1,0 +1,68 @@
+{
+  "title": "Broome sector hop",
+  "source": "sector_hop_live.ex",
+  "steps": [
+    {
+      "label": "Choose Cable when the query does not name Pearl",
+      "api": "handle_params/3",
+      "regions": [
+        {
+          "name": "handle-params-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Open Pearl in the same process",
+      "api": "push_patch/2",
+      "regions": [
+        {
+          "name": "push-patch-2",
+          "role": "primary"
+        },
+        {
+          "name": "handle-params-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Confirm the URL and the sector changed together",
+      "api": "assert_patch/2",
+      "regions": [
+        {
+          "name": "sector_hop_live_test.exs#assert-patch-2",
+          "role": "primary"
+        },
+        {
+          "name": "push-patch-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Move Jarrah to a separate hold board",
+      "api": "push_navigate/2",
+      "regions": [
+        {
+          "name": "push-navigate-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Follow the redirect and inspect the new LiveView",
+      "api": "follow_redirect/3",
+      "regions": [
+        {
+          "name": "sector_hop_live_test.exs#follow-redirect-3",
+          "role": "primary"
+        },
+        {
+          "name": "push-navigate-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

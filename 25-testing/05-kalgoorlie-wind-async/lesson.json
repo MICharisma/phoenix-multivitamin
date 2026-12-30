@@ -1,0 +1,72 @@
+{
+  "title": "Kalgoorlie wind async",
+  "source": "wind_async_live_test.exs",
+  "steps": [
+    {
+      "label": "Read the static page before the Goldfields wind arrives",
+      "api": "html_response/2",
+      "regions": [
+        {
+          "name": "html-response-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Fetch the wind only on a connected socket",
+      "api": "assign_async/3",
+      "regions": [
+        {
+          "name": "wind_async_live.ex#assign-async-3",
+          "role": "primary"
+        },
+        {
+          "name": "html-response-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Render loading, failure and the measured wind",
+      "api": "async_result/1",
+      "regions": [
+        {
+          "name": "wind_async_live.ex#async-result-1",
+          "role": "primary"
+        },
+        {
+          "name": "wind_async_live.ex#assign-async-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Wait for the wind through the LiveView test helper",
+      "api": "render_async/1",
+      "regions": [
+        {
+          "name": "render-async-1",
+          "role": "primary"
+        },
+        {
+          "name": "wind_async_live.ex#async-result-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Match the final value and check the spinner is gone",
+      "api": "refute",
+      "regions": [
+        {
+          "name": "refute",
+          "role": "primary"
+        },
+        {
+          "name": "render-async-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

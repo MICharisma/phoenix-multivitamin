@@ -1,0 +1,86 @@
+{
+  "title": "Launceston tower channel",
+  "source": "tower_socket.ex",
+  "steps": [
+    {
+      "label": "Admit north and south tower desks",
+      "api": "connect/3",
+      "regions": [
+        {
+          "name": "connect-3",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Match the runway in the requested topic",
+      "api": "join/3",
+      "regions": [
+        {
+          "name": "tower_channel.ex#join-3",
+          "role": "primary"
+        },
+        {
+          "name": "connect-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Connect the north desk to runway 14",
+      "api": "subscribe_and_join/3",
+      "regions": [
+        {
+          "name": "tower_channel_test.exs#subscribe-and-join-3",
+          "role": "primary"
+        },
+        {
+          "name": "tower_channel.ex#join-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Require a named craft before sending a call",
+      "api": "with",
+      "regions": [
+        {
+          "name": "tower_channel.ex#with",
+          "role": "primary"
+        },
+        {
+          "name": "tower_channel_test.exs#subscribe-and-join-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Match the private reply and the runway broadcast",
+      "api": "assert_reply",
+      "regions": [
+        {
+          "name": "tower_channel_test.exs#assert-reply",
+          "role": "primary"
+        },
+        {
+          "name": "tower_channel.ex#with",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Refuse a blank call without alerting the tower",
+      "api": "refute_broadcast",
+      "regions": [
+        {
+          "name": "tower_channel_test.exs#refute-broadcast",
+          "role": "primary"
+        },
+        {
+          "name": "tower_channel.ex#with",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

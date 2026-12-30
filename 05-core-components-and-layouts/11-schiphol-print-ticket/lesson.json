@@ -1,0 +1,44 @@
+{
+  "title": "Schiphol print ticket",
+  "source": "print_ticket_live.ex",
+  "steps": [
+    {
+      "label": "Open the print version of Saskia’s ticket",
+      "api": "link/1",
+      "regions": [
+        {
+          "name": "link-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Match the print action inside the catalog shell",
+      "api": "live_action",
+      "regions": [
+        {
+          "name": "live-action",
+          "role": "primary"
+        },
+        {
+          "name": "link-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Put the aircraft and marshal on the inner jacket",
+      "api": "print_jacket/1",
+      "regions": [
+        {
+          "name": "print-jacket-1",
+          "role": "primary"
+        },
+        {
+          "name": "live-action",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

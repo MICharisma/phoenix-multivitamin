@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "files": {
+    "atis_desk_controller.ex": {
+      "regions": [
+        {
+          "name": "atis",
+          "startLine": 11,
+          "endLine": 22,
+          "focus": {
+            "startLine": 11,
+            "startColumn": 2,
+            "endLine": 11,
+            "endColumn": 7
+          }
+        },
+        {
+          "name": "render-2",
+          "startLine": 24,
+          "endLine": 30,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 7,
+            "endLine": 29,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "json-2",
+          "startLine": 32,
+          "endLine": 34,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 4,
+            "endLine": 33,
+            "endColumn": 9
+          }
+        }
+      ]
+    },
+    "atis_desk_test.exs": {
+      "regions": [
+        {
+          "name": "html-response-2",
+          "startLine": 17,
+          "endLine": 24,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 11,
+            "endLine": 19,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "json-response-2",
+          "startLine": 26,
+          "endLine": 32,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 11,
+            "endLine": 28,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "get-resp-header-2",
+          "startLine": 33,
+          "endLine": 34,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 28,
+            "endLine": 33,
+            "endColumn": 43
+          }
+        }
+      ]
+    }
+  }
+}

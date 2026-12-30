@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "bonifacio_channel.ex": {
+      "regions": [
+        {
+          "name": "handle-in-3",
+          "startLine": 8,
+          "endLine": 11,
+          "focus": {
+            "startLine": 9,
+            "startColumn": 9,
+            "endLine": 9,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "push-3",
+          "startLine": 13,
+          "endLine": 15,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 21,
+            "endLine": 15,
+            "endColumn": 42
+          }
+        },
+        {
+          "name": "broadcast-from-3",
+          "startLine": 17,
+          "endLine": 25,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 8,
+            "endLine": 17,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "broadcast-3",
+          "startLine": 27,
+          "endLine": 30,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 4,
+            "endLine": 28,
+            "endColumn": 14
+          }
+        }
+      ]
+    },
+    "bonifacio_isolation_live.ex": {
+      "regions": [
+        {
+          "name": "channel-off",
+          "startLine": 66,
+          "endLine": 118,
+          "focus": {
+            "startLine": 78,
+            "startColumn": 26,
+            "endLine": 78,
+            "endColumn": 31
+          }
+        }
+      ]
+    }
+  }
+}

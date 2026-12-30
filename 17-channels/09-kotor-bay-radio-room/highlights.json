@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "files": {
+    "kotor_channel.ex": {
+      "regions": [
+        {
+          "name": "join-3",
+          "startLine": 5,
+          "endLine": 12,
+          "focus": {
+            "startLine": 10,
+            "startColumn": 17,
+            "endLine": 10,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "broadcast-from-3",
+          "startLine": 15,
+          "endLine": 22,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 4,
+            "endLine": 16,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "broadcast-3",
+          "startLine": 25,
+          "endLine": 28,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 4,
+            "endLine": 26,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "stop",
+          "startLine": 30,
+          "endLine": 32,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 24,
+            "endLine": 31,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "terminate-2",
+          "startLine": 35,
+          "endLine": 41,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 6,
+            "endLine": 35,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "sign-off-2",
+          "startLine": 43,
+          "endLine": 46,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 28,
+            "endLine": 44,
+            "endColumn": 35
+          }
+        }
+      ]
+    }
+  }
+}

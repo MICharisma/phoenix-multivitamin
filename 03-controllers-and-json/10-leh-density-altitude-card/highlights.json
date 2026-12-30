@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "density_altitude_card_controller.ex": {
+      "regions": [
+        {
+          "name": "with",
+          "startLine": 23,
+          "endLine": 25,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 24,
+            "endLine": 24,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "put-status-2",
+          "startLine": 26,
+          "endLine": 36,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 8,
+            "endLine": 31,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "json-2",
+          "startLine": 37,
+          "endLine": 42,
+          "focus": {
+            "startLine": 41,
+            "startColumn": 26,
+            "endLine": 41,
+            "endColumn": 46
+          }
+        },
+        {
+          "name": "create-2",
+          "startLine": 45,
+          "endLine": 49,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 22,
+            "endLine": 48,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "integer-parse",
+          "startLine": 51,
+          "endLine": 52,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 59,
+            "endLine": 51,
+            "endColumn": 72
+          }
+        }
+      ]
+    }
+  }
+}

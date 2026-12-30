@@ -1,0 +1,86 @@
+{
+  "title": "Luang Prabang Pak Ou knobs",
+  "source": "pak_ou_knobs_live.ex",
+  "steps": [
+    {
+      "label": "Index Mali’s propellers by registration",
+      "api": "Map.new/2",
+      "regions": [
+        {
+          "name": "map-new-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Derive a DOM id from each registration",
+      "api": "stream_configure/3",
+      "regions": [
+        {
+          "name": "stream-configure-3",
+          "role": "primary"
+        },
+        {
+          "name": "map-new-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Give each streamed row its own knob",
+      "api": "phx-hook",
+      "regions": [
+        {
+          "name": "phx-hook",
+          "role": "primary"
+        },
+        {
+          "name": "stream-configure-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send and repaint the inspection speed",
+      "api": "updated",
+      "regions": [
+        {
+          "name": "updated",
+          "role": "primary"
+        },
+        {
+          "name": "phx-hook",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Update an aircraft still on the rack",
+      "api": "stream_insert/4",
+      "regions": [
+        {
+          "name": "stream-insert-4",
+          "role": "primary"
+        },
+        {
+          "name": "updated",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Park the aircraft and remove its knob",
+      "api": "Map.pop/2",
+      "regions": [
+        {
+          "name": "map-pop-2",
+          "role": "primary"
+        },
+        {
+          "name": "stream-insert-4",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

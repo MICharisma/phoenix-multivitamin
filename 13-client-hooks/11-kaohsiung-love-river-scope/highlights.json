@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "love_river_scope_live.ex": {
+      "regions": [
+        {
+          "name": "connected-1",
+          "startLine": 17,
+          "endLine": 17,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 33,
+            "endLine": 17,
+            "endColumn": 51
+          }
+        },
+        {
+          "name": "push-event-3",
+          "startLine": 21,
+          "endLine": 30,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 8,
+            "endLine": 29,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "phx-hook",
+          "startLine": 51,
+          "endLine": 68,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 18,
+            "endLine": 54,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "if",
+          "startLine": 69,
+          "endLine": 71,
+          "focus": {
+            "startLine": 69,
+            "startColumn": 14,
+            "endLine": 69,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "handleevent",
+          "startLine": 74,
+          "endLine": 93,
+          "focus": {
+            "startLine": 77,
+            "startColumn": 37,
+            "endLine": 77,
+            "endColumn": 53
+          }
+        }
+      ]
+    }
+  }
+}

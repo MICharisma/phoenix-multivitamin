@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "clove_counters.ex": {
+      "regions": [
+        {
+          "name": "counter-2",
+          "startLine": 15,
+          "endLine": 27,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 6,
+            "endLine": 17,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "telemetry-execute-3",
+          "startLine": 29,
+          "endLine": 34,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 4,
+            "endLine": 30,
+            "endColumn": 22
+          }
+        }
+      ]
+    },
+    "clove_counters_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert",
+          "startLine": 16,
+          "endLine": 26,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 11,
+            "endLine": 24,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "assert-receive",
+          "startLine": 42,
+          "endLine": 48,
+          "focus": {
+            "startLine": 46,
+            "startColumn": 4,
+            "endLine": 46,
+            "endColumn": 18
+          }
+        }
+      ]
+    },
+    "clove_counters_live.ex": {
+      "regions": [
+        {
+          "name": "update-3",
+          "startLine": 33,
+          "endLine": 43,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 20,
+            "endLine": 39,
+            "endColumn": 35
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "borobudur_canvas_live.ex": {
+      "regions": [
+        {
+          "name": "with",
+          "startLine": 20,
+          "endLine": 24,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 17,
+            "endLine": 22,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "reply",
+          "startLine": 25,
+          "endLine": 30,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 19,
+            "endLine": 27,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "phx-hook",
+          "startLine": 51,
+          "endLine": 63,
+          "focus": {
+            "startLine": 61,
+            "startColumn": 48,
+            "endLine": 61,
+            "endColumn": 65
+          }
+        },
+        {
+          "name": "assign-2",
+          "startLine": 64,
+          "endLine": 65,
+          "focus": {
+            "startLine": 64,
+            "startColumn": 26,
+            "endLine": 64,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "pushevent",
+          "startLine": 67,
+          "endLine": 102,
+          "focus": {
+            "startLine": 83,
+            "startColumn": 12,
+            "endLine": 83,
+            "endColumn": 26
+          }
+        }
+      ]
+    }
+  }
+}

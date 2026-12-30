@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "gate_plate.ex": {
+      "regions": [
+        {
+          "name": "embedded-schema",
+          "startLine": 11,
+          "endLine": 17,
+          "focus": {
+            "startLine": 11,
+            "startColumn": 2,
+            "endLine": 11,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "cast-3",
+          "startLine": 19,
+          "endLine": 24,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 7,
+            "endLine": 21,
+            "endColumn": 12
+          }
+        }
+      ]
+    },
+    "gate_plate_live.ex": {
+      "regions": [
+        {
+          "name": "map-put-3",
+          "startLine": 30,
+          "endLine": 37,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 26,
+            "endLine": 34,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "ecto-changeset-apply-action-2",
+          "startLine": 39,
+          "endLine": 57,
+          "focus": {
+            "startLine": 46,
+            "startColumn": 26,
+            "endLine": 46,
+            "endColumn": 38
+          }
+        }
+      ]
+    }
+  }
+}

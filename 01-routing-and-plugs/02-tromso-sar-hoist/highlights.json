@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "hoist_plug.ex": {
+      "regions": [
+        {
+          "name": "read-ticket",
+          "startLine": 9,
+          "endLine": 9,
+          "focus": {
+            "startLine": 9,
+            "startColumn": 9,
+            "endLine": 9,
+            "endColumn": 47
+          }
+        },
+        {
+          "name": "assign-crew",
+          "startLine": 10,
+          "endLine": 14,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 11,
+            "endLine": 14,
+            "endColumn": 44
+          }
+        },
+        {
+          "name": "lock-pad",
+          "startLine": 16,
+          "endLine": 23,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 11,
+            "endLine": 21,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "halt-pad",
+          "startLine": 24,
+          "endLine": 24,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 11,
+            "endLine": 24,
+            "endColumn": 17
+          }
+        }
+      ]
+    },
+    "hoist_controller.ex": {
+      "regions": [
+        {
+          "name": "dispatch-craft",
+          "startLine": 12,
+          "endLine": 18,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 7,
+            "endLine": 17,
+            "endColumn": 24
+          }
+        }
+      ]
+    }
+  }
+}

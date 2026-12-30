@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "hub_desk.ex": {
+      "regions": [
+        {
+          "name": "assoc-2",
+          "startLine": 14,
+          "endLine": 19,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 25,
+            "endLine": 18,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "as-1",
+          "startLine": 20,
+          "endLine": 21,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 15,
+            "endLine": 20,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "select-3",
+          "startLine": 22,
+          "endLine": 29,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 19,
+            "endLine": 26,
+            "endColumn": 36
+          }
+        }
+      ]
+    },
+    "named_bindings_live.ex": {
+      "regions": [
+        {
+          "name": "list-flights-for-iata-1",
+          "startLine": 15,
+          "endLine": 21,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 53,
+            "endLine": 15,
+            "endColumn": 57
+          }
+        }
+      ]
+    },
+    "named_bindings_live_test.exs": {
+      "regions": [
+        {
+          "name": "refute",
+          "startLine": 12,
+          "endLine": 15,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 49,
+            "endLine": 15,
+            "endColumn": 54
+          }
+        }
+      ]
+    }
+  }
+}

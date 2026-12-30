@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "watch_floor_controller.ex": {
+      "regions": [
+        {
+          "name": "scope-params",
+          "startLine": 13,
+          "endLine": 13,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 17,
+            "endLine": 13,
+            "endColumn": 58
+          }
+        },
+        {
+          "name": "string-params",
+          "startLine": 17,
+          "endLine": 20,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 34,
+            "endLine": 19,
+            "endColumn": 52
+          }
+        },
+        {
+          "name": "relief-fir",
+          "startLine": 35,
+          "endLine": 35,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 20,
+            "endLine": 35,
+            "endColumn": 61
+          }
+        }
+      ]
+    },
+    "oceanic_plug.ex": {
+      "regions": [
+        {
+          "name": "stamp-oceanic",
+          "startLine": 8,
+          "endLine": 10,
+          "focus": {
+            "startLine": 9,
+            "startColumn": 7,
+            "endLine": 9,
+            "endColumn": 42
+          }
+        }
+      ]
+    },
+    "watch_plug.ex": {
+      "regions": [
+        {
+          "name": "stamp-watch",
+          "startLine": 10,
+          "endLine": 12,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 7,
+            "endLine": 12,
+            "endColumn": 49
+          }
+        }
+      ]
+    }
+  }
+}

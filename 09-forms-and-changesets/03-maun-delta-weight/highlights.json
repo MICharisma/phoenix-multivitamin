@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "delta_weight_live.ex": {
+      "regions": [
+        {
+          "name": "apply-action-2",
+          "startLine": 28,
+          "endLine": 33,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 24,
+            "endLine": 31,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "to-form-2",
+          "startLine": 35,
+          "endLine": 37,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 15,
+            "endLine": 35,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "phx-submit",
+          "startLine": 56,
+          "endLine": 61,
+          "focus": {
+            "startLine": 56,
+            "startColumn": 47,
+            "endLine": 56,
+            "endColumn": 57
+          }
+        }
+      ]
+    },
+    "weight_card.ex": {
+      "regions": [
+        {
+          "name": "validate-number-3",
+          "startLine": 17,
+          "endLine": 22,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 36,
+            "endLine": 19,
+            "endColumn": 42
+          }
+        }
+      ]
+    },
+    "delta_weight_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-submit-1",
+          "startLine": 12,
+          "endLine": 23,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 31,
+            "endLine": 16,
+            "endColumn": 44
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Cranfield SAF sachets",
+  "source": "saf_sachet_live.ex",
+  "steps": [
+    {
+      "label": "Build a lab label that can be omitted",
+      "api": "Map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Put the supplied attributes on the sachet",
+      "api": "HEEx",
+      "regions": [
+        {
+          "name": "heex",
+          "role": "primary"
+        },
+        {
+          "name": "map",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compose class names from certification and grade",
+      "api": "class_for/3",
+      "regions": [
+        {
+          "name": "class-for-3",
+          "role": "primary"
+        },
+        {
+          "name": "heex",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Allow a caller to replace the list",
+      "api": "class_for/3",
+      "regions": [
+        {
+          "name": "class-for-3-4",
+          "role": "primary"
+        },
+        {
+          "name": "class-for-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

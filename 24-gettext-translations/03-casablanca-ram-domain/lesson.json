@@ -1,0 +1,82 @@
+{
+  "title": "Casablanca RAM domain",
+  "source": "ram_domain_live.ex",
+  "steps": [
+    {
+      "label": "Select French at Mohammed V",
+      "api": "Gettext.put_locale/2",
+      "regions": [
+        {
+          "name": "gettext-put-locale-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Look up the ramp line in the default domain",
+      "api": "gettext/1",
+      "regions": [
+        {
+          "name": "gettext-1",
+          "role": "primary"
+        },
+        {
+          "name": "gettext-put-locale-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the gate before choosing its message",
+      "api": "Map.fetch/2",
+      "regions": [
+        {
+          "name": "map-fetch-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Fetch the boarding line from the gates domain",
+      "api": "dgettext/2",
+      "regions": [
+        {
+          "name": "dgettext-2",
+          "role": "primary"
+        },
+        {
+          "name": "map-fetch-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Translate the unknown gate through the same domain",
+      "api": "with",
+      "regions": [
+        {
+          "name": "with",
+          "role": "primary"
+        },
+        {
+          "name": "map-fetch-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the ramp, A12 and an unlisted gate",
+      "api": "render_click/1",
+      "regions": [
+        {
+          "name": "ram_domain_live_test.exs#render-click-1",
+          "role": "primary"
+        },
+        {
+          "name": "with",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

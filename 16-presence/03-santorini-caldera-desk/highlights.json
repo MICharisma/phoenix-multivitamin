@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "santorini_caldera_presence.ex": {
+      "regions": [
+        {
+          "name": "enum-map-reduce-3",
+          "startLine": 14,
+          "endLine": 24,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 6,
+            "endLine": 16,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "map-fetch-2",
+          "startLine": 26,
+          "endLine": 32,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 13,
+            "endLine": 28,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "pubsub-local-broadcast-3",
+          "startLine": 34,
+          "endLine": 43,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 21,
+            "endLine": 35,
+            "endColumn": 36
+          }
+        }
+      ]
+    },
+    "caldera_desk_live.ex": {
+      "regions": [
+        {
+          "name": "stream-insert-4",
+          "startLine": 36,
+          "endLine": 39,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 55,
+            "endLine": 38,
+            "endColumn": 60
+          }
+        }
+      ]
+    },
+    "caldera_desk_live_test.exs": {
+      "regions": [
+        {
+          "name": "presencesync-drop-3",
+          "startLine": 35,
+          "endLine": 40,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 4,
+            "endLine": 40,
+            "endColumn": 10
+          }
+        }
+      ]
+    }
+  }
+}

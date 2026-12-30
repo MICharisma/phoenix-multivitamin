@@ -1,0 +1,58 @@
+{
+  "title": "Ljubljana Triple Bridge relief",
+  "source": "triple_bridge_relief_live.ex",
+  "steps": [
+    {
+      "label": "Change Mojca’s status on the existing console",
+      "api": "Presence.update/4",
+      "regions": [
+        {
+          "name": "presence-update-4",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Detect an updated entry in the roster",
+      "api": "Map.has_key?/2",
+      "regions": [
+        {
+          "name": "map-has-key-2",
+          "role": "primary"
+        },
+        {
+          "name": "presence-update-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Find Mojca on both sides of the change",
+      "api": "assert_received/1",
+      "regions": [
+        {
+          "name": "triple_bridge_relief_live_test.exs#assert-received-1",
+          "role": "primary"
+        },
+        {
+          "name": "map-has-key-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Match the new reference to the old one",
+      "api": "phx_ref_prev",
+      "regions": [
+        {
+          "name": "triple_bridge_relief_live_test.exs#phx-ref-prev",
+          "role": "primary"
+        },
+        {
+          "name": "triple_bridge_relief_live_test.exs#assert-received-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

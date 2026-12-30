@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "density_reset_live.ex": {
+      "regions": [
+        {
+          "name": "assign-3",
+          "startLine": 16,
+          "endLine": 17,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 15,
+            "endLine": 16,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "handle-event-3",
+          "startLine": 21,
+          "endLine": 26,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 19,
+            "endLine": 25,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "if",
+          "startLine": 43,
+          "endLine": 44,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 14,
+            "endLine": 43,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "assign-async-4",
+          "startLine": 51,
+          "endLine": 60,
+          "focus": {
+            "startLine": 58,
+            "startColumn": 6,
+            "endLine": 58,
+            "endColumn": 19
+          }
+        }
+      ]
+    }
+  }
+}

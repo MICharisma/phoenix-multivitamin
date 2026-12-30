@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "pearl_floor_bell_live.ex": {
+      "regions": [
+        {
+          "name": "endpoint-subscribe-1",
+          "startLine": 19,
+          "endLine": 20,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 31,
+            "endLine": 20,
+            "endColumn": 49
+          }
+        },
+        {
+          "name": "endpoint-broadcast-3",
+          "startLine": 34,
+          "endLine": 37,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 4,
+            "endLine": 35,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "mapset-put-2",
+          "startLine": 49,
+          "endLine": 54,
+          "focus": {
+            "startLine": 52,
+            "startColumn": 26,
+            "endLine": 52,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "mapset-delete-2",
+          "startLine": 56,
+          "endLine": 58,
+          "focus": {
+            "startLine": 57,
+            "startColumn": 41,
+            "endLine": 57,
+            "endColumn": 54
+          }
+        }
+      ]
+    },
+    "pearl_floor_bell_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert-receive-2",
+          "startLine": 28,
+          "endLine": 34,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 19,
+            "endLine": 30,
+            "endColumn": 29
+          }
+        }
+      ]
+    }
+  }
+}

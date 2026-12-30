@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "sofala_duration.ex": {
+      "regions": [
+        {
+          "name": "event",
+          "startLine": 12,
+          "endLine": 14,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 2,
+            "endLine": 12,
+            "endColumn": 8
+          }
+        },
+        {
+          "name": "repo-query-1",
+          "startLine": 16,
+          "endLine": 20,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 26,
+            "endLine": 17,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "case",
+          "startLine": 22,
+          "endLine": 30,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 19,
+            "endLine": 28,
+            "endColumn": 35
+          }
+        }
+      ]
+    },
+    "sofala_duration_live.ex": {
+      "regions": [
+        {
+          "name": "update-3",
+          "startLine": 27,
+          "endLine": 38,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 13,
+            "endLine": 32,
+            "endColumn": 20
+          }
+        }
+      ]
+    },
+    "sofala_duration_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert",
+          "startLine": 34,
+          "endLine": 40,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 39,
+            "endLine": 37,
+            "endColumn": 49
+          }
+        }
+      ]
+    }
+  }
+}

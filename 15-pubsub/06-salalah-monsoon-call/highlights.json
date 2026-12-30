@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "monsoon_call_live.ex": {
+      "regions": [
+        {
+          "name": "pubsub-subscribe-2",
+          "startLine": 23,
+          "endLine": 30,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 25,
+            "endLine": 24,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "handle-event-3",
+          "startLine": 32,
+          "endLine": 32,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 20,
+            "endLine": 32,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "pubsub-unsubscribe-2",
+          "startLine": 34,
+          "endLine": 41,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 8,
+            "endLine": 39,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "attach-hook-4",
+          "startLine": 45,
+          "endLine": 49,
+          "focus": {
+            "startLine": 46,
+            "startColumn": 5,
+            "endLine": 46,
+            "endColumn": 10
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "tien_shan_upload_live.ex": {
+      "regions": [
+        {
+          "name": "allow-upload-3",
+          "startLine": 20,
+          "endLine": 26,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 7,
+            "endLine": 24,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "consume-uploaded-entry-3",
+          "startLine": 32,
+          "endLine": 40,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 32,
+            "endLine": 32,
+            "endColumn": 43
+          }
+        },
+        {
+          "name": "receive-track-3",
+          "startLine": 42,
+          "endLine": 42,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 30,
+            "endLine": 42,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "phx-drop-target",
+          "startLine": 60,
+          "endLine": 67,
+          "focus": {
+            "startLine": 62,
+            "startColumn": 10,
+            "endLine": 62,
+            "endColumn": 25
+          }
+        }
+      ]
+    },
+    "tien_shan_upload_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-upload-3",
+          "startLine": 23,
+          "endLine": 35,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 56,
+            "endLine": 33,
+            "endColumn": 65
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Asunción Paraguay scope",
+  "source": "paraguay_scope_live.ex",
+  "steps": [
+    {
+      "label": "Require a scope before the watch mounts",
+      "api": "on_mount/1",
+      "regions": [
+        {
+          "name": "on-mount-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Redirect a visitor who lacks a watch token",
+      "api": "on_mount/4",
+      "regions": [
+        {
+          "name": "paraguay_auth.ex#on-mount-4",
+          "role": "primary"
+        },
+        {
+          "name": "on-mount-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the visitor lands at the catalog",
+      "api": "live/2",
+      "regions": [
+        {
+          "name": "paraguay_scope_live_test.exs#live-2",
+          "role": "primary"
+        },
+        {
+          "name": "paraguay_auth.ex#on-mount-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Give an admitted controller a watch label",
+      "api": "mount/3",
+      "regions": [
+        {
+          "name": "mount-3",
+          "role": "primary"
+        },
+        {
+          "name": "paraguay_auth.ex#on-mount-4",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Open the night desk as Thiago",
+      "api": "put_session/3",
+      "regions": [
+        {
+          "name": "paraguay_scope_live_test.exs#put-session-3",
+          "role": "primary"
+        },
+        {
+          "name": "mount-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

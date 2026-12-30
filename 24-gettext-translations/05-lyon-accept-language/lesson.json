@@ -1,0 +1,114 @@
+{
+  "title": "Lyon Accept-Language",
+  "source": "accept_language_plug.ex",
+  "steps": [
+    {
+      "label": "Gather language preferences from the request",
+      "api": "get_req_header/2",
+      "regions": [
+        {
+          "name": "get-req-header-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Separate a language tag from an optional weight",
+      "api": "Plug.Conn.Utils.params/1",
+      "regions": [
+        {
+          "name": "plug-conn-utils-params-1",
+          "role": "primary"
+        },
+        {
+          "name": "get-req-header-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Drop malformed weights and reject values above one",
+      "api": "Float.parse/1",
+      "regions": [
+        {
+          "name": "float-parse-1",
+          "role": "primary"
+        },
+        {
+          "name": "plug-conn-utils-params-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Reduce a regional tag to its base language",
+      "api": "String.split/3",
+      "regions": [
+        {
+          "name": "string-split-3",
+          "role": "primary"
+        },
+        {
+          "name": "plug-conn-utils-params-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Rank the supported choices and fall back to English",
+      "api": "Enum.max_by/3",
+      "regions": [
+        {
+          "name": "enum-max-by-3",
+          "role": "primary"
+        },
+        {
+          "name": "string-split-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Set the locale before the controller runs",
+      "api": "Gettext.put_locale/2",
+      "regions": [
+        {
+          "name": "gettext-put-locale-2",
+          "role": "primary"
+        },
+        {
+          "name": "enum-max-by-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Paint the ATIS line in Camille’s selected language",
+      "api": "gettext/1",
+      "regions": [
+        {
+          "name": "accept_language_controller.ex#gettext-1",
+          "role": "primary"
+        },
+        {
+          "name": "gettext-put-locale-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check a later Austrian German preference outranks English",
+      "api": "put_req_header/3",
+      "regions": [
+        {
+          "name": "accept_language_test.exs#put-req-header-3",
+          "role": "primary"
+        },
+        {
+          "name": "accept_language_controller.ex#gettext-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

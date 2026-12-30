@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "oxygen_plan_controller.ex": {
+      "regions": [
+        {
+          "name": "heredoc",
+          "startLine": 12,
+          "endLine": 19,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 4,
+            "endLine": 13,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "put-resp-content-type-2",
+          "startLine": 21,
+          "endLine": 22,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 7,
+            "endLine": 22,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "send-resp-3",
+          "startLine": 23,
+          "endLine": 23,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 7,
+            "endLine": 23,
+            "endColumn": 16
+          }
+        }
+      ]
+    }
+  }
+}

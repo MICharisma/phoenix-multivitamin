@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "sounding.ex": {
+      "regions": [
+        {
+          "name": "schema-2",
+          "startLine": 11,
+          "endLine": 16,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 10,
+            "endLine": 14,
+            "endColumn": 16
+          }
+        }
+      ]
+    },
+    "sounding_shelf_live.ex": {
+      "regions": [
+        {
+          "name": "stream-async-4",
+          "startLine": 22,
+          "endLine": 29,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 14,
+            "endLine": 29,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "reset",
+          "startLine": 31,
+          "endLine": 37,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 28,
+            "endLine": 32,
+            "endColumn": 39
+          }
+        },
+        {
+          "name": "async-result-1",
+          "startLine": 55,
+          "endLine": 63,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 21,
+            "endLine": 55,
+            "endColumn": 40
+          }
+        },
+        {
+          "name": "phx-update",
+          "startLine": 65,
+          "endLine": 72,
+          "focus": {
+            "startLine": 69,
+            "startColumn": 45,
+            "endLine": 69,
+            "endColumn": 63
+          }
+        }
+      ]
+    }
+  }
+}

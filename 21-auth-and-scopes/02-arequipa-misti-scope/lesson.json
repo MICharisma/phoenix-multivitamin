@@ -1,0 +1,72 @@
+{
+  "title": "Arequipa Misti scope",
+  "source": "misti_assign_scope.ex",
+  "steps": [
+    {
+      "label": "Turn plug options into a session key and desk",
+      "api": "init/1",
+      "regions": [
+        {
+          "name": "init-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Read the configured session value",
+      "api": "call/2",
+      "regions": [
+        {
+          "name": "call-2",
+          "role": "primary"
+        },
+        {
+          "name": "init-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Resolve the Misti desk’s dispatcher",
+      "api": "from_token/1",
+      "regions": [
+        {
+          "name": "misti_scope.ex#from-token-1",
+          "role": "primary"
+        },
+        {
+          "name": "call-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep desk and scope as separate assigns",
+      "api": "Plug.Conn.assign/3",
+      "regions": [
+        {
+          "name": "plug-conn-assign-3",
+          "role": "primary"
+        },
+        {
+          "name": "misti_scope.ex#from-token-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check both values on the connection",
+      "api": "init_test_session/2",
+      "regions": [
+        {
+          "name": "misti_scope_test.exs#init-test-session-2",
+          "role": "primary"
+        },
+        {
+          "name": "plug-conn-assign-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

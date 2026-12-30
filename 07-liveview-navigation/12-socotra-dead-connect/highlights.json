@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "dead_connect_live.ex": {
+      "regions": [
+        {
+          "name": "connected-1",
+          "startLine": 12,
+          "endLine": 17,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 34,
+            "endLine": 16,
+            "endColumn": 52
+          }
+        },
+        {
+          "name": "if",
+          "startLine": 34,
+          "endLine": 40,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 15,
+            "endLine": 35,
+            "endColumn": 32
+          }
+        }
+      ]
+    },
+    "dead_connect_live_test.exs": {
+      "regions": [
+        {
+          "name": "html-response-2",
+          "startLine": 8,
+          "endLine": 13,
+          "focus": {
+            "startLine": 9,
+            "startColumn": 11,
+            "endLine": 9,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "live-2",
+          "startLine": 15,
+          "endLine": 19,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 29,
+            "endLine": 15,
+            "endColumn": 38
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "ledger_desk.ex": {
+      "regions": [
+        {
+          "name": "repo-transact-1",
+          "startLine": 14,
+          "endLine": 22,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 16,
+            "endLine": 17,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "repo-stream-2",
+          "startLine": 24,
+          "endLine": 29,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 19,
+            "endLine": 28,
+            "endColumn": 27
+          }
+        }
+      ]
+    },
+    "ledger_stream_live_test.exs": {
+      "regions": [
+        {
+          "name": "has-element-3",
+          "startLine": 10,
+          "endLine": 14,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 48,
+            "endLine": 13,
+            "endColumn": 52
+          }
+        },
+        {
+          "name": "enumerable-impl-for-1",
+          "startLine": 16,
+          "endLine": 19,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 11,
+            "endLine": 19,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "assert-raise-3",
+          "startLine": 21,
+          "endLine": 23,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 6,
+            "endLine": 22,
+            "endColumn": 14
+          }
+        }
+      ]
+    }
+  }
+}

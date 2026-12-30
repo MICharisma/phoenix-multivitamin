@@ -1,0 +1,72 @@
+{
+  "title": "Windhoek friction code",
+  "source": "friction_code.ex",
+  "steps": [
+    {
+      "label": "Define three codes over a string column",
+      "api": "Ecto.Type",
+      "regions": [
+        {
+          "name": "ecto-type",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Accept extra spaces and mixed case",
+      "api": "cast/1",
+      "regions": [
+        {
+          "name": "cast-1",
+          "role": "primary"
+        },
+        {
+          "name": "ecto-type",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Restrict both storage directions to known codes",
+      "api": "dump/1",
+      "regions": [
+        {
+          "name": "dump-1",
+          "role": "primary"
+        },
+        {
+          "name": "cast-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Apply the type to one runway reading",
+      "api": "field/3",
+      "regions": [
+        {
+          "name": "friction_reading.ex#field-3",
+          "role": "primary"
+        },
+        {
+          "name": "dump-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check that ICE cannot pass either boundary",
+      "api": "load/1",
+      "regions": [
+        {
+          "name": "friction_code_live_test.exs#load-1",
+          "role": "primary"
+        },
+        {
+          "name": "dump-1",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

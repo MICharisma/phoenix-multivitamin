@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "limit_tape_live.ex": {
+      "regions": [
+        {
+          "name": "enum-zip-2",
+          "startLine": 13,
+          "endLine": 17,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 24,
+            "endLine": 15,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "stream-4",
+          "startLine": 19,
+          "endLine": 23,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 30,
+            "endLine": 22,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "stream-insert-4",
+          "startLine": 28,
+          "endLine": 33,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 46,
+            "endLine": 32,
+            "endColumn": 54
+          }
+        },
+        {
+          "name": "stream-insert-4-4",
+          "startLine": 35,
+          "endLine": 40,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 47,
+            "endLine": 39,
+            "endColumn": 56
+          }
+        }
+      ]
+    },
+    "limit_tape_live_test.exs": {
+      "regions": [
+        {
+          "name": "has-element-2",
+          "startLine": 29,
+          "endLine": 35,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 44,
+            "endLine": 34,
+            "endColumn": 55
+          }
+        }
+      ]
+    }
+  }
+}

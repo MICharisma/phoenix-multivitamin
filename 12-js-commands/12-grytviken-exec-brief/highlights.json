@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "exec_brief_live.ex": {
+      "regions": [
+        {
+          "name": "js-show-1",
+          "startLine": 32,
+          "endLine": 32,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 27,
+            "endLine": 32,
+            "endColumn": 42
+          }
+        },
+        {
+          "name": "js-exec-2",
+          "startLine": 33,
+          "endLine": 39,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 21,
+            "endLine": 36,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "class",
+          "startLine": 42,
+          "endLine": 42,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 33,
+            "endLine": 42,
+            "endColumn": 39
+          }
+        }
+      ]
+    }
+  }
+}

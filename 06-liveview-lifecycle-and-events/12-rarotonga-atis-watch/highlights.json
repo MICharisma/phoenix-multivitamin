@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "atis_watch_live.ex": {
+      "regions": [
+        {
+          "name": "on-mount-1",
+          "startLine": 13,
+          "endLine": 13,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 2,
+            "endLine": 13,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "attach-hook-4",
+          "startLine": 17,
+          "endLine": 28,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 9,
+            "endLine": 25,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "handle-event-3",
+          "startLine": 43,
+          "endLine": 48,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 20,
+            "endLine": 43,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "halt",
+          "startLine": 133,
+          "endLine": 140,
+          "focus": {
+            "startLine": 136,
+            "startColumn": 5,
+            "endLine": 136,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "cont",
+          "startLine": 142,
+          "endLine": 145,
+          "focus": {
+            "startLine": 144,
+            "startColumn": 5,
+            "endLine": 144,
+            "endColumn": 10
+          }
+        }
+      ]
+    }
+  }
+}

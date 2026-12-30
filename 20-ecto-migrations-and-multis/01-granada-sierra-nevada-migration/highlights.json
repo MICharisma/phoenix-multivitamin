@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "files": {
+    "metar_cards_migration.ex": {
+      "regions": [
+        {
+          "name": "change-0",
+          "startLine": 11,
+          "endLine": 20,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 4,
+            "endLine": 12,
+            "endColumn": 16
+          }
+        }
+      ]
+    },
+    "sierra_nevada_migration_live.ex": {
+      "regions": [
+        {
+          "name": "repo-insert-1",
+          "startLine": 77,
+          "endLine": 81,
+          "focus": {
+            "startLine": 80,
+            "startColumn": 7,
+            "endLine": 80,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "function-exported-3",
+          "startLine": 83,
+          "endLine": 86,
+          "focus": {
+            "startLine": 85,
+            "startColumn": 4,
+            "endLine": 85,
+            "endColumn": 22
+          }
+        }
+      ]
+    },
+    "metar_card.ex": {
+      "regions": [
+        {
+          "name": "validate-number-3",
+          "startLine": 20,
+          "endLine": 25,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 36,
+            "endLine": 22,
+            "endColumn": 49
+          }
+        }
+      ]
+    },
+    "sierra_nevada_migration_live_test.exs": {
+      "regions": [
+        {
+          "name": "repo-aggregate-2",
+          "startLine": 36,
+          "endLine": 52,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 11,
+            "endLine": 51,
+            "endColumn": 25
+          }
+        }
+      ]
+    }
+  }
+}

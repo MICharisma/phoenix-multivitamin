@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "files": {
+    "station.ex": {
+      "regions": [
+        {
+          "name": "has-many-3",
+          "startLine": 13,
+          "endLine": 19,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 4,
+            "endLine": 16,
+            "endColumn": 12
+          }
+        }
+      ]
+    },
+    "watch.ex": {
+      "regions": [
+        {
+          "name": "belongs-to-3",
+          "startLine": 13,
+          "endLine": 19,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 4,
+            "endLine": 16,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "foreign-key-constraint-3",
+          "startLine": 21,
+          "endLine": 26,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 7,
+            "endLine": 25,
+            "endColumn": 29
+          }
+        }
+      ]
+    },
+    "station_watches_live.ex": {
+      "regions": [
+        {
+          "name": "map-put-3",
+          "startLine": 50,
+          "endLine": 58,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 32,
+            "endLine": 55,
+            "endColumn": 39
+          }
+        }
+      ]
+    },
+    "station_watches_live_test.exs": {
+      "regions": [
+        {
+          "name": "repo-preload-2",
+          "startLine": 22,
+          "endLine": 23,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 60,
+            "endLine": 22,
+            "endColumn": 72
+          }
+        }
+      ]
+    }
+  }
+}

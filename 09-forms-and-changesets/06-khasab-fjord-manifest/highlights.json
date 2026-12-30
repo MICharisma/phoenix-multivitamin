@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "fjord_manifest.ex": {
+      "regions": [
+        {
+          "name": "validate-inclusion-3",
+          "startLine": 19,
+          "endLine": 24,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 7,
+            "endLine": 23,
+            "endColumn": 25
+          }
+        }
+      ]
+    },
+    "fjord_manifest_live.ex": {
+      "regions": [
+        {
+          "name": "input-1",
+          "startLine": 55,
+          "endLine": 61,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 10,
+            "endLine": 60,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "input-1-3",
+          "startLine": 62,
+          "endLine": 62,
+          "focus": {
+            "startLine": 62,
+            "startColumn": 51,
+            "endLine": 62,
+            "endColumn": 59
+          }
+        },
+        {
+          "name": "input-1-4",
+          "startLine": 63,
+          "endLine": 63,
+          "focus": {
+            "startLine": 63,
+            "startColumn": 46,
+            "endLine": 63,
+            "endColumn": 54
+          }
+        }
+      ]
+    }
+  }
+}

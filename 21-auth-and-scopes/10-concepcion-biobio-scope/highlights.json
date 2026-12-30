@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "files": {
+    "biobio_scope.ex": {
+      "regions": [
+        {
+          "name": "for-clerk-2",
+          "startLine": 18,
+          "endLine": 25,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 23,
+            "endLine": 18,
+            "endColumn": 39
+          }
+        }
+      ]
+    },
+    "biobio_sudo.ex": {
+      "regions": [
+        {
+          "name": "datetime-diff-3",
+          "startLine": 17,
+          "endLine": 27,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 10,
+            "endLine": 18,
+            "endColumn": 23
+          }
+        }
+      ]
+    },
+    "biobio_scope_live.ex": {
+      "regions": [
+        {
+          "name": "cond",
+          "startLine": 28,
+          "endLine": 49,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 19,
+            "endLine": 39,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "put-authenticated-at-2",
+          "startLine": 53,
+          "endLine": 71,
+          "focus": {
+            "startLine": 59,
+            "startColumn": 27,
+            "endLine": 59,
+            "endColumn": 47
+          }
+        }
+      ]
+    },
+    "biobio_scope_live_test.exs": {
+      "regions": [
+        {
+          "name": "render-click-1",
+          "startLine": 45,
+          "endLine": 61,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 21,
+            "endLine": 53,
+            "endColumn": 35
+          }
+        }
+      ]
+    }
+  }
+}

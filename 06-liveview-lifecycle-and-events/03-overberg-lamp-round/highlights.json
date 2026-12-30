@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "lamp_round_live.ex": {
+      "regions": [
+        {
+          "name": "get-in-2",
+          "startLine": 30,
+          "endLine": 32,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 37,
+            "endLine": 30,
+            "endColumn": 44
+          }
+        },
+        {
+          "name": "assign-3",
+          "startLine": 34,
+          "endLine": 39,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 16,
+            "endLine": 37,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "map-merge",
+          "startLine": 41,
+          "endLine": 45,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 12,
+            "endLine": 42,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "phx-change",
+          "startLine": 78,
+          "endLine": 79,
+          "focus": {
+            "startLine": 78,
+            "startColumn": 33,
+            "endLine": 78,
+            "endColumn": 43
+          }
+        }
+      ]
+    }
+  }
+}

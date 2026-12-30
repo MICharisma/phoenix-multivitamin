@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "survive_cell.ex": {
+      "regions": [
+        {
+          "name": "mount-1",
+          "startLine": 11,
+          "endLine": 13,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 36,
+            "endLine": 12,
+            "endColumn": 57
+          }
+        },
+        {
+          "name": "render-1",
+          "startLine": 23,
+          "endLine": 26,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 25,
+            "endLine": 24,
+            "endColumn": 35
+          }
+        }
+      ]
+    },
+    "survive_cell_live.ex": {
+      "regions": [
+        {
+          "name": "update-3",
+          "startLine": 21,
+          "endLine": 23,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 30,
+            "endLine": 22,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "live-component-1",
+          "startLine": 46,
+          "endLine": 46,
+          "focus": {
+            "startLine": 46,
+            "startColumn": 66,
+            "endLine": 46,
+            "endColumn": 71
+          }
+        }
+      ]
+    },
+    "survive_cell_live_test.exs": {
+      "regions": [
+        {
+          "name": "regex-run-2",
+          "startLine": 9,
+          "endLine": 16,
+          "focus": {
+            "startLine": 10,
+            "startColumn": 33,
+            "endLine": 10,
+            "endColumn": 43
+          }
+        }
+      ]
+    }
+  }
+}

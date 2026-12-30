@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "walls_crew_live.ex": {
+      "regions": [
+        {
+          "name": "presence-track-4",
+          "startLine": 26,
+          "endLine": 33,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 18,
+            "endLine": 27,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "presence-list-1",
+          "startLine": 45,
+          "endLine": 52,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 19,
+            "endLine": 48,
+            "endColumn": 42
+          }
+        }
+      ]
+    },
+    "stand_crew.ex": {
+      "regions": [
+        {
+          "name": "enum-uniq-1",
+          "startLine": 8,
+          "endLine": 16,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 9,
+            "endLine": 12,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "mapset-difference-2",
+          "startLine": 18,
+          "endLine": 24,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 7,
+            "endLine": 22,
+            "endColumn": 24
+          }
+        }
+      ]
+    },
+    "stand_crew_chars.ex": {
+      "regions": [
+        {
+          "name": "string-chars",
+          "startLine": 1,
+          "endLine": 6,
+          "focus": {
+            "startLine": 3,
+            "startColumn": 11,
+            "endLine": 3,
+            "endColumn": 24
+          }
+        }
+      ]
+    }
+  }
+}

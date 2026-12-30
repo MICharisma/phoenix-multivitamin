@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "files": {
+    "rias_baixas_migration.ex": {
+      "regions": [
+        {
+          "name": "create-2",
+          "startLine": 12,
+          "endLine": 17,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 17,
+            "endLine": 12,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "references-2",
+          "startLine": 19,
+          "endLine": 28,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 26,
+            "endLine": 23,
+            "endColumn": 37
+          }
+        }
+      ]
+    },
+    "bay_card.ex": {
+      "regions": [
+        {
+          "name": "belongs-to-3",
+          "startLine": 11,
+          "endLine": 18,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 54,
+            "endLine": 15,
+            "endColumn": 66
+          }
+        }
+      ]
+    },
+    "rias_baixas_migration_live.ex": {
+      "regions": [
+        {
+          "name": "repo-transact-1",
+          "startLine": 26,
+          "endLine": 42,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 8,
+            "endLine": 31,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "for",
+          "startLine": 46,
+          "endLine": 55,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 52,
+            "endLine": 48,
+            "endColumn": 63
+          }
+        }
+      ]
+    },
+    "rias_baixas_migration_live_test.exs": {
+      "regions": [
+        {
+          "name": "repo-exists-1",
+          "startLine": 44,
+          "endLine": 53,
+          "focus": {
+            "startLine": 49,
+            "startColumn": 6,
+            "endLine": 49,
+            "endColumn": 12
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "files": {
+    "lamp_fade_live.ex": {
+      "regions": [
+        {
+          "name": "js-transition-2",
+          "startLine": 33,
+          "endLine": 46,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 33,
+            "endLine": 38,
+            "endColumn": 45
+          }
+        },
+        {
+          "name": "id",
+          "startLine": 48,
+          "endLine": 48,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 13,
+            "endLine": 48,
+            "endColumn": 27
+          }
+        }
+      ]
+    },
+    "lamp_fade_live_test.exs": {
+      "regions": [
+        {
+          "name": "has-element-3",
+          "startLine": 9,
+          "endLine": 13,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 20,
+            "endLine": 13,
+            "endColumn": 35
+          }
+        }
+      ]
+    }
+  }
+}

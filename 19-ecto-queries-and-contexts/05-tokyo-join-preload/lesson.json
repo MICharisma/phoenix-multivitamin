@@ -1,0 +1,58 @@
+{
+  "title": "Tokyo join preload",
+  "source": "crew_desk.ex",
+  "steps": [
+    {
+      "label": "Join each Tokyo crew member to a carrier",
+      "api": "join/5",
+      "regions": [
+        {
+          "name": "join-5",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Fill the association from the joined row",
+      "api": "preload/3",
+      "regions": [
+        {
+          "name": "preload-3",
+          "role": "primary"
+        },
+        {
+          "name": "join-5",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read a full airline name and IATA code",
+      "api": ":for",
+      "regions": [
+        {
+          "name": "join_preload_live.ex#for",
+          "role": "primary"
+        },
+        {
+          "name": "preload-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check both carriers made it onto the roster",
+      "api": "has_element?/3",
+      "regions": [
+        {
+          "name": "join_preload_live_test.exs#has-element-3",
+          "role": "primary"
+        },
+        {
+          "name": "join_preload_live.ex#for",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

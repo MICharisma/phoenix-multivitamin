@@ -1,0 +1,86 @@
+{
+  "title": "Nuuk night board",
+  "source": "night_board_live.ex",
+  "steps": [
+    {
+      "label": "Queue the first clock tick only for a live connection",
+      "api": "connected?/1",
+      "regions": [
+        {
+          "name": "connected-1",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Set the Nuuk watch from the address",
+      "api": "handle_params/3",
+      "regions": [
+        {
+          "name": "handle-params-3",
+          "role": "primary"
+        },
+        {
+          "name": "connected-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Log a departure over Davis Strait",
+      "api": "handle_event/3",
+      "regions": [
+        {
+          "name": "handle-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "handle-params-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Advance the board and its log from the same timestamp",
+      "api": "handle_info/2",
+      "regions": [
+        {
+          "name": "handle-info-2",
+          "role": "primary"
+        },
+        {
+          "name": "connected-1",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pass the watch and stop reason to the departure desk",
+      "api": "terminate/2",
+      "regions": [
+        {
+          "name": "terminate-2",
+          "role": "primary"
+        },
+        {
+          "name": "handle-info-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the departure after the LiveView shuts down",
+      "api": "Agent.update",
+      "regions": [
+        {
+          "name": "departure_desk.ex#agent-update",
+          "role": "primary"
+        },
+        {
+          "name": "terminate-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

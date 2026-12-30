@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "files": {
+    "breadcrumb_layout.ex": {
+      "regions": [
+        {
+          "name": "slot-3",
+          "startLine": 11,
+          "endLine": 13,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 2,
+            "endLine": 13,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "render-slot-1",
+          "startLine": 17,
+          "endLine": 22,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 9,
+            "endLine": 19,
+            "endColumn": 28
+          }
+        }
+      ]
+    },
+    "breadcrumb_live.ex": {
+      "regions": [
+        {
+          "name": "crumb",
+          "startLine": 23,
+          "endLine": 27,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 6,
+            "endLine": 24,
+            "endColumn": 13
+          }
+        }
+      ]
+    }
+  }
+}

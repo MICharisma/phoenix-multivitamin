@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "files": {
+    "austral_load_controller.ex": {
+      "regions": [
+        {
+          "name": "enum-sort-by",
+          "startLine": 32,
+          "endLine": 39,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 9,
+            "endLine": 36,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "map-fetch",
+          "startLine": 41,
+          "endLine": 52,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 9,
+            "endLine": 42,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "accept-load-1",
+          "startLine": 55,
+          "endLine": 65,
+          "focus": {
+            "startLine": 56,
+            "startColumn": 9,
+            "endLine": 56,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "ecto-changeset-cast",
+          "startLine": 69,
+          "endLine": 77,
+          "focus": {
+            "startLine": 73,
+            "startColumn": 7,
+            "endLine": 73,
+            "endColumn": 26
+          }
+        }
+      ]
+    },
+    "load_fallback.ex": {
+      "regions": [
+        {
+          "name": "action-fallback",
+          "startLine": 10,
+          "endLine": 14,
+          "focus": {
+            "startLine": 10,
+            "startColumn": 26,
+            "endLine": 10,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "ecto-changeset-traverse-errors",
+          "startLine": 16,
+          "endLine": 28,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 8,
+            "endLine": 23,
+            "endColumn": 38
+          }
+        }
+      ]
+    }
+  }
+}

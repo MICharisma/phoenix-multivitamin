@@ -1,0 +1,72 @@
+{
+  "title": "Vientiane Mekong gauges",
+  "source": "mekong_gauges_live.ex",
+  "steps": [
+    {
+      "label": "Leave room for connection and instrument readings",
+      "api": "phx-hook",
+      "regions": [
+        {
+          "name": "phx-hook",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Mark stale readings and ask for a fresh set",
+      "api": "reconnected",
+      "regions": [
+        {
+          "name": "reconnected",
+          "role": "primary"
+        },
+        {
+          "name": "phx-hook",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Answer the reconnect request",
+      "api": ":reply",
+      "regions": [
+        {
+          "name": "reply",
+          "role": "primary"
+        },
+        {
+          "name": "reconnected",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Collect both gauges at one revision",
+      "api": "Enum.reduce/3",
+      "regions": [
+        {
+          "name": "enum-reduce-3",
+          "role": "primary"
+        },
+        {
+          "name": "reply",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Post the next monsoon update",
+      "api": "push_event/3",
+      "regions": [
+        {
+          "name": "push-event-3",
+          "role": "primary"
+        },
+        {
+          "name": "enum-reduce-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

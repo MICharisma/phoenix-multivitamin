@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "files": {
+    "moi_turnaround.ex": {
+      "regions": [
+        {
+          "name": "prefix",
+          "startLine": 10,
+          "endLine": 14,
+          "focus": {
+            "startLine": 10,
+            "startColumn": 2,
+            "endLine": 10,
+            "endColumn": 9
+          }
+        },
+        {
+          "name": "telemetry-span-3",
+          "startLine": 16,
+          "endLine": 22,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 4,
+            "endLine": 17,
+            "endColumn": 19
+          }
+        }
+      ]
+    },
+    "moi_duration_live.ex": {
+      "regions": [
+        {
+          "name": "telemetry-attach-many-4",
+          "startLine": 24,
+          "endLine": 34,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 10,
+            "endLine": 27,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "access-get-2",
+          "startLine": 63,
+          "endLine": 73,
+          "focus": {
+            "startLine": 66,
+            "startColumn": 6,
+            "endLine": 66,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "system-convert-time-unit-3",
+          "startLine": 83,
+          "endLine": 87,
+          "focus": {
+            "startLine": 84,
+            "startColumn": 48,
+            "endLine": 84,
+            "endColumn": 60
+          }
+        }
+      ]
+    },
+    "moi_duration_live_test.exs": {
+      "regions": [
+        {
+          "name": "assert-receive",
+          "startLine": 33,
+          "endLine": 45,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 25,
+            "endLine": 37,
+            "endColumn": 47
+          }
+        }
+      ]
+    }
+  }
+}
